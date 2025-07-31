@@ -101,7 +101,6 @@ interface budget {
     band_remark: string;
 }
 
-
 const AddTaxiBookings: React.FC = () => {
     useAuth();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
@@ -135,7 +134,7 @@ const AddTaxiBookings: React.FC = () => {
     const Gender = localStorage.getItem(`${currentRole}_gender`) || '';
     const Employee_Band = localStorage.getItem('band') || '';
     const Employee_designation = localStorage.getItem(`${currentRole}_designation`) || '';
-    const employee_department = localStorage.getItem(`${currentRole}_department`)||'';
+    const employee_department = localStorage.getItem(`${currentRole}_department`) || '';
     // const [city, setCity] = useState<string>('');
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
@@ -149,16 +148,18 @@ const AddTaxiBookings: React.FC = () => {
     const employee_is_radio = localStorage.getItem('employee_is_radio') == '1';
     const employee_is_train = localStorage.getItem('employee_is_train') == '1';
     const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
+    const [loading3, setLoading3] = useState(false);
+    const [loading2, setLoading2] = useState(false);
     const [modal2, setModal2] = useState(false);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
 
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
     }
     const {
         register,
@@ -170,7 +171,6 @@ const AddTaxiBookings: React.FC = () => {
         clearErrors,
     } = useForm<InputState>();
 
-    
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
     useEffect(() => {
@@ -223,10 +223,9 @@ const AddTaxiBookings: React.FC = () => {
         try {
             // setloading(true);
             if (access_token) {
-
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('admin_id', admin_id)
+                formData.append('admin_id', admin_id);
 
                 //console.log(JSON.stringify({ access_token, status }));
                 const response = await fetch(`${API_BASE_URL}/policies/allTravelPolicy`, {
@@ -246,7 +245,6 @@ const AddTaxiBookings: React.FC = () => {
                 //  console.log(data)
                 setbudget(data);
                 // console.log(responseData);
-
             }
         } catch (error) {
             // console.error('Error fetching data');
@@ -423,7 +421,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('send_email', send_email);
                 formData.append('no_of_seats', numberOfEmployees.toString());
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 // formData.forEach((key,val)=>{
                 //     console.log(key+''+val)
                 // })
@@ -442,6 +440,7 @@ const AddTaxiBookings: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading3(true);
                     // console.log(inputValues.pickupDateTime);
                     const response = await fetch(`${API_BASE_URL}/employee/addFlightBooking`, {
                         method: 'POST',
@@ -454,12 +453,26 @@ const AddTaxiBookings: React.FC = () => {
                     const data = await response.json();
                     // console.log(data);
                     if (response.ok && data.success === '1') {
+                        setLoading3(false);
                         const message = data.response.Message;
 
                         navigate('/Employee/Flight', { state: { message, selectedIndex: 1 } });
                     } else {
+                        setLoading3(false);
                         const message2 = data.error;
-                        alert(message2);
+                        const confirmation = await Swal.fire({
+                            title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Employee/Flight');
+                        }
                     }
                 } //   console.log(data);
             }
@@ -483,7 +496,6 @@ const AddTaxiBookings: React.FC = () => {
             color: 'black', // Change text color of selected option in input box
         }),
     };
-
 
     const getCurrentDateTime = () => {
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
@@ -539,31 +551,31 @@ const AddTaxiBookings: React.FC = () => {
     //         field.onChange(formattedDate); // Call field.onChange with the formatted date
     //     }
     // };
-const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
-    if (dates.length) {
-        const date = dates[0];
-        
-        // Round minutes to the nearest 5
-        const roundMinutes = (minutes: number) => {
-            return Math.ceil(minutes / 5) * 5;
-        };
+    const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
+        if (dates.length) {
+            const date = dates[0];
 
-        let selectedMinutes = roundMinutes(date.getMinutes());
+            // Round minutes to the nearest 5
+            const roundMinutes = (minutes: number) => {
+                return Math.ceil(minutes / 5) * 5;
+            };
 
-        // If rounded minutes are 60, increment the hour
-        if (selectedMinutes === 60) {
-            date.setHours(date.getHours() + 1);
-            selectedMinutes = 0;
+            let selectedMinutes = roundMinutes(date.getMinutes());
+
+            // If rounded minutes are 60, increment the hour
+            if (selectedMinutes === 60) {
+                date.setHours(date.getHours() + 1);
+                selectedMinutes = 0;
+            }
+
+            date.setMinutes(selectedMinutes);
+
+            // Format and update the field value
+            const formattedDate = formatDate(date);
+            handleInputChange('departure_date', formattedDate);
+            field.onChange(formattedDate);
         }
-
-        date.setMinutes(selectedMinutes);
-
-        // Format and update the field value
-        const formattedDate = formatDate(date);
-        handleInputChange('departure_date', formattedDate);
-        field.onChange(formattedDate);
-    }
-};
+    };
     const [minDateTo, setMinDateTo] = useState<any | null>(null);
 
     useEffect(() => {
@@ -636,7 +648,6 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
 
     // console.log(rowAirport);
 
-    
     const [fromCityIsoCountry, setFromCityIsoCountry] = useState(''); // Add this state for ISO country
     const [ToCityIsoCountry, setToCityIsoCountry] = useState(''); // Add this state for ISO country
     const SortAirport = (searchQuery: string, setFromCity: (value: string) => void) => {
@@ -666,9 +677,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
 
         // Filter the airport data based on the search query
         const filteredData = rowAirport.filter(
-            (airport: Airport) =>
-                airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) ||
-                airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
+            (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
         );
 
         // Handle no matching results
@@ -728,9 +737,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
 
         // Filter the airport data based on the search query
         const filteredData = rowAirport.filter(
-            (airport: Airport) =>
-                airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) ||
-                airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
+            (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
         );
 
         // Handle no matching results
@@ -776,15 +783,15 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         } else {
             setInputValues((prevValues) => ({
                 ...prevValues,
-                Flight_Type: "Select a City First", // Show placeholder when no city is selected
+                Flight_Type: 'Select a City First', // Show placeholder when no city is selected
             }));
         }
     }, [fromCityIsoCountry, ToCityIsoCountry]);
     const handleClear = () => {
         setModal1(false);
         setModal2(false);
-    }
-    const requiredFields = ["Trip_Type", "class", "from_city", "to_city", "departure_date", "Preferred", "bookingReason"];
+    };
+    const requiredFields = ['Trip_Type', 'class', 'from_city', 'to_city', 'departure_date', 'Preferred', 'bookingReason'];
 
     // Check if all required fields are filled
     const checkAllFieldsFilled = () => {
@@ -795,13 +802,11 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         if (Return && !values.Return_DateTime) return false;
 
         return requiredFields.every((field) => values[field]);
-
     };
 
     // Watch changes to field values and update modal1 state
 
     const preview = () => {
-
         if (checkAllFieldsFilled()) {
             if (FromCity === ToCity) {
                 Swal.fire({
@@ -818,7 +823,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         } else {
             setModal1(false);
         }
-    }
+    };
 
     function formatDate2(date: string | Date): string {
         const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
@@ -828,13 +833,28 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         setModal2(true);
     };
     const Apierrorpage = () => {
-        navigate('/Employee/Flight')
-    }
+        navigate('/Employee/Flight');
+    };
     return (
         <>
+            {loading3 && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
+                </div>
+            )}
+            {loading2 && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => { }}>
+                    <Dialog as="div" open={modal2} onClose={() => {}}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -875,12 +895,11 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                         <div className="p-4">
                                             <p className="text-sm font-semibold">Welcome, {userName}!</p>
                                             <p className="text-xs font-medium">
-                                                Band: <span className="font-bold">{Employee_Band}</span> |
-                                                Designation: <span className="font-bold">{Employee_designation}</span>
+                                                Band: <span className="font-bold">{Employee_Band}</span> | Designation: <span className="font-bold">{Employee_designation}</span>
                                             </p>
                                             {budget && (
-                                                < p className='text-xs'>
-                                                    Remark :  <span className='text-xs'>{budget.band_remark}</span>
+                                                <p className="text-xs">
+                                                    Remark : <span className="text-xs">{budget.band_remark}</span>
                                                 </p>
                                             )}
                                             <p className="text-xs">
@@ -901,36 +920,41 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                         {employee_is_hotel && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.hotel_budget || "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.hotel_eligibility_tier || "NA"} : {budget.hotel_city_names || "NA"} <br /> {budget.hotel_categories || "NA"} <br /> Meal : {budget.hotel_eligibility_meal || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.hotel_budget || 'NA'}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">
+                                                                    {budget.hotel_eligibility_tier || 'NA'} : {budget.hotel_city_names || 'NA'} <br /> {budget.hotel_categories || 'NA'} <br /> Meal :{' '}
+                                                                    {budget.hotel_eligibility_meal || 'NA'}
+                                                                </td>
                                                             </tr>
                                                         )}
                                                         {employee_is_flight && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.flight_budget || "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.flight_eligibility || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.flight_budget || 'NA'}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.flight_eligibility || 'NA'}</td>
                                                             </tr>
                                                         )}
                                                         {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget || "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.taxi_eligibility || "NA"} ({budget.taxi_city_names || "NA"})</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget || 'NA'}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">
+                                                                    {budget.taxi_eligibility || 'NA'} ({budget.taxi_city_names || 'NA'})
+                                                                </td>
                                                             </tr>
                                                         )}
                                                         {employee_is_train && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.train_budget || "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.train_eligibility || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.train_budget || 'NA'}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.train_eligibility || 'NA'}</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_bus && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.bus_budget || "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.bus_eligibilty || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.bus_budget || 'NA'}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.bus_eligibilty || 'NA'}</td>
                                                             </tr>
                                                         )}
                                                     </tbody>
@@ -963,21 +987,18 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                             <tr className="">
                                                                 <th className="border border-gray-300 text-xs px-4 py-2">Flight</th>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">{budget.flight_support_email}</td>
-
                                                             </tr>
                                                         )}
                                                         {employee_is_hotel && (
                                                             <tr className="">
                                                                 <th className="border border-gray-300 text-xs px-4 py-2">Hotel</th>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">{budget.hotel_support_email}</td>
-
                                                             </tr>
                                                         )}
                                                         {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                             <tr className="">
                                                                 <th className="border border-gray-300 text-xs px-4 py-2">Cab</th>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">{budget.cab_support_email}</td>
-
                                                             </tr>
                                                         )}
                                                         {(employee_is_bus || employee_is_train) && (
@@ -986,16 +1007,19 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                                 {budget.bus_support_email === budget.train_support_email ? (
                                                                     <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}</td>
                                                                 ) : (
-                                                                    <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}<br />{budget.train_support_email}</td>
+                                                                    <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                        {budget.bus_support_email}
+                                                                        <br />
+                                                                        {budget.train_support_email}
+                                                                    </td>
                                                                 )}
-
                                                             </tr>
                                                         )}
                                                     </>
                                                 )}
                                             </table>
 
-                                            <p className='text-xs text-center mt-2'>Travel responsibly and enjoy your journey!</p>
+                                            <p className="text-xs text-center mt-2">Travel responsibly and enjoy your journey!</p>
 
                                             <div className="mt-4 flex items-center justify-end">
                                                 <button
@@ -1022,7 +1046,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
             <div>
                 <div className="mb-5">
                     <Transition appear show={modal1} as={Fragment}>
-                        <Dialog as="div" open={modal1} onClose={() => { }}>
+                        <Dialog as="div" open={modal1} onClose={() => {}}>
                             <Transition.Child
                                 as={Fragment}
                                 enter="ease-out duration-300"
@@ -1036,7 +1060,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                             </Transition.Child>
 
                             <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                                <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                                <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '50%', margin: 'auto' }}>
                                     <Transition.Child
                                         as={Fragment}
                                         enter="ease-out duration-300"
@@ -1046,75 +1070,77 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                         leaveFrom="opacity-100 scale-100"
                                         leaveTo="opacity-0 scale-95"
                                     >
-                                        <Dialog.Panel
-                                            as="div"
-                                            className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
-                                        >
+                                        <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                             <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                                 <div className="text-sm font-bold">Preview Booking Details</div>
                                                 <button
                                                     type="button"
                                                     className="text-white-dark hover:text-dark"
                                                     style={{ color: 'red' }}
-                                                    onClick={() => { handleClear(); }}
+                                                    onClick={() => {
+                                                        handleClear();
+                                                    }}
                                                 >
                                                     <IconX />
                                                 </button>
                                             </div>
                                             <div className="p-4">
                                                 <>
-                                                    <div className='mb-2 flex justify-center'>
-                                                        <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                    <div className="mb-2 flex justify-center">
+                                                        <span style={{ fontSize: '12px', color: 'green' }}>Please review the booking details before proceeding</span>
                                                     </div>
                                                     <table>
                                                         <tbody>
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Trip Type</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.Trip_Type}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Trip Type</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.Trip_Type}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Selected Class</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{selectClass}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Selected Class</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{selectClass}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>From City</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{FromCity}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">From City</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{FromCity}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>To City</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{ToCity}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">To City</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{ToCity}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Flight Type</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.Flight_Type}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Flight Type</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.Flight_Type}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Departure Date</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{formatDate2(inputValues.departure_date)}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Departure Date</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{formatDate2(inputValues.departure_date)}</td>
                                                             </tr>
                                                             {Return && (
                                                                 <tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Return Date</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{formatDate2(inputValues.Return_DateTime)}</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Return Date</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{formatDate2(inputValues.Return_DateTime)}</td>
                                                                 </tr>
                                                             )}
                                                             {has_assessment_codes ? (
-                                                                <><tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
-                                                                </tr><tr>
-                                                                        <td className='mb-2 mr-2 preview text-xs title'>Assessment Code </td>
-                                                                        <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
-                                                                    </tr></>
+                                                                <>
+                                                                    <tr>
+                                                                        <td className="mb-2 mr-2 preview text-xs title">Assessment City</td>
+                                                                        <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_city}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-2 mr-2 preview text-xs title">Assessment Code </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code}</td>
+                                                                    </tr>
+                                                                </>
                                                             ) : (
                                                                 <tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'> Project Code</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs title"> Project Code</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code}</td>
                                                                 </tr>
                                                             )}
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Preferred Flight / Time</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Preferred Flight / Time</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.Preferred}</td>
                                                             </tr>
                                                             {/* <tr>
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Comment</td>
@@ -1122,46 +1148,38 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                             </tr> */}
                                                             {admin_id == '13' ? (
                                                                 <tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Remark</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Remark</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.bookingReason}</td>
                                                                 </tr>
                                                             ) : (
                                                                 <tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Booking Reason</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.bookingReason}</td>
                                                                 </tr>
                                                             )}
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Employee Details</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Employee Details</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">
                                                                     {userName}({employee_contact})
                                                                 </td>
                                                             </tr>
-
                                                         </tbody>
                                                     </table>
                                                 </>
-
-
 
                                                 <div className="mt-4 flex items-center justify-end">
                                                     <button
                                                         type="button"
                                                         className="btn btn-danger danger test2 mr-2"
-                                                        onClick={() => { handleClear(); }}
-
+                                                        onClick={() => {
+                                                            handleClear();
+                                                        }}
                                                     >
                                                         Back
                                                     </button>
-                                                    <button
-                                                        type="button"
-                                                        className="btn btn-success success test2"
-                                                        onClick={(OnSubmit)}
-                                                        disabled={buttonDisabled}
-                                                    >
+                                                    <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
                                                         Confirm
                                                     </button>
-
                                                 </div>
                                             </div>
                                         </Dialog.Panel>
@@ -1185,7 +1203,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                         <div className="lg:grid-rows-6">
                                             <div className="flex flex-row items-center w-full gap-4 mt-5 ">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Trip Type<span className='text-red-500'>*</span>
+                                                    Trip Type<span className="text-red-500">*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <select
@@ -1206,7 +1224,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                             </div>
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Select Class<span className='text-red-500'>*</span>
+                                                    Select Class<span className="text-red-500">*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <select
@@ -1228,7 +1246,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                             </div>
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    From City<span className='text-red-500'>*</span>
+                                                    From City<span className="text-red-500">*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col  w-full">
                                                     <div className="autocomplete-container" style={{ position: 'relative' }}>
@@ -1245,18 +1263,19 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                             }}
                                                             autoComplete="off"
                                                             // onKeyUp={SortAirport}
-                                                            onKeyUp={(e) => SortAirport((e.target as HTMLInputElement).value, setFromCity)} />
+                                                            onKeyUp={(e) => SortAirport((e.target as HTMLInputElement).value, setFromCity)}
+                                                        />
 
                                                         <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
                                                     </div>
-                                                  
+
                                                     {errors.from_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_city.message)}</p>}
                                                 </div>
                                             </div>
 
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    To City<span className='text-red-500'>*</span>
+                                                    To City<span className="text-red-500">*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col  w-full">
                                                     <div className="autocomplete-container" style={{ position: 'relative' }}>
@@ -1272,11 +1291,12 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                                 clearErrors('to_city');
                                                             }}
                                                             autoComplete="off"
-                                                            onKeyUp={(e) => SortAirport2((e.target as HTMLInputElement).value, setToCity)} />
+                                                            onKeyUp={(e) => SortAirport2((e.target as HTMLInputElement).value, setToCity)}
+                                                        />
 
                                                         <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
                                                     </div>
-                                                 
+
                                                     {errors.to_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_city.message)}</p>}
                                                     {/* <div className="error test2 text-danger">{errors.to_city}</div> */}
                                                 </div>
@@ -1286,21 +1306,13 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                     Flight Type
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
-                                                    <input
-                                                        type='text'
-                                                        id="Flight_Type"
-                                                        className="form-input text-white-dark"
-                                                        value={inputValues.Flight_Type}
-                                                        readOnly
-
-                                                    />
-                                                  
+                                                    <input type="text" id="Flight_Type" className="form-input text-white-dark" value={inputValues.Flight_Type} readOnly />
                                                 </div>
                                             </div>
                                             {has_assessment_codes && (
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Assessment City<span className='text-red-500'>*</span>
+                                                        Assessment City<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <Controller
@@ -1321,8 +1333,10 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                                     isClearable
                                                                     placeholder="--Select--"
                                                                     classNamePrefix="select"
-                                                                    styles={selectStyles} />
-                                                            )} />
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
+                                                        />
                                                         {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
                                                     </div>
                                                 </div>
@@ -1332,7 +1346,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                         <div className="lg:grid-rows-6">
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Departure Date<span className='text-red-500'>*</span>
+                                                    Departure Date<span className="text-red-500">*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <Controller
@@ -1349,11 +1363,10 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                                         // enableTime: true,
                                                                         dateFormat: 'd-m-Y', // Use DD-MM-YYYY format
 
-
                                                                         // time_24hr: true, // Use 24-hour format
                                                                         position: isRtl ? 'auto right' : 'auto left',
                                                                         // minDate: getCurrentDateTime(),
-                                                                        minDate: "today",
+                                                                        minDate: 'today',
                                                                         onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
                                                                     }}
                                                                     value={value || inputValues.departure_date} // Set value once
@@ -1365,14 +1378,15 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                                     ref={ref} // Set ref
                                                                 />
                                                             );
-                                                        }} />
+                                                        }}
+                                                    />
                                                     {errors.departure_date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.departure_date.message)}</p>}
                                                 </div>
                                             </div>
                                             {Return && (
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-22">
-                                                        Return Date<span className='text-red-500'>*</span>
+                                                        Return Date<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <Controller
@@ -1387,7 +1401,6 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                                         // enableTime: true,
                                                                         dateFormat: 'd-m-Y', // Update date format to DD-MM-YYYY
 
-
                                                                         // time_24hr: true, // Use 24-hour format
                                                                         position: isRtl ? 'auto right' : 'auto left',
                                                                         minDate: minDateTo,
@@ -1401,16 +1414,18 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                                             handleInputChange('Return_DateTime', selectedDate2);
                                                                             field.onChange(selectedDate2);
                                                                         }
-                                                                    }} />
-                                                            )} />
+                                                                    }}
+                                                                />
+                                                            )}
+                                                        />
                                                         {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
                                                     </div>
                                                 </div>
                                             )}
-                                          
+
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Preferred Flight / Time<span className='text-red-500'>*</span>
+                                                    Preferred Flight / Time<span className="text-red-500">*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <input
@@ -1427,39 +1442,41 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                             // handleInputChange('Preferred', e.target.value);
                                                             clearErrors('Preferred');
                                                         }}
-                                                        autoComplete='off'
+                                                        autoComplete="off"
                                                     />
                                                     {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
-
                                                 </div>
                                             </div>
-                                            {admin_id == '13' ? (<div className="flex flex-row items-center w-full gap-4 mt-5">
-                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Remark<span className='text-red-500'>*</span>
-                                                </label>
-                                                <div className="sm:flex-row flex-col center w-full">
-                                                    <textarea
-                                                        id="bookingReason"
-                                                        // type="text"
-                                                        placeholder="Remark"
-                                                        className="textarea"
-                                                        value={inputValues.bookingReason}
-                                                        {...register('bookingReason', { required: 'Enter the Remark' })}
-                                                        onChange={(e) => {
-                                                            // const value = e.target.value;
-                                                            // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                            handleInputChange('bookingReason', e.target.value);
-                                                            // handleInputChange('bookingReason', e.target.value);
-                                                            clearErrors('bookingReason');
-                                                        }} />
-
-                                                    {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
-                                                    {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
-                                                </div>
-                                            </div>) : (
+                                            {admin_id == '13' ? (
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Booking Reason/ Comment<span className='text-red-500'>*</span>
+                                                        Remark<span className="text-red-500">*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <textarea
+                                                            id="bookingReason"
+                                                            // type="text"
+                                                            placeholder="Remark"
+                                                            className="textarea"
+                                                            value={inputValues.bookingReason}
+                                                            {...register('bookingReason', { required: 'Enter the Remark' })}
+                                                            onChange={(e) => {
+                                                                // const value = e.target.value;
+                                                                // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                                handleInputChange('bookingReason', e.target.value);
+                                                                // handleInputChange('bookingReason', e.target.value);
+                                                                clearErrors('bookingReason');
+                                                            }}
+                                                        />
+
+                                                        {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
+                                                        {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
+                                                    </div>
+                                                </div>
+                                            ) : (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Booking Reason/ Comment<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <textarea
@@ -1475,7 +1492,8 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                                 handleInputChange('bookingReason', e.target.value);
                                                                 // handleInputChange('bookingReason', e.target.value);
                                                                 clearErrors('bookingReason');
-                                                            }} />
+                                                            }}
+                                                        />
 
                                                         {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                                         {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
@@ -1485,7 +1503,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                             {has_assessment_codes ? (
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Assessment Code <span className='text-red-500'>*</span>
+                                                        Assessment Code <span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <Controller
@@ -1507,15 +1525,17 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                                     isSearchable
                                                                     placeholder="--Select--"
                                                                     classNamePrefix="select"
-                                                                    styles={selectStyles} />
-                                                            )} />
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
+                                                        />
                                                         {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                                     </div>
                                                 </div>
                                             ) : has_project_code == '1' ? (
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Project Code <span className='text-red-500'>*</span>
+                                                        Project Code <span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <Controller
@@ -1531,28 +1551,29 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                                         handleCodeChange(selectedOption, 'assessment_code');
                                                                         field.onChange(selectedOption);
                                                                         clearErrors('assessment_code');
-
                                                                     }}
                                                                     options={codeoptions}
                                                                     isClearable
                                                                     isSearchable
                                                                     placeholder="--Select--"
                                                                     classNamePrefix="select"
-                                                                    styles={selectStyles} />
-                                                            )} />
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
+                                                        />
                                                         {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                                     </div>
                                                 </div>
                                             ) : (
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Project Code<span className='text-red-500'>*</span>
+                                                        Project Code<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <input
                                                             id="assessment_code"
-                                                            type='text'
-                                                            placeholder='Enter the project code'
+                                                            type="text"
+                                                            placeholder="Enter the project code"
                                                             className=" form-input text-white-dark"
                                                             value={inputValues.assessment_code}
                                                             {...register('assessment_code', { required: 'Enter the Project Code' })}
@@ -1563,14 +1584,13 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                                 // handleInputChange('bookingReason', e.target.value);
                                                                 clearErrors('assessment_code');
                                                             }}
-                                                            autoComplete='off'
+                                                            autoComplete="off"
                                                         />
 
                                                         {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                                     </div>
                                                 </div>
                                             )}
-
                                         </div>
                                     </div>
                                     <hr />
@@ -1578,7 +1598,7 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                     <div>
                                         <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
                                     </div>
-                                  
+
                                     <div className="grid lg:grid-cols-1 px-6 py-2 mr-6  space-y-2 ">
                                         <div className="flex flex-row w-full gap-4">
                                             <div className="grid lg:grid-cols-6 mt-3 w-full">
@@ -1589,12 +1609,26 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                 <div className="mb-3">
                                                     <div className=" mb-3 center w-full">
                                                         <label>Employee ID</label>
-                                                        <input type="text" placeholder="Employee ID" className="form-input text-white-dark " value={employee_id || 'NA'} style={{ color: 'grey' }} readOnly />
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Employee ID"
+                                                            className="form-input text-white-dark "
+                                                            value={employee_id || 'NA'}
+                                                            style={{ color: 'grey' }}
+                                                            readOnly
+                                                        />
                                                     </div>
                                                 </div>
                                                 <div className=" mb-3 center w-full">
                                                     <label>Contact No</label>
-                                                    <input type="text" placeholder="Contact Number" className="form-input text-white-dark " value={employee_contact || 'NA'} style={{ color: 'grey' }} readOnly />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Contact Number"
+                                                        className="form-input text-white-dark "
+                                                        value={employee_contact || 'NA'}
+                                                        style={{ color: 'grey' }}
+                                                        readOnly
+                                                    />
                                                 </div>
                                                 <div className=" mb-3 center w-full">
                                                     <label>Email</label>
@@ -1606,18 +1640,22 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                                                 </div>
                                                 <div className=" mb-3 center w-full">
                                                     <label>Department</label>
-                                                    <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_department || 'NA'} style={{ color: 'grey' }} readOnly />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Email"
+                                                        className="form-input text-white-dark "
+                                                        value={employee_department || 'NA'}
+                                                        style={{ color: 'grey' }}
+                                                        readOnly
+                                                    />
                                                 </div>
-
                                             </div>
                                         </div>
-
                                     </div>
-                                 
 
                                     {is_flight_0 && <h6 className="red-text text-center">You do not have access to request Flight Booking.</h6>}
                                     <div className="text-center">
-                                        <a className='blue-text underline hover:text-sm cursor-pointer' onClick={handleTrvaelPolicy} >
+                                        <a className="blue-text underline hover:text-sm cursor-pointer" onClick={handleTrvaelPolicy}>
                                             Travel Policy
                                         </a>
                                     </div>
@@ -1667,7 +1705,8 @@ const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
                         </div>
                     </div>
                 )}
-            </div></>
+            </div>
+        </>
     );
 };
 

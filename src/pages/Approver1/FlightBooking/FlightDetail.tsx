@@ -135,7 +135,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [policydata, setPolicyData] = useState<TravelPolicy[]>([]);
     const [returnFlight, setReturnFlight] = useState<any[]>([]); // Define state for return flight
     const [Flight, setFlight] = useState<any[]>([]); // Define state for return flight
-    const [loading, setLoading] = useState(true); // State to track loading
+    const [loading, setLoading] = useState(true);
+    const [loading2, setloading2] = useState(false);
+    const [loading3, setloading3] = useState(false); // State to track loading
     const access_token = localStorage.getItem('approver1_access_token');
     const has_assessment_codes = localStorage.getItem('approver1_has_assessment_codes') == '1';
     const [Ticket, setTicket] = useState<any[]>([]);
@@ -428,6 +430,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setloading2(true);
                     const response = await fetch(`${API_BASE_URL}/flights/acceptAuthoneFlightBooking`, {
                         method: 'POST',
                         headers: {
@@ -441,6 +444,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setloading2(false);
                     if (response.ok && data.success === '1') {
                         window.location.reload();
 
@@ -453,6 +457,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 }
             }
         } catch (error) {
+            setloading2(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -492,6 +497,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setloading3(true);
                     const response = await fetch(
                         `${API_BASE_URL}/flights/rejectAuthoneFlightBooking
 `,
@@ -505,6 +511,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     );
 
                     const data = await response.json();
+                    setloading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -529,11 +536,12 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
 
                         // navigate('/Spoc/Bus');
                     } else {
+                        const message = data.error;
+                        // setloading3(false);
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            title: 'Something Went Wrong',
+                            text: message,
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -541,6 +549,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 }
             }
         } catch (error) {
+            setloading3(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -717,6 +726,15 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     }, [ParamId]);
     return (
         <div className="panel">
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
+
             <div className="mb-5">
                 <Transition appear show={modal6} as={Fragment}>
                     <Dialog as="div" open={modal6} onClose={() => setModal6(true)}>

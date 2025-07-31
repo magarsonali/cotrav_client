@@ -100,6 +100,8 @@ const Flight: React.FC = () => {
     const [billunpaidrecordsData, setBillunpaidRecordsData] = useState<RowData[]>([]);
     const [billpaidrecordsData, setBillpaidRecordsData] = useState<RowData[]>([]);
     const [loading, setloading] = useState(true);
+    const [loading2, setloading2] = useState(false);
+    const [loading3, setloading3] = useState(false);
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'departure_date', direction: 'asc' });
@@ -833,6 +835,7 @@ const Flight: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setloading3(true);
                     // Proceed with cancellation
                     const response = await fetch(`${API_BASE_URL}/flights/rejectAuthtwoFlightBooking`, {
                         method: 'POST',
@@ -844,7 +847,7 @@ const Flight: React.FC = () => {
 
                     // console.log(data);
                     const data = await response.json();
-
+                    setloading3(false);
                     // console.log(data);
                     if (response.ok && data.success == '1') {
                         setModal5(false);
@@ -877,12 +880,13 @@ const Flight: React.FC = () => {
                         });
                         // Update UI to reflect cancellation
                         setCancelledIds((prevIds) => [...prevIds, id]);
-                    } else {
+                    }  else {
+                        const message = data.error;
+                        // setloading3(false);
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            title: 'Something Went Wrong',
+                            text: message,
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -890,7 +894,8 @@ const Flight: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error cancelling booking:', error);
+            setloading3(false);
+            // console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
                 title: 'Error',
@@ -927,6 +932,7 @@ const Flight: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setloading2(true);
                     // Immediately show "Accepted"
 
                     setAcceptIds((prevIds) => [...prevIds, id]);
@@ -941,6 +947,7 @@ const Flight: React.FC = () => {
                     });
 
                     const data = await response.json();
+                    setloading2(false);
                     if (response.ok && data.success == '1') {
                         // Display success message
                         Swal.fire({
@@ -961,12 +968,13 @@ const Flight: React.FC = () => {
                                 return newHiddenIds;
                             });
                         }, 50000);
-                    } else {
+                    }  else {
+                        const message = data.error;
+                        // setloading3(false);
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer approve the booking as the time limit has passed..',
+                            title: 'Something Went Wrong',
+                            text: message,
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -974,6 +982,7 @@ const Flight: React.FC = () => {
                 }
             }
         } catch (error) {
+            setloading2(false);
             //   console.error('Error accepting booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
@@ -1195,6 +1204,15 @@ const Flight: React.FC = () => {
     };
     return (
         <div>
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
+
             <div className="mb-5">
                 <Transition appear show={modal6} as={Fragment}>
                     <Dialog as="div" open={modal6} onClose={() => setModal6(true)}>

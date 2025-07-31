@@ -19,6 +19,7 @@ import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
 import IconX from '../../../components/Icon/IconX';
+import IconLoader from '../../../components/Icon/IconLoader';
 // import 'flatpickr/dist/themes/material_.css'; // Import Flatpickr theme
 
 interface InputState {
@@ -96,6 +97,8 @@ const AddBusBookings: React.FC = () => {
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
+        const [loading, setLoading] = useState(false);
+    const [loading2, setLoading2] = useState(false);
     // const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     // const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
     // const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
@@ -518,7 +521,8 @@ const AddBusBookings: React.FC = () => {
                         customClass: 'sweet-alerts',
                     });
 
-                    if (confirmation.isConfirmed) {
+                      if (confirmation.isConfirmed) {
+                    setLoading(true);
                         const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
                             method: 'POST',
                             headers: {
@@ -528,21 +532,30 @@ const AddBusBookings: React.FC = () => {
                         });
 
                         const data = await response.json();
-                        console.log(data)
+                        // console.log(data)
                         // const message = data.response.Message;
                         if (response.ok && data.success === '1') {
+                                setLoading(false);
                             const message = data.response.Message;
                             // console.log(message);
 
                             navigate('/Spoc/Bus', { state: { message } });
                         } else {
+                                setLoading(false);
                             const message2 = data.error;
-                            Swal.fire({
-                                // icon: 'error',
-                                title: 'Something Went Wrong',
-                                customClass: 'sweet-alerts',
-                                text: message2, // Your error message
-                            });
+                        const confirmation = await Swal.fire({
+                            title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Spoc/Bus');
+                        }
                         }
                     }
                     //   console.log(data);
@@ -617,7 +630,8 @@ const AddBusBookings: React.FC = () => {
                     });
 
                     // console.log('Form Data:', formData.toString());
-                    if (confirmation.isConfirmed) {
+                      if (confirmation.isConfirmed) {
+                    setLoading(true);
                         const response = await fetch(`${API_BASE_URL}/bus/addBusBooking`, {
                             method: 'POST',
                             headers: {
@@ -628,17 +642,26 @@ const AddBusBookings: React.FC = () => {
 
                         const data = await response.json();
                         if (response.ok && data.success === '1') {
+                                setLoading(false);
                             const message = data.response.Message;
 
                             navigate('/Spoc/Bus', { state: { message } });
                         } else {
+                                setLoading(false);
                             const message2 = data.error;
-                            Swal.fire({
-                                // icon: 'error',
-                                title: 'Something Went Wrong',
-                                customClass: 'sweet-alerts',
-                                text: message2, // Your error message
-                            });
+                            const confirmation = await Swal.fire({
+                            title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Spoc/Bus');
+                        }
                         }
                     }
                     //   console.log(data);
@@ -946,6 +969,22 @@ const AddBusBookings: React.FC = () => {
     }
     return (
         <div>
+                {loading && (
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+        <div className=" theme loader mb-4">
+            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+        </div>
+        <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
+    </div>
+)}
+    {loading2 && (
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+        <div className=" theme loader mb-4">
+            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+        </div>
+    
+    </div>
+)}
             <div className="mb-5">
                 <Transition appear show={Modal1} as={Fragment}>
                     <Dialog as="div" open={Modal1} onClose={() => { }}>

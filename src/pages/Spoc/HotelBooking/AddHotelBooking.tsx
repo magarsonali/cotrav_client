@@ -14,6 +14,7 @@ import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
 import IconX from '../../../components/Icon/IconX';
+import IconLoader from '../../../components/Icon/IconLoader';
 
 interface InputState {
     From_city: string;
@@ -53,12 +54,12 @@ interface Employee {
     people_cid: string;
     people_contact: string;
     age: string;
-    department:string;
+    department: string;
     gender: string;
     id_proof_type: string;
     id_proof_no: string;
     people_email: string;
-    designation_name:string;
+    designation_name: string;
 }
 
 interface City {
@@ -90,6 +91,8 @@ const AddHotelBookings: React.FC = () => {
     const group_id = localStorage.getItem('spoc_group_id');
     const user_type = localStorage.getItem('userRole');
     const [code, setCode] = useState<Assessment[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [loading2, setLoading2] = useState(false);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [cities, setCities] = useState<City[]>([]);
@@ -105,19 +108,19 @@ const AddHotelBookings: React.FC = () => {
     const [is_hotel, setIsHotel] = useState<boolean | null>(null);
     const [is_hotel_0, setIsHotel_0] = useState<boolean | null>(null);
     const [has_assessment_codes, setHasAsessementCodes] = useState<boolean | null>(null);
-    const has_project_code = localStorage.getItem(`${currentRole}_has_project_code`)||'';
+    const has_project_code = localStorage.getItem(`${currentRole}_has_project_code`) || '';
     const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [Modal1, setModal1] = useState(false);
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
     }
     useEffect(() => {
         if (currentRole) {
@@ -270,9 +273,7 @@ const AddHotelBookings: React.FC = () => {
         }));
 
         // Set default check-out time (1 hour after check-in)
-        const checkOut = moment(formattedCheckIn, 'DD-MM-YYYY hh:mm A')
-            .add(1, 'hour')
-            .format('DD-MM-YYYY hh:mm A');
+        const checkOut = moment(formattedCheckIn, 'DD-MM-YYYY hh:mm A').add(1, 'hour').format('DD-MM-YYYY hh:mm A');
         setComputedDefaultCheckOut(checkOut);
 
         // Set values for the form fields
@@ -283,9 +284,7 @@ const AddHotelBookings: React.FC = () => {
     }, []);
 
     // Update minDateForCheckOut whenever check_in changes
-    const minDateForCheckOut = inputValues.check_in
-        ? new Date(moment(inputValues.check_in, 'DD-MM-YYYY hh:mm A').add(1, 'hour').toDate())
-        : undefined;
+    const minDateForCheckOut = inputValues.check_in ? new Date(moment(inputValues.check_in, 'DD-MM-YYYY hh:mm A').add(1, 'hour').toDate()) : undefined;
 
     // Handle check-in and check-out changes
     //  const handleInputChange = (fieldName: string, value: string | Date) => {
@@ -300,7 +299,6 @@ const AddHotelBookings: React.FC = () => {
 
     //    setInputValues(newInputValues);
     //  };
-
 
     useEffect(() => {
         // Only proceed if both check-in and check-out are set
@@ -779,6 +777,7 @@ const AddHotelBookings: React.FC = () => {
                     });
 
                     if (confirmation.isConfirmed) {
+                        setLoading(true);
                         const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
                             method: 'POST',
                             headers: {
@@ -787,19 +786,28 @@ const AddHotelBookings: React.FC = () => {
                             body: formData.toString(),
                         });
                         const data = await response.json();
-                        console.log(data)
+                        // console.log(data)
                         if (response.ok && data.success === '1') {
+                            setLoading(false);
                             const message = data.response.Message;
 
                             navigate('/Spoc/Hotel', { state: { message } });
                         } else {
+                            setLoading(false);
                             const message2 = data.error;
-                            Swal.fire({
-                                // icon: 'error',
+                            const confirmation = await Swal.fire({
                                 title: 'Something Went Wrong',
+                                // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                                text: message2,
+                                icon: 'error',
+
+                                confirmButtonText: 'OK',
                                 customClass: 'sweet-alerts',
-                                text: message2, // Your error message
                             });
+
+                            if (confirmation.isConfirmed) {
+                                navigate('/Spoc/Hotel');
+                            }
                         }
                         //   console.log(data);
                     } //   console.log(data);
@@ -865,6 +873,7 @@ const AddHotelBookings: React.FC = () => {
                     });
 
                     if (confirmation.isConfirmed) {
+                        setLoading(true);
                         const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
                             method: 'POST',
                             headers: {
@@ -876,17 +885,26 @@ const AddHotelBookings: React.FC = () => {
                         const data = await response.json();
                         // console.log(data)
                         if (response.ok && data.success === '1') {
+                            setLoading(false);
                             const message = data.response.Message;
 
                             navigate('/Spoc/Hotel', { state: { message } });
                         } else {
+                            setLoading(false);
                             const message2 = data.error;
-                            Swal.fire({
-                                // icon: 'error',
+                            const confirmation = await Swal.fire({
                                 title: 'Something Went Wrong',
+                                // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                                text: message2,
+                                icon: 'error',
+
+                                confirmButtonText: 'OK',
                                 customClass: 'sweet-alerts',
-                                text: message2, // Your error message
                             });
+
+                            if (confirmation.isConfirmed) {
+                                navigate('/Spoc/Hotel');
+                            }
                         }
                         //   console.log(data);
                     } //   console.log(data);
@@ -942,6 +960,7 @@ const AddHotelBookings: React.FC = () => {
                     // console.log(formatDate.toString());
 
                     if (confirmation.isConfirmed) {
+                        setLoading(true);
                         const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
                             method: 'POST',
                             headers: {
@@ -951,19 +970,28 @@ const AddHotelBookings: React.FC = () => {
                         });
 
                         const data = await response.json();
-                        console.log(data)
+                        // console.log(data)
                         if (response.ok && data.success === '1') {
+                            setLoading(false);
                             const message = data.response.Message;
 
                             navigate('/Spoc/Hotel', { state: { message } });
                         } else {
+                            setLoading(false);
                             const message2 = data.error;
-                            Swal.fire({
-                                // icon: 'error',
+                            const confirmation = await Swal.fire({
                                 title: 'Something Went Wrong',
+                                // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                                text: message2,
+                                icon: 'error',
+
+                                confirmButtonText: 'OK',
                                 customClass: 'sweet-alerts',
-                                text: message2, // Your error message
                             });
+
+                            if (confirmation.isConfirmed) {
+                                navigate('/Spoc/Hotel');
+                            }
                         }
                         //   console.log(data);
                     }
@@ -999,9 +1027,9 @@ const AddHotelBookings: React.FC = () => {
         option: (provided: any, state: any) => ({
             ...provided,
             fontSize: '10px', // Adjust font size
-            padding: '10px',  // Optional: Adjust padding
+            padding: '10px', // Optional: Adjust padding
             backgroundColor: state.isFocused ? '#f0f0f0' : 'white', // Highlight on hover
-            color: state.isFocused ? '#333' : '#000',               // Change text color
+            color: state.isFocused ? '#333' : '#000', // Change text color
             cursor: 'pointer',
         }),
     };
@@ -1010,15 +1038,15 @@ const AddHotelBookings: React.FC = () => {
         return fieldError ? (fieldError.message as string) : null;
     };
     const handleClear = () => {
-        setModal1(false)
-    }
+        setModal1(false);
+    };
     const preview = () => {
         if (!validateForm(employeeDetails)) {
             return false;
         } else {
             setModal1(true);
         }
-    }
+    };
     const formatDateTime = (dateTime: any) => {
         const [date, time] = dateTime.split(' ');
         const [year, month, day] = date.split('-');
@@ -1060,12 +1088,7 @@ const AddHotelBookings: React.FC = () => {
             }
 
             // Convert hours to 24-hour format
-            const hour24 =
-                meridian.toUpperCase() === 'PM' && hours !== 12
-                    ? hours + 12
-                    : meridian.toUpperCase() === 'AM' && hours === 12
-                        ? 0
-                        : hours;
+            const hour24 = meridian.toUpperCase() === 'PM' && hours !== 12 ? hours + 12 : meridian.toUpperCase() === 'AM' && hours === 12 ? 0 : hours;
 
             const date = new Date(year, month - 1, day, hour24, minutes);
 
@@ -1087,9 +1110,24 @@ const AddHotelBookings: React.FC = () => {
     }
     return (
         <div>
+            {loading && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
+                </div>
+            )}
+            {loading2 && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={Modal1} as={Fragment}>
-                    <Dialog as="div" open={Modal1} onClose={() => { }}>
+                    <Dialog as="div" open={Modal1} onClose={() => {}}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1103,7 +1141,7 @@ const AddHotelBookings: React.FC = () => {
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '50%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -1113,76 +1151,80 @@ const AddHotelBookings: React.FC = () => {
                                     leaveFrom="opacity-100 scale-100"
                                     leaveTo="opacity-0 scale-95"
                                 >
-                                    <Dialog.Panel
-                                        as="div"
-                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
-                                    >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Preview Booking Details</div>
                                             <button
                                                 type="button"
                                                 className="text-white-dark hover:text-dark"
                                                 style={{ color: 'red' }}
-                                                onClick={() => { handleClear() }}
+                                                onClick={() => {
+                                                    handleClear();
+                                                }}
                                             >
                                                 <IconX />
                                             </button>
                                         </div>
                                         <div className="p-4">
                                             <>
-                                                <div className='mb-2 flex justify-center'>
-                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                <div className="mb-2 flex justify-center">
+                                                    <span style={{ fontSize: '12px', color: 'green' }}>Please review the booking details before proceeding</span>
                                                 </div>
                                                 <table>
                                                     <tbody>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Visiting City</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Location}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Visiting City</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{inputValues.Location}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Check-in Date-Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreview(inputValues.check_in)}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Check-in Date-Time</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{formatDatePreview(inputValues.check_in)}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Check-out Date-Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreview(inputValues.check_out)}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Check-out Date-Time</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{formatDatePreview(inputValues.check_out)}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Near By Location</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.nearby_location}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Near By Location</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{inputValues.nearby_location}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Room Occupancy</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.room_occupancy}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Room Occupancy</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{inputValues.room_occupancy}</td>
                                                         </tr>
                                                         {admin_id_1 && (
                                                             <>
                                                                 <tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Room Type 1</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.Room_type1}</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Room Type 1</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.Room_type1}</td>
                                                                 </tr>
 
                                                                 <tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Room Type 2</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.Room_type2}</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Room Type 2</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.Room_type2}</td>
                                                                 </tr>
                                                             </>
                                                         )}
                                                         {has_assessment_codes ? (
-                                                            <><tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
-                                                            </tr><tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
-                                                                </tr></>
-                                                        ) : (<tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Project Code</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
-                                                        </tr>)}
+                                                            <>
+                                                                <tr>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Assessment City</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_city}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Assessment Code</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code}</td>
+                                                                </tr>
+                                                            </>
+                                                        ) : (
+                                                            <tr>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Project Code</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code}</td>
+                                                            </tr>
+                                                        )}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Preferred Hotel</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Preferred Hotel</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{inputValues.Preferred}</td>
                                                         </tr>
                                                         {admin_id == '13' ? (
                                                             <tr>
@@ -1196,8 +1238,8 @@ const AddHotelBookings: React.FC = () => {
                                                             </tr>
                                                         )}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Details</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Employee Details</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">
                                                                 {employeeDetails
                                                                     .filter((emp): emp is Employee => emp !== null && typeof emp === 'object')
                                                                     .map((emp, index) => (
@@ -1207,31 +1249,23 @@ const AddHotelBookings: React.FC = () => {
                                                                     ))}
                                                             </td>
                                                         </tr>
-
                                                     </tbody>
                                                 </table>
                                             </>
-
-
 
                                             <div className="mt-4 flex items-center justify-end">
                                                 <button
                                                     type="button"
                                                     className="btn btn-danger danger test2 mr-2"
-                                                    onClick={() => { handleClear() }}
-
+                                                    onClick={() => {
+                                                        handleClear();
+                                                    }}
                                                 >
                                                     Back
                                                 </button>
-                                                <button
-                                                    type="button"
-                                                    className="btn btn-success success test2"
-                                                    onClick={handleSubmit(OnSubmit)}
-                                                    disabled={buttonDisabled}
-                                                >
+                                                <button type="button" className="btn btn-success success test2" onClick={handleSubmit(OnSubmit)} disabled={buttonDisabled}>
                                                     Confirm
                                                 </button>
-
                                             </div>
                                         </div>
                                     </Dialog.Panel>
@@ -1250,7 +1284,7 @@ const AddHotelBookings: React.FC = () => {
                             {admin_id_1 && (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        From City<span className='text-red-500'>*</span>
+                                        From City<span className="text-red-500">*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <Controller
@@ -1298,7 +1332,7 @@ const AddHotelBookings: React.FC = () => {
                             )}
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Visiting City<span className='text-red-500'>*</span>
+                                    Visiting City<span className="text-red-500">*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
@@ -1345,7 +1379,7 @@ const AddHotelBookings: React.FC = () => {
                             </div>
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Check-in Date-Time<span className='text-red-500'>*</span>
+                                    Check-in Date-Time<span className="text-red-500">*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
@@ -1377,20 +1411,22 @@ const AddHotelBookings: React.FC = () => {
                             </div>
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Check-Out Date-Time<span className='text-red-500'>*</span>
+                                    Check-Out Date-Time<span className="text-red-500">*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
                                         name="check_out"
                                         control={control}
-                                        rules={{
-                                            //   required: 'Choose the Check-out Date',
-                                            //   validate: (value) => {
-                                            //     const checkOut = moment(value, 'DD-MM-YYYY hh:mm A');
-                                            //     const checkIn = moment(inputValues.check_in, 'DD-MM-YYYY hh:mm A');
-                                            //     return checkOut.isAfter(checkIn.add(1, 'hour')) || 'Check-out must be at least 1 hour after Check-in';
-                                            //   },
-                                        }}
+                                        rules={
+                                            {
+                                                //   required: 'Choose the Check-out Date',
+                                                //   validate: (value) => {
+                                                //     const checkOut = moment(value, 'DD-MM-YYYY hh:mm A');
+                                                //     const checkIn = moment(inputValues.check_in, 'DD-MM-YYYY hh:mm A');
+                                                //     return checkOut.isAfter(checkIn.add(1, 'hour')) || 'Check-out must be at least 1 hour after Check-in';
+                                                //   },
+                                            }
+                                        }
                                         render={({ field }) => (
                                             <Flatpickr
                                                 options={{
@@ -1417,7 +1453,7 @@ const AddHotelBookings: React.FC = () => {
                             {has_assessment_codes && (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Assessment City<span className='text-red-500'>*</span>
+                                        Assessment City<span className="text-red-500">*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <Controller
@@ -1452,7 +1488,7 @@ const AddHotelBookings: React.FC = () => {
                             {admin_id_1 && (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Room Type 2<span className='text-red-500'>*</span>
+                                        Room Type 2<span className="text-red-500">*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <select
@@ -1464,7 +1500,7 @@ const AddHotelBookings: React.FC = () => {
                                                 handleInputChange('Room_type2', e.target.value);
                                                 clearErrors('Room_type2');
                                             }}
-                                        // onBlur={() => handleInputBlur('Room_type2')}
+                                            // onBlur={() => handleInputBlur('Room_type2')}
                                         >
                                             <option value="">--select--</option>
                                             <option value="Bucket 0">Bucket 0</option>
@@ -1477,7 +1513,7 @@ const AddHotelBookings: React.FC = () => {
                             {admin_id == '13' ? (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Remark<span className='text-red-500'>*</span>
+                                        Remark<span className="text-red-500">*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <textarea
@@ -1491,7 +1527,7 @@ const AddHotelBookings: React.FC = () => {
                                                 handleInputChange('bookingReason', e.target.value);
                                                 clearErrors('bookingReason');
                                             }}
-                                        // onBlur={() => handleInputBlur('bookingReason')}
+                                            // onBlur={() => handleInputBlur('bookingReason')}
                                         />
                                         {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                     </div>
@@ -1499,7 +1535,7 @@ const AddHotelBookings: React.FC = () => {
                             ) : (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Booking Reason/ Comment<span className='text-red-500'>*</span>
+                                        Booking Reason/ Comment<span className="text-red-500">*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <textarea
@@ -1513,7 +1549,7 @@ const AddHotelBookings: React.FC = () => {
                                                 handleInputChange('bookingReason', e.target.value);
                                                 clearErrors('bookingReason');
                                             }}
-                                        // onBlur={() => handleInputBlur('bookingReason')}
+                                            // onBlur={() => handleInputBlur('bookingReason')}
                                         />
                                         {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                     </div>
@@ -1524,7 +1560,7 @@ const AddHotelBookings: React.FC = () => {
                         <div className="lg:grid-rows-6">
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="room_occupancy" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Room Occupancy<span className='text-red-500'>*</span>
+                                    Room Occupancy<span className="text-red-500">*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <select
@@ -1546,7 +1582,7 @@ const AddHotelBookings: React.FC = () => {
                             </div>
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Nearby Location<span className='text-red-500'>*</span>
+                                    Nearby Location<span className="text-red-500">*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
@@ -1581,7 +1617,7 @@ const AddHotelBookings: React.FC = () => {
                             </div>
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Preferred Hotel<span className='text-red-500'>*</span>
+                                    Preferred Hotel<span className="text-red-500">*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <textarea
@@ -1595,7 +1631,7 @@ const AddHotelBookings: React.FC = () => {
                                             handleInputChange('Preferred', e.target.value);
                                             clearErrors('Preferred');
                                         }}
-                                    // onBlur={() => handleInputBlur('bookingReason')}
+                                        // onBlur={() => handleInputBlur('bookingReason')}
                                     />
                                     {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
                                 </div>
@@ -1603,7 +1639,7 @@ const AddHotelBookings: React.FC = () => {
                             {has_assessment_codes ? (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Assessment Code  <span className='text-red-500'>*</span>
+                                        Assessment Code <span className="text-red-500">*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <Controller
@@ -1633,48 +1669,48 @@ const AddHotelBookings: React.FC = () => {
                                         {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                     </div>
                                 </div>
-                            ) : has_project_code =='1'?(
-                                <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Project Code  <span className='text-red-500'>*</span>
-                                </label>
-                                <div className="sm:flex-row flex-col center w-full">
-                                    <Controller
-                                        name="assessment_code"
-                                        control={control}
-                                        rules={{ required: 'Select the Project Code' }}
-                                        render={({ field }) => (
-                                            <Select
-                                                id="assessment_code"
-                                                className="Select input text-white-dark"
-                                                value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                onChange={(selectedOption: any) => {
-                                                    handleCodeChange(selectedOption, 'assessment_code');
-                                                    clearErrors('assessment_code');
-                                                    field.onChange(selectedOption);
-                                                }}
-                                                options={codeoptions}
-                                                isClearable
-                                                isSearchables
-                                                placeholder="--Select--"
-                                                classNamePrefix="select"
-                                                styles={selectStyles}
-                                            />
-                                        )}
-                                    />
-                                    {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
-                                </div>
-                            </div>
-                            ): (
+                            ) : has_project_code == '1' ? (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Project Code<span className='text-red-500'>*</span>
+                                        Project Code <span className="text-red-500">*</span>
+                                    </label>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <Controller
+                                            name="assessment_code"
+                                            control={control}
+                                            rules={{ required: 'Select the Project Code' }}
+                                            render={({ field }) => (
+                                                <Select
+                                                    id="assessment_code"
+                                                    className="Select input text-white-dark"
+                                                    value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
+                                                    onChange={(selectedOption: any) => {
+                                                        handleCodeChange(selectedOption, 'assessment_code');
+                                                        clearErrors('assessment_code');
+                                                        field.onChange(selectedOption);
+                                                    }}
+                                                    options={codeoptions}
+                                                    isClearable
+                                                    isSearchables
+                                                    placeholder="--Select--"
+                                                    classNamePrefix="select"
+                                                    styles={selectStyles}
+                                                />
+                                            )}
+                                        />
+                                        {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        Project Code<span className="text-red-500">*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <input
                                             id="assessment_code"
-                                            type='text'
-                                            placeholder='Enter the project code'
+                                            type="text"
+                                            placeholder="Enter the project code"
                                             className=" form-input text-white-dark"
                                             value={inputValues.assessment_code}
                                             {...register('assessment_code', { required: 'Enter the Project Code' })}
@@ -1685,7 +1721,7 @@ const AddHotelBookings: React.FC = () => {
                                                 // handleInputChange('bookingReason', e.target.value);
                                                 clearErrors('assessment_code');
                                             }}
-                                            autoComplete='off'
+                                            autoComplete="off"
                                         />
 
                                         {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
@@ -1695,7 +1731,7 @@ const AddHotelBookings: React.FC = () => {
                             {admin_id_1 && (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Room Type 1<span className='text-red-500'>*</span>
+                                        Room Type 1<span className="text-red-500">*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <select
@@ -1707,7 +1743,7 @@ const AddHotelBookings: React.FC = () => {
                                                 handleInputChange('Room_type1', e.target.value);
                                                 clearErrors('Room_type1');
                                             }}
-                                        // onBlur={() => handleInputBlur('Room_type1')}
+                                            // onBlur={() => handleInputBlur('Room_type1')}
                                         >
                                             <option value="">--select--</option>
                                             <option value="Bucket 0">Bucket 0</option>
@@ -1770,7 +1806,7 @@ const AddHotelBookings: React.FC = () => {
                                         return (
                                             <div key={index} className="flex flex-row w-full gap-4">
                                                 <label htmlFor={`employee${index + 1}`} className="mb-0 mt-6 pt-4 label_width_employee sm:ltr:mr-2 rtl:ml-2">
-                                                    Employee {index + 1} <span className='text-red-500'>*</span>
+                                                    Employee {index + 1} <span className="text-red-500">*</span>
                                                 </label>
                                                 <div className="grid lg:grid-cols-5 mt-3 w-full">
                                                     <div className="mb-3">
@@ -1782,9 +1818,9 @@ const AddHotelBookings: React.FC = () => {
                                                             value={
                                                                 employeeDetails[index] && (employeeDetails[index] as Employee).people_name
                                                                     ? {
-                                                                        value: (employeeDetails[index] as Employee).people_name,
-                                                                        label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
-                                                                    }
+                                                                          value: (employeeDetails[index] as Employee).people_name,
+                                                                          label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
+                                                                      }
                                                                     : null // Ensure `null` is used to clear the value
                                                             }
                                                             onChange={(selectedOption: any) => {
@@ -1795,7 +1831,7 @@ const AddHotelBookings: React.FC = () => {
                                                             isSearchable
                                                             isClearable
                                                             menuPortalTarget={document.body}
-                                                            menuPlacement='auto'
+                                                            menuPlacement="auto"
                                                             styles={customStyles}
                                                         />
                                                         {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}

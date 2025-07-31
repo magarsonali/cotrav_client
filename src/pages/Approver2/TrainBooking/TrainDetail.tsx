@@ -100,7 +100,9 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     const [policydata, setPolicyData] = useState<TravelPolicy[]>([]);
     const [modal3, setModal3] = useState(false);
     const [Data, setData] = useState<PackageData>();
-    const [loading, setLoading] = useState(true); // State to track loading
+    const [loading, setloading] = useState(true);
+    const [loading2, setloading2] = useState(false);
+    const [loading3, setloading3] = useState(false); // State to track loading
     const access_token = localStorage.getItem('approver2_access_token');
     const user_type = localStorage.getItem('userRole');
     const has_assessment_codes = localStorage.getItem('approver2_has_assessment_codes') == '1';
@@ -122,7 +124,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                setLoading(true); // Set loading state to true while fetching data
+                setloading(true); // Set loading state to true while fetching data
                 if (access_token && user_type) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                     const booking_id: any = ParamsId.id;
@@ -162,11 +164,11 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     setInvoiceData(Invoice);
                     setData(data);
                     setPassengerData(bookings);
-                    setLoading(false); // Set loading state to true while fetching data
+                    setloading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
                 // console.error('Error fetching data:', error);
-                setLoading(false); // Set loading state to true while fetching data
+                setloading(false); // Set loading state to true while fetching data
             }
         };
 
@@ -311,6 +313,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setloading2(true);
                     const response = await fetch(`${API_BASE_URL}/trains/acceptAuthtwoTrainBooking`, {
                         method: 'POST',
                         headers: {
@@ -324,6 +327,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setloading2(false);
                     if (response.ok && data.success === '1') {
                         window.location.reload();
 
@@ -336,6 +340,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 }
             }
         } catch (error) {
+            setloading2(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -363,10 +368,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 formData.append('booking_id', id);
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
-                console.log(send_email);
+                // console.log(send_email);
                 formData.append('reason_cancel', InputValues.Comment);
-                console.log(InputValues.Comment);
-                console.log('Form Data:', formData.toString());
+                // console.log(InputValues.Comment);
+                // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
                     html: `<span style="color: red;">Are you sure you want to reject this train booking?</span><br/><strong>Booking ID: ${referenceno}</strong>`,
@@ -379,6 +384,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setloading3(true);
                     const response = await fetch(
                         `${API_BASE_URL}/trains/rejectAuthtwoTrainBooking
 `,
@@ -396,6 +402,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setloading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -417,12 +424,13 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                 window.location.reload(); // Reload the page after the user clicks "OK"
                             }
                         });
-                    } else {
+                    }  else {
+                        const message = data.error;
+                        // setloading3(false);
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            title: 'Something Went Wrong',
+                            text: message,
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -430,6 +438,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 }
             }
         } catch (error) {
+            setloading3(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -591,6 +600,15 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     }, [ParamsId]);
     return (
         <div className="panel">
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
+
             <div className="mb-1">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>

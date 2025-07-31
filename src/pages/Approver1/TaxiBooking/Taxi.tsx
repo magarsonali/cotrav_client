@@ -81,6 +81,8 @@ const Taxi: React.FC = () => {
     const [billpaidrecordsData, setBillpaidRecordsData] = useState<RowData[]>([]);
     const [modalopen, setmodalopen] = useState(false);
     const [loading, setloading] = useState(true);
+    const [loading2, setloading2] = useState(false);
+    const [loading3, setloading3] = useState(false);
     const [search, setSearch] = useState('');
     const [userdata, setUserData] = useState([]);
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_date', direction: 'desc' });
@@ -872,6 +874,7 @@ const Taxi: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
                 if (confirmation.isConfirmed) {
+                    setloading3(true);
                     // Proceed with cancellation
                     const response = await fetch(`${API_BASE_URL}/taxis/rejectAuthoneBooking`, {
                         method: 'POST',
@@ -884,8 +887,10 @@ const Taxi: React.FC = () => {
                     const data = await response.json();
                     // console.log(data);
                     // console.log(data);
+                    setloading3(false);
                     if (response.ok && data.success == '1') {
                         setModal5(false);
+
                         setInputValues({
                             fromdate: '',
                             todate: '',
@@ -917,11 +922,12 @@ const Taxi: React.FC = () => {
                         // Update UI to reflect cancellation
                         setCancelledIds((prevIds) => [...prevIds, id]);
                     } else {
+                        const message = data.error;
+                        // setloading3(false);
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            title: 'Something Went Wrong',
+                            text: message,
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -929,6 +935,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
+            setloading3(false);
             // console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
@@ -970,7 +977,7 @@ const Taxi: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
-                    // Proceed with acceptance
+                    setloading2(true);
                     const response = await fetch(`${API_BASE_URL}/taxis/acceptAuthoneBooking`, {
                         method: 'POST',
                         headers: {
@@ -980,7 +987,9 @@ const Taxi: React.FC = () => {
                     });
                     const data = await response.json();
                     // console.log(data);
+                    setloading2(false);
                     if (response.ok && data.success === '1') {
+                        // setloading2(false);
                         Swal.fire({
                             title: 'Booking Approved',
                             html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
@@ -1003,19 +1012,21 @@ const Taxi: React.FC = () => {
                                 return newHiddenIds;
                             });
                         }, 50000);
-                    } else {
+                    }  else {
+                        const message = data.error;
+                        // setloading3(false);
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer approve the booking as the time limit has passed..',
-                            // icon: 'error',
+                            title: 'Something Went Wrong',
+                            text: message,
+                            icon: 'error',
                             customClass: 'sweet-alerts',
                         });
                     }
                 }
             }
         } catch (error) {
+            setloading2(false);
             //  console.error('Error accepting booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
@@ -1081,6 +1092,15 @@ const Taxi: React.FC = () => {
     };
     return (
         <div>
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
+
             <div className="mb-5">
                 <Transition appear show={modal5} as={Fragment}>
                     <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>

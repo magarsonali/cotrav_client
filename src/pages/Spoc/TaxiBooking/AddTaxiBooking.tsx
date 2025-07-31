@@ -5,6 +5,7 @@ import { Field, Form, Formik } from 'formik';
 import { Dialog, Tab, Transition } from '@headlessui/react';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import IconX from '../../../components/Icon/IconX';
+import IconLoader from '../../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
 import { API_BASE_URL } from '../../API';
 import { useNavigate } from 'react-router-dom';
@@ -63,6 +64,7 @@ interface InputState {
     selectReason: string;
     selectReason2: string;
     selectReason3: string;
+    ExtraDriver : string;
 }
 interface Package {
     package_name: string;
@@ -125,7 +127,8 @@ const AddTaxiBookings: React.FC = () => {
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
     const [numberOfEmployees2, setNumberOfEmployees2] = useState(1);
     const [numberOfEmployees3, setNumberOfEmployees3] = useState(1);
-
+    const [loading, setLoading] = useState(false);
+    const [loading2, setLoading2] = useState(false);
     // const [suggestedPackage, setSuggestedPackage] = useState<>('');
     const access_token = localStorage.getItem('spoc_access_token');
     const admin_id = localStorage.getItem('spoc_admin_id') || '';
@@ -507,6 +510,7 @@ const AddTaxiBookings: React.FC = () => {
         assessment_city3: '',
         selectReason2: '',
         selectReason3: '',
+        ExtraDriver : '',
 
     });
 
@@ -626,6 +630,9 @@ const AddTaxiBookings: React.FC = () => {
         if (!inputValues.numberOfDays2) { newErrors.numberOfDays2 = 'Enter The Days'; valid = false; }
         if (spoc_admin_id) {
             if (!inputValues.selectReason2) { newErrors.selectReason2 = 'Select Booking Reason '; valid = false; }
+        }
+        if (spoc_admin_id) {
+            if (!inputValues.ExtraDriver) { newErrors.ExtraDriver = 'Select This '; valid = false; }
         }
         if (!inputValues.pickupLocation2) {
             newErrors.pickupLocation2 = 'Enter Pickup Location ';
@@ -843,7 +850,8 @@ const AddTaxiBookings: React.FC = () => {
                         customClass: 'sweet-alerts',
                     });
 
-                    if (confirmation.isConfirmed) {
+                      if (confirmation.isConfirmed) {
+                    setLoading(true);
                         const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                             method: 'POST',
                             headers: {
@@ -855,18 +863,27 @@ const AddTaxiBookings: React.FC = () => {
                         const data = await response.json();
 
                         if (response.ok && data.success === '1') {
+                                setLoading(false);
                             const message = data.response.Message;
                             // console.log
 
                             navigate('/Spoc/Taxi', { state: { message } });
                         } else {
+                                setLoading(false);
                             const message2 = data.error;
-                            Swal.fire({
-                                // icon: 'error',
-                                title: 'Something Went Wrong',
-                                customClass: 'sweet-alerts',
-                                text: message2, // Your error message
-                            });
+                                const confirmation = await Swal.fire({
+                            title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Spoc/Taxi');
+                        }
                         }
                     }
                 }
@@ -925,7 +942,8 @@ const AddTaxiBookings: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-                if (confirmation.isConfirmed) {
+                  if (confirmation.isConfirmed) {
+                    setLoading(true);
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
                         headers: {
@@ -936,17 +954,26 @@ const AddTaxiBookings: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
+                            setLoading(false);
                         const message = data.response.Message;
 
                         navigate('/Spoc/Taxi', { state: { message } });
                     } else {
+                            setLoading(false);
                         const message2 = data.error;
-                        Swal.fire({
-                            // icon: 'error',
+                        const confirmation = await Swal.fire({
                             title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'OK',
                             customClass: 'sweet-alerts',
-                            text: message2, // Your error message
                         });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Spoc/Taxi');
+                        }
                     }
                 }
             }
@@ -996,6 +1023,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('pickup_location', Pickup);
                     formData.append('drop_location', Drop);
                     formData.append('booking_type', inputValues.selectReason2);
+                    formData.append('is_extra_driver_needed', inputValues.ExtraDriver);
                     formData.append('rate_id', selectedPackage2);
                     formData.append('pickup_datetime', inputValues.pickupDateTime2);
                     formData.append('send_sms', send_sms);
@@ -1013,7 +1041,7 @@ const AddTaxiBookings: React.FC = () => {
                     //     console.log(key + " : " + val);
                     // })
                     // console.log(formData.toString());
-                    console.log(formData.toString());
+                    // console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
@@ -1028,7 +1056,8 @@ const AddTaxiBookings: React.FC = () => {
                     });
 
                     // console.log('Form Data:', formData.toString());
-                    if (confirmation.isConfirmed) {
+                      if (confirmation.isConfirmed) {
+                    setLoading(true);
                         const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                             method: 'POST',
                             headers: {
@@ -1041,24 +1070,33 @@ const AddTaxiBookings: React.FC = () => {
 
                         // console.log(data);
                         if (response.ok && data.success === '1') {
+                                setLoading(false);
                             const message = data.response.Message;
 
                             navigate('/Spoc/Taxi', { state: { message } });
                         } else {
+                                setLoading(false);
                             const message2 = data.error;
-                            Swal.fire({
-                                // icon: 'error',
-                                title: 'Something Went Wrong',
-                                customClass: 'sweet-alerts',
-                                text: message2, // Your error message
-                            });
+                            const confirmation = await Swal.fire({
+                            title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Spoc/Taxi');
+                        }
                         }
                     }
                 }
             } else if (access_token && admin_id && subgroup_id && group_id && user_type && hasSingleEmployee === 1) {
                 const PickcupLocationElement = document.getElementById('PickupLocation2') as HTMLInputElement;
                 const Pickup = PickcupLocationElement.value;
-                // console.log(Pickup);
+                console.log(Pickup);
                 const DropLocationElement = document.getElementById('droplocation1') as HTMLInputElement;
                 const Drop = DropLocationElement.value;
 
@@ -1088,6 +1126,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('reason_booking', inputValues.bookingReason2);
                 formData.append('pickup_location', Pickup);
                 formData.append('booking_type', inputValues.selectReason2);
+                formData.append('is_extra_driver_needed', inputValues.ExtraDriver);
                 formData.append('drop_location', Drop);
                 formData.append('rate_id', selectedPackage2);
                 formData.append('pickup_datetime', inputValues.pickupDateTime2);
@@ -1111,7 +1150,8 @@ const AddTaxiBookings: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-                if (confirmation.isConfirmed) {
+                  if (confirmation.isConfirmed) {
+                    setLoading(true);
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
                         headers: {
@@ -1122,17 +1162,26 @@ const AddTaxiBookings: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
+                            setLoading(false);
                         const message = data.response.Message;
 
                         navigate('/Spoc/Taxi', { state: { message } });
                     } else {
+                            setLoading(false);
                         const message2 = data.error;
-                        Swal.fire({
-                            // icon: 'error',
+                        const confirmation = await Swal.fire({
                             title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'OK',
                             customClass: 'sweet-alerts',
-                            text: message2, // Your error message
                         });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Spoc/Taxi');
+                        }
                     }
 
                     // console.log(data);
@@ -1215,7 +1264,8 @@ const AddTaxiBookings: React.FC = () => {
                         // console.log(key + " : " + val);
                     });
                     // console.log('Form Data:', formData.toString());
-                    if (confirmation.isConfirmed) {
+                      if (confirmation.isConfirmed) {
+                    setLoading(true);
                         const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                             method: 'POST',
                             headers: {
@@ -1228,17 +1278,26 @@ const AddTaxiBookings: React.FC = () => {
 
                         // console.log(data);
                         if (response.ok && data.success === '1') {
+                                setLoading(false);
                             const message = data.response.Message;
 
                             navigate('/Spoc/Taxi', { state: { message } });
                         } else {
+                                setLoading(false);
                             const message2 = data.error;
-                            Swal.fire({
-                                // icon: 'error',
-                                title: 'Something Went Wrong',
-                                customClass: 'sweet-alerts',
-                                text: message2, // Your error message
-                            });
+                        const confirmation = await Swal.fire({
+                            title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Spoc/Taxi');
+                        }
                         }
                     }
                 }
@@ -1296,7 +1355,8 @@ const AddTaxiBookings: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-                if (confirmation.isConfirmed) {
+                  if (confirmation.isConfirmed) {
+                    setLoading(true);
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
                         headers: {
@@ -1307,17 +1367,26 @@ const AddTaxiBookings: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
+                            setLoading(false);
                         const message = data.response.Message;
 
                         navigate('/Spoc/Taxi', { state: { message } });
                     } else {
+                            setLoading(false);
                         const message2 = data.error;
-                        Swal.fire({
-                            // icon: 'error',
+                        const confirmation = await Swal.fire({
                             title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'OK',
                             customClass: 'sweet-alerts',
-                            text: message2, // Your error message
                         });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Spoc/Taxi');
+                        }
                     }
 
                     // console.log(data);
@@ -2420,6 +2489,22 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
     //    console.log(pick)
     return (
         <div>
+                {loading && (
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+        <div className=" theme loader mb-4">
+            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+        </div>
+        <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
+    </div>
+)}
+    {loading2 && (
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+        <div className=" theme loader mb-4">
+            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+        </div>
+    
+    </div>
+)}
             <div className="mb-5">
                 <Transition appear show={Modal1} as={Fragment}>
                     <Dialog as="div" open={Modal1} onClose={() => { }}>
@@ -2645,6 +2730,12 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                                             <tr>
                                                                 <td className='mb-2 mr-2 preview text-xs title'> Select Booking Reason </td>
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason2}</td>
+                                                            </tr>
+                                                        )}
+                                                            {spoc_admin_id && (
+                                                            <tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'> Is Extra Driver Needed?</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.ExtraDriver}</td>
                                                             </tr>
                                                         )}
                                                         <tr>
@@ -3591,6 +3682,7 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                                     </div>
                                                 </div>
                                             )}
+                                            
                                             <div className="flex flex-row items-center w-full gap-9 sm:gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     Pickup City<span className='text-red-500'>*</span>
@@ -3740,6 +3832,32 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                         </div>
 
                                         <div className="lg:grid-rows-6 ">
+                                                {spoc_admin_id && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Is Extra Driver Needed?<span className='text-red-500'>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <select
+                                                            id="selectReason"
+                                                            className="form-select text-white-dark"
+                                                            value={inputValues.ExtraDriver}
+                                                            {...register('ExtraDriver', { required: ' Select This' })}
+                                                            onChange={(e) => {
+                                                                handleInputChange('ExtraDriver', e.target.value);
+                                                                clearErrors('ExtraDriver');
+                                                            }}
+                                                        // onBlur={() => handleInputBlur('busPriority_1')}
+                                                        >
+                                                            <option value="">--Select--</option>
+                                                            <option value="yes">yes</option>
+                                                            <option value="No">No</option>
+                                                        
+                                                        </select>
+                                                        {reqerrors.ExtraDriver && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.ExtraDriver)}</div>}
+                                                    </div>
+                                                </div>
+                                            )}
                                             <div className="flex flex-row items-center w-full gap-10 sm:gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     Number Of Days<span className='text-red-500'>*</span>

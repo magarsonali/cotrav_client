@@ -121,7 +121,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const [Data, setData] = useState<PackageData>();
     const [InvoiceData, setInvoiceData] = useState<Invoice[]>([]);
     const access_token = localStorage.getItem('approver2_access_token');
-    const [loading, setLoading] = useState(true); // State to track loading
+    const [loading, setloading] = useState(true);
+    const [loading2, setloading2] = useState(false);
+    const [loading3, setloading3] = useState(false); // State to track loading
+
     const has_assessment_codes = localStorage.getItem('approver2_has_assessment_codes') == '1';
     const [modal1, setModal1] = useState(false);
     const [modal3, setModal3] = useState(false);
@@ -149,7 +152,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                setLoading(true); // Set loading state to true while fetching data
+                setloading(true); // Set loading state to true while fetching data
 
                 // Determine the booking_id to use: prefer bookingId, else fall back to rowData.id
                 const booking_id: any = ParamsId.id;
@@ -200,14 +203,14 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     // Optionally set other details like status if needed
                     const status = data.invoice_status;
 
-                    setLoading(false); // Set loading state to false after fetching data
+                    setloading(false); // Set loading state to false after fetching data
                 } else {
                     // Set loading to false if access_token or booking_id is not available
-                    setLoading(false);
+                    setloading(false);
                 }
             } catch (error) {
                 console.error('Error fetching data:', error);
-                setLoading(false); // Set loading state to false if there's an error
+                setloading(false); // Set loading state to false if there's an error
             }
         };
 
@@ -352,6 +355,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setloading2(true);
                     const response = await fetch(`${API_BASE_URL}/bus/acceptAuthtwoBusBooking`, {
                         method: 'POST',
                         headers: {
@@ -365,6 +369,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setloading2(false);
                     if (response.ok && data.success === '1') {
                         window.location.reload();
 
@@ -377,6 +382,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 }
             }
         } catch (error) {
+            setloading2(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -417,6 +423,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setloading3(true);
                     const response = await fetch(
                         `${API_BASE_URL}/bus/rejectAuthtwoBusBooking 
 `,
@@ -434,6 +441,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setloading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -455,12 +463,13 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                 window.location.reload(); // Reload the page after the user clicks "OK"
                             }
                         });
-                    } else {
+                    }  else {
+                        const message = data.error;
+                        // setloading3(false);
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            title: 'Something Went Wrong',
+                            text: message,
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -468,6 +477,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 }
             }
         } catch (error) {
+            setloading3(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -628,6 +638,15 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     }, [ParamsId]);
     return (
         <div className="panel">
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
+
             <div className="mb-1">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>

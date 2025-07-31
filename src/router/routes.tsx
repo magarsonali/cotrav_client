@@ -49,8 +49,8 @@ const AdminTaxiEmployee = lazy(() => import('../pages/Admin/TaxiEmployee'));
 const AdminSpoc = lazy(() => import('../pages/Admin/Spoc'));
 const Admin_UnifiedBooking = lazy(() => import('../pages/Admin/UnifiedBooking/UnifiedBooking'));
 const Admin_Invoice = lazy(() => import('../pages/Admin/Invoice'));
-// const Admin_WaterBottle = lazy(() => import('../pages/Admin/WaterBottle'));
-const Admin_WaterBottle = lazy(()=> import('../pages/Admin/WaterBottle'));
+const Admin_WaterBottleDetails = lazy(() => import('../pages/Admin/WaterBottle/WaterBottleDetails'));
+const Admin_WaterBottle = lazy(() => import('../pages/Admin/WaterBottle/WaterBottle'));
 
 //SPOC 
 const Dashborad_spoc = lazy(() => import('../pages/Spoc/Dashborad'));
@@ -647,6 +647,10 @@ const routes = [
     {
         path: '/Admin/WaterBottle',
         element: <Admin_WaterBottle />,
+    },
+    {
+        path: '/Admin/WaterBottle/view/:id',
+        element: <Admin_WaterBottleDetails />,
     },
     //Approver1
     //Taxi

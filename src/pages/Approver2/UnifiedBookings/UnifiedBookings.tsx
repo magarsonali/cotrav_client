@@ -1,5 +1,5 @@
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
-import React, { Fragment, useEffect, useMemo, useState } from 'react'
+import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { IRootState } from '../../../store';
@@ -45,7 +45,6 @@ interface AllBookingsDetails {
     status_company: string;
     status_company_color: string;
     reference_no: string;
-
 }
 interface InputState {
     reason_cancel: string;
@@ -59,27 +58,30 @@ const MasterBooking = () => {
     const [search, setSearch] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
     const [loading, setloading] = useState(false);
+    // const [loading, setLoading] = useState(true);
+    const [loading2, setloading2] = useState(false);
+    const [loading3, setloading3] = useState(false);
     const [Cancelpreview, setCancelPreview] = useState(false);
     const [Detailpreview, setDetailpreview] = useState(false);
     const [MasterBooking, setmasterbooking] = useState<RowData[]>([]);
     const [MasterBookingData, setMasterBookingData] = useState<RowData[]>([]);
     const [Bookingdetails, setBookingdetails] = useState<BookingDetails>();
     const [AllBookingDetails, setAllBookingdetails] = useState<AllBookingsDetails[]>([]);
-    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'first_journey_date', direction: 'asc', });
+    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'first_journey_date', direction: 'asc' });
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
 
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
     }
     const [InputValues, setInputValues] = useState<InputState>({
         reason_cancel: '',
@@ -125,11 +127,10 @@ const MasterBooking = () => {
                 } else {
                     console.error('Error: Response data is not an array');
                 }
-
             }
-            setloading(false)
+            setloading(false);
         } catch (error) {
-            setloading(false)
+            setloading(false);
             // console.error('Error fetching data');
         }
     };
@@ -166,14 +167,13 @@ const MasterBooking = () => {
     }, [MasterBooking, search, sortStatus, page, pageSize]);
 
     const handleDetail = async (rowdata: RowData) => {
-
         if (access_token) {
             //const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
             const booking_id = rowdata.id;
             const formData = new URLSearchParams();
             const user = 'approver2';
             formData.append('access_token', access_token);
-            formData.append('master_booking_id', booking_id)
+            formData.append('master_booking_id', booking_id);
             formData.append('user', user);
             //console.log(JSON.stringify({ access_token, status }));
             const response = await fetch(`${API_BASE_URL}/masterbookings/getMasterBookingDetail`, {
@@ -192,15 +192,12 @@ const MasterBooking = () => {
             const data = responseData.response;
             const Bookings = data.Bookings;
             const Alltravelplan = Bookings.bookings;
-            setBookingdetails(Bookings)
+            setBookingdetails(Bookings);
             setAllBookingdetails(Alltravelplan);
             // const AllBookings=Bookings.all_references[0];
             // console.log(AllBookings);
         }
-
-
-    }
-
+    };
 
     const Handledetailpages = (type: string, id: string) => {
         const bookingid = id;
@@ -227,7 +224,7 @@ const MasterBooking = () => {
         }
 
         window.open(url, '_blank');
-    }
+    };
 
     //Aprover Booking process
     const [acceptIds, setAcceptIds] = useState<string[]>([]);
@@ -257,7 +254,7 @@ const MasterBooking = () => {
                 // console.log(formData.toString())
                 if (confirmation.isConfirmed) {
                     // Immediately show "Accepted"
-
+                    setloading2(true);
 
                     setAcceptIds((prevIds) => [...prevIds, id]);
 
@@ -271,6 +268,7 @@ const MasterBooking = () => {
                     });
 
                     const data = await response.json();
+                    setloading2(false);
                     if (response.ok && data.success == '1') {
                         // Display success message
                         Swal.fire({
@@ -291,12 +289,13 @@ const MasterBooking = () => {
                                 return newHiddenIds;
                             });
                         }, 50000);
-                    } else {
+                    }  else {
+                        const message = data.error;
+                        // setloading3(false);
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer approve the booking as the time limit has passed..',
+                            title: 'Something Went Wrong',
+                            text: message,
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -304,6 +303,7 @@ const MasterBooking = () => {
                 }
             }
         } catch (error) {
+            setloading2(false);
             //   console.error('Error accepting booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
@@ -336,8 +336,7 @@ const MasterBooking = () => {
         );
     };
 
-
-    //Reject booking process 
+    //Reject booking process
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
@@ -386,9 +385,10 @@ const MasterBooking = () => {
                     customClass: 'sweet-alerts',
                 });
 
-                console.log(confirmation.isConfirmed)
+                // console.log(confirmation.isConfirmed)
                 if (confirmation.isConfirmed) {
                     // Proceed with cancellation
+                    setloading3(true);
 
                     const response = await fetch(`${API_BASE_URL}/masterbookings/rejectAuthtwoMasterBooking`, {
                         method: 'POST',
@@ -399,12 +399,12 @@ const MasterBooking = () => {
                     });
 
                     const data = await response.json();
-
-                    console.log(data);
+                    setloading3(false);
+                    // console.log(data);
                     if (response.ok && data.success == '1') {
                         setCancelPreview(false);
                         setInputValues({
-                            reason_cancel: ''
+                            reason_cancel: '',
                         });
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -426,12 +426,13 @@ const MasterBooking = () => {
                         });
                         // Update UI to reflect cancellation
                         setCancelledIds((prevIds) => [...prevIds, id]);
-                    } else {
+                    }  else {
+                        const message = data.error;
+                        // setloading3(false);
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            title: 'Something Went Wrong',
+                            text: message,
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -439,7 +440,8 @@ const MasterBooking = () => {
                 }
             }
         } catch (error) {
-            console.error('Error cancelling booking:', error);
+            setloading3(false);
+            // console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
                 title: 'Error',
@@ -504,8 +506,6 @@ const MasterBooking = () => {
         return `${formattedDate} | ${formattedTime}`;
     };
 
-
-
     function formatDate2(date: string | Date): string {
         const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
         return new Date(date).toLocaleDateString('en-GB', options);
@@ -513,20 +513,29 @@ const MasterBooking = () => {
     const capitalizeFirstLetter = (text: string | null | undefined) => {
         if (!text) return 'NA'; // Handle null/undefined cases
         return text.charAt(0).toUpperCase() + text.slice(1);
-    }
+    };
 
     const handleClear = () => {
         setDetailpreview(false);
         setCancelPreview(false);
         setInputValues({
-            reason_cancel: ''
-        })
-    }
+            reason_cancel: '',
+        });
+    };
     return (
         <>
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
+
             <div className="mb-5">
                 <Transition appear show={Detailpreview} as={Fragment}>
-                    <Dialog as="div" open={Detailpreview} onClose={() => { }}>
+                    <Dialog as="div" open={Detailpreview} onClose={() => {}}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -540,7 +549,7 @@ const MasterBooking = () => {
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '50%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -550,17 +559,16 @@ const MasterBooking = () => {
                                     leaveFrom="opacity-100 scale-100"
                                     leaveTo="opacity-0 scale-95"
                                 >
-                                    <Dialog.Panel
-                                        as="div"
-                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
-                                    >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Preview Booking Details</div>
                                             <button
                                                 type="button"
                                                 className="text-white-dark hover:text-dark"
                                                 style={{ color: 'red' }}
-                                                onClick={() => { handleClear() }}
+                                                onClick={() => {
+                                                    handleClear();
+                                                }}
                                             >
                                                 <IconX />
                                             </button>
@@ -572,11 +580,11 @@ const MasterBooking = () => {
                                                         This is your trip ID: <strong>{Bookingdetails.master_booking_id}</strong>, and the following are the bookings.
                                                     </p>
                                                 )}
-                                                <table className='w-full'>
+                                                <table className="w-full">
                                                     <tbody>
                                                         {AllBookingDetails.map((Data, index) => (
                                                             <React.Fragment key={index}>
-                                                                <tr style={{ border: "none" }}>
+                                                                <tr style={{ border: 'none' }}>
                                                                     <td colSpan={4} className="text-center p-1">
                                                                         <span className="theme text-md title">
                                                                             {capitalizeFirstLetter(Data.module)}
@@ -588,42 +596,116 @@ const MasterBooking = () => {
                                                                 </tr>
                                                                 {Data.module == 'taxi' && (
                                                                     <tr>
-                                                                        <td className="mb-2 mr-2 preview text-xs text-top "> <strong>Pickup Location </strong> <br />{Data.pickup_location}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs text-top "> <strong>Drop Location </strong> <br />{Data.drop_location}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "><strong>Pickup Date </strong><br /> {formatDate(Data.pickup_datetime)}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>Booking Status </strong> <br /><span style={{ color: Data.status_company_color }}>{Data.status_company}</span></td>
+                                                                        <td className="mb-2 mr-2 preview text-xs text-top ">
+                                                                            {' '}
+                                                                            <strong>Pickup Location </strong> <br />
+                                                                            {Data.pickup_location}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs text-top ">
+                                                                            {' '}
+                                                                            <strong>Drop Location </strong> <br />
+                                                                            {Data.drop_location}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            <strong>Pickup Date </strong>
+                                                                            <br /> {formatDate(Data.pickup_datetime)}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>Booking Status </strong> <br />
+                                                                            <span style={{ color: Data.status_company_color }}>{Data.status_company}</span>
+                                                                        </td>
                                                                     </tr>
                                                                 )}
                                                                 {Data.module == 'bus' && (
                                                                     <tr>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>Pickup City </strong><br /> {Data.pickup_city}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>Drop City </strong><br /> {Data.drop_city}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "><strong>Pickup Date </strong> <br />{formatDate(Data.date_of_journey)}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>Booking Status </strong> <br /><span style={{ color: Data.status_company_color }}>{Data.status_company}</span></td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>Pickup City </strong>
+                                                                            <br /> {Data.pickup_city}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>Drop City </strong>
+                                                                            <br /> {Data.drop_city}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            <strong>Pickup Date </strong> <br />
+                                                                            {formatDate(Data.date_of_journey)}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>Booking Status </strong> <br />
+                                                                            <span style={{ color: Data.status_company_color }}>{Data.status_company}</span>
+                                                                        </td>
                                                                     </tr>
                                                                 )}
                                                                 {Data.module == 'train' && (
                                                                     <tr>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>From Station </strong> <br />{Data.from_city}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>To Station </strong> <br />{Data.to_city}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "><strong>Pickup Date </strong> <br />{formatDate(Data.date_of_journey)}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>Booking Status </strong> <br /><span style={{ color: Data.status_company_color }}>{Data.status_company}</span></td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>From Station </strong> <br />
+                                                                            {Data.from_city}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>To Station </strong> <br />
+                                                                            {Data.to_city}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            <strong>Pickup Date </strong> <br />
+                                                                            {formatDate(Data.date_of_journey)}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>Booking Status </strong> <br />
+                                                                            <span style={{ color: Data.status_company_color }}>{Data.status_company}</span>
+                                                                        </td>
                                                                     </tr>
                                                                 )}
                                                                 {Data.module == 'hotel' && (
                                                                     <tr>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>Visiting City </strong> <br />{Data.from_city}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "><strong>Check-In Date </strong><br /> {formatDate(Data.arrival_datetime)}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "><strong>Check-Out Date </strong> <br />{formatDate(Data.dep_datetime)}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>Booking Status </strong> <br /><span style={{ color: Data.status_company_color }}>{Data.status_company}</span></td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>Visiting City </strong> <br />
+                                                                            {Data.from_city}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            <strong>Check-In Date </strong>
+                                                                            <br /> {formatDate(Data.arrival_datetime)}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            <strong>Check-Out Date </strong> <br />
+                                                                            {formatDate(Data.dep_datetime)}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>Booking Status </strong> <br />
+                                                                            <span style={{ color: Data.status_company_color }}>{Data.status_company}</span>
+                                                                        </td>
                                                                     </tr>
                                                                 )}
                                                                 {Data.module == 'flight' && (
                                                                     <tr>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>From City </strong><br /> {Data.from_city}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>To City </strong><br /> {Data.to_city}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "><strong>Departure Date </strong><br /> {formatDate2(Data.departure_date)}</td>
-                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>Booking Status </strong> <br /><span style={{ color: Data.status_company_color }}>{Data.status_company}</span></td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>From City </strong>
+                                                                            <br /> {Data.from_city}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>To City </strong>
+                                                                            <br /> {Data.to_city}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            <strong>Departure Date </strong>
+                                                                            <br /> {formatDate2(Data.departure_date)}
+                                                                        </td>
+                                                                        <td className="mb-2 mr-2 preview text-xs ">
+                                                                            {' '}
+                                                                            <strong>Booking Status </strong> <br />
+                                                                            <span style={{ color: Data.status_company_color }}>{Data.status_company}</span>
+                                                                        </td>
                                                                     </tr>
                                                                 )}
                                                             </React.Fragment>
@@ -632,14 +714,13 @@ const MasterBooking = () => {
                                                 </table>
                                             </>
 
-
-
                                             <div className="mt-4 flex items-center justify-end">
                                                 <button
                                                     type="button"
                                                     className="btn btn-danger danger test2 mr-2"
-                                                    onClick={() => { handleClear() }}
-
+                                                    onClick={() => {
+                                                        handleClear();
+                                                    }}
                                                 >
                                                     Back
                                                 </button>
@@ -654,7 +735,7 @@ const MasterBooking = () => {
             </div>
             <div className="mb-5">
                 <Transition appear show={Cancelpreview} as={Fragment}>
-                    <Dialog as="div" open={Cancelpreview} onClose={() => { }}>
+                    <Dialog as="div" open={Cancelpreview} onClose={() => {}}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -668,7 +749,7 @@ const MasterBooking = () => {
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '50%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -678,10 +759,7 @@ const MasterBooking = () => {
                                     leaveFrom="opacity-100 scale-100"
                                     leaveTo="opacity-0 scale-95"
                                 >
-                                    <Dialog.Panel
-                                        as="div"
-                                        className="panel my-8 w-full max-w-md overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
-                                    >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-md overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Reason</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
@@ -714,7 +792,6 @@ const MasterBooking = () => {
                                                 </button>
                                             </div>
                                         </div>
-
                                     </Dialog.Panel>
                                 </Transition.Child>
                             </div>
@@ -722,7 +799,7 @@ const MasterBooking = () => {
                     </Dialog>
                 </Transition>
             </div>
-            <div className='panel'>
+            <div className="panel">
                 <div className="">
                     <div className="flex flex-col mb-5 gap-5">
                         <div className="ltr:ml-auto rtl:mr-auto ">
@@ -753,17 +830,19 @@ const MasterBooking = () => {
                                                 return (
                                                     <div className="table-row">
                                                         <span className="label">Trip ID </span>
-                                                        <span className="data "> {' '}
-                                                            <a className=" cursor-pointer color-text" >
-                                                                {rowData.master_booking_id}
-                                                            </a></span>
+                                                        <span className="data ">
+                                                            {' '}
+                                                            <a className=" cursor-pointer color-text">{rowData.master_booking_id}</a>
+                                                        </span>
                                                     </div>
                                                 );
                                             } else {
-                                                return <span className="data "> {' '}
-                                                    <a className=" cursor-pointer color-text" >
-                                                        {rowData.master_booking_id}
-                                                    </a></span>; // or return an empty string, or a different JSX element
+                                                return (
+                                                    <span className="data ">
+                                                        {' '}
+                                                        <a className=" cursor-pointer color-text">{rowData.master_booking_id}</a>
+                                                    </span>
+                                                ); // or return an empty string, or a different JSX element
                                             }
                                         },
                                     },
@@ -849,9 +928,7 @@ const MasterBooking = () => {
                                         render: (row) => {
                                             const isMobileView = window.innerWidth <= 768;
                                             const handleClick = (refNo: string) => {
-                                                const selectedBooking = row.bookings?.find(
-                                                    (b: any) => b.reference_no === refNo
-                                                );
+                                                const selectedBooking = row.bookings?.find((b: any) => b.reference_no === refNo);
                                                 console.log('Clicked booking:', selectedBooking);
                                                 if (selectedBooking) {
                                                     const { id, module } = selectedBooking;
@@ -862,11 +939,7 @@ const MasterBooking = () => {
                                             };
 
                                             const renderedRefs = row.bookings?.map((b: any, index: number) => (
-                                                <span
-                                                    key={index}
-                                                    className="text-blue-600 cursor-pointer hover:underline mr-2"
-                                                    onClick={() => handleClick(b.reference_no)}
-                                                >
+                                                <span key={index} className="text-blue-600 cursor-pointer hover:underline mr-2" onClick={() => handleClick(b.reference_no)}>
                                                     {b.reference_no}
                                                 </span>
                                             ));
@@ -949,8 +1022,9 @@ const MasterBooking = () => {
                                                             <button
                                                                 key={rowData.master_booking_id}
                                                                 className="btn btn-primary button_color datatable-icon"
-
-                                                                onClick={() => { handleDetail(rowData), setDetailpreview(true) }}
+                                                                onClick={() => {
+                                                                    handleDetail(rowData), setDetailpreview(true);
+                                                                }}
                                                             >
                                                                 Details
                                                             </button>
@@ -962,8 +1036,9 @@ const MasterBooking = () => {
                                                     <button
                                                         key={rowData.master_booking_id}
                                                         className="btn btn-primary button_color"
-
-                                                        onClick={() => { handleDetail(rowData), setDetailpreview(true) }}
+                                                        onClick={() => {
+                                                            handleDetail(rowData), setDetailpreview(true);
+                                                        }}
                                                     >
                                                         Details
                                                     </button>
@@ -988,7 +1063,7 @@ const MasterBooking = () => {
                 </div>
             </div>
         </>
-    )
-}
+    );
+};
 
-export default MasterBooking
+export default MasterBooking;

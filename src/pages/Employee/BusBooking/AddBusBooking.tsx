@@ -19,6 +19,7 @@ import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
 import IconX from '../../../components/Icon/IconX';
+import IconLoader from '../../../components/Icon/IconLoader';
 
 interface InputState {
     pickupLocation: string;
@@ -122,6 +123,8 @@ const AddBusBookings: React.FC = () => {
     const currentRole = localStorage.getItem('currentRole');
     const [is_bus, setIsBus] = useState<boolean | null>(null);
     const [is_bus_0, setIsBus_0] = useState<boolean | null>(null);
+        const [loading, setLoading] = useState(false);
+        const [loading2, setLoading2] = useState(false);
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     const has_project_code = localStorage.getItem('employee_has_project_code')||'';
     // console.log(has_project_code)
@@ -493,7 +496,8 @@ const AddBusBookings: React.FC = () => {
                 });
 
                 
-                if (confirmation.isConfirmed) {
+                  if (confirmation.isConfirmed) {
+                    setLoading(true);
                     const response = await fetch(`${API_BASE_URL}/employee/addBusBooking`, {
                         method: 'POST',
                         headers: {
@@ -505,14 +509,27 @@ const AddBusBookings: React.FC = () => {
                     const data = await response.json();
                     // console.log(data);
                     if (response.ok && data.success === '1') {
+                        setLoading(false);
                         const message = data.response.Message;
                         // console.log(message);
 
                         navigate('/Employee/Bus', { state: { message, selectedIndex: 1 } });
                     } else {
+                            setLoading(false);
                         const message2 = data.error;
-                        alert(message2);
-                        //  navigate('/Spoc/Bus', { state: { message2 } });
+                        const confirmation = await Swal.fire({
+                            title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'Ok',
+                            customClass: 'sweet-alerts',
+                        });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Employee/Bus');
+                        }
                     }
                 }
                 //   console.log(data);
@@ -724,6 +741,22 @@ const AddBusBookings: React.FC = () => {
     }
     return (
         <>
+            {loading && (
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+        <div className=" theme loader mb-4">
+            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+        </div>
+        <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
+    </div>
+)}
+    {loading2 && (
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+        <div className=" theme loader mb-4">
+            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+        </div>
+    
+    </div>
+)}
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
                     <Dialog as="div" open={modal2} onClose={() => { }}>

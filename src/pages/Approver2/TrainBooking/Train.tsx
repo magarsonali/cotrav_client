@@ -83,6 +83,8 @@ const Train: React.FC = () => {
 
     const [search, setSearch] = useState('');
     const [loading, setloading] = useState(true);
+    const [loading2, setloading2] = useState(false);
+    const [loading3, setloading3] = useState(false);
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'date_of_journey', direction: 'asc' });
     const access_token = localStorage.getItem('approver2_access_token');
@@ -1237,6 +1239,7 @@ const Train: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setloading3(true);
                     // Proceed with cancellation
                     const response = await fetch(`${API_BASE_URL}/trains/rejectAuthtwoTrainBooking`, {
                         method: 'POST',
@@ -1247,7 +1250,7 @@ const Train: React.FC = () => {
                     });
 
                     const data = await response.json();
-
+                    setloading3(false);
                     // console.log(data);
                     if (response.ok && data.success == '1') {
                         setModal5(false);
@@ -1280,12 +1283,13 @@ const Train: React.FC = () => {
                         });
                         // Update UI to reflect cancellation
                         setCancelledIds((prevIds) => [...prevIds, id]);
-                    } else {
+                    }  else {
+                        const message = data.error;
+                        // setloading3(false);
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            title: 'Something Went Wrong',
+                            text: message,
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -1293,6 +1297,7 @@ const Train: React.FC = () => {
                 }
             }
         } catch (error) {
+            setloading3(false);
             console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
@@ -1331,6 +1336,7 @@ const Train: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setloading2(true);
                     // Immediately show "Accepted"
 
                     setAcceptIds((prevIds) => [...prevIds, id]);
@@ -1345,6 +1351,7 @@ const Train: React.FC = () => {
                     });
 
                     const data = await response.json();
+                    setloading2(false);
                     if (response.ok && data.success == '1') {
                         // Display success message
                         Swal.fire({
@@ -1366,11 +1373,12 @@ const Train: React.FC = () => {
                             });
                         }, 50000);
                     } else {
+                        const message = data.error;
+                        // setloading3(false);
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer approve the booking as the time limit has passed..',
+                            title: 'Something Went Wrong',
+                            text: message,
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -1378,6 +1386,7 @@ const Train: React.FC = () => {
                 }
             }
         } catch (error) {
+            setloading2(false);
             //   console.error('Error accepting booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
@@ -1446,6 +1455,19 @@ const Train: React.FC = () => {
 
     return (
         <div>
+            {(loading2 || loading3) && (
+  <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+    <div className="theme loader mb-4">
+      <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+    </div>
+    <p className="text-md theme-text font-semibold">
+      {loading2
+        ? "Approving your booking, please wait..."
+        : "Rejecting your booking, please wait..."}
+    </p>
+  </div>
+)}
+
             <div className="mb-5">
                 <Transition appear show={modal5} as={Fragment}>
                     <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>

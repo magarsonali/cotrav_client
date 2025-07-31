@@ -5,6 +5,7 @@ import { Field, Form, Formik } from 'formik';
 import { Dialog, Tab, Transition } from '@headlessui/react';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import IconX from '../../../components/Icon/IconX';
+import IconLoader from '../../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
 import { API_BASE_URL } from '../../API';
 import { useNavigate } from 'react-router-dom';
@@ -63,6 +64,7 @@ interface InputState {
     selectReason: string;
     selectReason2: string;
     selectReason3: string;
+    ExtraDriver:string;
 }
 interface Package {
     package_name: string;
@@ -170,11 +172,13 @@ const AddTaxiBookings: React.FC = () => {
     const Gender = localStorage.getItem(`${currentRole}_gender`) || '';
     const Employee_Band = localStorage.getItem('band') || '';
     const Employee_designation = localStorage.getItem(`${currentRole}_designation`) || '';
-    const employee_department = localStorage.getItem(`${currentRole}_department`)||'';
+    const employee_department = localStorage.getItem(`${currentRole}_department`) || '';
     const employee_contact = localStorage.getItem('contact') || '';
     const [modal1, setModal1] = useState(false);
     const [modal2, setModal2] = useState(false);
     const [modal3, setModal3] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [loading2, setLoading2] = useState(false);
     const employee_is_bus = localStorage.getItem('employee_is_bus') == '1';
     const employee_is_flight = localStorage.getItem('employee_is_flight') == '1';
     const employee_is_hotel = localStorage.getItem('employee_is_hotel') == '1';
@@ -185,14 +189,14 @@ const AddTaxiBookings: React.FC = () => {
     const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
     const has_auth_level = localStorage.getItem('employee_has_auth_level');
     const [modal4, setModal4] = useState(false);
-        const defaultFont = 'Nunito, sans-serif';
+    const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
     }
     const {
         register,
@@ -208,7 +212,7 @@ const AddTaxiBookings: React.FC = () => {
         setHasSingleEmployee(value !== null ? Number(value) : null);
     }, []);
     const [pickupLocation, setPickupLocation] = useState<string>('');
-   
+
     const handleSelect = (fieldName: keyof InputState, place: google.maps.places.PlaceResult | null) => {
         if (!place || !place.formatted_address) {
             // User cleared the field manually or no valid place selected
@@ -223,7 +227,7 @@ const AddTaxiBookings: React.FC = () => {
             }));
             return;
         }
-    
+
         let city = '';
         const addressComponents = place.address_components;
         if (addressComponents) {
@@ -234,21 +238,21 @@ const AddTaxiBookings: React.FC = () => {
                 }
             }
         }
-    
+
         const formattedAddress = place.formatted_address || '';
         setPickupLocation(formattedAddress);
-    
+
         setInputValues((prevState) => ({
             ...prevState,
             [fieldName]: formattedAddress,
         }));
-    
+
         setReqErrors((prevState) => ({
             ...prevState,
             [fieldName]: '',
         }));
     };
-    
+
     type Timer = ReturnType<typeof setTimeout>;
 
     const debounce = <T extends (...args: any[]) => void>(func: T, delay: number): ((...args: Parameters<T>) => void) => {
@@ -280,7 +284,7 @@ const AddTaxiBookings: React.FC = () => {
             }));
             return;
         }
-    
+
         let city = '';
         const addressComponents = place.address_components;
         if (addressComponents) {
@@ -332,7 +336,7 @@ const AddTaxiBookings: React.FC = () => {
             }));
             return;
         }
-    
+
         let city = '';
         const addressComponents = place.address_components;
         if (addressComponents) {
@@ -371,24 +375,24 @@ const AddTaxiBookings: React.FC = () => {
     const [selectedpackagename2, setselectedpackagename2] = useState('');
 
     const handleselected = (e: any) => {
-  const selectedId = e.target.value;
+        const selectedId = e.target.value;
 
-  // ✅ update state consistently
-  const selectedPkg = packages.find((pkg) => pkg.id === selectedId);
-  setselectedpackagename1(selectedPkg ? selectedPkg.package_name : '');
+        // ✅ update state consistently
+        const selectedPkg = packages.find((pkg) => pkg.id === selectedId);
+        setselectedpackagename1(selectedPkg ? selectedPkg.package_name : '');
 
-  setInputValues((prev) => ({
-    ...prev,
-    selectedPackage: selectedId,
-  }));
+        setInputValues((prev) => ({
+            ...prev,
+            selectedPackage: selectedId,
+        }));
 
-  if (reqerrors.selectedPackage) {
-    setReqErrors((prev) => ({
-      ...prev,
-      selectedPackage: '',
-    }));
-  }
-};
+        if (reqerrors.selectedPackage) {
+            setReqErrors((prev) => ({
+                ...prev,
+                selectedPackage: '',
+            }));
+        }
+    };
 
     const handleselected2 = (e: any) => {
         const selectedId2 = e.target.value;
@@ -427,7 +431,7 @@ const AddTaxiBookings: React.FC = () => {
             }));
             return;
         }
-    
+
         let city = '';
         const addressComponents = place.address_components;
         if (addressComponents) {
@@ -506,6 +510,7 @@ const AddTaxiBookings: React.FC = () => {
         selectReason2: '',
         selectReason3: '',
         dropLocation2: '',
+        ExtraDriver: '',
     });
 
     const handle = (fieldName: keyof InputState, value: string) => {
@@ -531,10 +536,9 @@ const AddTaxiBookings: React.FC = () => {
         try {
             // setloading(true);
             if (access_token) {
-
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('admin_id', admin_id)
+                formData.append('admin_id', admin_id);
 
                 //console.log(JSON.stringify({ access_token, status }));
                 const response = await fetch(`${API_BASE_URL}/policies/allTravelPolicy`, {
@@ -554,7 +558,6 @@ const AddTaxiBookings: React.FC = () => {
                 //  console.log(data)
                 setbudget(data);
                 // console.log(responseData);
-
             }
         } catch (error) {
             // console.error('Error fetching data');
@@ -598,7 +601,8 @@ const AddTaxiBookings: React.FC = () => {
             }
         } else {
             if (!inputValues.assessment_code) {
-                newErrors.assessment_code = 'Enter  Project Code'; valid = false;
+                newErrors.assessment_code = 'Enter  Project Code';
+                valid = false;
             }
         }
         if (Employee_admin_id) {
@@ -628,15 +632,14 @@ const AddTaxiBookings: React.FC = () => {
         // }
         // Dynamic employee validation
 
-        
         if (Object.keys(newErrors).length == 0) {
             const PickupLocationElement = document.getElementById('PickupLocation') as HTMLInputElement;
             const DropLocationElement = document.getElementById('dropLocation2') as HTMLInputElement;
             const Drop = DropLocationElement.value;
             const Pickup = PickupLocationElement.value;
-            if(!inputValues.pickupLocation){
+            if (!inputValues.pickupLocation) {
                 newErrors.pickupLocation == 'Enter Pickup Location';
-                valid =false;
+                valid = false;
             }
             if (Pickup === Drop) {
                 Swal.fire({
@@ -651,8 +654,7 @@ const AddTaxiBookings: React.FC = () => {
         }
         setReqErrors(newErrors);
         if (valid) {
-
-            setModal1(true)
+            setModal1(true);
         }
         return Object.keys(newErrors).length === 0;
     };
@@ -698,11 +700,13 @@ const AddTaxiBookings: React.FC = () => {
             }
         } else if (has_project_code == '1') {
             if (!inputValues.assessment_code2) {
-                newErrors.assessment_code2 = 'Select  Project Code'; valid = false;
+                newErrors.assessment_code2 = 'Select  Project Code';
+                valid = false;
             }
         } else {
             if (!inputValues.assessment_code2) {
-                newErrors.assessment_code2 = 'Enter  Project Code'; valid = false;
+                newErrors.assessment_code2 = 'Enter  Project Code';
+                valid = false;
             }
         }
         if (!inputValues.selectedPackage2) {
@@ -727,6 +731,12 @@ const AddTaxiBookings: React.FC = () => {
                 valid = false;
             }
         }
+        if (Employee_admin_id) {
+            if (!inputValues.ExtraDriver) {
+                newErrors.ExtraDriver = 'Select This ';
+                valid = false;
+            }
+        }
 
         setReqErrors(newErrors);
         if (Object.keys(newErrors).length == 0) {
@@ -746,8 +756,7 @@ const AddTaxiBookings: React.FC = () => {
             }
         }
         if (valid) {
-
-            setModal2(true)
+            setModal2(true);
         }
         return Object.keys(newErrors).length === 0;
     };
@@ -797,7 +806,8 @@ const AddTaxiBookings: React.FC = () => {
         }
         if (!has_assessment_codes) {
             if (!inputValues.assessment_code3) {
-                newErrors.assessment_code3 = 'Enter  Project Code'; valid = false;
+                newErrors.assessment_code3 = 'Enter  Project Code';
+                valid = false;
             }
         }
         if (Employee_admin_id) {
@@ -825,15 +835,13 @@ const AddTaxiBookings: React.FC = () => {
             }
         }
         if (valid) {
-
-            setModal3(true)
+            setModal3(true);
         }
         return Object.keys(newErrors).length === 0;
     };
 
     const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
     const handleSubmit = async () => {
-
         // if (!validateForm()) return;
         // if (!validateForm(employeeDetails)) return;
 
@@ -880,7 +888,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 // formData.forEach((val,key)=>{
                 //     console.log(key+':'+val)
                 // })
@@ -899,6 +907,7 @@ const AddTaxiBookings: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading(true);
                     const response = await fetch(`${API_BASE_URL}/employee/addTaxiBooking`, {
                         method: 'POST',
                         headers: {
@@ -910,13 +919,26 @@ const AddTaxiBookings: React.FC = () => {
                     const data = await response.json();
                     // console.log(data);
                     if (response.ok && data.success === '1') {
+                        setLoading(false);
                         const message = data.response.Message;
                         // console.log(message);
                         navigate('/Employee/Taxi', { state: { message, selectedIndex: 1 } });
                     } else {
+                        setLoading(false);
                         const message2 = data.error;
-                        alert(message2);
-                        //  navigate('/Spoc/Bus', { state: { message2 } });
+                        const confirmation = await Swal.fire({
+                            title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'Ok',
+                            customClass: 'sweet-alerts',
+                        });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Employee/Taxi');
+                        }
                     }
                 }
             }
@@ -961,6 +983,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('assessment_city', inputValues.assessment_city2);
                 formData.append('suggested_package', inputValues.selectedPackage2);
                 formData.append('booking_type', inputValues.selectReason2);
+                formData.append('is_extra_driver_needed', inputValues.ExtraDriver);
                 formData.append('reason_booking', inputValues.bookingReason2);
                 formData.append('pickup_location', Pickup);
                 formData.append('drop_location', Drop);
@@ -972,7 +995,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
-                console.log(formData.toString())
+                // console.log(formData.toString());
                 // formData.forEach((key,val)=>{
                 //     console.log(key+':'+val)
                 // })
@@ -991,6 +1014,7 @@ const AddTaxiBookings: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
                 if (confirmation.isConfirmed) {
+                    setLoading(true);
                     const response = await fetch(`${API_BASE_URL}/employee/addTaxiBooking`, {
                         method: 'POST',
                         headers: {
@@ -1001,14 +1025,27 @@ const AddTaxiBookings: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
+                        setLoading(false);
                         const message = data.response.Message;
                         // console.log(message);
 
                         navigate('/Employee/Taxi', { state: { message, selectedIndex: 1 } });
                     } else {
+                        setLoading(false);
                         const message2 = data.error;
-                        alert(message2);
-                        //  navigate('/Spoc/Bus', { state: { message2 } });
+                            const confirmation = await Swal.fire({
+                            title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'Ok',
+                            customClass: 'sweet-alerts',
+                        });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Employee/Taxi');
+                        }
                     }
                     // console.log(data);
                 }
@@ -1083,6 +1120,7 @@ const AddTaxiBookings: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading(true);
                     const response = await fetch(`${API_BASE_URL}/employee/addTaxiBooking`, {
                         method: 'POST',
                         headers: {
@@ -1093,14 +1131,27 @@ const AddTaxiBookings: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
+                        setLoading(false);
                         const message = data.response.Message;
                         // console.log(message);
 
                         navigate('/Employee/Taxi', { state: { message, selectedIndex: 1 } });
                     } else {
+                        setLoading(false);
                         const message2 = data.error;
-                        alert(message2);
-                        //  navigate('/Spoc/Bus', { state: { message2 } });
+                        const confirmation = await Swal.fire({
+                            title: 'Something Went Wrong',
+                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                            text: message2,
+                            icon: 'error',
+
+                            confirmButtonText: 'Ok',
+                            customClass: 'sweet-alerts',
+                        });
+
+                        if (confirmation.isConfirmed) {
+                            navigate('/Employee/Taxi');
+                        }
                     }
 
                     // console.log(data);
@@ -1149,107 +1200,107 @@ const AddTaxiBookings: React.FC = () => {
         }
     };
     const [Pickupcity1, setpickupcity1] = useState('');
-const [Pickupcity2, setpickupcity2] = useState('');
-const [Pickupcity3, setpickupcity3] = useState('');
+    const [Pickupcity2, setpickupcity2] = useState('');
+    const [Pickupcity3, setpickupcity3] = useState('');
 
-const handlePickupChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
-    if (selectedOption) {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity: selectedOption.value,
-            taxiType: '',  // Reset taxiType when city changes
-            selectedPackage: ''  // Reset package when city changes
-        });
-        setpickupcity1(selectedOption ? selectedOption.label : '');
-        setSelectedTaxiName('');  // Clear taxi name display
-        setselectedpackagename1('');  // Clear package name display
-        setPackage([]);  // Clear package options
-    } else {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity: '',
-            taxiType: '',
-            selectedPackage: ''
-        });
-        setpickupcity1('');
-        setSelectedTaxiName('');
-        setselectedpackagename1('');
-        setPackage([]);
-    }
-    if (selectedOption) {
-        clearErrors(fieldName);
-        setReqErrors((prevErrors) => ({
-            ...prevErrors,
-            [fieldName]: '',
-            taxiType: '',  // Clear taxiType error
-            selectedPackage: ''  // Clear package error
-        }));
-    }
-};
+    const handlePickupChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({
+                ...inputValues,
+                pickupCity: selectedOption.value,
+                taxiType: '', // Reset taxiType when city changes
+                selectedPackage: '', // Reset package when city changes
+            });
+            setpickupcity1(selectedOption ? selectedOption.label : '');
+            setSelectedTaxiName(''); // Clear taxi name display
+            setselectedpackagename1(''); // Clear package name display
+            setPackage([]); // Clear package options
+        } else {
+            setInputValues({
+                ...inputValues,
+                pickupCity: '',
+                taxiType: '',
+                selectedPackage: '',
+            });
+            setpickupcity1('');
+            setSelectedTaxiName('');
+            setselectedpackagename1('');
+            setPackage([]);
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+                taxiType: '', // Clear taxiType error
+                selectedPackage: '', // Clear package error
+            }));
+        }
+    };
 
-const handlePickupChange1 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
-    if (selectedOption) {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity2: selectedOption.value,
-            taxiType2: '',  // Reset taxiType2 when city changes
-            selectedPackage2: ''  // Reset package2 when city changes
-        });
-        setpickupcity2(selectedOption ? selectedOption.label : '');
-        setSelectedTaxiName1('');  // Clear taxi name display
-        // Add similar reset for package name display if exists
-        setPackage2([]);  // Clear package2 options
-    } else {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity2: '',
-            taxiType2: '',
-            selectedPackage2: ''
-        });
-        setpickupcity2('');
-        setSelectedTaxiName1('');
-        setPackage2([]);
-    }
-    if (selectedOption) {
-        clearErrors(fieldName);
-        setReqErrors((prevErrors) => ({
-            ...prevErrors,
-            [fieldName]: '',
-            taxiType2: '',  // Clear taxiType2 error
-            selectedPackage2: ''  // Clear package2 error
-        }));
-    }
-};
+    const handlePickupChange1 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({
+                ...inputValues,
+                pickupCity2: selectedOption.value,
+                taxiType2: '', // Reset taxiType2 when city changes
+                selectedPackage2: '', // Reset package2 when city changes
+            });
+            setpickupcity2(selectedOption ? selectedOption.label : '');
+            setSelectedTaxiName1(''); // Clear taxi name display
+            // Add similar reset for package name display if exists
+            setPackage2([]); // Clear package2 options
+        } else {
+            setInputValues({
+                ...inputValues,
+                pickupCity2: '',
+                taxiType2: '',
+                selectedPackage2: '',
+            });
+            setpickupcity2('');
+            setSelectedTaxiName1('');
+            setPackage2([]);
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+                taxiType2: '', // Clear taxiType2 error
+                selectedPackage2: '', // Clear package2 error
+            }));
+        }
+    };
 
-const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
-    if (selectedOption) {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity3: selectedOption.value,
-            taxiType3: '',  // Reset taxiType3 when city changes
-            selectedPackage3: ''  // Reset package3 when city changes
-        });
-        setpickupcity3(selectedOption ? selectedOption.label : '');
-        // Add similar resets for taxi name and package if exists
-    } else {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity3: '',
-            taxiType3: '',
-            selectedPackage3: ''
-        });
-        setpickupcity3('');
-    }
-    if (selectedOption) {
-        clearErrors(fieldName);
-        setReqErrors((prevErrors) => ({
-            ...prevErrors,
-            [fieldName]: '',
-            taxiType3: '',  // Clear taxiType3 error
-            selectedPackage3: ''  // Clear package3 error
-        }));
-    }
-};
+    const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({
+                ...inputValues,
+                pickupCity3: selectedOption.value,
+                taxiType3: '', // Reset taxiType3 when city changes
+                selectedPackage3: '', // Reset package3 when city changes
+            });
+            setpickupcity3(selectedOption ? selectedOption.label : '');
+            // Add similar resets for taxi name and package if exists
+        } else {
+            setInputValues({
+                ...inputValues,
+                pickupCity3: '',
+                taxiType3: '',
+                selectedPackage3: '',
+            });
+            setpickupcity3('');
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+                taxiType3: '', // Clear taxiType3 error
+                selectedPackage3: '', // Clear package3 error
+            }));
+        }
+    };
     useEffect(() => {
         fetchCode();
     }, []);
@@ -1457,127 +1508,127 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
     };
     const [selectedTaxiName, setSelectedTaxiName] = useState('');
     const [selectedTaxiName1, setSelectedTaxiName1] = useState('');
-const handleInputChange = async (fieldName: keyof InputState, value: any) => {
-    // 1. Update the changed field
-    setInputValues((prev) => ({ ...prev, [fieldName]: value }));
+    const handleInputChange = async (fieldName: keyof InputState, value: any) => {
+        // 1. Update the changed field
+        setInputValues((prev) => ({ ...prev, [fieldName]: value }));
 
-    // 2. Handle taxi type name updates
-    if (fieldName === 'taxiType') {
-        const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
-        setSelectedTaxiName(selectedTaxi ? selectedTaxi.name : '');
-    }
-    if (fieldName === 'taxiType2') {
-        const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
-        setSelectedTaxiName1(selectedTaxi ? selectedTaxi.name : '');
-    }
-
-    // 3. Handle phone number formatting
-    if (fieldName === 'people_contact') {
-        const numericValue = value.replace(/\D/g, '');
-        if (numericValue.length <= 10) {
-            setInputValues((prev) => ({ ...prev, [fieldName]: numericValue }));
+        // 2. Handle taxi type name updates
+        if (fieldName === 'taxiType') {
+            const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
+            setSelectedTaxiName(selectedTaxi ? selectedTaxi.name : '');
         }
-    }
+        if (fieldName === 'taxiType2') {
+            const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
+            setSelectedTaxiName1(selectedTaxi ? selectedTaxi.name : '');
+        }
 
-    // 4. Clear any error for this field
-    setReqErrors((prev) => ({ ...prev, [fieldName]: '' }));
-
-    // 5. Reset taxiType & selectedPackage when pickupCity changes
-    if (fieldName === 'pickupCity') {
-        setInputValues((prev) => ({
-            ...prev,
-            taxiType: '', // Reset taxi type
-            selectedPackage: '', // Reset selected package
-        }));
-        setSelectedTaxiName(''); // Clear taxi name display
-        setselectedpackagename1(''); // Clear package name display
-        setPackage([]); // Clear package options
-    }
-
-    // 6. Reset taxiType2 & related fields when pickupCity2 changes
-    if (fieldName === 'pickupCity2') {
-        setInputValues((prev) => ({
-            ...prev,
-            taxiType2: '', // Reset taxi type 2
-            selectedPackage2: '', // Reset selected package 2 (if exists)
-        }));
-        setSelectedTaxiName1(''); // Clear taxi name display for taxiType2
-        setPackage2([]); // Clear package2 options
-    }
-
-    // 7. Fetch packages when pickupCity or taxiType changes
-    try {
-        if (fieldName === 'pickupCity' || fieldName === 'taxiType') {
-            const newPickupCity = fieldName === 'pickupCity' ? value : inputValues.pickupCity;
-            const newTaxiType = fieldName === 'taxiType' ? value : inputValues.taxiType;
-
-            if (newPickupCity && newTaxiType) {
-                if (access_token && admin_id) {
-                    const formData = new URLSearchParams();
-                    formData.append('city_id', newPickupCity);
-                    formData.append('taxi_type_id', newTaxiType);
-                    formData.append('tour_type', '1');
-                    formData.append('admin_id', admin_id);
-                    formData.append('user_type', 'employee');
-                    formData.append('access_token', access_token);
-
-                    const response = await fetch(`${API_BASE_URL}/employee/getRateByCityAndTaxi`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                        body: formData.toString(),
-                    });
-
-                    const data = await response.json();
-
-                    if (data.success === '1') {
-                        const packageList = data.response.Pkages;
-                        setSuggestedPackage(packageList[0]?.package_name || '');
-                        setPackage(packageList);
-                    } else {
-                        setPackage([]);
-                        await showAlert(1);
-                    }
-                }
+        // 3. Handle phone number formatting
+        if (fieldName === 'people_contact') {
+            const numericValue = value.replace(/\D/g, '');
+            if (numericValue.length <= 10) {
+                setInputValues((prev) => ({ ...prev, [fieldName]: numericValue }));
             }
         }
 
-        // 8. Fetch packages when pickupCity2 or taxiType2 changes
-        if (fieldName === 'pickupCity2' || fieldName === 'taxiType2') {
-            const newPickupCity2 = fieldName === 'pickupCity2' ? value : inputValues.pickupCity2;
-            const newTaxiType2 = fieldName === 'taxiType2' ? value : inputValues.taxiType2;
+        // 4. Clear any error for this field
+        setReqErrors((prev) => ({ ...prev, [fieldName]: '' }));
 
-            if (newPickupCity2 && newTaxiType2) {
-                if (access_token && admin_id && user_type) {
-                    const formData = new URLSearchParams();
-                    formData.append('city_id', newPickupCity2);
-                    formData.append('taxi_type_id', newTaxiType2);
-                    formData.append('tour_type', '2');
-                    formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
-                    formData.append('access_token', access_token);
+        // 5. Reset taxiType & selectedPackage when pickupCity changes
+        if (fieldName === 'pickupCity') {
+            setInputValues((prev) => ({
+                ...prev,
+                taxiType: '', // Reset taxi type
+                selectedPackage: '', // Reset selected package
+            }));
+            setSelectedTaxiName(''); // Clear taxi name display
+            setselectedpackagename1(''); // Clear package name display
+            setPackage([]); // Clear package options
+        }
 
-                    const response = await fetch(`${API_BASE_URL}/employee/getRateByCityAndTaxi`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                        body: formData.toString(),
-                    });
+        // 6. Reset taxiType2 & related fields when pickupCity2 changes
+        if (fieldName === 'pickupCity2') {
+            setInputValues((prev) => ({
+                ...prev,
+                taxiType2: '', // Reset taxi type 2
+                selectedPackage2: '', // Reset selected package 2 (if exists)
+            }));
+            setSelectedTaxiName1(''); // Clear taxi name display for taxiType2
+            setPackage2([]); // Clear package2 options
+        }
 
-                    const data = await response.json();
+        // 7. Fetch packages when pickupCity or taxiType changes
+        try {
+            if (fieldName === 'pickupCity' || fieldName === 'taxiType') {
+                const newPickupCity = fieldName === 'pickupCity' ? value : inputValues.pickupCity;
+                const newTaxiType = fieldName === 'taxiType' ? value : inputValues.taxiType;
 
-                    if (data.success === '1') {
-                        const packageList = data.response.Pkages;
-                        setPackage2(packageList);
-                    } else {
-                        setPackage2([]);
-                        await showAlert(1);
+                if (newPickupCity && newTaxiType) {
+                    if (access_token && admin_id) {
+                        const formData = new URLSearchParams();
+                        formData.append('city_id', newPickupCity);
+                        formData.append('taxi_type_id', newTaxiType);
+                        formData.append('tour_type', '1');
+                        formData.append('admin_id', admin_id);
+                        formData.append('user_type', 'employee');
+                        formData.append('access_token', access_token);
+
+                        const response = await fetch(`${API_BASE_URL}/employee/getRateByCityAndTaxi`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: formData.toString(),
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success === '1') {
+                            const packageList = data.response.Pkages;
+                            setSuggestedPackage(packageList[0]?.package_name || '');
+                            setPackage(packageList);
+                        } else {
+                            setPackage([]);
+                            await showAlert(1);
+                        }
                     }
                 }
             }
+
+            // 8. Fetch packages when pickupCity2 or taxiType2 changes
+            if (fieldName === 'pickupCity2' || fieldName === 'taxiType2') {
+                const newPickupCity2 = fieldName === 'pickupCity2' ? value : inputValues.pickupCity2;
+                const newTaxiType2 = fieldName === 'taxiType2' ? value : inputValues.taxiType2;
+
+                if (newPickupCity2 && newTaxiType2) {
+                    if (access_token && admin_id && user_type) {
+                        const formData = new URLSearchParams();
+                        formData.append('city_id', newPickupCity2);
+                        formData.append('taxi_type_id', newTaxiType2);
+                        formData.append('tour_type', '2');
+                        formData.append('admin_id', admin_id);
+                        formData.append('user_type', user_type);
+                        formData.append('access_token', access_token);
+
+                        const response = await fetch(`${API_BASE_URL}/employee/getRateByCityAndTaxi`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: formData.toString(),
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success === '1') {
+                            const packageList = data.response.Pkages;
+                            setPackage2(packageList);
+                        } else {
+                            setPackage2([]);
+                            await showAlert(1);
+                        }
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching:', error);
         }
-    } catch (error) {
-        console.error('Error fetching:', error);
-    }
-};
+    };
 
     const getCurrentDateTime = () => {
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
@@ -1797,18 +1848,33 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
         setModal2(false);
         setModal3(false);
         setModal4(false);
-    }
+    };
     const handleTrvaelPolicy = () => {
         setModal4(true);
     };
     const Apierrorpage = () => {
-        navigate('/Employee/Taxi')
-    }
+        navigate('/Employee/Taxi');
+    };
     return (
         <div>
+            {loading && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
+                </div>
+            )}
+            {loading2 && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={modal4} as={Fragment}>
-                    <Dialog as="div" open={modal4} onClose={() => { }}>
+                    <Dialog as="div" open={modal4} onClose={() => {}}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1849,12 +1915,11 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                         <div className="p-4">
                                             <p className="text-sm font-semibold">Welcome, {userName}!</p>
                                             <p className="text-xs font-medium">
-                                                Band: <span className="font-bold">{Employee_Band}</span> |
-                                                Designation: <span className="font-bold">{Employee_designation}</span>
+                                                Band: <span className="font-bold">{Employee_Band}</span> | Designation: <span className="font-bold">{Employee_designation}</span>
                                             </p>
                                             {budget && (
-                                                < p className='text-xs'>
-                                                    Remark :  <span className='text-xs'>{budget.band_remark}</span>
+                                                <p className="text-xs">
+                                                    Remark : <span className="text-xs">{budget.band_remark}</span>
                                                 </p>
                                             )}
                                             <p className="text-xs">
@@ -1875,36 +1940,41 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                         {employee_is_hotel && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.hotel_budget || "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.hotel_eligibility_tier || "NA"} : {budget.hotel_city_names || "NA"} <br /> {budget.hotel_categories || "NA"} <br /> Meal : {budget.hotel_eligibility_meal || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.hotel_budget || 'NA'}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">
+                                                                    {budget.hotel_eligibility_tier || 'NA'} : {budget.hotel_city_names || 'NA'} <br /> {budget.hotel_categories || 'NA'} <br /> Meal :{' '}
+                                                                    {budget.hotel_eligibility_meal || 'NA'}
+                                                                </td>
                                                             </tr>
                                                         )}
                                                         {employee_is_flight && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.flight_budget || "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.flight_eligibility || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.flight_budget || 'NA'}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.flight_eligibility || 'NA'}</td>
                                                             </tr>
                                                         )}
                                                         {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget || "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.taxi_eligibility || "NA"} ({budget.taxi_city_names || "NA"})</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget || 'NA'}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">
+                                                                    {budget.taxi_eligibility || 'NA'} ({budget.taxi_city_names || 'NA'})
+                                                                </td>
                                                             </tr>
                                                         )}
                                                         {employee_is_train && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.train_budget || "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.train_eligibility || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.train_budget || 'NA'}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.train_eligibility || 'NA'}</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_bus && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.bus_budget || "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.bus_eligibilty || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.bus_budget || 'NA'}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.bus_eligibilty || 'NA'}</td>
                                                             </tr>
                                                         )}
                                                     </tbody>
@@ -1914,16 +1984,13 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                             <h6 className="font-semibold mt-2">Important Notes</h6>
                                             <ul className="text-xs list-disc pl-5">
                                                 <li>
-                                                    These policies are set by <span className="font-bold">{company_name}</span> and enforced through <span className="font-bold">{company_name}</span> to ensure
-                                                    compliance and convenience.
+                                                    These policies are set by <span className="font-bold">{company_name}</span> and enforced through <span className="font-bold">{company_name}</span>{' '}
+                                                    to ensure compliance and convenience.
                                                 </li>
                                                 <li>
                                                     For exceptions or special approvals, kindly contact your Travel Manager or the Approvals Team at <span className="font-bold">{company_name}</span>.
                                                 </li>
-                                                <li>
-                                                    All bookings made through the portal are monitored for alignment with your company policy to enable smooth
-                                                    approvals and reimbursements.
-                                                </li>
+                                                <li>All bookings made through the portal are monitored for alignment with your company policy to enable smooth approvals and reimbursements.</li>
                                             </ul>
                                             <h6 className="font-semibold mt-2">Need Help?</h6>
                                             <p className="text-xs">
@@ -1937,21 +2004,18 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                             <tr className="">
                                                                 <th className="border border-gray-300 text-xs px-4 py-2">Flight</th>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">{budget.flight_support_email}</td>
-
                                                             </tr>
                                                         )}
                                                         {employee_is_hotel && (
                                                             <tr className="">
                                                                 <th className="border border-gray-300 text-xs px-4 py-2">Hotel</th>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">{budget.hotel_support_email}</td>
-
                                                             </tr>
                                                         )}
                                                         {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                             <tr className="">
                                                                 <th className="border border-gray-300 text-xs px-4 py-2">Cab</th>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">{budget.cab_support_email}</td>
-
                                                             </tr>
                                                         )}
                                                         {(employee_is_bus || employee_is_train) && (
@@ -1960,16 +2024,19 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                 {budget.bus_support_email === budget.train_support_email ? (
                                                                     <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}</td>
                                                                 ) : (
-                                                                    <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}<br />{budget.train_support_email}</td>
+                                                                    <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                        {budget.bus_support_email}
+                                                                        <br />
+                                                                        {budget.train_support_email}
+                                                                    </td>
                                                                 )}
-
                                                             </tr>
                                                         )}
                                                     </>
                                                 )}
                                             </table>
 
-                                            <p className='text-xs text-center mt-2'>Travel responsibly and enjoy your journey!</p>
+                                            <p className="text-xs text-center mt-2">Travel responsibly and enjoy your journey!</p>
 
                                             <div className="mt-4 flex items-center justify-end">
                                                 <button
@@ -1995,7 +2062,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
             </div>
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => { }}>
+                    <Dialog as="div" open={modal1} onClose={() => {}}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -2009,7 +2076,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '50%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -2019,133 +2086,128 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                     leaveFrom="opacity-100 scale-100"
                                     leaveTo="opacity-0 scale-95"
                                 >
-                                    <Dialog.Panel
-                                        as="div"
-                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
-                                    >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Preview Booking Details</div>
                                             <button
                                                 type="button"
                                                 className="text-white-dark hover:text-dark"
                                                 style={{ color: 'red' }}
-                                                onClick={() => { handleClear() }}
+                                                onClick={() => {
+                                                    handleClear();
+                                                }}
                                             >
                                                 <IconX />
                                             </button>
                                         </div>
                                         <div className="p-4">
                                             <>
-                                                <div className='mb-2 flex justify-center'>
-                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                <div className="mb-2 flex justify-center">
+                                                    <span style={{ fontSize: '12px', color: 'green' }}>Please review the booking details before proceeding</span>
                                                 </div>
                                                 <table>
                                                     <tbody>
                                                         {Employee_admin_id && (
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'> Select Booking Reason </td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title"> Select Booking Reason </td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.selectReason}</td>
                                                             </tr>
                                                         )}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{Pickupcity1}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup city</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{Pickupcity1}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Taxi Type </td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedTaxiName}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Taxi Type </td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{selectedTaxiName}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Location</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupLocation}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup Location</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{inputValues.pickupLocation}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Drop Location</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.dropLocation2 || 'NA'}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Drop Location</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{inputValues.dropLocation2 || 'NA'}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date | Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickupDateTime)}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup Date | Time</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{formatDatePreivew(inputValues.pickupDateTime)}</td>
                                                         </tr>
                                                         {has_assessment_codes ? (
-                                                            <><tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
-                                                            </tr><tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
-                                                                </tr></>
+                                                            <>
+                                                                <tr>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Assessment City</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_city}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Assessment Code</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code}</td>
+                                                                </tr>
+                                                            </>
                                                         ) : (
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Project Code</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Project Code</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code}</td>
                                                             </tr>
                                                         )}
                                                         {Employee_admin_id && (
                                                             <>
                                                                 <tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Suggested Package</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{suggestedPackage}</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Suggested Package</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{suggestedPackage}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'> Expected kms Usage</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.expectedKmsUsage}</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs title"> Expected kms Usage</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.expectedKmsUsage}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Expected Hours Usage</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.expectedHoursUsage}</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Expected Hours Usage</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.expectedHoursUsage}</td>
                                                                 </tr>
                                                             </>
                                                         )}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename1}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Selected Package</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{selectedpackagename1}</td>
                                                         </tr>
                                                         {admin_id == '13' ? (
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Remark</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Remark</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.bookingReason}</td>
                                                             </tr>
                                                         ) : (
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Booking Reason</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.bookingReason}</td>
                                                             </tr>
                                                         )}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Detail</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{userName}({employee_contact})</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Employee Detail</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">
+                                                                {userName}({employee_contact})
+                                                            </td>
                                                         </tr>
                                                         {/* <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
                                                         </tr> */}
-
-
                                                     </tbody>
                                                 </table>
                                             </>
-
-
 
                                             <div className="mt-4 flex items-center justify-end">
                                                 <button
                                                     type="button"
                                                     className="btn btn-danger danger test2 mr-2"
-                                                    onClick={() => { handleClear() }}
-
+                                                    onClick={() => {
+                                                        handleClear();
+                                                    }}
                                                 >
                                                     Back
                                                 </button>
-                                                <button
-                                                    type="button"
-                                                    className="btn btn-success success test2"
-                                                    onClick={(handleSubmit)}
-                                                    disabled={buttonDisabled}
-                                                >
+                                                <button type="button" className="btn btn-success success test2" onClick={handleSubmit} disabled={buttonDisabled}>
                                                     Confirm
                                                 </button>
-
                                             </div>
                                         </div>
                                     </Dialog.Panel>
@@ -2157,7 +2219,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
             </div>
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => { }}>
+                    <Dialog as="div" open={modal2} onClose={() => {}}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -2171,7 +2233,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '50%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -2181,90 +2243,101 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                     leaveFrom="opacity-100 scale-100"
                                     leaveTo="opacity-0 scale-95"
                                 >
-                                    <Dialog.Panel
-                                        as="div"
-                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
-                                    >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Preview Booking Details</div>
                                             <button
                                                 type="button"
                                                 className="text-white-dark hover:text-dark"
                                                 style={{ color: 'red' }}
-                                                onClick={() => { handleClear() }}
+                                                onClick={() => {
+                                                    handleClear();
+                                                }}
                                             >
                                                 <IconX />
                                             </button>
                                         </div>
                                         <div className="p-4">
                                             <>
-                                                <div className='mb-2 flex justify-center'>
-                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                <div className="mb-2 flex justify-center">
+                                                    <span style={{ fontSize: '12px', color: 'green' }}>Please review the booking details before proceeding</span>
                                                 </div>
                                                 <table>
                                                     <tbody>
                                                         {Employee_admin_id && (
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'> Select Booking Reason </td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason2}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title"> Select Booking Reason </td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.selectReason2}</td>
+                                                            </tr>
+                                                        )}
+                                                        {Employee_admin_id && (
+                                                            <tr>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Is Extra Driver Needed? </td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.ExtraDriver}</td>
                                                             </tr>
                                                         )}
 
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{Pickupcity2}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup city</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{Pickupcity2}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Taxi Type </td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedTaxiName1}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Taxi Type </td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{selectedTaxiName1}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Location</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupLocation2}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup Location</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{inputValues.pickupLocation2}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Drop Location</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.dropLocation}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Drop Location</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{inputValues.dropLocation}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date | Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickupDateTime2)}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup Date | Time</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{formatDatePreivew(inputValues.pickupDateTime2)}</td>
                                                         </tr>
                                                         {has_assessment_codes ? (
-                                                            <><tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city2}</td>
-                                                            </tr><tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code2}</td>
-                                                                </tr></>
+                                                            <>
+                                                                <tr>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Assessment City</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_city2}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Assessment Code</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code2}</td>
+                                                                </tr>
+                                                            </>
                                                         ) : (
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Project Code</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code2}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Project Code</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code2}</td>
                                                             </tr>
                                                         )}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>No. Of Days </td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.numberOfDays2}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">No. Of Days </td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{inputValues.numberOfDays2}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename2}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Selected Package</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{selectedpackagename2}</td>
                                                         </tr>
-                                                        {admin_id == '13' ? (<tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Remark</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason2}</td>
-                                                        </tr>
+                                                        {admin_id == '13' ? (
+                                                            <tr>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Remark</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.bookingReason2}</td>
+                                                            </tr>
                                                         ) : (
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason2}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Booking Reason</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.bookingReason2}</td>
                                                             </tr>
                                                         )}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Detail</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{userName}({employee_contact})</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Employee Detail</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">
+                                                                {userName}({employee_contact})
+                                                            </td>
                                                         </tr>
                                                         {/* <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Preferred Bus</td>
@@ -2274,32 +2347,23 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
                                                         </tr> */}
-
-
                                                     </tbody>
                                                 </table>
                                             </>
-
-
 
                                             <div className="mt-4 flex items-center justify-end">
                                                 <button
                                                     type="button"
                                                     className="btn btn-danger danger test2 mr-2"
-                                                    onClick={() => { handleClear() }}
-
+                                                    onClick={() => {
+                                                        handleClear();
+                                                    }}
                                                 >
                                                     Back
                                                 </button>
-                                                <button
-                                                    type="button"
-                                                    className="btn btn-success success test2"
-                                                    onClick={(handleSubmit2)}
-                                                    disabled={buttonDisabled}
-                                                >
+                                                <button type="button" className="btn btn-success success test2" onClick={handleSubmit2} disabled={buttonDisabled}>
                                                     Confirm
                                                 </button>
-
                                             </div>
                                         </div>
                                     </Dialog.Panel>
@@ -2311,7 +2375,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
             </div>
             <div className="mb-5">
                 <Transition appear show={modal3} as={Fragment}>
-                    <Dialog as="div" open={modal3} onClose={() => { }}>
+                    <Dialog as="div" open={modal3} onClose={() => {}}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -2325,7 +2389,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '50%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -2335,66 +2399,68 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                     leaveFrom="opacity-100 scale-100"
                                     leaveTo="opacity-0 scale-95"
                                 >
-                                    <Dialog.Panel
-                                        as="div"
-                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
-                                    >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Preview Booking Details</div>
                                             <button
                                                 type="button"
                                                 className="text-white-dark hover:text-dark"
                                                 style={{ color: 'red' }}
-                                                onClick={() => { handleClear() }}
+                                                onClick={() => {
+                                                    handleClear();
+                                                }}
                                             >
                                                 <IconX />
                                             </button>
                                         </div>
                                         <div className="p-4">
                                             <>
-                                                <div className='mb-2 flex justify-center'>
-                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                <div className="mb-2 flex justify-center">
+                                                    <span style={{ fontSize: '12px', color: 'green' }}>Please review the booking details before proceeding</span>
                                                 </div>
                                                 <table>
                                                     <tbody>
                                                         {Employee_admin_id && (
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'> Select Booking Reason </td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason3}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title"> Select Booking Reason </td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.selectReason3}</td>
                                                             </tr>
                                                         )}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{Pickupcity3}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup city</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{Pickupcity3}</td>
                                                         </tr>
                                                         {/* <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Taxi Type </td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedTaxiName1}</td>
                                                         </tr> */}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Location</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupLocation3}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup Location</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{inputValues.pickupLocation3}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Drop Location</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.dropLocation3}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Drop Location</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{inputValues.dropLocation3}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date | Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickupDateTime3)}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup Date | Time</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{formatDatePreivew(inputValues.pickupDateTime3)}</td>
                                                         </tr>
                                                         {has_assessment_codes ? (
-                                                            <><tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city3}</td>
-                                                            </tr><tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
-                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code3}</td>
-                                                                </tr></>
+                                                            <>
+                                                                <tr>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Assessment City</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_city3}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">Assessment Code</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code3}</td>
+                                                                </tr>
+                                                            </>
                                                         ) : (
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Project Code</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code3}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Project Code</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code3}</td>
                                                             </tr>
                                                         )}
                                                         {/* <tr>
@@ -2403,18 +2469,20 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                         </tr> */}
                                                         {admin_id == '13' ? (
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Remark</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason3}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Remark</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.bookingReason3}</td>
                                                             </tr>
                                                         ) : (
                                                             <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason3}</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Booking Reason</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">{inputValues.bookingReason3}</td>
                                                             </tr>
                                                         )}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Detail</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{userName}({employee_contact})</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Employee Detail</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">
+                                                                {userName}({employee_contact})
+                                                            </td>
                                                         </tr>
                                                         {/* <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Preferred Bus</td>
@@ -2424,32 +2492,23 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
                                                         </tr> */}
-
-
                                                     </tbody>
                                                 </table>
                                             </>
-
-
 
                                             <div className="mt-4 flex items-center justify-end">
                                                 <button
                                                     type="button"
                                                     className="btn btn-danger danger test2 mr-2"
-                                                    onClick={() => { handleClear() }}
-
+                                                    onClick={() => {
+                                                        handleClear();
+                                                    }}
                                                 >
                                                     Back
                                                 </button>
-                                                <button
-                                                    type="button"
-                                                    className="btn btn-success success test2"
-                                                    onClick={(handleSubmit3)}
-                                                    disabled={buttonDisabled}
-                                                >
+                                                <button type="button" className="btn btn-success success test2" onClick={handleSubmit3} disabled={buttonDisabled}>
                                                     Confirm
                                                 </button>
-
                                             </div>
                                         </div>
                                     </Dialog.Panel>
@@ -2485,8 +2544,9 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                 <Tab as={Fragment}>
                                     {({ selected }) => (
                                         <button
-                                            className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                                            className={`${
+                                                selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                            } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
                                         >
                                             Local
                                         </button>
@@ -2497,8 +2557,9 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                 <Tab as={Fragment}>
                                     {({ selected }) => (
                                         <button
-                                            className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
+                                            className={`${
+                                                selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                            } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
                                         >
                                             Outstation
                                         </button>
@@ -2509,8 +2570,9 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                 <Tab as={Fragment}>
                                     {({ selected }) => (
                                         <button
-                                            className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                                            className={`${
+                                                selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                            } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
                                         >
                                             Radio
                                         </button>
@@ -2527,7 +2589,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {Employee_admin_id && (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Select Booking Reason<span className='text-red-500'>*</span>
+                                                            Select Booking Reason<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <select
@@ -2539,7 +2601,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                     handleInputChange('selectReason', e.target.value);
                                                                     clearErrors('selectReason');
                                                                 }}
-                                                            // onBlur={() => handleInputBlur('busPriority_1')}
+                                                                // onBlur={() => handleInputBlur('busPriority_1')}
                                                             >
                                                                 <option value="">--Select--</option>
                                                                 <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
@@ -2552,7 +2614,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 )}
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Pickup City<span className='text-red-500'>*</span>
+                                                        Pickup City<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <Controller
@@ -2584,7 +2646,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
 
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Taxi Type<span className='text-red-500'>*</span>
+                                                        Taxi Type<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <select
@@ -2594,7 +2656,6 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                             onChange={(e) => handleInputChange('taxiType', e.target.value)}
                                                             // onBlur={() => handleInputBlur('taxiType')}
                                                             onInput={(e) => handle}
-
                                                         >
                                                             <option value="">--Select--</option>
                                                             {taxiType.length > 0 &&
@@ -2603,14 +2664,13 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                         {Taxi.name}
                                                                     </option>
                                                                 ))}
-
                                                         </select>
                                                         {reqerrors.taxiType && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType}</div>}
                                                     </div>
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="pickupLocation" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Pickup Location<span className='text-red-500'>*</span>
+                                                        Pickup Location<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <ReactGoogleAutocomplete
@@ -2621,14 +2681,14 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                             onPlaceSelected={(place) => handleSelect('pickupLocation', place)}
                                                             onChange={(e) => {
                                                                 if (e.target as HTMLInputElement) {
-                                                                  handleSelect('pickupLocation', null); // clear value
+                                                                    handleSelect('pickupLocation', null); // clear value
                                                                 }
-                                                              }}
+                                                            }}
                                                             options={{
                                                                 types: ['geocode'],
                                                                 componentRestrictions: { country: 'in' },
                                                             }}
-                                                        // isSearchable={true}
+                                                            // isSearchable={true}
                                                         />
                                                         {reqerrors.pickupLocation && <div className="error">{reqerrors.pickupLocation}</div>}
                                                     </div>
@@ -2647,14 +2707,14 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                             onPlaceSelected={(place) => handleSelect5('dropLocation2', place)}
                                                             onChange={(e) => {
                                                                 if (e.target as HTMLInputElement) {
-                                                                  handleSelect('dropLocation2', null); // clear value
+                                                                    handleSelect('dropLocation2', null); // clear value
                                                                 }
-                                                              }}
+                                                            }}
                                                             options={{
                                                                 types: ['geocode'],
                                                                 componentRestrictions: { country: 'in' },
                                                             }}
-                                                        // isSearchable={true}
+                                                            // isSearchable={true}
                                                         />
                                                         {reqerrors.dropLocation2 && <div className="error">{reqerrors.dropLocation2}</div>}
                                                     </div>
@@ -2663,7 +2723,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {has_assessment_codes ? (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Assessment Code<span className='text-red-500'>*</span>
+                                                            Assessment Code<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <Controller
@@ -2696,7 +2756,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 ) : has_project_code == '1' ? (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Project Code<span className='text-red-500'>*</span>
+                                                            Project Code<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <Controller
@@ -2729,16 +2789,15 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 ) : (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Project Code<span className='text-red-500'>*</span>
+                                                            Project Code<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <input
                                                                 id="assessment_code"
-                                                                type='text'
-                                                                placeholder='Enter the project code'
+                                                                type="text"
+                                                                placeholder="Enter the project code"
                                                                 className=" form-input text-white-dark"
                                                                 value={inputValues.assessment_code}
-
                                                                 onChange={(e) => {
                                                                     // const value = e.target.value;
                                                                     // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
@@ -2746,7 +2805,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                     // handleInputChange('bookingReason', e.target.value);
                                                                     clearErrors('assessment_code');
                                                                 }}
-                                                                autoComplete='off'
+                                                                autoComplete="off"
                                                             />
 
                                                             {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
@@ -2756,7 +2815,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {has_assessment_codes && (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Assessment City<span className='text-red-500'>*</span>
+                                                            Assessment City<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <Controller
@@ -2793,7 +2852,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {Employee_admin_id && (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-2">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Expected Hours Usage<span className='text-red-500'>*</span>
+                                                            Expected Hours Usage<span className="text-red-500">*</span>
                                                         </label>
 
                                                         <div className="sm:flex-row flex-col center w-full">
@@ -2804,7 +2863,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                 className="form-input"
                                                                 value={inputValues.expectedHoursUsage}
                                                                 onChange={(e) => handleInputChange('expectedHoursUsage', e.target.value)}
-                                                            // onBlur={() => handleInputBlur('expectedHoursUsage')}
+                                                                // onBlur={() => handleInputBlur('expectedHoursUsage')}
                                                             />
                                                         </div>
                                                     </div>
@@ -2812,7 +2871,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {Employee_admin_id && (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Expected kms Usage<span className='text-red-500'>*</span>
+                                                            Expected kms Usage<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <input
@@ -2822,7 +2881,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                 className="form-input"
                                                                 value={inputValues.expectedKmsUsage}
                                                                 onChange={(e) => handleInputChange('expectedKmsUsage', e.target.value)}
-                                                            // onBlur={() => handleInputBlur('expectedKmsUsage')}
+                                                                // onBlur={() => handleInputBlur('expectedKmsUsage')}
                                                             />
                                                         </div>
                                                     </div>
@@ -2830,7 +2889,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {Employee_admin_id && (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Suggested Package<span className='text-red-500'>*</span>
+                                                            Suggested Package<span className="text-red-500">*</span>
                                                         </label>
 
                                                         <div className="sm:flex-row flex-col center w-full">
@@ -2841,7 +2900,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                 className="form-input"
                                                                 value={packages.length > 0 ? packages[0].package_name : ''}
                                                                 onChange={(e) => handleInputChange('suggestedPackage', e.target.value)}
-                                                            // onBlur={() => handleInputBlur('suggestedPackage')}
+                                                                // onBlur={() => handleInputBlur('suggestedPackage')}
                                                             />
                                                         </div>
                                                     </div>
@@ -2849,29 +2908,24 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
 
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Package<span className='text-red-500'>*</span>
+                                                        Select Package<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
-                                                    <select
-  id="ctnSelect1"
-  className="form-select text-white-dark"
-  value={inputValues.selectedPackage}
-  onChange={handleselected}
->
-  <option value="">--Select--</option>
-  {packages.map((pkg) => (
-    <option key={pkg.id} value={pkg.id}>
-      {pkg.package_name}
-    </option>
-  ))}
-</select>
+                                                        <select id="ctnSelect1" className="form-select text-white-dark" value={inputValues.selectedPackage} onChange={handleselected}>
+                                                            <option value="">--Select--</option>
+                                                            {packages.map((pkg) => (
+                                                                <option key={pkg.id} value={pkg.id}>
+                                                                    {pkg.package_name}
+                                                                </option>
+                                                            ))}
+                                                        </select>
 
                                                         {reqerrors.selectedPackage && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage}</div>}
                                                     </div>
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Pickup Date|Time<span className='text-red-500'>*</span>
+                                                        Pickup Date|Time<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <Controller
@@ -2912,7 +2966,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {admin_id == '13' ? (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Remark<span className='text-red-500'>*</span>
+                                                            Remark<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <textarea
@@ -2927,7 +2981,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                     const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                                     handleInputChange('bookingReason', alphanumericValue);
                                                                 }}
-                                                            // onBlur={() => handleInputBlur('bookingReason')}
+                                                                // onBlur={() => handleInputBlur('bookingReason')}
                                                             />
                                                             {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
                                                         </div>
@@ -2935,7 +2989,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 ) : (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Booking Reason/ Comment<span className='text-red-500'>*</span>
+                                                            Booking Reason/ Comment<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <textarea
@@ -2950,7 +3004,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                     const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                                     handleInputChange('bookingReason', alphanumericValue);
                                                                 }}
-                                                            // onBlur={() => handleInputBlur('bookingReason')}
+                                                                // onBlur={() => handleInputBlur('bookingReason')}
                                                             />
                                                             {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
                                                         </div>
@@ -2973,16 +3027,37 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                     <div className="mb-3">
                                                         <div className=" mb-3 center w-full">
                                                             <label>Employee ID</label>
-                                                            <input type="text" placeholder="Employee ID" className="form-input text-white-dark " value={employee_id || 'NA'} style={{ color: 'grey' }} readOnly />
+                                                            <input
+                                                                type="text"
+                                                                placeholder="Employee ID"
+                                                                className="form-input text-white-dark "
+                                                                value={employee_id || 'NA'}
+                                                                style={{ color: 'grey' }}
+                                                                readOnly
+                                                            />
                                                         </div>
                                                     </div>
                                                     <div className=" mb-3 center w-full">
                                                         <label>Contact No</label>
-                                                        <input type="text" placeholder="Contact Number" className="form-input text-white-dark " value={employee_contact || 'NA'} style={{ color: 'grey' }} readOnly />
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Contact Number"
+                                                            className="form-input text-white-dark "
+                                                            value={employee_contact || 'NA'}
+                                                            style={{ color: 'grey' }}
+                                                            readOnly
+                                                        />
                                                     </div>
                                                     <div className=" mb-3 center w-full">
                                                         <label>Email</label>
-                                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_mail || 'NA'} style={{ color: 'grey' }} readOnly />
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Email"
+                                                            className="form-input text-white-dark "
+                                                            value={employee_mail || 'NA'}
+                                                            style={{ color: 'grey' }}
+                                                            readOnly
+                                                        />
                                                     </div>
                                                     <div className=" mb-3 center w-full">
                                                         <label>Gender</label>
@@ -2990,18 +3065,22 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                     </div>
                                                     <div className=" mb-3 center w-full">
                                                         <label>Department</label>
-                                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_department || 'NA'} style={{ color: 'grey' }} readOnly />
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Email"
+                                                            className="form-input text-white-dark "
+                                                            value={employee_department || 'NA'}
+                                                            style={{ color: 'grey' }}
+                                                            readOnly
+                                                        />
                                                     </div>
-
                                                 </div>
                                             </div>
-
                                         </div>
-
 
                                         {is_local_0 && <h6 className="red-text text-center">You do not have access to request Local Booking.</h6>}
                                         <div className="text-center">
-                                            <a className='blue-text underline hover:text-sm cursor-pointer' onClick={handleTrvaelPolicy} >
+                                            <a className="blue-text underline hover:text-sm cursor-pointer" onClick={handleTrvaelPolicy}>
                                                 Travel Policy
                                             </a>
                                         </div>
@@ -3044,7 +3123,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {Employee_admin_id && (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Select Booking Reason<span className='text-red-500'>*</span>
+                                                            Select Booking Reason<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <select
@@ -3056,7 +3135,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                     handleInputChange('selectReason2', e.target.value);
                                                                     clearErrors('selectReason2');
                                                                 }}
-                                                            // onBlur={() => handleInputBlur('busPriority_1')}
+                                                                // onBlur={() => handleInputBlur('busPriority_1')}
                                                             >
                                                                 <option value="">--Select--</option>
                                                                 <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
@@ -3069,7 +3148,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 )}
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Pickup City<span className='text-red-500'>*</span>
+                                                        Pickup City<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <Controller
@@ -3100,7 +3179,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Taxi Type<span className='text-red-500'>*</span>
+                                                        Taxi Type<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <select
@@ -3124,7 +3203,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Pickup Location<span className='text-red-500'>*</span>
+                                                        Pickup Location<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <ReactGoogleAutocomplete
@@ -3138,9 +3217,9 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                             onPlaceSelected={(place) => handleSelect2('pickupLocation2', place)}
                                                             onChange={(e) => {
                                                                 if (e.target as HTMLInputElement) {
-                                                                  handleSelect('pickupLocation2', null); // clear value
+                                                                    handleSelect('pickupLocation2', null); // clear value
                                                                 }
-                                                              }}
+                                                            }}
                                                             options={{
                                                                 types: ['geocode'],
                                                                 componentRestrictions: { country: 'in' },
@@ -3154,7 +3233,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
 
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Drop Location<span className='text-red-500'>*</span>
+                                                        Drop Location<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <ReactGoogleAutocomplete
@@ -3166,9 +3245,9 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                             onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
                                                             onChange={(e) => {
                                                                 if (e.target as HTMLInputElement) {
-                                                                  handleSelect('dropLocation', null); // clear value
+                                                                    handleSelect('dropLocation', null); // clear value
                                                                 }
-                                                              }}
+                                                            }}
                                                             options={{
                                                                 types: ['geocode'],
                                                                 componentRestrictions: { country: 'in' },
@@ -3180,7 +3259,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {has_assessment_codes ? (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Assessment Code <span className='text-red-500'>*</span>
+                                                            Assessment Code <span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <Controller
@@ -3213,7 +3292,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 ) : has_project_code == '1' ? (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Project Code <span className='text-red-500'>*</span>
+                                                            Project Code <span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <Controller
@@ -3243,40 +3322,64 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                             {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
                                                         </div>
                                                     </div>
-                                                ) :
-                                                    (
-                                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                Project Code<span className='text-red-500'>*</span>
-                                                            </label>
-                                                            <div className="sm:flex-row flex-col center w-full">
-                                                                <input
-                                                                    id="assessment_code2"
-                                                                    type='text'
-                                                                    placeholder='Enter the project code'
-                                                                    className=" form-input text-white-dark"
-                                                                    value={inputValues.assessment_code2}
+                                                ) : (
+                                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Project Code<span className="text-red-500">*</span>
+                                                        </label>
+                                                        <div className="sm:flex-row flex-col center w-full">
+                                                            <input
+                                                                id="assessment_code2"
+                                                                type="text"
+                                                                placeholder="Enter the project code"
+                                                                className=" form-input text-white-dark"
+                                                                value={inputValues.assessment_code2}
+                                                                onChange={(e) => {
+                                                                    // const value = e.target.value;
+                                                                    // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                                    handleInputChange('assessment_code2', e.target.value);
+                                                                    // handleInputChange('bookingReason', e.target.value);
+                                                                    clearErrors('assessment_code2');
+                                                                }}
+                                                                autoComplete="off"
+                                                            />
 
-                                                                    onChange={(e) => {
-                                                                        // const value = e.target.value;
-                                                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                                        handleInputChange('assessment_code2', e.target.value);
-                                                                        // handleInputChange('bookingReason', e.target.value);
-                                                                        clearErrors('assessment_code2');
-                                                                    }}
-                                                                    autoComplete='off'
-                                                                />
-
-                                                                {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
-                                                            </div>
+                                                            {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
                                                         </div>
-                                                    )}
+                                                    </div>
+                                                )}
                                             </div>
 
                                             <div className="lg:grid-rows-6 ">
+                                                    {Employee_admin_id && (
+                                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                             Is Extra Driver Needed?<span className="text-red-500">*</span>
+                                                        </label>
+                                                        <div className="sm:flex-row flex-col center w-full">
+                                                            <select
+                                                                id="selectReason"
+                                                                className="form-select text-white-dark"
+                                                                value={inputValues.ExtraDriver}
+                                                                {...register('ExtraDriver', { required: ' Select This ' })}
+                                                                onChange={(e) => {
+                                                                    handleInputChange('ExtraDriver', e.target.value);
+                                                                    clearErrors('ExtraDriver');
+                                                                }}
+                                                                // onBlur={() => handleInputBlur('busPriority_1')}
+                                                            >
+                                                                <option value="">--Select--</option>
+                                                                <option value="yes">yes</option>
+                                                                <option value="NO">No</option>
+                                                            
+                                                            </select>
+                                                            {reqerrors.ExtraDriver && <div className="error">{reqerrors.ExtraDriver}</div>}
+                                                        </div>
+                                                    </div>
+                                                )}
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Number Of Days<span className='text-red-500'>*</span>
+                                                        Number Of Days<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <input
@@ -3286,7 +3389,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                             className="form-input"
                                                             value={inputValues.numberOfDays2}
                                                             onChange={(e) => handleInputChange('numberOfDays2', e.target.value)}
-                                                        // onBlur={() => handleInputBlur('numberOfDays2')}
+                                                            // onBlur={() => handleInputBlur('numberOfDays2')}
                                                         />
                                                         {reqerrors.numberOfDays2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.numberOfDays2}</div>}
                                                         {/* <div className="error test2 text-danger">{errors.numberOfDays2}</div> */}
@@ -3294,7 +3397,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Pickup Date|Time<span className='text-red-500'>*</span>
+                                                        Pickup Date|Time<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <Controller
@@ -3333,7 +3436,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Package<span className='text-red-500'>*</span>
+                                                        Select Package<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected2}>
@@ -3350,7 +3453,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {has_assessment_codes && (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Assessment City<span className='text-red-500'>*</span>
+                                                            Assessment City<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <Controller
@@ -3384,7 +3487,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {admin_id == '13' ? (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Remark<span className='text-red-500'>*</span>
+                                                            Remark<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <textarea
@@ -3399,7 +3502,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                     const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                                     handleInputChange('bookingReason2', alphanumericValue);
                                                                 }}
-                                                            // onBlur={() => handleInputBlur('bookingReason2')}
+                                                                // onBlur={() => handleInputBlur('bookingReason2')}
                                                             />
                                                             {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
                                                         </div>
@@ -3407,7 +3510,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 ) : (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Booking Reason/ Comment<span className='text-red-500'>*</span>
+                                                            Booking Reason/ Comment<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <textarea
@@ -3422,7 +3525,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                     const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                                     handleInputChange('bookingReason2', alphanumericValue);
                                                                 }}
-                                                            // onBlur={() => handleInputBlur('bookingReason2')}
+                                                                // onBlur={() => handleInputBlur('bookingReason2')}
                                                             />
                                                             {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
                                                         </div>
@@ -3444,16 +3547,37 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                     <div className="mb-3">
                                                         <div className=" mb-3 center w-full">
                                                             <label>Employee ID</label>
-                                                            <input type="text" placeholder="Employee ID" className="form-input text-white-dark " value={employee_id || 'NA'} style={{ color: 'grey' }} readOnly />
+                                                            <input
+                                                                type="text"
+                                                                placeholder="Employee ID"
+                                                                className="form-input text-white-dark "
+                                                                value={employee_id || 'NA'}
+                                                                style={{ color: 'grey' }}
+                                                                readOnly
+                                                            />
                                                         </div>
                                                     </div>
                                                     <div className=" mb-3 center w-full">
                                                         <label>Contact No</label>
-                                                        <input type="text" placeholder="Contact Number" className="form-input text-white-dark " value={employee_contact || 'NA'} style={{ color: 'grey' }} readOnly />
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Contact Number"
+                                                            className="form-input text-white-dark "
+                                                            value={employee_contact || 'NA'}
+                                                            style={{ color: 'grey' }}
+                                                            readOnly
+                                                        />
                                                     </div>
                                                     <div className=" mb-3 center w-full">
                                                         <label>Email</label>
-                                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_mail || 'NA'} style={{ color: 'grey' }} readOnly />
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Email"
+                                                            className="form-input text-white-dark "
+                                                            value={employee_mail || 'NA'}
+                                                            style={{ color: 'grey' }}
+                                                            readOnly
+                                                        />
                                                     </div>
                                                     <div className=" mb-3 center w-full">
                                                         <label>Gender</label>
@@ -3461,17 +3585,22 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                     </div>
                                                     <div className=" mb-3 center w-full">
                                                         <label>Department</label>
-                                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_department || 'NA'} style={{ color: 'grey' }} readOnly />
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Email"
+                                                            className="form-input text-white-dark "
+                                                            value={employee_department || 'NA'}
+                                                            style={{ color: 'grey' }}
+                                                            readOnly
+                                                        />
                                                     </div>
-
                                                 </div>
                                             </div>
-
                                         </div>
 
                                         {is_outstation_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
                                         <div className="text-center">
-                                            <a className='blue-text underline hover:text-sm cursor-pointer' onClick={handleTrvaelPolicy} >
+                                            <a className="blue-text underline hover:text-sm cursor-pointer" onClick={handleTrvaelPolicy}>
                                                 Travel Policy
                                             </a>
                                         </div>
@@ -3514,7 +3643,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {Employee_admin_id && (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Select Booking Reason<span className='text-red-500'>*</span>
+                                                            Select Booking Reason<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <select
@@ -3526,7 +3655,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                     handleInputChange('selectReason3', e.target.value);
                                                                     clearErrors('selectReason3');
                                                                 }}
-                                                            // onBlur={() => handleInputBlur('busPriority_1')}
+                                                                // onBlur={() => handleInputBlur('busPriority_1')}
                                                             >
                                                                 <option value="">--Select--</option>
                                                                 <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
@@ -3539,7 +3668,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 )}
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Pickup City<span className='text-red-500'>*</span>
+                                                        Pickup City<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <Controller
@@ -3570,7 +3699,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="pickupLocation" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Pickup Location<span className='text-red-500'>*</span>
+                                                        Pickup Location<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <ReactGoogleAutocomplete
@@ -3583,7 +3712,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                 types: ['geocode'],
                                                                 componentRestrictions: { country: 'in' },
                                                             }}
-                                                        // isSearchable={true}
+                                                            // isSearchable={true}
                                                         />
                                                         {reqerrors.pickupLocation3 && <div className="error">{reqerrors.pickupLocation3}</div>}
                                                     </div>
@@ -3591,7 +3720,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {has_assessment_codes ? (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Assessment Code<span className='text-red-500'>*</span>
+                                                            Assessment Code<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <Controller
@@ -3624,16 +3753,15 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 ) : (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Project Code<span className='text-red-500'>*</span>
+                                                            Project Code<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <input
                                                                 id="assessment_code3"
-                                                                type='text'
-                                                                placeholder='Enter the project code'
+                                                                type="text"
+                                                                placeholder="Enter the project code"
                                                                 className=" form-input text-white-dark"
                                                                 value={inputValues.assessment_code3}
-
                                                                 onChange={(e) => {
                                                                     // const value = e.target.value;
                                                                     // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
@@ -3641,7 +3769,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                     // handleInputChange('bookingReason', e.target.value);
                                                                     clearErrors('assessment_code3');
                                                                 }}
-                                                                autoComplete='off'
+                                                                autoComplete="off"
                                                             />
 
                                                             {reqerrors.assessment_code3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code3}</div>}
@@ -3650,7 +3778,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 )}
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Drop Location<span className='text-red-500'>*</span>
+                                                        Drop Location<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <ReactGoogleAutocomplete
@@ -3673,7 +3801,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                             <div className="lg:grid-rows-6 ">
                                                 <div className="flex flex-row items-center w-full gap-4 mt-3">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Pickup Date|Time<span className='text-red-500'>*</span>
+                                                        Pickup Date|Time<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
                                                         <Controller
@@ -3710,10 +3838,10 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                         {reqerrors.pickupDateTime3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime3}</div>}
                                                     </div>
                                                 </div>
-                                                {admin_id == "13" ? (
+                                                {admin_id == '13' ? (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Remark<span className='text-red-500'>*</span>
+                                                            Remark<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <textarea
@@ -3728,7 +3856,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                     const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                                     handleInputChange('bookingReason3', alphanumericValue);
                                                                 }}
-                                                            // onBlur={() => handleInputBlur('bookingReason2')}
+                                                                // onBlur={() => handleInputBlur('bookingReason2')}
                                                             />
                                                             {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}
                                                         </div>
@@ -3736,7 +3864,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 ) : (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Booking Reason/ Comment<span className='text-red-500'>*</span>
+                                                            Booking Reason/ Comment<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <textarea
@@ -3751,7 +3879,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                                     const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                                     handleInputChange('bookingReason3', alphanumericValue);
                                                                 }}
-                                                            // onBlur={() => handleInputBlur('bookingReason2')}
+                                                                // onBlur={() => handleInputBlur('bookingReason2')}
                                                             />
                                                             {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}
                                                         </div>
@@ -3760,7 +3888,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                 {has_assessment_codes && (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Assessment City<span className='text-red-500'>*</span>
+                                                            Assessment City<span className="text-red-500">*</span>
                                                         </label>
                                                         <div className="sm:flex-row flex-col center w-full">
                                                             <Controller
@@ -3801,7 +3929,14 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                     </div>
                                                     <div className="mb-3">
                                                         <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                            <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
+                                                            <input
+                                                                type="text"
+                                                                placeholder="Employee ID"
+                                                                className="form-input text-white-dark"
+                                                                value={employee_id}
+                                                                style={{ color: 'grey' }}
+                                                                readOnly
+                                                            />
                                                         </div>
                                                     </div>
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
@@ -3817,7 +3952,6 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
                                                         <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
                                                     </div>
-
                                                 </div>
                                             </div>
                                         </div>
@@ -3826,7 +3960,7 @@ const handleInputChange = async (fieldName: keyof InputState, value: any) => {
 
                                         {is_radio_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
                                         <div className="text-center">
-                                            <a className='blue-text underline hover:text-sm cursor-pointer' onClick={handleTrvaelPolicy} >
+                                            <a className="blue-text underline hover:text-sm cursor-pointer" onClick={handleTrvaelPolicy}>
                                                 Travel Policy
                                             </a>
                                         </div>

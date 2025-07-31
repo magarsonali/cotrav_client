@@ -1,16 +1,19 @@
 import React, { useEffect, useState, Fragment } from 'react';
-import { Tab } from '@headlessui/react';
-import { API_BASE_URL } from '../API';
+import { Dialog, Tab, Transition } from '@headlessui/react';
+import { API_BASE_URL } from '../../API';
 import { DataTable } from 'mantine-datatable';
 import { Badge, Group, Text, LoadingOverlay, ScrollArea } from '@mantine/core';
 import { format } from 'date-fns';
-import { setPageTitle } from '../../store/themeConfigSlice';
+import { setPageTitle } from '../../../store/themeConfigSlice';
 import { useDispatch } from 'react-redux';
-import useAuth from '../UseAuth';
+import useAuth from '../../UseAuth';
 import Swal from 'sweetalert2';
 import { CSVLink } from 'react-csv';
 import { saveAs } from 'file-saver';
 import * as XLSX from 'xlsx';
+import { useNavigate } from 'react-router-dom';
+import IconX from '../../../components/Icon/IconX';
+import IconLoader from '../../../components/Icon/IconLoader';
 
 const bookingTypes = [
     { label: 'Active Bookings: UnDelivered', value: 'undelivered' },
@@ -21,10 +24,10 @@ const bookingTypes = [
 
 const Admin_WaterBottle = () => {
     useAuth();
-      const dispatch = useDispatch();
-      useEffect(() => {
-          dispatch(setPageTitle('Water Bottle'));
-      }, [dispatch]);
+    const dispatch = useDispatch();
+    useEffect(() => {
+        dispatch(setPageTitle('Water Bottle'));
+    }, [dispatch]);
     const [selectedTab, setSelectedTab] = useState(bookingTypes[0].value);
     const [selectedTabIndex, setSelectedTabIndex] = useState(0);
     const [searchQuery, setSearchQuery] = useState('');
@@ -36,6 +39,7 @@ const Admin_WaterBottle = () => {
     const [filteredBookings, setFilteredBookings] = useState<any[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [page, setPage] = useState(1);
+    const [modal1, setModal1] = useState(false);
     const [pageSize, setPageSize] = useState(10);
     const [sortStatus, setSortStatus] = useState<{
         columnAccessor: string;
@@ -43,18 +47,18 @@ const Admin_WaterBottle = () => {
     }>({ columnAccessor: 'id', direction: 'asc' });
 
     const PAGE_SIZES = [10, 20, 30, 50, 100];
-  const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
 
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
-      }
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+    }
     // Format date function
     const formatDate = (dateString: string) => {
         try {
@@ -101,6 +105,7 @@ const Admin_WaterBottle = () => {
             });
 
             const data = await response.json();
+            console.log(data);
             setBookings(data.response.Bookings || []);
         } catch (err) {
             console.error('Error fetching bookings:', err);
@@ -129,7 +134,16 @@ const Admin_WaterBottle = () => {
     // Filtering logic
     useEffect(() => {
         const filtered = applySearchFilter(
-            bookings.filter((b) => b.booking_type.toLowerCase() === selectedTab.toLowerCase()),
+            bookings.filter((booking) => {
+                if (selectedTab === 'cancelled') {
+                    // Match any status containing "Cancelled" (case-insensitive)
+                    return booking.status.toLowerCase().includes('cancelled');
+                } else if (selectedTab === 'undelivered') {
+                    return booking.booking_type.toLowerCase() === 'undelivered';
+                } else {
+                    return booking.status === getStatusFromTab(selectedTab);
+                }
+            }),
             searchQuery
         );
         setFilteredBookings(filtered);
@@ -152,6 +166,7 @@ const Admin_WaterBottle = () => {
 
                 const data = await response.json();
                 const codes = data.response || [];
+
                 setAssessmentCodes(codes);
                 if (codes.length > 0) {
                     setSelectedAssessment(codes[0]);
@@ -169,7 +184,7 @@ const Admin_WaterBottle = () => {
             case 'undelivered':
                 return 'all';
             case 'cancelled':
-                return 'Cancelled';
+                return 'cancelled'; // Will match "Cancelled" or "Cancelled but Delivered"
             case 'changed':
                 return 'Changed';
             case 'delivered':
@@ -178,8 +193,13 @@ const Admin_WaterBottle = () => {
                 return 'all';
         }
     };
+    const navigate = useNavigate();
 
-    // ... (keep all your existing column definitions)
+    const handleDetail = (row: any) => {
+        // Navigate to home page with data
+        navigate(`/Admin/WaterBottle/view/${row.id}`, { state: { row } });
+    };
+
     const columns = [
         {
             accessor: 'id',
@@ -333,7 +353,7 @@ const Admin_WaterBottle = () => {
             : []),
 
         {
-            accessor: 'units_per_carton',
+            accessor: 'no_of_cartons',
             title: 'No of Cartons',
             sortable: true,
             render: (row: any) => {
@@ -342,11 +362,11 @@ const Admin_WaterBottle = () => {
                     return (
                         <div className="table-row">
                             <span className="label">No of Cartons</span>
-                            <span className="data">{row.units_per_carton}</span>
+                            <span className="data">{row.no_of_cartons}</span>
                         </div>
                     );
                 } else {
-                    return row.units_per_carton;
+                    return row.no_of_cartons;
                 }
             },
         },
@@ -416,26 +436,75 @@ const Admin_WaterBottle = () => {
             sortable: true,
             render: (row: any) => {
                 const isMobileView = window.innerWidth <= 768;
+
+                // Check if there are comments
+                const hasComments = row.booking_comments && row.booking_comments.length > 0;
+
                 if (isMobileView) {
                     return (
                         <div className="table-row">
                             <span className="label">Remarks</span>
-                            <span className="data">{row.remarks}</span>
+                            <span className="data text-blue-600 cursor-pointer underline" onClick={() => openModal(row.booking_comments)}>
+                                {hasComments ? 'All Remark Logs' : 'No Remarks'}
+                            </span>
                         </div>
                     );
                 } else {
-                    return row.remarks;
+                    return (
+                        <span className="text-blue-600 cursor-pointer underline" onClick={() => openModal(row.booking_comments)}>
+                            {hasComments ? 'All Remark Logs' : 'No Remarks'}
+                        </span>
+                    );
+                }
+            },
+        },
+
+        {
+            accessor: 'details',
+            title: 'Details',
+            sortable: false,
+            render: (row: any) => {
+                const isMobileView = window.innerWidth <= 768;
+                if (isMobileView) {
+                    return (
+                        <div className="table-row">
+                            <span className="label">Details</span>
+                            <span className="data">
+                                {' '}
+                                <button className="btn btn-primary details-button datatable-icon" onClick={() => handleDetail(row)}>
+                                    Details
+                                </button>
+                            </span>
+                        </div>
+                    );
+                } else {
+                    return (
+                        <button className="btn btn-primary details-button" onClick={() => handleDetail(row)}>
+                            Details
+                        </button>
+                    ); // or return an empty string, or a different JSX element
                 }
             },
         },
     ];
-  const fetchDownloadData = async (assessmentCodes : string): Promise<any> => {
+
+    const [selectedLogs, setSelectedLogs] = useState<any[]>([]);
+
+    const openModal = (comments: any[]) => {
+        setSelectedLogs(comments);
+        setModal1(true);
+    };
+
+    const closeModal = () => {
+        setModal1(false);
+    };
+
+    const fetchDownloadData = async (assessmentCodes: string): Promise<any> => {
         try {
             if (access_token) {
-                const user = 'Admin';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('from_date ', assessmentCodes);
+                formData.append('from_date', assessmentCodes);
 
                 const response = await fetch(`${API_BASE_URL}/water_bottles/getBookingReport`, {
                     method: 'POST',
@@ -444,61 +513,68 @@ const Admin_WaterBottle = () => {
                     },
                     body: formData.toString(),
                 });
-    
-          const responseData = await response.json();
-          
-      ;
-          return responseData.response.Bookings; 
+
+                const responseData = await response.json();
+
+                return responseData.response.Bookings;
+            }
+        } catch (error) {
+            throw error;
         }
-     } catch (error) {
-        
-          throw error; 
-        }
-      };
-      const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
-      const handleDownloadClick = async () => {
+    };
+
+    const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
+    const handleDownloadClick = async () => {
         try {
             setButtonDisabled(true);
-          const data = await fetchDownloadData(selectedAssessment);
-        //   console.log('Fetched data:', data);
-          if (data && Array.isArray(data)) {
-            downloadExcel(data);
-          } else {
-            
-            Swal.fire({
-              title: 'No Data Found',
-              // text: 'Please fill in at least one field to proceed.',
-              customClass: 'sweet-alerts',
-              confirmButtonText: 'OK',
-          });
-          }
+            const data = await fetchDownloadData(selectedAssessment);
+            //   console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel(data);
+            } else {
+                Swal.fire({
+                    title: 'No Data Found',
+                    // text: 'Please fill in at least one field to proceed.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+            }
         } catch (error) {
-          // console.error('Error downloading data:', error);
-        }finally{
+            // console.error('Error downloading data:', error);
+        } finally {
             setButtonDisabled(false);
         }
-      };
-    
-      const downloadExcel = (data: any) => {
+    };
+
+    const downloadExcel = (data: any) => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
         const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
         const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
         saveAs(blob, 'Water_Bottle_Booking_Report.xlsx');
-      };
+    };
     return (
         <div className="p-4">
-            <LoadingOverlay visible={loading} overlayBlur={2} />
+            {/* <LoadingOverlay visible={loading} overlayBlur={2} /> */}
+                {loading && (
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+        <div className=" theme loader mb-4">
+            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+        </div>
+        {/* <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p> */}
+    </div>
+)}
 
             {/* Assessment Code Tabs */}
             <ScrollArea>
-                <div className="flex flex-wrap justify-center gap-2 border-b pb-2 mb-4">
+                <div className="flex flex-wrap justify-center gap-1 border-b pb-2 mb-4">
                     {assessmentCodes.map((code) => (
                         <button
                             key={code}
                             onClick={() => handleAssessmentTabClick(code)}
-                            className={`px-4 py-2 rounded-md font-semibold transition ${selectedAssessment === code ? 'button_color btn text-white tabs-color' : 'button_color text-white'}`}
+                            className={`px-4 py-2 rounded-md font-semibold transition-transform duration-300 transform 
+                ${selectedAssessment === code ? 'scale-110 button_color btn text-white tabs-color' : 'scale-90 button_color text-white hover:scale-95'}`}
                         >
                             {code}
                         </button>
@@ -508,32 +584,31 @@ const Admin_WaterBottle = () => {
 
             {!loading && (
                 <Tab.Group selectedIndex={selectedTabIndex} onChange={handleTabChange}>
-                  
                     <Tab.List className="mt-3 flex flex-wrap gap-0.5 font-bold  border-b border-white-light dark:border-[#191e3a]">
                         {bookingTypes.map(({ label }) => (
                             <Tab as={Fragment} key={label}>
                                 {({ selected }) => (
-                                  <button
-                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                    <button
+                                        className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${
                                                             selected
                                                                 ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                                                 : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
-                                            >
+                                    >
                                         {label}
                                         {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
                         ))}
-                          {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-2"> */}
-                                    <div className="ltr:ml-auto rtl:mr-auto">
-                          <button className="btn btn-success button_color test2" onClick={() => handleDownloadClick()} >
-                                  Download&nbsp;Booking&nbsp;Report
-                                </button>
-                                </div>
-                                {/* </div> */}
+                        {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-2"> */}
+                        <div className="ltr:ml-auto rtl:mr-auto">
+                            <button className="btn btn-success button_color test2" onClick={() => handleDownloadClick()}>
+                                Download&nbsp;Booking&nbsp;Report
+                            </button>
+                        </div>
+                        {/* </div> */}
                     </Tab.List>
 
                     <Tab.Panels className="mt-4">
@@ -569,6 +644,79 @@ const Admin_WaterBottle = () => {
                     </Tab.Panels>
                 </Tab.Group>
             )}
+
+            <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Remark Log</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <table className="w-full border">
+                                                <thead>
+                                                    <tr className="border-b">
+                                                        <th className="mb-5 mr-5 text-xs">Status</th>
+                                                        <th className="mb-5 mr-5 text-xs">Date</th>
+                                                        <th className="mb-5 mr-5 text-xs">Comment</th>
+                                                        <th className="mb-5 mr-5 text-xs">By</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {selectedLogs.length > 0 ? (
+                                                        selectedLogs.map((log, index) => (
+                                                            <tr key={index} className="border-b">
+                                                                <td className="mb-5 mr-5 text-xs">{log.status || '-'}</td>
+                                                                <td className="mb-5 mr-5 text-xs">{log.status_date}</td>
+                                                                <td className="mb-5 mr-5 text-xs">{log.comment || '-'}</td>
+                                                                <td className="mb-5 mr-5 text-xs">{log.comment_by}</td>
+                                                            </tr>
+                                                        ))
+                                                    ) : (
+                                                        <tr>
+                                                            <td colSpan={4} className="p-2 text-center text-red-500">
+                                                                No Logs Available
+                                                            </td>
+                                                        </tr>
+                                                    )}
+                                                </tbody>
+                                            </table>
+                                            <button className="mt-4 px-4 py-2 btn btn-primary" onClick={closeModal}>
+                                                Close
+                                            </button>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
         </div>
     );
 };
