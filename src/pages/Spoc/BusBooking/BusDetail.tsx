@@ -144,6 +144,8 @@ const ActveUnassignBustDetail: React.FC = () => {
     const navigate = useNavigate();
     const [status, setStatus] = useState('');
     const [loading, setLoading] = useState(true); // State to track loading
+    const [loading2, setLoading2] = useState(false);
+    const [loading3, setLoading3] = useState(false);
     const access_token = localStorage.getItem('spoc_access_token');
     const has_auth_level = localStorage.getItem('spoc_has_auth_level') || '';
     const [reference, setReference] = useState('');
@@ -680,6 +682,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading2(true);
                     const response = await fetch(`${API_BASE_URL}/bus/spocClearBusInvoice`, {
                         method: 'POST',
                         headers: {
@@ -693,6 +696,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setLoading2(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Approved',
@@ -711,6 +715,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading2(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -737,6 +742,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading3(true);
                     const response = await fetch(`${API_BASE_URL}/bus/spocCommentBusInvoice`, {
                         method: 'POST',
                         headers: {
@@ -750,6 +756,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setLoading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -782,6 +789,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading3(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -1106,6 +1114,14 @@ const ActveUnassignBustDetail: React.FC = () => {
     };
     return (
         <div className="panel">
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
             {Data && (
                 <>
                     <div className="mb-5">

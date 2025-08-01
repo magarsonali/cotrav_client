@@ -137,6 +137,9 @@ const Taxi: React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_date', direction: 'desc' });
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'pickup_datetime', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
+    const [loading2, setLoading2] = useState(false);
+    const [loading3, setLoading3] = useState(false); // State to track loading
+    // State to track loading
     const [error, setError] = useState<string>('');
     const [one, setOne] = useState([]);
     const [downloadData, setDownloadData] = useState<Booking[]>([]);
@@ -1168,6 +1171,7 @@ const Taxi: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading2(true);
                     const response = await fetch(`${API_BASE_URL}/taxis/adminClearInvoice`, {
                         method: 'POST',
                         headers: {
@@ -1176,6 +1180,7 @@ const Taxi: React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
+                    setLoading2(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Approved',
@@ -1202,6 +1207,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading2(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -1296,6 +1302,7 @@ const Taxi: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading3(true);
                     const response = await fetch(`${API_BASE_URL}/taxis/adminCommentInvoice`, {
                         method: 'POST',
                         headers: {
@@ -1305,6 +1312,7 @@ const Taxi: React.FC = () => {
                     });
 
                     const data = await response.json();
+                    setLoading3(false);
 
                     if (response.ok && data.success === '1') {
                         Swal.fire({
@@ -1337,6 +1345,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading3(false);
             // console.error('Error during rejection process:', error);
         }
     };
@@ -1604,6 +1613,14 @@ const Taxi: React.FC = () => {
     };
     return (
         <div>
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={modal4} as={Fragment}>
                     <Dialog as="div" open={modal4} onClose={() => setModal4(true)}>

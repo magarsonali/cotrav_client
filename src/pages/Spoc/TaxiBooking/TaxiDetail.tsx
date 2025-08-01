@@ -160,6 +160,8 @@ const Detail: React.FC = () => {
     const [tour_type_name, setTaxiName] = useState('');
 
     const [loading, setLoading] = useState(true); // State to track loading
+    const [loading2, setLoading2] = useState(false);
+    const [loading3, setLoading3] = useState(false); // State to track loading
     const [modal1, setModal1] = useState(false);
     const [modal4, setModal4] = useState(false);
     const has_assessment_codes = localStorage.getItem('spoc_has_assessment_codes') == '1';
@@ -624,6 +626,7 @@ const Detail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading2(true);
                     const response = await fetch(`${API_BASE_URL}/taxis/spocClearInvoice`, {
                         method: 'POST',
                         headers: {
@@ -633,7 +636,7 @@ const Detail: React.FC = () => {
                     });
 
                     const data = await response.json();
-
+                    setLoading2(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Approved',
@@ -642,14 +645,15 @@ const Detail: React.FC = () => {
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         });
-                        // window.location.reload();
+                        window.location.reload();
                     } else {
                         alert(data.error);
                     }
                 }
             }
         } catch (error) {
-            console.error('Error fetching additional data:', error);
+            setLoading2(false);
+            // console.error('Error fetching additional data:', error);
         }
     };
 
@@ -686,6 +690,7 @@ const Detail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading3(true);
                     const response = await fetch(
                         `${API_BASE_URL}/taxis/spocCommentInvoice
 `,
@@ -703,6 +708,7 @@ const Detail: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setLoading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -732,7 +738,8 @@ const Detail: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching additional data:', error);
+            setLoading3(false);
+            // console.error('Error fetching additional data:', error);
         }
     };
     const getStatusClass = (status: any) => {
@@ -1081,6 +1088,14 @@ const Detail: React.FC = () => {
     };
     return (
         <div className="panel">
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
             {status === '1' && renderNavigationButtons()}
             <div className="flex flex-wrap justify-center ">
                 {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror == 'No Result Found') && (

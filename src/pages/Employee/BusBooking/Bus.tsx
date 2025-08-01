@@ -60,6 +60,9 @@ const Bus: React.FC = () => {
     const [archivedRecords, setArchivedRecords] = useState<RowData[]>([]);
     const [cancelledRecords, setCancelledRecords] = useState<RowData[]>([]);
     const location = useLocation();
+    const [loading, setloading] = useState(true); // State to track loading
+    const [loading4, setLoading4] = useState(false);
+
     const [message, setMessage] = useState('');
     const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
@@ -134,7 +137,7 @@ const Bus: React.FC = () => {
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
-    const [loading, setloading] = useState(true);
+
     useEffect(() => {
         loderData();
     }, []);
@@ -601,8 +604,8 @@ const Bus: React.FC = () => {
             if (access_token) {
                 const reference_no = rowData.reference_no;
                 const id = rowData.booking_id;
-                console.log(id);
-                console.log(reference_no);
+                // console.log(id);
+                // console.log(reference_no);
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
@@ -622,6 +625,7 @@ const Bus: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading4(true);
                     // Proceed with cancellation
                     const response = await fetch(`${API_BASE_URL}/employee/rejectEmployeeBusBooking`, {
                         method: 'POST',
@@ -632,6 +636,7 @@ const Bus: React.FC = () => {
                     });
 
                     const data = await response.json();
+                    setLoading4(false);
                     // console.log(data);
                     // console.log(data);
                     if (data.success == '1') {
@@ -674,6 +679,7 @@ const Bus: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading4(false);
             // console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
@@ -692,6 +698,14 @@ const Bus: React.FC = () => {
     };
     return (
         <div>
+            {loading4 && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold"> Cancelling your booking, please wait...</p>
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={modal3} as={Fragment}>
                     <Dialog as="div" open={modal3} onClose={() => setmodal3(false)}>

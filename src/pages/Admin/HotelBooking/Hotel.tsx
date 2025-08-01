@@ -130,6 +130,9 @@ const Hotel: React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_date', direction: 'desc' });
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'arrival_datetime', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
+    const [loading2, setLoading2] = useState(false);
+    const [loading3, setLoading3] = useState(false); // State to track loading
+   // State to track loading
     const [assessment, setAssessment] = useState<Assessment_code[]>([]);
     const admin_id = localStorage.getItem('admin_admin_id');
     const [modal1, setModal1] = useState(false);
@@ -1353,6 +1356,7 @@ const Hotel: React.FC = () => {
                 });
                 setModal4(false);
                 if (confirmation.isConfirmed) {
+                    setLoading2(true);
                     const response = await fetch(`${API_BASE_URL}/hotels/acceptAuthAdminHotelBooking`, {
                         method: 'POST',
                         headers: {
@@ -1361,7 +1365,7 @@ const Hotel: React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
-
+setLoading2(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Approved',
@@ -1387,6 +1391,7 @@ const Hotel: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading2(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -1437,6 +1442,7 @@ const Hotel: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading3(true);
                     // Proceed with cancellation
 
                     const response = await fetch(`${API_BASE_URL}/hotels/rejectAuthAdminHotelBooking`, {
@@ -1448,6 +1454,7 @@ const Hotel: React.FC = () => {
                     });
 
                     const data = await response.json();
+                    setLoading3(false);
 
                     // console.log(data);
                     if (response.ok && data.success == '1') {
@@ -1486,7 +1493,8 @@ const Hotel: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error cancelling booking:', error);
+            setLoading3(false);
+            // console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
                 title: 'Error',
@@ -1579,6 +1587,15 @@ const Hotel: React.FC = () => {
     };
     return (
         <div>
+{(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
+
             <div className="mb-5">
                 <Transition appear show={modal4} as={Fragment}>
                     <Dialog as="div" open={modal4} onClose={() => setModal4(true)}>

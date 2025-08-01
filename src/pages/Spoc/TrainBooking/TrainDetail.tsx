@@ -135,6 +135,8 @@ const Detail: React.FC = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [companyData, setCompanyData] = useState<Company[]>([]);
     const [loading, setLoading] = useState(true); // State to track loading
+    const [loading2, setLoading2] = useState(false);
+    const [loading3, setLoading3] = useState(false); // State to track loading
     const [Data, setData] = useState<PackageData>();
     const [policydata, setPolicyData] = useState<TravelPolicy[]>([]);
     const access_token = localStorage.getItem('spoc_access_token');
@@ -572,6 +574,7 @@ const Detail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading2(true);
                     const response = await fetch(`${API_BASE_URL}/trains/spocClearTrainInvoice`, {
                         method: 'POST',
                         headers: {
@@ -585,6 +588,7 @@ const Detail: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setLoading2(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Approved',
@@ -604,7 +608,8 @@ const Detail: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error fetching additional data:', error);
+            setLoading2(false);
+            // console.error('Error fetching additional data:', error);
         }
     };
     const Reject = async ({ reference_no }: { reference_no: string }) => {
@@ -640,6 +645,7 @@ const Detail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading3(true);
                     const response = await fetch(
                         `${API_BASE_URL}/trains/spocCommentTrainInvoice
 `,
@@ -657,6 +663,7 @@ const Detail: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setLoading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -688,6 +695,7 @@ const Detail: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading3(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -1070,6 +1078,14 @@ const Detail: React.FC = () => {
     };
     return (
         <div className=" mt-2">
+                {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
             {status === '1' && renderNavigationButtons()}
             <div className="flex flex-wrap justify-center ">
                 {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror == 'No Result Found') && (

@@ -890,6 +890,7 @@ const TCSlogin = () => {
                 localStorage.setItem('admin_has_reporting_manager', roleData.has_reporting_manager);
                 localStorage.setItem('admin_web_logo', roleData.website_logo);
                 localStorage.setItem('admin_has_admin_approve', roleData.has_admin_approve);
+                localStorage.setItem('admin_has_biiling', roleData.has_billing_admin_auth_level );
                 localStorage.setItem('admin_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('admin_fontfamily', selectedFont);
 

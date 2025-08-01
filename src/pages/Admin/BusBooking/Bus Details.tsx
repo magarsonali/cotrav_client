@@ -134,6 +134,9 @@ const ActiveUnassignBusDetail: React.FC = () => {
     const has_auth_level = localStorage.getItem('admin_has_auth_level') || '';
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
     const [loading, setLoading] = useState(true); // State to track loading
+    const [loading2, setLoading2] = useState(false);
+    const [loading3, setLoading3] = useState(false); // State to track loading
+
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });
@@ -399,6 +402,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading2(true);
                     const response = await fetch(`${API_BASE_URL}/bus/adminClearBusInvoice`, {
                         method: 'POST',
                         headers: {
@@ -412,8 +416,9 @@ const ActiveUnassignBusDetail: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setLoading2(false);
                     if (response.ok && data.success === '1') {
-                        navigate('/Admin/Bus');
+                        window.location.reload();
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -422,6 +427,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading2(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -458,6 +464,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading3(true);
                     const response = await fetch(
                         `${API_BASE_URL}/bus/adminCommentBusInvoice 
 `,
@@ -475,6 +482,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                     }
 
                     const data = await response.json();
+                    setLoading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -504,6 +512,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading3(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -851,6 +860,14 @@ const ActiveUnassignBusDetail: React.FC = () => {
     };
     return (
         <div className="panel Font-family">
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
             {Company.length > 0 && Company[0].status === '2' && renderNavigationButtons()}
             <div className="flex flex-wrap justify-center ">
                 {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror == 'No Result Found') && (

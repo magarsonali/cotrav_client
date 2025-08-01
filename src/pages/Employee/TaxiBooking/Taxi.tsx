@@ -95,6 +95,8 @@ const Taxi: React.FC = () => {
     const { state } = location || {};
     const selectedIndex = state?.selectedIndex ?? 0;
     const [modal3, setmodal3] = useState(false);
+    const [loading4, setLoading4] = useState(false);
+
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
@@ -622,8 +624,8 @@ const Taxi: React.FC = () => {
             if (access_token) {
                 const reference_no = rowData.reference_no;
                 const id = rowData.booking_id;
-                console.log(id);
-                console.log(reference_no);
+                // console.log(id);
+                // console.log(reference_no);
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
@@ -643,6 +645,7 @@ const Taxi: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading4(true);
                     // Proceed with cancellation
                     const response = await fetch(`${API_BASE_URL}/employee/rejectEmployeeTaxiBooking`, {
                         method: 'POST',
@@ -653,6 +656,7 @@ const Taxi: React.FC = () => {
                     });
 
                     const data = await response.json();
+                    setLoading4(false);
                     // console.log(data);
                     // console.log(data);
                     if (data.success == '1') {
@@ -695,6 +699,7 @@ const Taxi: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading4(false);
             // console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
@@ -713,6 +718,14 @@ const Taxi: React.FC = () => {
     };
     return (
         <div>
+            {loading4 && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold"> Cancelling your booking, please wait...</p>
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={modal3} as={Fragment}>
                     <Dialog as="div" open={modal3} onClose={() => setmodal3(false)}>

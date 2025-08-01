@@ -113,7 +113,10 @@ const Bus: React.FC = () => {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'date_of_journey', direction: 'asc' });
-    const [loading, setLoading] = useState(true); // State to track loading
+const [loading, setLoading] = useState(true); // State to track loading
+    const [loading2, setLoading2] = useState(false);
+    const [loading3, setLoading3] = useState(false); // State to track loading
+    const [loading4, setLoading4] = useState(false);
     const location = useLocation();
     const [message, setMessage] = useState('');
     const [message2, setMessage2] = useState('');
@@ -419,6 +422,7 @@ const Bus: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading2(true);
                     const response = await fetch(`${API_BASE_URL}/bus/spocClearBusInvoice`, {
                         method: 'POST',
                         headers: {
@@ -427,6 +431,7 @@ const Bus: React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
+                    setLoading2(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Approved',
@@ -452,6 +457,7 @@ const Bus: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading2(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -1039,6 +1045,7 @@ const Bus: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading4(true);
                     // Proceed with cancellation
                     const response = await fetch(`${API_BASE_URL}/bus/rejectSpocBusBooking`, {
                         method: 'POST',
@@ -1049,6 +1056,7 @@ const Bus: React.FC = () => {
                     });
 
                     const data = await response.json();
+                    setLoading4(false);
                     // console.log(data);
                     // console.log(data);
                     if (data.success == '1') {
@@ -1091,6 +1099,7 @@ const Bus: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading4(false);
             // console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
@@ -1230,6 +1239,7 @@ const Bus: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading3(true);
                     const response = await fetch(`${API_BASE_URL}/bus/spocCommentBusInvoice`, {
                         method: 'POST',
                         headers: {
@@ -1239,7 +1249,7 @@ const Bus: React.FC = () => {
                     });
 
                     const data = await response.json();
-
+                    setLoading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -1271,7 +1281,8 @@ const Bus: React.FC = () => {
                 }
             }
         } catch (error) {
-            console.error('Error during rejection process:', error);
+            setLoading3(false);
+            // console.error('Error during rejection process:', error);
         }
     };
     const handleClear = () => {
@@ -1349,6 +1360,22 @@ const Bus: React.FC = () => {
 
     return (
         <div>
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
+                {loading4 && (
+                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                <div className="theme loader mb-4">
+                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                </div>
+                                <p className="text-md theme-text font-semibold"> Cancelling your booking, please wait...</p>
+                            </div>
+                        )}
             <div className="mb-5">
                 <Transition appear show={modal3} as={Fragment}>
                     <Dialog as="div" open={modal3} onClose={() => setModal3(false)}>

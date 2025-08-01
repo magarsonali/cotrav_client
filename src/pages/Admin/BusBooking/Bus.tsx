@@ -124,6 +124,9 @@ const Bus: React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'date_of_journey', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
+    const [loading2, setLoading2] = useState(false);
+    const [loading3, setLoading3] = useState(false); // State to track loading
+
     const [assessment, setAssessment] = useState<Assessment_code[]>([]);
     const admin_id = localStorage.getItem('admin_admin_id');
     const [modal1, setModal1] = useState(false);
@@ -1149,6 +1152,7 @@ const Bus: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading2(true);
                     const response = await fetch(`${API_BASE_URL}/bus/adminClearBusInvoice`, {
                         method: 'POST',
                         headers: {
@@ -1157,6 +1161,7 @@ const Bus: React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
+                    setLoading2(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Approved',
@@ -1178,6 +1183,7 @@ const Bus: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading2(false);
             // console.error('Error fetching additional data:', error);
         }
     };
@@ -1220,6 +1226,7 @@ const Bus: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading3(true);
                     const response = await fetch(`${API_BASE_URL}/bus/adminCommentBusInvoice`, {
                         method: 'POST',
                         headers: {
@@ -1229,7 +1236,7 @@ const Bus: React.FC = () => {
                     });
 
                     const data = await response.json();
-
+                    setLoading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -1261,6 +1268,7 @@ const Bus: React.FC = () => {
                 }
             }
         } catch (error) {
+            setLoading3(false);
             // console.error('Error during rejection process:', error);
         }
     };
@@ -1547,6 +1555,14 @@ const Bus: React.FC = () => {
     };
     return (
         <div>
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={modal4} as={Fragment}>
                     <Dialog as="div" open={modal4} onClose={() => setModal4(true)}>
