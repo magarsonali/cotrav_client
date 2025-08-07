@@ -2259,10 +2259,10 @@ const Hotel: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
-                                                                    if (row.status_company === 'Approved') {
+                                                                    if (row.status_company === 'Approved' || row.status_company == 'TBA | Approved') {
                                                                         return (
                                                                             <>
-                                                                                <span style={{ color: 'green' }}>Approved </span>
+                                                                                <span style={{ color: 'green' }}>{row.status_company} </span>
                                                                                 <p>({formatDate(row.auth_accept_time)})</p>
                                                                             </>
                                                                         );
@@ -3339,34 +3339,25 @@ const Hotel: React.FC = () => {
                                                             title: 'Client Approval Status',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                                 const ClientStatus = () => {
-                                                                    if (row.status_company === 'Approved') {
+                                                                    if (row.status_company === 'Approved' || row.status_company === 'TBA | Approved') {
                                                                         return (
                                                                             <>
-                                                                                <span style={{ color: 'green' }}>Approved </span>
+                                                                                <span style={{ color: 'green' }}>{row.status_company} </span>
                                                                                 <p>({formatDate(row.auth_accept_time)})</p>
                                                                             </>
                                                                         );
-                                                                    } else if (row.status_company === 'Rejected | Approver') {
+                                                                    } else if (row.status_company === 'Offline Booking | Need NOM Approval' || row.status_company == 'TBA | Rejected | Approver' || row.status_company === 'TBA | Cancelled | SPOC') {
                                                                         return (
                                                                             <>
                                                                                 <span style={{ color: 'red' }}>{row.status_company} </span>
-                                                                                <p>({formatDate(row.auth_reject_time)})</p>
                                                                             </>
                                                                         );
-                                                                    } else if (row.status_company === 'Cancelled | SPOC') {
+                                                                    } else {
                                                                         return (
                                                                             <>
-                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
-                                                                                <p>({formatDate(row.spoc_cancel_date)})</p>
-                                                                            </>
-                                                                        );
-                                                                    } else if (row.status_company === 'Cancelled | Employee') {
-                                                                        return (
-                                                                            <>
-                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
-                                                                                <p>({formatDate(row.employee_cancel_date)})</p>
+                                                                                <span style={{ color: 'orange' }}>{row.status_company} </span>
                                                                             </>
                                                                         );
                                                                     }
@@ -3374,7 +3365,7 @@ const Hotel: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Client Approval Status </span>
+                                                                            <span className="label">Client Approval Status</span>
                                                                             <span className="data">{ClientStatus()}</span>
                                                                         </div>
                                                                     );

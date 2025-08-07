@@ -102,6 +102,7 @@ const Header: React.FC = () => {
     const DefaultUser = localStorage.getItem('user');
     const has_trip_booking_access = localStorage.getItem(`${currentRole}_has_trip_booking_access`) || '';
     const web_logo = localStorage.getItem(`${currentRole}_web_logo`);
+
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
@@ -233,6 +234,7 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_department`]: roleData.data.department,
                     [`${lowerCaseRole}_has_trip_booking_access`]: roleData.data.has_trip_booking_access,
                     [`${lowerCaseRole}_has_biiling`]: roleData.data.has_billing_admin_auth_level,
+                    [`${lowerCaseRole}_client_name`]: roleData.data.client_name,
                 };
 
                 // Set localStorage values and log them

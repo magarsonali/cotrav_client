@@ -1371,7 +1371,7 @@ const Hotel: React.FC = () => {
         const id = rowData.id;
         const isAccepted = acceptIds.includes(id);
         const isHidden = hiddenIds.includes(id);
-        const isApproved = rowData.status_company === 'Approved';
+        const isApproved = rowData.status_company === 'Approved'||'TBA | Approved';
         const isJourney = rowData.journey_id;
         if (isJourney !== '0') {
             return (
@@ -2310,12 +2310,12 @@ const Hotel: React.FC = () => {
                                                         //         }
                                                         //       },},
                                                         // render: (rowData) => `${rowData.room_type_name} | ${rowData.room_type_name2}`, },
-                                                        {
+                                                    {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                                 const ClientStatus = () => {
                                                                     if (row.status_company === 'Approved') {
                                                                         return (
@@ -2324,25 +2324,43 @@ const Hotel: React.FC = () => {
                                                                                 <p>({formatDate(row.auth_accept_time)})</p>
                                                                             </>
                                                                         );
-                                                                    } else {
+                                                                    } else if (row.status_company === 'Rejected | Approver') {
                                                                         return (
                                                                             <>
-                                                                                <span style={{ color: 'orange' }}>{row.status_company} </span>
+                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
+                                                                                <p>({formatDate(row.auth_reject_time)})</p>
                                                                             </>
                                                                         );
+                                                                    } else if (row.status_company === 'Cancelled | SPOC') {
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
+                                                                                <p>({formatDate(row.spoc_cancel_date)})</p>
+                                                                            </>
+                                                                        );
+                                                                    } else if (row.status_company === 'Cancelled | Employee') {
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'red' }}>{row.status_company}</span>
+                                                                                <p>({formatDate(row.employee_cancel_date)})</p>
+                                                                            </>
+                                                                        );
+                                                                    } else {
+                                                                        return <span style={{ color: 'orange' }}>{row.status_company}</span>;
                                                                     }
                                                                 };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Client Approval Status</span>
-                                                                            <span className="data ">{ClientStatus()}</span>
+                                                                            <span className="data">{ClientStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span>{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
+                                                            // render: (rowData: RowData) => <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>,
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
@@ -3402,47 +3420,30 @@ const Hotel: React.FC = () => {
                                                         //           return `${row.room_type_name} | ${(row.room_type_name2)}`; // or return an empty string, or a different JSX element
                                                         //         }
                                                         //       },},
-                                                        {
+                                                    {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                                 const ClientStatus = () => {
-                                                                    if (row.status_company === 'Approved') {
+                                                                    if (row.status_company === 'Approved' || row.status_company === 'TBA | Approved') {
                                                                         return (
                                                                             <>
-                                                                                <span style={{ color: 'green' }}>Approved </span>
+                                                                                <span style={{ color: 'green' }}>{row.status_company} </span>
                                                                                 <p>({formatDate(row.auth_accept_time)})</p>
                                                                             </>
                                                                         );
-                                                                    } else if (row.status_company === 'Rejected | Approver') {
+                                                                    } else if (row.status_company === 'Offline Booking | Need NOM Approval' || row.status_company == 'TBA | Rejected | Approver' || row.status_company === 'TBA | Cancelled | SPOC') {
                                                                         return (
                                                                             <>
                                                                                 <span style={{ color: 'red' }}>{row.status_company} </span>
-                                                                                <p>({formatDate(row.auth_reject_time)})</p>
                                                                             </>
                                                                         );
-                                                                    } else if (row.status_company === 'Cancelled | SPOC') {
+                                                                    } else {
                                                                         return (
                                                                             <>
-                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
-                                                                                <p>({formatDate(row.spoc_cancel_date)})</p>
-                                                                            </>
-                                                                        );
-                                                                    } else if (row.status_company === 'Cancelled | Employee') {
-                                                                        return (
-                                                                            <>
-                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
-                                                                                <p>
-                                                                                    (
-                                                                                    {row.employee_cancel_date === '0000-00-00 00:00:00' ||
-                                                                                    row.employee_cancel_date === 'NA' ||
-                                                                                    row.employee_cancel_date === null
-                                                                                        ? 'NA'
-                                                                                        : formatDate(row.employee_cancel_date)}
-                                                                                    )
-                                                                                </p>
+                                                                                <span style={{ color: 'orange' }}>{row.status_company} </span>
                                                                             </>
                                                                         );
                                                                     }
@@ -3451,7 +3452,7 @@ const Hotel: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Client Approval Status</span>
-                                                                            <span className="data ">{ClientStatus()}</span>
+                                                                            <span className="data">{ClientStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {

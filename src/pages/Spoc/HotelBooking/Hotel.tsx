@@ -20,6 +20,8 @@ import { format } from 'date-fns'; // Import date-fns to handle date formatting
 import 'flatpickr/dist/flatpickr.css';
 import { Popover, Rating, Text } from '@mantine/core';
 import { FaStar } from 'react-icons/fa';
+import IconPencil from '../../../components/Icon/IconPencil';
+import Select, { ActionMeta, SingleValue } from 'react-select';
 interface RowData {
     [key: string]: string;
     reference_no: string;
@@ -57,6 +59,17 @@ interface InputState {
     prn_no2: string;
     city2: string;
     date3: string;
+    from_city: string;
+    room_occupancy: string;
+    employees: Array<{
+        id: string;
+        people_name: string;
+        people_cid: string;
+        people_contact: string;
+        people_email: string;
+        gender: string;
+        department: string;
+    }>;
 }
 interface Booking {
     booking_datetime: string;
@@ -157,6 +170,19 @@ const Hotel: React.FC = () => {
         prn_no2: '',
         city2: '',
         date3: '',
+        from_city: '',
+        room_occupancy: '',
+        employees: [
+            {
+                id: '',
+                people_name: '',
+                people_cid: '',
+                people_contact: '',
+                people_email: '',
+                gender: '',
+                department: '',
+            },
+        ],
     });
 
     const [minDate, setMinDate] = useState<string>('');
@@ -252,6 +278,19 @@ const Hotel: React.FC = () => {
             prn_no2: '',
             city2: '',
             date3: '',
+            from_city: '',
+            room_occupancy: '',
+            employees: [
+                {
+                    id: '',
+                    people_name: '',
+                    people_cid: '',
+                    people_contact: '',
+                    people_email: '',
+                    gender: '',
+                    department: '',
+                },
+            ],
         });
     };
     const [invoiceStatus, setInvoiceStatus] = useState('');
@@ -1166,6 +1205,302 @@ const Hotel: React.FC = () => {
         // Navigate to home page with data
         navigate(`/Spoc/Hotel/AddBooking`);
     };
+    const [modal6, setModal6] = useState(false);
+    const [cityList, setCityList] = useState<any[]>([]);
+    const [showDropdown, setShowDropdown] = useState(false);
+    const [dropdownLoaded, setDropdownLoaded] = useState(false);
+    const [employeeOptions, setEmployeeOptions] = useState<any[]>([]);
+    const [selectedEmployeeIds, setSelectedEmployeeIds] = useState<string[]>([]);
+
+    useEffect(() => {
+        const fetchEmployees = async () => {
+            //   setLoading(true);
+            try {
+                if (access_token) {
+                    const formData = new URLSearchParams();
+                    formData.append('access_token', access_token);
+                    const response = await fetch(`${API_BASE_URL}/employeeBySpoc`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success === '1') {
+                        const options = data.response.People.map((emp: any) => ({
+                            value: emp.id,
+                            label: `${emp.people_name} | ${emp.people_cid}`,
+                            ...emp,
+                        }));
+                        setEmployeeOptions(options);
+                    }
+                }
+            } catch (error) {
+                console.error('Error fetching employees:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchEmployees();
+    }, []);
+
+    // Update selectedEmployeeIds whenever employees change
+    useEffect(() => {
+        const ids = InputValues.employees.map((emp) => emp.id).filter((id) => id !== '');
+        setSelectedEmployeeIds(ids);
+    }, [InputValues.employees]);
+
+    const handleOccupancyChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        const occupancy = e.target.value;
+        setInputValues((prev) => {
+            let newEmployees = [...prev.employees];
+
+            if (occupancy === 'Single') {
+                newEmployees = newEmployees.slice(0, 1);
+            } else if (occupancy === 'Double' && newEmployees.length < 2) {
+                newEmployees.push({
+                    id: '',
+                    people_name: '',
+                    people_cid: '',
+                    people_email: '',
+                    people_contact: '',
+                    gender: '',
+                    department: '',
+                });
+            }
+
+            return {
+                ...prev,
+                room_occupancy: occupancy,
+                employees: newEmployees,
+            };
+        });
+    };
+
+    const handleEmployeeSelect = (selectedOption: any, index: number) => {
+        setInputValues((prev) => {
+            const newEmployees = [...prev.employees];
+
+            if (selectedOption) {
+                // If selecting a new employee
+                newEmployees[index] = {
+                    id: selectedOption.value,
+                    people_name: selectedOption.people_name,
+                    people_cid: selectedOption.people_cid,
+                    people_email: selectedOption.people_email,
+                    people_contact: selectedOption.people_contact,
+                    gender: selectedOption.gender,
+                    department: selectedOption.department,
+                };
+            } else {
+                // If clearing selection
+                newEmployees[index] = {
+                    id: '',
+                    people_name: '',
+                    people_cid: '',
+                    people_email: '',
+                    people_contact: '',
+                    gender: '',
+                    department: '',
+                };
+            }
+
+            return {
+                ...prev,
+                employees: newEmployees,
+            };
+        });
+    };
+    const customStyles = {
+        menuPortal: (base: any) => ({ ...base, zIndex: 9999 }),
+        menu: (provided: any) => ({
+            ...provided,
+            zIndex: 9999,
+            maxHeight: '300px',
+            overflowY: 'auto',
+        }),
+        option: (provided: any, state: any) => ({
+            ...provided,
+            fontSize: '10px',
+            padding: '8px 12px',
+            backgroundColor: state.isDisabled ? '#f3f4f6' : provided.backgroundColor,
+            color: state.isDisabled ? '#9ca3af' : provided.color,
+            cursor: state.isDisabled ? 'not-allowed' : 'default',
+        }),
+        singleValue: (provided: any) => ({
+            ...provided,
+            fontSize: '10px',
+        }),
+        //   placeholder: (provided: any) => ({
+        //     ...provided,
+        //     fontSize: '0.875rem',
+        //   }),
+        //   input: (provided: any) => ({
+        //     ...provided,
+        //     fontSize: '0.875rem', // Match the option font size
+        //   }),
+    };
+    const cityOptions = cityList.map((city) => ({
+        value: city.name,
+        label: city.name,
+    }));
+    const [currentRowData, setCurrentRowData] = useState<any>(null);
+    const handleEditClick = (rowData: any) => {
+        setInputValues({
+            ...InputValues,
+            Comment: rowData.Comment || '',
+            from_city: rowData.from_city || '',
+            // reference_no : rowData.refernce
+        });
+
+        setModal6(true);
+        setShowDropdown(false);
+        setDropdownLoaded(false);
+        setCurrentRowData(rowData);
+    };
+
+    const handleCityFieldClick = () => {
+        if (!dropdownLoaded) {
+            fetchCities();
+        }
+        setShowDropdown(true);
+    };
+
+    const fetchCities = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/hotels/getAllCities`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const data = await response.json();
+
+                if (data.response && Array.isArray(data.response.Cities)) {
+                    const cities = data.response.Cities.map((item: any) => ({
+                        id: item.id,
+                        name: item.name,
+                    }));
+                    setCityList(cities || []);
+                    setDropdownLoaded(true); // Mark as loaded
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching cities:', error);
+        }
+    };
+    const handleSubmit = async () => {
+        console.log('ekkol');
+        try {
+            if (access_token) {
+                //  if (!currentRowData) return;
+                const formData = new URLSearchParams();
+
+                // Add basic booking information
+                formData.append('access_token', access_token); // Make sure you have access_token in your state
+                formData.append('booking_id', currentRowData.id);
+                formData.append('no_of_seats', InputValues.room_occupancy === 'Single' ? '1' : '2');
+                formData.append('from_city', InputValues.from_city);
+
+                // Add employee details
+                InputValues.employees.forEach((emp, index) => {
+                    if (emp.id) {
+                        // Only include if employee is selected
+                        formData.append(`employee_id_${index + 1}`, emp.id);
+                        formData.append(`employee_name_${index + 1}`, emp.people_name);
+                        formData.append(`contact_${index + 1}`, emp.people_contact);
+                        formData.append(`people_email_${index + 1}`, emp.people_email);
+                        formData.append(`gender_${index + 1}`, emp.gender);
+                    }
+                });
+
+                const response = await fetch(`${API_BASE_URL}/hotels/addHotelBookingEmployees`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                const data = await response.json();
+
+                if (data.success === '1') {
+                    const message = data.response.Message;
+                    // Show success alert
+                    Swal.fire({
+                        title: 'Success!',
+                        text: message,
+                        icon: 'success',
+                        confirmButtonText: 'OK',
+                        customClass: 'sweet-alerts',
+
+                    }).then(() => {
+                    
+                        setModal6(false);
+                    window.location.reload();
+                        setInputValues({
+                            fromdate: '',
+                            todate: '',
+                            bookingtype: '',
+                            people_id: '',
+                            Assessment_code: '',
+                            Data: '',
+                            Comment: '',
+                            reference_no3: '',
+                            Comment1: '',
+                            // pickup_location2: string;
+                            // pickup_datetime2: string;
+                            spoc_name3: '',
+                            prn_no2: '',
+                            city2: '',
+                            date3: '',
+                            from_city: '',
+                            room_occupancy: '',
+                            employees: [
+                                {
+                                    id: '',
+                                    people_name: '',
+                                    people_cid: '',
+                                    people_contact: '',
+                                    people_email: '',
+                                    gender: '',
+                                    department: '',
+                                },
+                            ],
+                        });
+                    });
+                } else {
+                    // Show error alert
+                    Swal.fire({
+                        title: 'Error!',
+                        text: data.error || 'Failed to add passenger details',
+                        icon: 'error',
+                        confirmButtonText: 'OK',
+                        customClass: 'sweet-alerts',
+                    });
+                }
+            }
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            Swal.fire({
+                title: 'Error!',
+                text: 'An error occurred while submitting the form',
+                icon: 'error',
+                confirmButtonText: 'OK',
+                customClass: 'sweet-alerts',
+            });
+        }
+    };
+
     const handleAccept = async (rowData: RowData) => {
         const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
         try {
@@ -1312,6 +1647,7 @@ const Hotel: React.FC = () => {
     };
 
     const handleClear = () => {
+        setModal6(false);
         setModal5(false);
         setModal1(false);
         setModal2(false);
@@ -1332,6 +1668,19 @@ const Hotel: React.FC = () => {
             city2: '',
             date3: '',
             Comment1: '',
+            from_city: '',
+            room_occupancy: '',
+            employees: [
+                {
+                    id: '',
+                    people_name: '',
+                    people_cid: '',
+                    people_contact: '',
+                    people_email: '',
+                    gender: '',
+                    department: '',
+                },
+            ],
         });
     };
 
@@ -1405,22 +1754,22 @@ const Hotel: React.FC = () => {
     };
     return (
         <div>
-                {(loading2 || loading3) && (
-                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                                <div className="theme loader mb-4">
-                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                                </div>
-                                <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
-                            </div>
-                        )}
-                            {loading4 && (
-                                        <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                                            <div className="theme loader mb-4">
-                                                <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                                            </div>
-                                            <p className="text-md theme-text font-semibold"> Cancelling your booking, please wait...</p>
-                                        </div>
-                                    )}
+            {(loading2 || loading3) && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
+            {loading4 && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold"> Cancelling your booking, please wait...</p>
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={modal5} as={Fragment}>
                     <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>
@@ -1476,6 +1825,176 @@ const Hotel: React.FC = () => {
                                                     Close
                                                 </button>
                                                 <button type="submit" className="btn btn-primary details-button  test2 ltr:ml-4 rtl:mr-4" onClick={() => Reject(selectedRowData)}>
+                                                    Submit
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            <div className="mb-5">
+                <Transition appear show={modal6} as={Fragment}>
+                    <Dialog as="div" open={modal6} onClose={() => setModal6(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Edit Passenger Details</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+
+                                        <div className="p-5 space-y-2">
+                                            <div className="flex sm:flex-row flex-col">
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                                    From City
+                                                </label>
+
+                                                {!showDropdown ? (
+                                                    <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="text"
+                                                        placeholder={dropdownLoaded ? 'Click to select city' : 'Click to load cities'}
+                                                        value={InputValues.from_city}
+                                                        onClick={handleCityFieldClick}
+                                                        onChange={(e) => handleInputChange('from_city', e.target.value)}
+                                                        className="form-input"
+                                                        required
+                                                    />
+                                                ) : (
+                                                    <div className="w-full">
+                                                        <Select
+                                                            id="city-select"
+                                                            options={cityOptions}
+                                                            value={{ value: InputValues.from_city, label: InputValues.from_city }}
+                                                            onChange={(selectedOption: any) => handleInputChange('from_city', selectedOption?.value || '')}
+                                                            onBlur={() => setShowDropdown(false)}
+                                                            placeholder="Search or select a city"
+                                                            isSearchable
+                                                            isClearable
+                                                            autoFocus
+                                                            className="w-full"
+                                                        />
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            <div className="flex sm:flex-row flex-col">
+                                                <label htmlFor="room_occupancy" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                                    Room occupancy
+                                                </label>
+                                                <select id="room_occupancy" className="form-select text-white-dark" value={InputValues.room_occupancy} onChange={handleOccupancyChange}>
+                                                    <option value="">Select occupancy</option>
+                                                    <option value="Single">Single</option>
+                                                    <option value="Double">Double</option>
+                                                </select>
+                                            </div>
+
+                                            {InputValues.room_occupancy && InputValues.employees && (
+                                                <div className="">
+                                                    <div className="text-center mt-3">
+                                                        <h1 className="text-sm font-semibold">Employee Details</h1>
+                                                    </div>
+
+                                                    {InputValues.employees.map((employee, index) => {
+                                                        // Filter options - disable employees selected in other dropdowns
+                                                        const filteredOptions = employeeOptions.map((option) => ({
+                                                            ...option,
+                                                            isDisabled: selectedEmployeeIds.includes(option.value) && option.value !== employee.id,
+                                                        }));
+
+                                                        return (
+                                                            <div key={index} className="space-y-6">
+                                                                <h3 className="text-xs text-center mt-4">Employee {index + 1}</h3>
+
+                                                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                                                    <div className="flex flex-col">
+                                                                        <label className="font-medium mb-1">Employee Name | ID</label>
+                                                                        <Select
+                                                                            options={filteredOptions}
+                                                                            value={
+                                                                                employee.id
+                                                                                    ? {
+                                                                                          value: employee.id,
+                                                                                          label: `${employee.people_name} | ${employee.people_cid}`,
+                                                                                      }
+                                                                                    : null
+                                                                            }
+                                                                            onChange={(selected: any) => handleEmployeeSelect(selected, index)}
+                                                                            isSearchable
+                                                                            placeholder="Select employee"
+                                                                            isLoading={loading}
+                                                                            //   className="react-select-container"
+                                                                            className="select text-xs"
+                                                                            //   classNamePrefix="react-select"
+                                                                            menuPortalTarget={document.body}
+                                                                            styles={customStyles}
+                                                                            isClearable
+                                                                            menuPosition="fixed"
+                                                                        />
+                                                                    </div>
+
+                                                                    {/* Contact Number (read-only) */}
+                                                                    <div className="flex flex-col">
+                                                                        <label className="font-medium mb-1">Contact No</label>
+                                                                        <input type="text" value={employee.people_contact || 'NA'} className="form-input" readOnly style={{ color: 'grey' }} />
+                                                                    </div>
+
+                                                                    {/* Email (read-only) */}
+                                                                    <div className="flex flex-col">
+                                                                        <label className="font-medium mb-1">Email</label>
+                                                                        <input type="text" value={employee.people_email || 'NA'} className="form-input" readOnly style={{ color: 'grey' }} />
+                                                                    </div>
+
+                                                                    {/* Gender (read-only) */}
+                                                                    <div className="flex flex-col">
+                                                                        <label className="font-medium mb-1">Gender</label>
+                                                                        <input type="text" value={employee.gender || 'NA'} className="form-input" readOnly style={{ color: 'grey' }} />
+                                                                    </div>
+
+                                                                    {/* Department (read-only) */}
+                                                                    <div className="flex flex-col">
+                                                                        <label className="font-medium mb-1">Department</label>
+                                                                        <input type="text" value={employee.department || 'NA'} className="form-input" readOnly style={{ color: 'grey' }} />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+                                            )}
+
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger danger test2" onClick={() => handleClear()}>
+                                                    Close
+                                                </button>
+                                                <button type="submit" className="btn btn-primary details-button  test2 ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
                                                     Submit
                                                 </button>
                                             </div>
@@ -2195,10 +2714,10 @@ const Hotel: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                                 const ClientStatus = () => {
-                                                                    if (row.status_company === 'Approved') {
+                                                                    if (row.status_company === 'Approved' || row.status_company === 'TBA | Approved') {
                                                                         return (
                                                                             <>
-                                                                                <span style={{ color: 'green' }}>Approved </span>
+                                                                                <span style={{ color: 'green' }}>{row.status_company} </span>
                                                                                 <p>({formatDate(row.auth_accept_time)})</p>
                                                                             </>
                                                                         );
@@ -2262,7 +2781,42 @@ const Hotel: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                        ...(admin_id === '1' 
+  ? [
+      {
+        accessor: 'EDIT',
+        title: 'Edit',
+        sortable: true,
+        render: (rowData: any) => {
+          // Only show edit button if admin_id is 1 AND no_of_seats is 0
+          if (rowData.no_of_seats!== '0') {
+            return null;
+          }
 
+          const isMobileView = window.innerWidth <= 768;
+          const editButton = (
+            <button
+              onClick={() => handleEditClick(rowData)}
+              className="p-1 text-gray-500 hover:text-blue-500 focus:outline-none"
+              aria-label="Edit"
+            >
+              <IconPencil className="w-4 h-4" />
+            </button>
+          );
+
+          if (isMobileView) {
+            return (
+              <div className="table-row">
+                <span className="label">Edit</span>
+                <span className="data">{editButton}</span>
+              </div>
+            );
+          }
+          return editButton;
+        },
+      },
+    ]
+  : []),
                                                         {
                                                             accessor: 'cancel-booking',
                                                             title: 'Cancel Booking',

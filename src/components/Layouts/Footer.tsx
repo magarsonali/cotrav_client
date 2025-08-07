@@ -53,6 +53,8 @@ const Footer = () => {
     const disclaimer = localStorage.getItem('disclaimer');
     const customer_care = localStorage.getItem('customer_care');
     const user = localStorage.getItem('userRole');
+    const clientName = localStorage.getItem(`${currentRole}_client_name`);
+    // console.log(clientName);
     const access_token = localStorage.getItem(`${user}_access_token`) || '';
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
@@ -406,13 +408,41 @@ const Footer = () => {
                         </>
                     )}
                 </div>
-
-                {Host_Name == 'innovatiview' || Host_Name == 'demoinnovatiview' ? (
-                    <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. Innovatiview India Limited All rights reserved.</div>
-                ) : Host_Name == 'getitrent' ? (
-                    <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. Get It Rent India Limited All rights reserved.</div>
-                ) : (
-                    <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. BAI Infosolution Private Limited All rights reserved.</div>
+                {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 && (
+                    <div>
+                        {Host_Name === 'innovatiview' || Host_Name === 'demoinnovatiview' ? (
+                            <div className="dark:text-white-dark text-center">© {new Date().getFullYear()}. Innovatiview India Limited All rights reserved.</div>
+                        ) : Host_Name === 'getitrent' ? (
+                            <div className="dark:text-white-dark text-center">© {new Date().getFullYear()}. Get It Rent India Limited All rights reserved.</div>
+                        ) : (
+                            <div className="dark:text-white-dark text-center">© {new Date().getFullYear()}. BAI Infosolution Private Limited All rights reserved.</div>
+                        )}
+                    </div>
+                )}
+                {UserRole1 && (
+                    <div className="dark:text-white-dark text-center">
+                        © {new Date().getFullYear()}. {clientName} All rights reserved.
+                    </div>
+                )}
+                {UserRole2 && (
+                    <div className="dark:text-white-dark text-center">
+                        © {new Date().getFullYear()}. {clientName} All rights reserved.
+                    </div>
+                )}
+                {UserRole3 && (
+                    <div className="dark:text-white-dark text-center">
+                        © {new Date().getFullYear()}. {clientName} All rights reserved.
+                    </div>
+                )}
+                {UserRole4 && (
+                    <div className="dark:text-white-dark text-center">
+                        © {new Date().getFullYear()}. {clientName} All rights reserved.
+                    </div>
+                )}
+                {UserRole5 && (
+                    <div className="dark:text-white-dark text-center">
+                        © {new Date().getFullYear()}. {clientName} All rights reserved.
+                    </div>
                 )}
             </div>
         </>

@@ -305,7 +305,7 @@ const Employee: React.FC = () => {
     };
     const handledesignation = (selectedOption: any | null) => {
         setSelectedDesignationId(selectedOption);// Update the selected designation ID
-        console.log(selectedOption ? selectedOption.value : selectedOption); // Log the selected ID
+        // console.log(selectedOption ? selectedOption.value : selectedOption); // Log the selected ID
     };
     const handleCreateDesignation = (inputValue: string) => {
         const newOption = { value: inputValue, label: inputValue };
@@ -436,6 +436,7 @@ const Employee: React.FC = () => {
     const handleSumbit = async () => {
         try {
             if (!validateForm2()) return;
+            
             const confirmation = await Swal.fire({
                 title: 'Edit Employee Details',
                 html: '<span style="color: green;">Are you sure you want to edit employee details ?</span><br/> <span>(Please ask the employee to re-login to reflect the changes)</span>',
@@ -582,6 +583,17 @@ const Employee: React.FC = () => {
     };
     const handleAddEmployee = async () => {
         if (!validateForm()) return;
+        if (!selectedDesignationId && !inputValues.designation) {
+    await Swal.fire({
+        title: 'Missing Designation',
+        text: 'Please select or enter a designation before submitting.',
+        icon: 'warning',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'OK',
+        customClass: 'sweet-alerts',
+    });
+    return; // Prevent form submission
+}
 
         try {
             const confirmation = await Swal.fire({
@@ -597,6 +609,7 @@ const Employee: React.FC = () => {
                 return;
             }
             if (access_token) {
+                console.log('he;llo');
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('people_name', inputValues.people_name);
@@ -608,7 +621,7 @@ const Employee: React.FC = () => {
                 formData.append('gender', inputValues.gender);
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
-             
+            
                 // if(admin_id == '13'){
                 if (!selectedDesignationId?.__isNew__)
                     formData.append('designation_id', selectedDesignationId.value || '');
@@ -622,6 +635,7 @@ const Employee: React.FC = () => {
                 // formData.forEach( (val, key)=>{
                 //     console.log(key+":"+val)
                 // })
+                //  console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addPeople`, {
                     method: 'POST',
                     headers: {

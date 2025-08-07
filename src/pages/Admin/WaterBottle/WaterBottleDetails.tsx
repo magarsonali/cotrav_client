@@ -45,7 +45,11 @@ interface PackageData {
 }
 
 const ActiveUnassignedBusDetails: React.FC = () => {
-    useAuth();
+useAuth();
+    const dispatch = useDispatch();
+    useEffect(() => {
+        dispatch(setPageTitle('Water Bottle'));
+    }, [dispatch]);
     const location = useLocation();
     const { index, id } = location.state || {};
     var paramsId = useParams();

@@ -690,6 +690,7 @@ const TCSlogin = () => {
                 localStorage.setItem('disclaimer', roleData.disclaimer);
                 localStorage.setItem('customer_care', roleData.customer_care);
                 localStorage.setItem('employee_web_logo', roleData.website_logo);
+                localStorage.setItem('employee_client_name', roleData.client_name);
                 localStorage.setItem('employee_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('employee_fontfamily', selectedFont);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
@@ -748,6 +749,7 @@ const TCSlogin = () => {
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('spoc_company_name', roleData.corporate_name);
                 localStorage.setItem('spoc_web_logo', roleData.website_logo);
+                localStorage.setItem('spoc_client_name', roleData.client_name);
                 localStorage.setItem('contact', roleData.user_contact);
                 localStorage.setItem('privacy_policy', roleData.privacy_policy);
                 localStorage.setItem('faq', roleData.faq);
@@ -774,6 +776,7 @@ const TCSlogin = () => {
                 document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor4']));
                 document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor5']));
                 // document.documentElement.style.setProperty('--variable--fontFamily', roleData.font_family);
+
                 document.documentElement.style.setProperty('--variable--fontFamily', selectedFont);
 
                 navigate('/Spoc/Dashboard', { replace: true });
@@ -793,6 +796,7 @@ const TCSlogin = () => {
                 localStorage.setItem('approver1_has_trip_booking_access', roleData.has_trip_booking_access);
                 localStorage.setItem('currentRole', 'approver1');
                 localStorage.setItem('approver1_web_logo', roleData.website_logo);
+                localStorage.setItem('approver1_client_name', roleData.client_name);
                 localStorage.setItem('privacy_policy', roleData.privacy_policy);
                 localStorage.setItem('faq', roleData.faq);
                 localStorage.setItem('relationalship_manager', roleData.relationalship_manager);
@@ -836,6 +840,7 @@ const TCSlogin = () => {
                 localStorage.setItem('has_auth_level_after_options', roleData.has_auth_level_after_options);
                 localStorage.setItem('approver2_has_trip_booking_access', roleData.has_trip_booking_access);
                 localStorage.setItem('approver2_web_logo', roleData.website_logo);
+                localStorage.setItem('approver2_client_name', roleData.client_name);
                 localStorage.setItem('privacy_policy', roleData.privacy_policy);
                 localStorage.setItem('faq', roleData.faq);
                 localStorage.setItem('relationalship_manager', roleData.relationalship_manager);
@@ -889,6 +894,7 @@ const TCSlogin = () => {
                 localStorage.setItem('customer_care', roleData.customer_care);
                 localStorage.setItem('admin_has_reporting_manager', roleData.has_reporting_manager);
                 localStorage.setItem('admin_web_logo', roleData.website_logo);
+                localStorage.setItem('admin_client_name', roleData.client_name);
                 localStorage.setItem('admin_has_admin_approve', roleData.has_admin_approve);
                 localStorage.setItem('admin_has_biiling', roleData.has_billing_admin_auth_level );
                 localStorage.setItem('admin_colors', JSON.stringify(roleData.colors));

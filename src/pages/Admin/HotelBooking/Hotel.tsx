@@ -2591,10 +2591,10 @@ setLoading2(false);
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
-                                                                    if (row.status_company === 'Approved') {
+                                                                    if (row.status_company === 'Approved' || row.status_company == 'TBA | Approved') {
                                                                         return (
                                                                             <>
-                                                                                <span style={{ color: 'green' }}>Approved </span>
+                                                                                <span style={{ color: 'green' }}>{row.status_company} </span>
                                                                                 <p>
                                                                                     (
                                                                                     {row.auth_accept_time === '0000-00-00 00:00:00' || row.auth_accept_time === 'NA' || row.auth_accept_time === null
@@ -3740,7 +3740,7 @@ setLoading2(false);
                                                                                 </p>
                                                                             </>
                                                                         );
-                                                                    } else if (row.status_company === 'Rejected | Approver') {
+                                                                    } else if (row.status_company === 'Rejected | Approver' || row.status_company == 'TBA | Rejected | Approver' || row.status_company === 'TBA | Cancelled | SPOC') {
                                                                         return (
                                                                             <>
                                                                                 <span style={{ color: 'red' }}>{row.status_company} </span>

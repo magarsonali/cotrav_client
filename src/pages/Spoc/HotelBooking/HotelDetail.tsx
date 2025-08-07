@@ -723,6 +723,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
     const getStatusClass = (status: any) => {
         switch (status) {
             case 'Approved':
+            case 'TBA | Approved':
             case 'Assigned':
             case 'Invoice Created':
             case 'Assigned and Invoice Created':
@@ -735,6 +736,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
             case 'Approved':
             case 'Pending for Approval':
             case 'Booking Requested':
+                case 'TBA Unassigned | Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
             case 'Rejected By Vendor':
@@ -827,7 +829,21 @@ const ActveUnassignHotelDetail: React.FC = () => {
                 </div>
             );
         }
-        if ((BookingStatus === 'Approved' || BookingStatus == 'Booking Requested') && has_auth_level === '0') {
+        if (BookingStatus === 'TBA Unassigned | Pending for Approval') {
+            steps.push(
+                <div className="timeline-step " key="pending-approval">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
+                            Pending for Approval
+                        </div>
+                        <div className="timeline-text">Pending</div>
+                    </div>
+                </div>
+            );
+        }
+        if ((BookingStatus === 'Approved' || BookingStatus == 'Booking Requested' || BookingStatus == 'TBA | Approved') && has_auth_level === '0') {
             steps.push(
                 <div className="timeline-step " key="pending-approval">
                     <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
@@ -850,6 +866,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                 BookingStatus === 'Rejected By Cotrav' ||
                 BookingStatus === 'Accepted By Cotrav' ||
                 BookingStatus === ' Assigned' ||
+                BookingStatus === 'TBA | Approved'||
                 BookingStatus === 'Booking Requested') &&
             has_auth_level == '1'
         ) {
@@ -1550,7 +1567,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                             </div>
 
                             <div className="">
-                                {Data.status == 'Approved' && (
+                                {(Data.status === 'Approved' || Data.status === 'TBA | Approved') && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1814,7 +1831,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {Data.status == 'Pending for Approval' && (
+                                {(Data.status == 'Pending for Approval'  || Data.status == 'TBA Unassigned | Pending for Approval') &&  (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">

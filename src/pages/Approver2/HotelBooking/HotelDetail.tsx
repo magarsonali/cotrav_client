@@ -566,7 +566,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 <div className="flex justify-center gap-2">
                     {Data && (
                         <>
-                            {Data.status === 'Pending for Approval' && (
+                            {Data.status === 'Pending for Approval' || Data.status === 'TBA Unassigned | Pending for Approval' && (
                                 <>
                                     {has_auth_level === '1' ? (
                                         sbtBooking === '1' ? (
@@ -586,7 +586,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                 </>
                             )}
 
-                            {Data.status == 'Approved' && Data.status_auth_taxivaxi == '0' && (
+                            {(Data.status === 'Approved' || Data.status === 'TBA | Approved') && Data.status_auth_taxivaxi == '0' && (
                                 <>
                                     <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
                                         Reject
@@ -625,6 +625,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
         switch (status) {
             case 'Approved':
             case 'Assigned':
+            case 'TBA | Approved':
             case 'Invoice Created':
             case 'Assigned and Invoice Created':
                 return 'text-green-500'; // green color class
@@ -635,6 +636,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
             case 'Pending Approval':
             case 'Pending for Bucket Approval':
             case 'Pending for Approval':
+            case 'TBA Unassigned | Pending for Approval':
             case 'Booking Requested':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
@@ -961,7 +963,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                     <div className="pl-7">{copied && <span className="text-green-500 text-xs">Copied !</span>}</div>
                                 </div>
                             </div>
-                            {Data.status == 'Approved' && (
+                            {(Data.status === 'Approved' || Data.status === 'TBA | Approved') && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1481,7 +1483,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {Data.status == 'Pending for Approval' && (
+                            {(Data.status == 'Pending for Approval'  || Data.status == 'TBA Unassigned | Pending for Approval') && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">

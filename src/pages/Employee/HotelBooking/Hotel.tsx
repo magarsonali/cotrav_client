@@ -2151,6 +2151,21 @@ const Hotel: React.FC = () => {
                                                                                 </p>
                                                                             </>
                                                                         );
+                                                                    }else if (rowData.status_company === 'TBA | Approved') {
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'red' }}>TBA | Approved</span>
+                                                                                <p>
+                                                                                    (
+                                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' ||
+                                                                                    rowData.auth_accept_time === 'NA' ||
+                                                                                    rowData.auth_accept_time === null
+                                                                                        ? 'NA'
+                                                                                        : formatDate(rowData.auth_accept_time)}
+                                                                                    )
+                                                                                </p>
+                                                                            </>
+                                                                        );
                                                                     } else if (rowData.status_company === 'Rejected | Approver') {
                                                                         return (
                                                                             <>
@@ -2167,7 +2182,7 @@ const Hotel: React.FC = () => {
                                                                                 <p>({formatDate(rowData.spoc_cancel_date)})</p>
                                                                             </>
                                                                         );
-                                                                    } else if (rowData.status_company === 'Cancelled | Employee') {
+                                                                    } else if (rowData.status_company === 'Cancelled | Employee' || rowData.status_company == 'TBA | Cancelled | SPOC') {
                                                                         return (
                                                                             <>
                                                                                 <span style={{ color: 'red' }}>Cancelled | Employee</span>
