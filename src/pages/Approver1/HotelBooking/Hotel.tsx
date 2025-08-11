@@ -1371,7 +1371,8 @@ const Hotel: React.FC = () => {
         const id = rowData.id;
         const isAccepted = acceptIds.includes(id);
         const isHidden = hiddenIds.includes(id);
-        const isApproved = rowData.status_company === 'Approved'||'TBA | Approved';
+    const isApproved = rowData.status_company === 'Approved' || rowData.status_company === 'TBA | Approved';
+
         const isJourney = rowData.journey_id;
         if (isJourney !== '0') {
             return (

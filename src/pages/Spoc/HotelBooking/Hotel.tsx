@@ -1399,50 +1399,69 @@ const Hotel: React.FC = () => {
         }
     };
     const handleSubmit = async () => {
-        console.log('ekkol');
-        try {
-            if (access_token) {
-                //  if (!currentRowData) return;
-                const formData = new URLSearchParams();
+          try {
 
-                // Add basic booking information
-                formData.append('access_token', access_token); // Make sure you have access_token in your state
-                formData.append('booking_id', currentRowData.id);
-                formData.append('no_of_seats', InputValues.room_occupancy === 'Single' ? '1' : '2');
-                formData.append('from_city', InputValues.from_city);
+        if (!InputValues.from_city) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Missing From city',
+                text: `From City is missing`,
+                confirmButtonText: 'OK',
+                customClass: 'sweet-alerts',
+            });
+            return;
+        }
 
-                // Add employee details
-                InputValues.employees.forEach((emp, index) => {
-                    if (emp.id) {
-                        // Only include if employee is selected
-                        formData.append(`employee_id_${index + 1}`, emp.id);
-                        formData.append(`employee_name_${index + 1}`, emp.people_name);
-                        formData.append(`contact_${index + 1}`, emp.people_contact);
-                        formData.append(`people_email_${index + 1}`, emp.people_email);
-                        formData.append(`gender_${index + 1}`, emp.gender);
-                    }
-                });
 
-                const response = await fetch(`${API_BASE_URL}/hotels/addHotelBookingEmployees`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+        const hasMissingEmployees = InputValues.employees.some(emp => !emp.id);
+        if (hasMissingEmployees) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Missing Employee Details',
+                text: 'One or more employee details are missing',
+                confirmButtonText: 'OK',
+                customClass: 'sweet-alerts',
+            });
+            return;
+        }
 
-                const data = await response.json();
+        if (access_token) {
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('booking_id', currentRowData.id);
+            formData.append('no_of_seats', InputValues.room_occupancy === 'Single' ? '1' : '2');
+            formData.append('from_city', InputValues.from_city);
+
+            // Now we can safely process employees since we validated them
+            InputValues.employees.forEach((emp, index) => {
+                formData.append(`employee_id_${index + 1}`, emp.id);
+                formData.append(`employee_name_${index + 1}`, emp.people_name);
+                formData.append(`contact_${index + 1}`, emp.people_contact);
+                formData.append(`people_email_${index + 1}`, emp.people_email);
+                formData.append(`gender_${index + 1}`, emp.gender);
+            });
+
+            // Rest of your API call code...
+            const response = await fetch(`${API_BASE_URL}/hotels/addHotelBookingEmployees`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            const data = await response.json();
 
                 if (data.success === '1') {
                     const message = data.response.Message;
                     // Show success alert
                     Swal.fire({
                         title: 'Success!',
-                        text: message,
+                        html: `<span style="color: green;">Employee Added Successfully for selected booking ID</span><br/><span style="color:blue;">${currentRowData.reference_no}</span>`,
+                        // text: `Employee Added Successfully for selected booking ID ${currentRowData.reference_no}`,
                         icon: 'success',
                         confirmButtonText: 'OK',
                         customClass: 'sweet-alerts',
-
                     }).then(() => {
                     
                         setModal6(false);
