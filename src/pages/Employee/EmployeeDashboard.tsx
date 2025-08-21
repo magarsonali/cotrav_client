@@ -13,6 +13,7 @@ import ReactApexChart from 'react-apexcharts';
 import { colors } from 'react-select/dist/declarations/src/theme';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
+import UpcomingCard from './upcomingBooking';
 import useAuth from '../UseAuth';
 
 const dashboard: React.FC = () => {
@@ -25,7 +26,7 @@ const dashboard: React.FC = () => {
     }, [dispatch]);
 
     const [loading, setLoading] = useState(true); // State to track loading
-    const access_token = localStorage.getItem("employee_access_token");
+    const access_token = localStorage.getItem('employee_access_token');
     const [card, setCard] = useState(['']);
     const [card1, setCard1] = useState(['']);
     const [card3, setCard3] = useState(['']);
@@ -40,20 +41,19 @@ const dashboard: React.FC = () => {
     const [total, settotal] = useState(['']);
     const currentRole = localStorage.getItem('currentRole');
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
-        const defaultFont = 'Nunito, sans-serif';
+    const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
-        document.documentElement.style.setProperty('--variable--pie--shade1', themeColor.Pie_chart_color["shadeColor1"]);
-        document.documentElement.style.setProperty('--variable--pie--shade2', themeColor.Pie_chart_color["shadeColor2"]);
-        document.documentElement.style.setProperty('--variable--pie--shade3', themeColor.Pie_chart_color["shadeColor3"]);
-        document.documentElement.style.setProperty('--variable--pie--shade4', themeColor.Pie_chart_color["shadeColor4"]);
-        document.documentElement.style.setProperty('--variable--pie--shade5', themeColor.Pie_chart_color["shadeColor5"]);
-
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+        document.documentElement.style.setProperty('--variable--pie--shade1', themeColor.Pie_chart_color['shadeColor1']);
+        document.documentElement.style.setProperty('--variable--pie--shade2', themeColor.Pie_chart_color['shadeColor2']);
+        document.documentElement.style.setProperty('--variable--pie--shade3', themeColor.Pie_chart_color['shadeColor3']);
+        document.documentElement.style.setProperty('--variable--pie--shade4', themeColor.Pie_chart_color['shadeColor4']);
+        document.documentElement.style.setProperty('--variable--pie--shade5', themeColor.Pie_chart_color['shadeColor5']);
     }
     const themecolor = getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
     const shade1 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade1').trim();
@@ -71,7 +71,8 @@ const dashboard: React.FC = () => {
     const isDark = useSelector((state: IRootState) => state.themeConfig.theme === 'dark' || state.themeConfig.isDarkMode);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const location = useLocation();
- 
+    const [bookings, setBookings] = useState<any>(null);
+
     useEffect(() => {
         loderData();
     }, []);
@@ -85,7 +86,6 @@ const dashboard: React.FC = () => {
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-
 
                 const response = await fetch(`${API_BASE_URL}/employee/employeehome`, {
                     method: 'POST',
@@ -103,6 +103,31 @@ const dashboard: React.FC = () => {
         }
     };
 
+    useEffect(() => {
+        FetchUpcomingData();
+    }, []);
+    const FetchUpcomingData = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                const response = await fetch(`${API_BASE_URL}/employee/employeeDashboardUpcomingBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const data = await response.json();
+                if (data && data.response) {
+                    console.log(data.response.Bookings);
+                    setBookings(data.response.Bookings);
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching upcoming bookings:', error);
+        }
+    };
 
     useEffect(() => {
         detailsData();
@@ -113,7 +138,6 @@ const dashboard: React.FC = () => {
                 // If access_token exists, proceed with making the API call
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-
 
                 const response = await fetch(`${API_BASE_URL}/employee/employeehome`, {
                     method: 'POST',
@@ -152,7 +176,7 @@ const dashboard: React.FC = () => {
                 //pendingHotel
                 const pending_hotel = total.hotel_bookings_count;
                 // console.log(pending_hotel);
-                setCard5(pending_hotel)
+                setCard5(pending_hotel);
                 //pendingtotal
                 const pending_total = total.total_bookings_count;
                 // console.log(pending_total);
@@ -184,7 +208,6 @@ const dashboard: React.FC = () => {
                 // console.log(pending_booking);
                 settotal(pending_tt);
 
-
                 //UPCOOMINGTRIPS
                 const Totalupcoming = data.response.CompletedBookings;
                 const TaxiUpcoming = Totalupcoming.taxi_bookings_count;
@@ -204,15 +227,11 @@ const dashboard: React.FC = () => {
 
                 const TotalUpcoming = Totalupcoming.total_bookings_count;
                 settotalupcoming(TotalUpcoming);
-
-
-
             }
         } catch (error) {
             console.error('Error fetching data:', error);
         }
     };
-
 
     //Bar Graph 2
     const [chartData, setChartData] = useState<{
@@ -227,20 +246,17 @@ const dashboard: React.FC = () => {
         series: {
             name: string;
             data: number[];
-
         }[];
     }>({
         options: {
             chart: {
                 type: 'bar',
-
             },
             xaxis: {
                 categories: [],
             },
         },
         series: [],
-
     });
     const barChartColors = [themecolor, shade1, shade2, shade3, shade4, shade5];
     useEffect(() => {
@@ -250,7 +266,6 @@ const dashboard: React.FC = () => {
     const fetchData1 = async () => {
         try {
             if (access_token) {
-
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
@@ -274,14 +289,11 @@ const dashboard: React.FC = () => {
 
                 const categories = ['Total', 'Taxi', 'Bus', 'Train', 'Flight', 'Hotel'];
 
-
                 const seriesData = [
                     {
                         name: 'Total',
                         data: Object.values(taximonthly).map((value: any) => parseInt(value)),
-
                     },
-
                 ];
 
                 const chartData = {
@@ -308,8 +320,7 @@ const dashboard: React.FC = () => {
                             opacityTo: 1,
                             stops: [0, 100], // Control the gradient stops
                         },
-                    }
-
+                    },
                 };
 
                 setChartData(chartData);
@@ -318,14 +329,6 @@ const dashboard: React.FC = () => {
             console.error('Error fetching data:', error);
         }
     };
-
-
-
-
-
-
-
-
 
     //pie
     const [pieData, setPieData] = useState<{
@@ -360,7 +363,6 @@ const dashboard: React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
 
-
                 const response = await fetch(`${API_BASE_URL}/employee/employeehome`, {
                     method: 'POST',
                     headers: {
@@ -385,8 +387,6 @@ const dashboard: React.FC = () => {
                     trainbooking: Booking.train_bookings_count,
                     flightbooking: Booking.flight_bookings_count,
                     hotelbooking: Booking.hotel_bookings_count,
-
-
                 };
 
                 // const categories = Object.keys(filteredBooking);
@@ -431,20 +431,184 @@ const dashboard: React.FC = () => {
                 };
 
                 setPieData(pieData);
-
-
-
             }
-        }
-        catch (error) {
+        } catch (error) {
             // console.error('Error fetching data:', error);
         }
     };
+const formatDate = (dateString: string) => {
+        const date = new Date(dateString);
 
+        if (isNaN(date.getTime())) {
+            return 'Invalid date'; // Handle invalid date strings
+        }
+
+        const dateOptions: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+        };
+
+        const timeOptions: Intl.DateTimeFormatOptions = {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true, // 12-hour format with AM/PM
+        };
+
+        // Format the date and time
+        const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
+
+        // Regex to check if the input string has the correct date and time format
+        const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
+        const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
+        const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
+
+        // Convert the input date string to the expected format
+        const inputDate = new Date(dateString);
+        const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+        const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
+
+        // If the entire string is properly formatted, return it
+        if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
+            return `${inputFormattedDate} - ${inputFormattedTime}`;
+        }
+
+        // If only the date part is formatted correctly
+        const [datePart, timePart] = dateString.split(' ');
+
+        if (dateRegex.test(formattedDate)) {
+            // If time is properly formatted, return the date with the given time
+            if (timePart && timeRegex.test(formattedTime)) {
+                return `${formattedDate} | ${formattedTime}`;
+            } else {
+                // Otherwise, return the date with the corrected time
+                return `${formattedDate}| ${formattedTime}`;
+            }
+        }
+
+        // If neither date nor time are in the correct format, return the fully formatted date and time
+        return `${formattedDate} | ${formattedTime}`;
+    };
+    const tourTypeMap: Record<number, string> = {
+  1: "Local",
+  2: "Outstation",
+  3: "Radio",
+};
     return (
         <div>
-                    
             <div className="p-6 panel">
+                <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">UPCOMING BOOKINGS</h5>
+            <div className="flex gap-4 overflow-x-auto p-4 scrollbar-hide">
+                
+ {bookings?.bus && (
+  <UpcomingCard
+    type="bus"
+    title={
+      bookings.bus.master_booking_id
+        ? `TRIP BOOKING - ${bookings.bus.bus_type_allocated}`
+        : bookings.bus.bus_type_allocated
+    }
+    subtitle={`${bookings.bus.pickup_city} → ${bookings.bus.drop_city}`}
+    details={formatDate(bookings.bus.pickup_datetime_taxivaxi)}
+    pnrOrInfo={bookings.bus.pnr_number}
+    buttons={[
+      { label: "Ticket", onClick: () => window.open(bookings.bus.ticket, "_blank") },
+    ]}
+        onClick={() =>
+      navigate(`/Employee/Bus/view/${bookings.bus.id}`)
+    } // 👈 redirect here
+  />
+)}
+
+  {bookings?.flight && (
+    <UpcomingCard
+      type="flight"
+    //   title={`${bookings.flight.flight_name} (${bookings.flight.flight_number})`}
+    title={
+      bookings.flight.master_booking_id
+        ? `TRIP BOOKING - ${bookings.flight.flight_name}`
+        : bookings.flight.flight_name
+    }
+        
+      subtitle={`${bookings.flight.from_city} → ${bookings.flight.to_city}` } 
+      details={formatDate(bookings.flight.departure_datetime_taxivaxi)}
+      pnrOrInfo={(bookings.flight.pnr_number)  }
+      buttons={[
+        { label: "Ticket", onClick: () => window.open(bookings.flight.ticket, "_blank") },
+        { label: "Voucher" , onClick: () => window.open(bookings.flight.voucher, "_blank") },
+      ]}
+          onClick={() =>
+      navigate(`/Employee/Flight/view/${bookings.flight.id}`)
+    } // 👈 redirect here
+    />
+  )}
+
+
+  {bookings?.hotel && (
+    <UpcomingCard
+      type="hotel"
+      title={
+      bookings.hotel.master_booking_id
+        ? `TRIP BOOKING - ${bookings.hotel.assigned_hotel}`
+        : bookings.hotel.assigned_hotel
+    }
+    //   title={bookings.hotel.assigned_hotel}
+      subtitle={bookings.hotel.assigned_hotel_address}
+      details={`${formatDate(bookings.hotel.arrival_datetime)} → ${formatDate(bookings.hotel.dep_datetime)}`}
+       buttons={[
+        { label: "Voucher", onClick: () => window.open(bookings.hotel.voucher, "_blank") },
+        // { label: "Voucher" },
+      ]}
+          onClick={() =>
+      navigate(`/Employee/Hotel/view/${bookings.hotel.id}`)
+    } // 👈 redirect here
+    />
+  )}
+
+ {bookings?.taxi && (
+  <UpcomingCard
+    type="taxi"
+    title={
+      bookings.taxi.master_booking_id
+        ? `TRIP BOOKING - ${tourTypeMap[bookings.taxi.tour_type] || "Unknown"} (${bookings.taxi.taxi_model_name_o})`
+        : `${tourTypeMap[bookings.taxi.tour_type] || "Unknown"} (${bookings.taxi.taxi_model_name_o})`
+    }
+    subtitle={`${bookings.taxi.pickup_location} → ${bookings.taxi.drop_location}`}
+    details={formatDate(bookings.taxi.pickup_datetime)}
+    buttons={[
+      { label: "Ticket", onClick: () => window.open(bookings.taxi.duty_slip, "_blank") },
+    ]}
+    onClick={() =>
+      navigate(`/Employee/Taxi/view/${bookings.taxi.id}`)
+    } // 👈 redirect here
+  />
+)}
+
+
+  
+  {bookings?.train && (
+    <UpcomingCard
+      type="train"
+      title={
+      bookings.train.master_booking_id
+        ? `TRIP BOOKING - ${bookings.train.coach_type_allocated}`
+        : bookings.train.coach_type_allocated
+    }
+    
+      subtitle={`${bookings.train.from_city} → ${bookings.train.to_city}`}
+      details={formatDate(bookings.train.date_of_journey)}
+      pnrOrInfo={bookings.train.pnr_number}
+      buttons={[
+        { label: "Ticket", onClick: () => window.open(bookings.train.ticket, "_blank") },
+      ]}
+          onClick={() =>
+      navigate(`/Employee/Train/view/${bookings.train.id}`)
+    } // 👈 redirect here
+    />
+  )}
+</div>
+
 
                 <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">BOOKING PENDING FOR APPROVAL</h5>
                 <div className="grid grid-cols-1 lg:grid-cols-6 w-auto   ">
@@ -658,9 +822,7 @@ const dashboard: React.FC = () => {
                 </div>
 
                 <div className="grid  lg:grid-cols-2 ">
-
                     <div className="mb-5 flex items-center justify-center width-adjustment">
-
                         <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                             <h6 className="font-bold mt-2 text-xs text-center">TOTAL BOOKINGS</h6>
                             {loading ? ( // Display loader if loading state is true
@@ -669,7 +831,6 @@ const dashboard: React.FC = () => {
                                 </div>
                             ) : (
                                 <div>
-
                                     {chartData && (
                                         <ReactApexChart
                                             options={{
@@ -682,11 +843,11 @@ const dashboard: React.FC = () => {
                                                 plotOptions: {
                                                     bar: {
                                                         distributed: true, // Ensure each bar gets a different color
-                                                    }
+                                                    },
                                                 },
                                                 colors: barChartColors,
                                             }}
-                                            series={chartData.series.map(series => ({
+                                            series={chartData.series.map((series) => ({
                                                 name: series.name,
                                                 data: series.data,
                                                 color: '#503faa', // Assign color from series data
@@ -699,7 +860,6 @@ const dashboard: React.FC = () => {
                                     )}
                                 </div>
                             )}
-
                         </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -711,7 +871,7 @@ const dashboard: React.FC = () => {
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">UPCOMING TRIPS </h6>
 
-                                {pieData && pieData.series.length > 0 && pieData.series.some(value => value > 0) ? (
+                                {pieData && pieData.series.length > 0 && pieData.series.some((value) => value > 0) ? (
                                     <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
@@ -719,12 +879,12 @@ const dashboard: React.FC = () => {
                                     </p>
                                 )}
                             </div>
-                        </div>)}
+                        </div>
+                    )}
                 </div>
             </div>
-
         </div>
-    )
+    );
 };
 
 export default dashboard;

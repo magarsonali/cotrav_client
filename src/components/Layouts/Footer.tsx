@@ -64,6 +64,8 @@ const Footer = () => {
         // document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header["Background-color"]);
         // document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header["hover-color"]);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+        document.documentElement.style.setProperty('--variable--footer-maincolor', themeColor.footerContent["mainColor"]);
+
     }
     // console.log(access_token);
     const handleOpen = () => {
@@ -386,6 +388,7 @@ const Footer = () => {
                                                 User Manual
                                             </a>
                                         )}
+
                                     </>
                                 )}
                                 {/* <a href="#" target="blank" className="p-2 pl-2 custom-hover"> Refer & Feedback</a> */}

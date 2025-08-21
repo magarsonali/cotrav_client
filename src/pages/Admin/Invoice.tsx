@@ -92,6 +92,7 @@ const Invoice: React.FC = () => {
 
     const currentDate = new Date();
     const currentMonth = currentDate.getMonth();
+    // console.log(currentMonth);
     const startMonth = 3;
 
     const months = useMemo(() => {
@@ -103,6 +104,7 @@ const Invoice: React.FC = () => {
     }, [currentMonth]);
 
     const defaultMonthIndex = months.length - 1;
+    // const defaultMonthIndex = months.findIndex(month => month.index === currentMonth);
 
     const [flightMonthIndex, setFlightMonthIndex] = useState(defaultMonthIndex);
     const [taxiMonthIndex, setTaxiMonthIndex] = useState(defaultMonthIndex);
@@ -117,45 +119,65 @@ const Invoice: React.FC = () => {
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
     //Flight
+    const [filghtPendingSpocRecords, setfilghtPendingSpocRecords] = useState<RowData[]>([]);
     const [filghtPendingRecords, setfilghtPendingRecords] = useState<RowData[]>([]);
     const [flightClearedRecords, setFightClearedRecords] = useState<RowData[]>([]);
     const [flightCorreactionRecords, setflightCorreactionRecords] = useState<RowData[]>([]);
+    const [filghtBilliedRecords, setfilghtBilliedRecords] = useState<RowData[]>([]);
 
+    const [filghtPendingSocRecordsData, setfilghtPendingSpocRecordsData] = useState<RowData[]>([]);
     const [filghtPendingRecordsData, setfilghtPendingRecordsData] = useState<RowData[]>([]);
     const [flightClearedRecordsData, setFightClearedRecordsData] = useState<RowData[]>([]);
     const [flightCorreactionRecordsData, setflightCorreactionRecordsData] = useState<RowData[]>([]);
+    const [flightBilliedRecordsData, setflightBilliedRecordsData] = useState<RowData[]>([]);
     //Taxi
+    const [taxiPendingSpocRecords, settaxiPendingSpocRecords] = useState<RowData[]>([]);
     const [taxiPendingRecords, settaxiPendingRecords] = useState<RowData[]>([]);
     const [taxiClearedRecords, setTaxiClearedRecords] = useState<RowData[]>([]);
     const [taxiCorreactionRecords, settaxiCorreactionRecords] = useState<RowData[]>([]);
+    const [taxiBilliedRecords, settaxiBilliedRecords] = useState<RowData[]>([]);
 
+    const [taxiPendingSocRecordsData, settaxiPendingSpocRecordsData] = useState<RowData[]>([]);
     const [taxiPendingRecordsData, settaxiPendingRecordsData] = useState<RowData[]>([]);
     const [taxiClearedRecordsData, settaxiClearedRecordsData] = useState<RowData[]>([]);
     const [taxiCorreactionRecordsData, settaxiCorreactionRecordsData] = useState<RowData[]>([]);
+    const [taxiBilliedRecordsData, settaxiBilliedRecordsData] = useState<RowData[]>([]);
     //Train
+    const [trainPendingSpocRecords, settrainPendingSpocRecords] = useState<RowData[]>([]);
     const [trainPendingRecords, setTrainPendingRecords] = useState<RowData[]>([]);
     const [trainClearedRecords, setTrainClearedRecords] = useState<RowData[]>([]);
     const [trainCorreactionRecords, settrainCorreactionRecords] = useState<RowData[]>([]);
+    const [trainBilliedRecords, settrainBilliedRecords] = useState<RowData[]>([]);
 
+    const [trainPendingSocRecordsData, settrainPendingSpocRecordsData] = useState<RowData[]>([]);
     const [trainPendingRecordsData, setTrainPendingRecordsData] = useState<RowData[]>([]);
     const [trainClearedRecordsData, setTrainClearedRecordsData] = useState<RowData[]>([]);
     const [trainCorreactionRecordsData, setTrainCorreactionRecordsData] = useState<RowData[]>([]);
+    const [trainBilliedRecordsData, settrainBilliedRecordsData] = useState<RowData[]>([]);
     //Bus
+    const [busPendingSpocRecords, setbusPendingSpocRecords] = useState<RowData[]>([]);
     const [busPendingRecords, setbusPendingRecords] = useState<RowData[]>([]);
     const [busClearedRecords, setbusClearedRecords] = useState<RowData[]>([]);
     const [busCorreactionRecords, setbusCorreactionRecords] = useState<RowData[]>([]);
+    const [busBilliedRecords, setbusBilliedRecords] = useState<RowData[]>([]);
 
+    const [busPendingSocRecordsData, setbusPendingSpocRecordsData] = useState<RowData[]>([]);
     const [busPendingRecordsData, setbusPendingRecordsData] = useState<RowData[]>([]);
     const [busClearedRecordsData, setbusClearedRecordsData] = useState<RowData[]>([]);
     const [busCorreactionRecordsData, setbusCorreactionRecordsData] = useState<RowData[]>([]);
+    const [busBilliedRecordsData, setbusBilliedRecordsData] = useState<RowData[]>([]);
     //Hotel
+    const [hotelPendingSpocRecords, sethotelPendingSpocRecords] = useState<RowData[]>([]);
     const [hotelPendingRecords, sethotelPendingRecords] = useState<RowData[]>([]);
     const [hotelClearedRecords, sethotelClearedRecords] = useState<RowData[]>([]);
     const [hotelCorreactionRecords, sethotelCorreactionRecords] = useState<RowData[]>([]);
+    const [hotelBilliedRecords, sethotelBilliedRecords] = useState<RowData[]>([]);
 
+    const [hotelPendingSocRecordsData, sethotelPendingSpocRecordsData] = useState<RowData[]>([]);
     const [hotelPendingRecordsData, sethotelPendingRecordsData] = useState<RowData[]>([]);
     const [hotelClearedRecordsData, sethotelClearedRecordsData] = useState<RowData[]>([]);
     const [hotelCorreactionRecordsData, sethotelCorreactionRecordsData] = useState<RowData[]>([]);
+    const [hotelBilliedRecordsData, sethotelBilliedRecordsData] = useState<RowData[]>([]);
 
     const access_token = localStorage.getItem('admin_access_token');
     const [search, setSearch] = useState('');
@@ -179,13 +201,13 @@ const Invoice: React.FC = () => {
     }
     useEffect(() => {
         if (months.length > 0) {
-            const selectedMonth = months[defaultMonthIndex]; // ← index = 5
+            const selectedMonth = months[defaultMonthIndex];
             callFlightApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
     }, [months]);
 
     const callFlightApiWithMonthYear = async (month: number, year: number) => {
-        const formattedMonth = String(month + 1).padStart(2, '0'); // month + 1 to get 1-based month
+        const formattedMonth = String(month + 1).padStart(2, '0');
         const formattedYear = year.toString();
         // console.log(formattedMonth);
 
@@ -208,52 +230,68 @@ const Invoice: React.FC = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response;
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '1');
+                    setfilghtPendingSpocRecords(pendingBookings);
+                    setfilghtPendingSpocRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    setfilghtPendingSpocRecords([]);
+                    setfilghtPendingSpocRecordsData([]);
+                }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '2');
                     setfilghtPendingRecords(pendingBookings);
                     setfilghtPendingRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    setfilghtPendingRecords([]); // Reset state when no data found
+                    setfilghtPendingRecords([]);
                     setfilghtPendingRecordsData([]);
                 }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
+                    const clearBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '6');
                     setFightClearedRecords(clearBookings);
                     setFightClearedRecordsData(clearBookings.slice(0, pageSize));
                 } else {
-                    setFightClearedRecords([]); // Reset state when no data found
+                    setFightClearedRecords([]);
                     setFightClearedRecordsData([]);
                 }
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
+                    const Bookings = data.Bookings.filter((booking: any) => booking.invoice_status === '3');
                     setflightCorreactionRecords(Bookings);
                     setflightCorreactionRecordsData(Bookings.slice(0, pageSize));
                 } else {
-                    setflightCorreactionRecords([]); // Reset state when no data found
+                    setflightCorreactionRecords([]);
                     setflightCorreactionRecordsData([]);
+                }
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const allowedStatuses = ['', '4', '5', '9', '10'];
+                    const pendingBookings = data.Bookings.filter((booking: any) => allowedStatuses.includes(booking.invoice_status));
+                    setfilghtBilliedRecords(pendingBookings);
+                    setflightBilliedRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    setfilghtBilliedRecords([]);
+                    setflightBilliedRecordsData([]);
                 }
 
                 setLoading(false);
             } catch (error) {
                 setLoading(false);
-                // console.error('Error fetching data:', error);
             }
         }
     };
 
     useEffect(() => {
         if (months.length > 0) {
-            const selectedMonth = months[defaultMonthIndex]; // ← index = 5
+            const selectedMonth = months[defaultMonthIndex];
             callTaxiApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
     }, [months]);
 
     const callTaxiApiWithMonthYear = async (month: number, year: number) => {
         try {
-            setLoading(true); // Set loading state to true while fetching data
-            const formattedMonth = String(month + 1).padStart(2, '0'); // month + 1 to get 1-based month
+            setLoading(true);
+            const formattedMonth = String(month + 1).padStart(2, '0');
             const formattedYear = year.toString();
             // console.log(formattedMonth);
 
@@ -274,54 +312,70 @@ const Invoice: React.FC = () => {
                 const data = responseData.response;
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '1');
+                    settaxiPendingSpocRecords(pendingBookings);
+                    settaxiPendingSpocRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    settaxiPendingSpocRecords([]);
+                    settaxiPendingSpocRecordsData([]);
+                }
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '2');
                     settaxiPendingRecords(pendingBookings);
                     settaxiPendingRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    settaxiPendingRecords([]); // Reset state when no data found
+                    settaxiPendingRecords([]);
                     settaxiPendingRecordsData([]);
                     console.warn('No pending bookings found or invalid response:', responseData.error);
                 }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
+                    const clearBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '6');
                     setTaxiClearedRecords(clearBookings);
                     settaxiClearedRecordsData(clearBookings.slice(0, pageSize));
                 } else {
-                    setTaxiClearedRecords([]); // Reset state when no data found
+                    setTaxiClearedRecords([]);
                     settaxiClearedRecordsData([]);
                     console.warn('No cleared bookings found or invalid response:', responseData.error);
                 }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const correctionBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
+                    const correctionBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '3');
                     settaxiCorreactionRecords(correctionBookings);
                     settaxiCorreactionRecordsData(correctionBookings.slice(0, pageSize));
                 } else {
-                    settaxiCorreactionRecords([]); // Reset state when no data found
+                    settaxiCorreactionRecords([]);
                     settaxiCorreactionRecordsData([]);
                     console.warn('No cleared bookings found or invalid response:', responseData.error);
                 }
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const allowedStatuses = ['4', '5', '9', '10'];
+                    const pendingBookings = data.Bookings.filter((booking: any) => allowedStatuses.includes(booking.invoice_status));
+                    settaxiBilliedRecords(pendingBookings);
+                    settaxiBilliedRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    settaxiBilliedRecords([]);
+                    settaxiBilliedRecordsData([]);
+                }
 
-                setLoading(false); // Set loading state to false when data fetching is complete
+                setLoading(false);
             }
         } catch (error) {
-            // console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
+            setLoading(false);
         }
     };
     useEffect(() => {
         if (months.length > 0) {
-            const selectedMonth = months[defaultMonthIndex]; // ← index = 5
+            const selectedMonth = months[defaultMonthIndex];
             callTrainApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
     }, [months]);
 
     const callTrainApiWithMonthYear = async (month: number, year: number) => {
         try {
-            setLoading(true); // Set loading state to true while fetching data
+            setLoading(true);
 
-            const formattedMonth = String(month + 1).padStart(2, '0'); // month + 1 to get 1-based month
+            const formattedMonth = String(month + 1).padStart(2, '0');
             const formattedYear = year.toString();
 
             if (access_token) {
@@ -339,54 +393,68 @@ const Invoice: React.FC = () => {
                 });
                 const responseData = await response.json();
                 const data = responseData.response;
-
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '1');
+                    settrainPendingSpocRecords(pendingBookings);
+                    settrainPendingSpocRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    settrainPendingSpocRecords([]);
+                    settrainPendingSpocRecordsData([]);
+                }
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '2');
                     setTrainPendingRecords(pendingBookings);
                     setTrainPendingRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    setTrainPendingRecords([]); // Reset state when no data found
+                    setTrainPendingRecords([]);
                     setTrainPendingRecordsData([]);
-                    console.warn('No cleared bookings found or invalid response:', responseData.error);
                 }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const clearedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
+                    const clearedBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '6');
                     setTrainClearedRecords(clearedBookings);
                     setTrainClearedRecordsData(clearedBookings.slice(0, pageSize));
                 } else {
-                    setTrainClearedRecords([]); // Reset state when no data found
+                    setTrainClearedRecords([]);
                     setTrainClearedRecordsData([]);
                 }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '3');
                     settrainCorreactionRecords(pendingBookings);
                     setTrainCorreactionRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    settrainCorreactionRecords([]); // Reset state when no data found
+                    settrainCorreactionRecords([]);
                     setTrainCorreactionRecordsData([]);
                 }
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const allowedStatuses = ['4', '5', '9', '10'];
+                    const pendingBookings = data.Bookings.filter((booking: any) => allowedStatuses.includes(booking.invoice_status));
+                    settrainBilliedRecords(pendingBookings);
+                    settrainBilliedRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    settrainBilliedRecords([]);
+                    settrainBilliedRecordsData([]);
+                }
 
-                setLoading(false); // Set loading state to false when data fetching is complete
+                setLoading(false);
             }
         } catch (error) {
-            // console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
+            setLoading(false);
         }
     };
     useEffect(() => {
         if (months.length > 0) {
-            const selectedMonth = months[defaultMonthIndex]; // ← index = 5
+            const selectedMonth = months[defaultMonthIndex];
             callBusApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
     }, [months]);
 
     const callBusApiWithMonthYear = async (month: number, year: number) => {
         try {
-            setLoading(true); // Set loading state to true while fetching data
+            setLoading(true);
 
-            const formattedMonth = String(month + 1).padStart(2, '0'); // month + 1 to get 1-based month
+            const formattedMonth = String(month + 1).padStart(2, '0');
             const formattedYear = year.toString();
 
             if (access_token) {
@@ -404,53 +472,68 @@ const Invoice: React.FC = () => {
                 });
                 const responseData = await response.json();
                 const data = responseData.response;
-
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '1');
+                    setbusPendingSpocRecords(pendingBookings);
+                    setbusPendingSpocRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    setbusPendingSpocRecords([]);
+                    setbusPendingSpocRecordsData([]);
+                }
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '2');
                     setbusPendingRecords(pendingBookings);
                     setbusPendingRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    setbusPendingRecords([]); // Reset state when no data found
+                    setbusPendingRecords([]);
                     setbusPendingRecordsData([]);
                 }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
+                    const clearBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '6');
                     setbusClearedRecords(clearBookings);
                     setbusClearedRecordsData(clearBookings.slice(0, pageSize));
                 } else {
-                    setbusClearedRecords([]); // Reset state when no data found
+                    setbusClearedRecords([]);
                     setbusClearedRecordsData([]);
                 }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
+                    const Bookings = data.Bookings.filter((booking: any) => booking.invoice_status === '3');
                     setbusCorreactionRecords(Bookings);
                     setbusCorreactionRecordsData(Bookings.slice(0, pageSize));
                 } else {
-                    setbusCorreactionRecords([]); // Reset state when no data found
+                    setbusCorreactionRecords([]);
                     setbusCorreactionRecordsData([]);
                 }
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const allowedStatuses = ['', '4', '5', '9', '10'];
+                    const pendingBookings = data.Bookings.filter((booking: any) => allowedStatuses.includes(booking.invoice_status));
+                    setbusBilliedRecords(pendingBookings);
+                    setbusBilliedRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    setbusBilliedRecords([]);
+                    setbusBilliedRecordsData([]);
+                }
 
-                setLoading(false); // Set loading state to false when data fetching is complete
+                setLoading(false);
             }
         } catch (error) {
-            // console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
+            setLoading(false);
         }
     };
     useEffect(() => {
         if (months.length > 0) {
-            const selectedMonth = months[defaultMonthIndex]; // ← index = 5
+            const selectedMonth = months[defaultMonthIndex];
             callHotelApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
     }, [months]);
 
     const callHotelApiWithMonthYear = async (month: number, year: number) => {
         try {
-            setLoading(true); // Set loading state to true while fetching data
+            setLoading(true);
 
-            const formattedMonth = String(month + 1).padStart(2, '0'); // month + 1 to get 1-based month
+            const formattedMonth = String(month + 1).padStart(2, '0');
             const formattedYear = year.toString();
 
             if (access_token) {
@@ -469,40 +552,55 @@ const Invoice: React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '1');
+                    sethotelPendingSpocRecords(pendingBookings);
+                    sethotelPendingSpocRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    sethotelPendingSpocRecords([]);
+                    sethotelPendingSpocRecordsData([]);
+                }
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '2');
                     sethotelPendingRecords(pendingBookings);
                     sethotelPendingRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    sethotelPendingRecords([]); // Reset state when no data found
+                    sethotelPendingRecords([]);
                     sethotelPendingRecordsData([]);
                     console.warn('No cleared bookings found or invalid response:', responseData.error);
                 }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
+                    const clearBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '6');
                     sethotelClearedRecords(clearBookings);
                     sethotelClearedRecordsData(clearBookings.slice(0, pageSize));
                 } else {
-                    sethotelClearedRecords([]); // Reset state when no data found
+                    sethotelClearedRecords([]);
                     sethotelClearedRecordsData([]);
                     console.warn('No cleared bookings found or invalid response:', responseData.error);
                 }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
-                    const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
+                    const Bookings = data.Bookings.filter((booking: any) => booking.invoice_status === '3');
                     sethotelCorreactionRecords(Bookings);
                     sethotelCorreactionRecordsData(Bookings.slice(0, pageSize));
                 } else {
-                    sethotelCorreactionRecords([]); // Reset state when no data found
+                    sethotelCorreactionRecords([]);
                     sethotelCorreactionRecordsData([]);
-                    // console.warn('No cleared bookings found or invalid response:', responseData.error);
+                }
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const allowedStatuses = ['', '4', '5', '9', '10'];
+                    const pendingBookings = data.Bookings.filter((booking: any) => allowedStatuses.includes(booking.invoice_status));
+                    sethotelBilliedRecords(pendingBookings);
+                    sethotelBilliedRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    sethotelBilliedRecords([]);
+                    sethotelBilliedRecordsData([]);
                 }
 
-                setLoading(false); // Set loading state to false when data fetching is complete
+                setLoading(false);
             }
         } catch (error) {
-            // console.error('Error fetching data:', error);
-            setLoading(false); // Ensure loading state is set to false in case of error
+            setLoading(false);
         }
     };
     const [InputValues, setInputValues] = useState<InputState>({
@@ -723,7 +821,39 @@ const Invoice: React.FC = () => {
             spoc_id1: '',
         });
     };
-    // Flight pending
+    //Flight Spoc Pending
+    useEffect(() => {
+        // Ensure the data is sorted initially and when data updates
+        const sortedData = [...filghtPendingSpocRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
+        setfilghtPendingSpocRecordsData(sortedData.slice(0, pageSize));
+    }, [filghtPendingSpocRecords]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortedData = [...filghtPendingSpocRecords].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        setfilghtPendingSpocRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, filghtPendingSpocRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = filghtPendingSpocRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortedData = [...filteredData].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        setfilghtPendingSpocRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, filghtPendingSpocRecords, sortStatus]);
+    // Flight pending Admin
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
         const sortedData = [...filghtPendingRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
@@ -821,8 +951,72 @@ const Invoice: React.FC = () => {
         setflightCorreactionRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, flightCorreactionRecords, sortStatus]);
+    //flight Billied / Shared for Billing
 
-    //Taxi pending
+    useEffect(() => {
+        // Ensure the data is sorted initially and when data updates
+        const sortedData = [...filghtBilliedRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
+        setflightCorreactionRecordsData(sortedData.slice(0, pageSize));
+    }, [filghtBilliedRecords]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortedData = [...filghtBilliedRecords].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        setflightCorreactionRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, filghtBilliedRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = filghtBilliedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortedData = [...filteredData].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        setflightCorreactionRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, filghtBilliedRecords, sortStatus]);
+    //Taxi pending Spoc
+    useEffect(() => {
+        // Ensure the data is sorted initially and when data updates
+        const sortedData = [...taxiPendingSpocRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
+        settaxiPendingSpocRecordsData(sortedData.slice(0, pageSize));
+    }, [taxiPendingSpocRecords]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortedData = [...taxiPendingSpocRecords].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        settaxiPendingSpocRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, taxiPendingSpocRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = taxiPendingSpocRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortedData = [...filteredData].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        settaxiPendingSpocRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, taxiPendingSpocRecords, sortStatus]);
+    //Taxi pending Admin
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
         const sortedData = [...taxiPendingRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
@@ -920,7 +1114,74 @@ const Invoice: React.FC = () => {
         settaxiCorreactionRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, taxiCorreactionRecords, sortStatus]);
-    //Train pending
+
+    //Taxi Billed | shared for billing
+    useEffect(() => {
+        // Ensure the data is sorted initially and when data updates
+        const sortedData = [...taxiBilliedRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
+        settaxiBilliedRecordsData(sortedData.slice(0, pageSize));
+    }, [taxiBilliedRecords]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortedData = [...taxiBilliedRecords].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        settaxiBilliedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, taxiBilliedRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = taxiBilliedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortedData = [...filteredData].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        settaxiBilliedRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, taxiBilliedRecords, sortStatus]);
+
+    //Train pending spoc
+    useEffect(() => {
+        // Ensure the data is sorted initially and when data updates
+        const sortedData = [...trainPendingSpocRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
+        settrainPendingSpocRecordsData(sortedData.slice(0, pageSize));
+    }, [trainPendingSpocRecords]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortedData = [...trainPendingSpocRecords].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        settrainPendingSpocRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, trainPendingSpocRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = trainPendingSpocRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortedData = [...filteredData].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        settrainPendingSpocRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, trainPendingSpocRecords, sortStatus]);
+
+    //Train pending Admin
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
         const sortedData = [...trainPendingRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
@@ -1019,8 +1280,73 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, trainCorreactionRecords, sortStatus]);
 
-    //Bus Pending
+    //TRain Billied | shared For Billing
+    useEffect(() => {
+        // Ensure the data is sorted initially and when data updates
+        const sortedData = [...trainBilliedRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
+        settrainBilliedRecordsData(sortedData.slice(0, pageSize));
+    }, [trainBilliedRecords]);
 
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortedData = [...trainBilliedRecords].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        settrainBilliedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, trainBilliedRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = trainBilliedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortedData = [...filteredData].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        settrainBilliedRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, trainBilliedRecords, sortStatus]);
+    //Bus Pending spoc
+
+    useEffect(() => {
+        // Ensure the data is sorted initially and when data updates
+        const sortedData = [...busPendingSpocRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
+        setbusPendingSpocRecordsData(sortedData.slice(0, pageSize));
+    }, [busPendingSpocRecords]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortedData = [...busPendingSpocRecords].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        setbusPendingSpocRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, busPendingSpocRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = busPendingSpocRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortedData = [...filteredData].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        setbusPendingSpocRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, busPendingSpocRecords, sortStatus]);
+
+    //Bus Pending Admin
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
         const sortedData = [...busPendingRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
@@ -1118,8 +1444,71 @@ const Invoice: React.FC = () => {
         setbusCorreactionRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, busCorreactionRecords, sortStatus]);
+    //Bus Billing | shraed For Biling
+    useEffect(() => {
+        // Ensure the data is sorted initially and when data updates
+        const sortedData = [...busBilliedRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
+        setbusBilliedRecordsData(sortedData.slice(0, pageSize));
+    }, [busBilliedRecords]);
 
-    //Hotel Pending
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortedData = [...busBilliedRecords].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        setbusBilliedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, busBilliedRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = busBilliedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortedData = [...filteredData].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        setbusBilliedRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, busBilliedRecords, sortStatus]);
+    //Hotel Pending Spoc
+    useEffect(() => {
+        // Ensure the data is sorted initially and when data updates
+        const sortedData = [...hotelPendingSpocRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
+        sethotelPendingSpocRecordsData(sortedData.slice(0, pageSize));
+    }, [hotelPendingSpocRecords]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortedData = [...hotelPendingSpocRecords].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        sethotelPendingSpocRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, hotelPendingSpocRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = hotelPendingSpocRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortedData = [...filteredData].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        sethotelPendingSpocRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, hotelPendingSpocRecords, sortStatus]);
+    //Hotel Pending Admin
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
         const sortedData = [...hotelPendingRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
@@ -1217,7 +1606,39 @@ const Invoice: React.FC = () => {
         sethotelCorreactionRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, hotelCorreactionRecords, sortStatus]);
+    //Flight Billied | Shared for billing
 
+    useEffect(() => {
+        // Ensure the data is sorted initially and when data updates
+        const sortedData = [...hotelCorreactionRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
+        sethotelCorreactionRecordsData(sortedData.slice(0, pageSize));
+    }, [hotelCorreactionRecords]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortedData = [...hotelCorreactionRecords].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        sethotelCorreactionRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, hotelCorreactionRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = hotelCorreactionRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortedData = [...filteredData].sort((a, b) =>
+            sortStatus.direction === 'asc'
+                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        );
+
+        sethotelCorreactionRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, hotelCorreactionRecords, sortStatus]);
     //Navigate to the Detail Page
     //Flight
     const handleFlightClick = (rowData: RowData) => {
@@ -1548,6 +1969,24 @@ const Invoice: React.FC = () => {
                                             {/* Status tabs - same for all months */}
                                             <Tab.Group>
                                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+                                                    {admin_id !== '13' && (
+                                                        <Tab as={Fragment}>
+                                                            {({ selected }) => (
+                                                                <button
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                ${
+                                                    selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                }`}
+                                                                >
+                                                                    Pending For Spoc Approval
+                                                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                                                </button>
+                                                            )}
+                                                        </Tab>
+                                                    )}
+
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
@@ -1593,9 +2032,355 @@ const Invoice: React.FC = () => {
                                                             </button>
                                                         )}
                                                     </Tab>
+                                                    <Tab as={Fragment}>
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                ${
+                                                    selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                }`}
+                                                            >
+                                                                Billed | Shared For Billing
+                                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
                                                 </Tab.List>
 
                                                 <Tab.Panels>
+                                                        {admin_id !== '13' && (
+                                                    <Tab.Panel>
+                                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                {/* <form onSubmit={handleDownloadClick2}>
+                                                                                                        <button
+                                                                                                            type="submit"
+                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
+                                                                                                            disabled={buttonDisabled} // Disable button based on state
+                                                                                                        >
+                                                                                                            Download&nbsp;Invoice&nbsp;Report
+                                                                                                        </button>
+                                                                                                    </form> */}
+
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-input shadow search-width"
+                                                                    placeholder="Search..."
+                                                                    value={search}
+                                                                    onChange={(e) => setSearch(e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        {loading ? (
+                                                            <div className="loader custom-loader item-center justify-center">
+                                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                                <DataTable
+                                                                    highlightOnHover
+                                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={filghtPendingSocRecordsData}
+                                                                    columns={[
+                                                                        {
+                                                                            accessor: 'reference_no',
+                                                                            title: 'Booking ID',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking ID</span>
+                                                                                            <span className="data ">
+                                                                                                {' '}
+                                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleFlightClick(rowData)}>
+                                                                                                    {rowData.reference_no}
+                                                                                                </a>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <span className="data ">
+                                                                                            {' '}
+                                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleFlightClick(rowData)}>
+                                                                                                {rowData.reference_no}
+                                                                                            </a>
+                                                                                        </span>
+                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
+
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'user_name',
+                                                                            title: 'Spoc Name',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const spocname = () => {
+                                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                                        return <span>{row.user_name}</span>;
+                                                                                    } else {
+                                                                                        return <span>NA</span>;
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Spoc Name</span>
+                                                                                            <span className="data">{spocname()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'passenger_details',
+                                                                            title: 'Passenger Names',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Passenger Names </span>
+                                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'from_city',
+                                                                            title: 'From City',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">From City </span>
+                                                                                            <span className="data">{row.from_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.from_city; // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'to_city',
+                                                                            title: 'To City',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">To City </span>
+                                                                                            <span className="data">{row.to_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.to_city; // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'booking_datetime',
+                                                                            title: 'Booking Date',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date</span>
+                                                                                            <span className="data">{formatDate(row.booking_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'departure_date',
+                                                                            title: 'Journey Date',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Journey Date</span>
+                                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'invoice_created',
+                                                                            title: 'Invoice Date',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Date </span>
+                                                                                            <span className="data">{formatDate(row.invoice_created)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'sub_total',
+                                                                            title: 'Invoice Amount	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Amount </span>
+                                                                                            <span className="data">{row.sub_total}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'actions',
+                                                                            title: 'Details',
+                                                                            sortable: false,
+                                                                            render: (rowData, index) => {
+                                                                                // Keep index as a second parameter
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const id = rowData.id; // Assuming id is part of rowData
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Details </span>
+                                                                                            <span className="data">
+                                                                                                {' '}
+                                                                                                <button
+                                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                                    onClick={() => handleFlightDetailClick(rowData, index, id)}
+                                                                                                >
+                                                                                                    Details
+                                                                                                </button>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <button className="btn btn-primary details-button" onClick={() => handleFlightDetailClick(rowData, index, id)}>
+                                                                                            Details
+                                                                                        </button>
+                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'Rating',
+                                                                            title: 'User Rating',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Userrating = () => {
+                                                                                    const { average_rating } = rowData;
+                                                                                    if (average_rating == null) {
+                                                                                        return <>No Rating</>;
+                                                                                    } else {
+                                                                                        return (
+                                                                                            <RatingWithFeedback
+                                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                                            />
+                                                                                        );
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">User Rating </span>
+                                                                                            <span className="data">{Userrating()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                    ]}
+                                                                    totalRecords={filghtPendingSpocRecords.length}
+                                                                    recordsPerPage={pageSize}
+                                                                    page={page}
+                                                                    onPageChange={(p) => setPage(p)}
+                                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                                    onRecordsPerPageChange={setPageSize}
+                                                                    sortStatus={sortStatus}
+                                                                    onSortStatusChange={setSortStatus}
+                                                                    minHeight={200}
+                                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </Tab.Panel>
+                                                        )}
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
@@ -1656,7 +2441,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -1677,7 +2462,7 @@ const Invoice: React.FC = () => {
                                                                                     } else if (lowerValue === 'spoc') {
                                                                                         value = 'Spoc (online)';
                                                                                     } else {
-                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                        value = capitalizeFirstLetter(value);
                                                                                     }
                                                                                 }
 
@@ -1707,7 +2492,7 @@ const Invoice: React.FC = () => {
                                                                         //                 </div>
                                                                         //             );
                                                                         //         } else {
-                                                                        //             return row.ass_code; // or return an empty string, or a different JSX element
+                                                                        //             return row.ass_code;
                                                                         //         }
                                                                         //     },
                                                                         // },
@@ -1732,7 +2517,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                                    return spocname();
                                                                                 }
                                                                             },
                                                                         },
@@ -1751,7 +2536,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -1769,7 +2554,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.from_city; // or return an empty string, or a different JSX element
+                                                                                    return row.from_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -1787,7 +2572,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.to_city; // or return an empty string, or a different JSX element
+                                                                                    return row.to_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -1805,7 +2590,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.booking_datetime);
                                                                                 }
                                                                             },
                                                                         },
@@ -1823,7 +2608,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
+                                                                                    return formatDate2(row.departure_date);
                                                                                 }
                                                                             },
                                                                         },
@@ -1841,7 +2626,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.invoice_created);
                                                                                 }
                                                                             },
                                                                         },
@@ -1859,7 +2644,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
                                                                                 }
                                                                             },
                                                                         },
@@ -1876,7 +2661,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.spoc_accept_time);
                                                                                 }
                                                                             },
                                                                         },
@@ -1893,7 +2678,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.admin_accept_time); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.admin_accept_time);
                                                                                 }
                                                                             },
                                                                         },
@@ -1935,7 +2720,7 @@ const Invoice: React.FC = () => {
                                                                                                 <span style={{ color: 'green' }}>Approved</span>
                                                                                             )}
                                                                                         </div>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -1985,7 +2770,7 @@ const Invoice: React.FC = () => {
                                                                         //           ) : (
                                                                         //               <div>{rowData.comment_client}</div>
                                                                         //           )}
-                                                                        //       </div>; // or return an empty string, or a different JSX element
+                                                                        //       </div>;
                                                                         //         }
                                                                         //       },
 
@@ -2086,7 +2871,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
@@ -2165,7 +2950,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -2186,7 +2971,7 @@ const Invoice: React.FC = () => {
                                                                                     } else if (lowerValue === 'spoc') {
                                                                                         value = 'Spoc (online)';
                                                                                     } else {
-                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                        value = capitalizeFirstLetter(value);
                                                                                     }
                                                                                 }
 
@@ -2225,7 +3010,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                                    return spocname();
                                                                                 }
                                                                             },
                                                                         },
@@ -2244,7 +3029,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -2262,7 +3047,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.from_city; // or return an empty string, or a different JSX element
+                                                                                    return row.from_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -2280,7 +3065,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.to_city; // or return an empty string, or a different JSX element
+                                                                                    return row.to_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -2298,7 +3083,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.booking_datetime);
                                                                                 }
                                                                             },
                                                                         },
@@ -2316,7 +3101,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
+                                                                                    return formatDate2(row.departure_date);
                                                                                 }
                                                                             },
                                                                         },
@@ -2334,7 +3119,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.invoice_created);
                                                                                 }
                                                                             },
                                                                         },
@@ -2352,7 +3137,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
                                                                                 }
                                                                             },
                                                                         },
@@ -2370,7 +3155,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.spoc_accept_time);
                                                                                 }
                                                                             },
                                                                         },
@@ -2387,7 +3172,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.admin_accept_time); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.admin_accept_time);
                                                                                 }
                                                                             },
                                                                         },
@@ -2417,7 +3202,7 @@ const Invoice: React.FC = () => {
                                                                                         <button className="btn btn-primary details-button" onClick={() => handleFlightClick(rowData)}>
                                                                                             Details
                                                                                         </button>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -2448,7 +3233,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
@@ -2527,7 +3312,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -2548,7 +3333,7 @@ const Invoice: React.FC = () => {
                                                                                     } else if (lowerValue === 'spoc') {
                                                                                         value = 'Spoc (online)';
                                                                                     } else {
-                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                        value = capitalizeFirstLetter(value);
                                                                                     }
                                                                                 }
 
@@ -2587,7 +3372,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                                    return spocname();
                                                                                 }
                                                                             },
                                                                         },
@@ -2606,7 +3391,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -2624,7 +3409,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.from_city; // or return an empty string, or a different JSX element
+                                                                                    return row.from_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -2642,7 +3427,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.to_city; // or return an empty string, or a different JSX element
+                                                                                    return row.to_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -2660,7 +3445,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.booking_datetime);
                                                                                 }
                                                                             },
                                                                         },
@@ -2678,7 +3463,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
+                                                                                    return formatDate2(row.departure_date);
                                                                                 }
                                                                             },
                                                                         },
@@ -2696,7 +3481,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.invoice_created);
                                                                                 }
                                                                             },
                                                                         },
@@ -2714,7 +3499,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
                                                                                 }
                                                                             },
                                                                         },
@@ -2732,7 +3517,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.comment_client; // or return an empty string, or a different JSX element
+                                                                                    return row.comment_client;
                                                                                 }
                                                                             },
                                                                         },
@@ -2750,7 +3535,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.rejected_by; // or return an empty string, or a different JSX element
+                                                                                    return row.rejected_by;
                                                                                 }
                                                                             },
                                                                         },
@@ -2780,7 +3565,7 @@ const Invoice: React.FC = () => {
                                                                                         <button className="btn btn-primary details-button" onClick={() => handleFlightClick(rowData)}>
                                                                                             Details
                                                                                         </button>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -2811,12 +3596,323 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
                                                                     ]}
                                                                     totalRecords={flightCorreactionRecords.length}
+                                                                    recordsPerPage={pageSize}
+                                                                    page={page}
+                                                                    onPageChange={(p) => setPage(p)}
+                                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                                    onRecordsPerPageChange={setPageSize}
+                                                                    sortStatus={sortStatus}
+                                                                    onSortStatusChange={setSortStatus}
+                                                                    minHeight={200}
+                                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </Tab.Panel>
+
+                                                    <Tab.Panel>
+                                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                {/* <form onSubmit={handleDownloadClick2}>
+                                                                                                          <button
+                                                                                                              type="submit"
+                                                                                                              className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
+                                                                                                              disabled={buttonDisabled} // Disable button based on state
+                                                                                                          >
+                                                                                                              Download&nbsp;Invoice&nbsp;Report
+                                                                                                          </button>
+                                                                                                      </form> */}
+
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-input shadow search-width"
+                                                                    placeholder="Search..."
+                                                                    value={search}
+                                                                    onChange={(e) => setSearch(e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        {loading ? (
+                                                            <div className="loader custom-loader item-center justify-center">
+                                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                                <DataTable
+                                                                    highlightOnHover
+                                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                                                                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={flightBilliedRecordsData}
+                                                                    columns={[
+                                                                        {
+                                                                            accessor: 'reference_no',
+                                                                            title: 'Booking ID',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking ID </span>
+                                                                                            <span className="data ">
+                                                                                                {' '}
+                                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleFlightClick(rowData)}>
+                                                                                                    {rowData.reference_no}
+                                                                                                </a>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <span className="data ">
+                                                                                            {' '}
+                                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleFlightClick(rowData)}>
+                                                                                                {rowData.reference_no}
+                                                                                            </a>
+                                                                                        </span>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
+
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value);
+                                                                                    }
+                                                                                }
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        // { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
+                                                                        {
+                                                                            accessor: 'user_name',
+                                                                            title: 'Spoc Name',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const spocname = () => {
+                                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                                        return <span>{row.user_name}</span>;
+                                                                                    } else {
+                                                                                        return <span>NA</span>;
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Spoc Name </span>
+                                                                                            <span className="data">{spocname()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return spocname();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'passenger_details',
+                                                                            title: 'Passenger Names',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Passenger Names </span>
+                                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'from_city',
+                                                                            title: 'Pickup Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Location </span>
+                                                                                            <span className="data">{row.from_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.from_city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'to_city',
+                                                                            title: 'Drop Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Drop Location </span>
+                                                                                            <span className="data">{row.to_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.to_city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'booking_datetime',
+                                                                            title: 'Booking Date | Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date | Time</span>
+                                                                                            <span className="data">{formatDate(row.booking_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.booking_datetime);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'departure_date',
+                                                                            title: 'Journey Date',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Journey Date</span>
+                                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate2(row.departure_date);
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'sub_total',
+                                                                            title: 'Invoice Amount	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Amount </span>
+                                                                                            <span className="data">{row.sub_total}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'actions',
+                                                                            title: 'Details',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Details</span>
+                                                                                            <span className="data">
+                                                                                                <button
+                                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                                    onClick={() => handleFlightClick(rowData)}
+                                                                                                >
+                                                                                                    Details
+                                                                                                </button>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <button className="btn btn-primary details-button" onClick={() => handleFlightClick(rowData)}>
+                                                                                            Details
+                                                                                        </button>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'Rating',
+                                                                            title: 'User Rating',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Userrating = () => {
+                                                                                    const { average_rating } = rowData;
+                                                                                    if (average_rating == null) {
+                                                                                        return <>No Rating</>;
+                                                                                    } else {
+                                                                                        return (
+                                                                                            <RatingWithFeedback
+                                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                                            />
+                                                                                        );
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">User Rating </span>
+                                                                                            <span className="data">{Userrating()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Userrating();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                    ]}
+                                                                    totalRecords={filghtBilliedRecords.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -2874,6 +3970,23 @@ const Invoice: React.FC = () => {
                                             {/* Status tabs - same for all months */}
                                             <Tab.Group>
                                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+                                                    {admin_id !== '13' && (
+                                                        <Tab as={Fragment}>
+                                                            {({ selected }) => (
+                                                                <button
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                ${
+                                                    selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                }`}
+                                                                >
+                                                                    Pending For Spoc Approval
+                                                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                                                </button>
+                                                            )}
+                                                        </Tab>
+                                                    )}
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
@@ -2919,9 +4032,25 @@ const Invoice: React.FC = () => {
                                                             </button>
                                                         )}
                                                     </Tab>
+                                                    <Tab as={Fragment}>
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                ${
+                                                    selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                }`}
+                                                            >
+                                                                Billed | Shared For Billing
+                                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
                                                 </Tab.List>
 
                                                 <Tab.Panels>
+                                                        {admin_id !== '13' && (
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
@@ -2954,7 +4083,7 @@ const Invoice: React.FC = () => {
                                                                     highlightOnHover
                                                                     className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
-                                                                    records={taxiPendingRecordsData}
+                                                                    records={taxiPendingSocRecordsData}
                                                                     columns={[
                                                                         {
                                                                             accessor: 'reference_no',
@@ -2982,25 +4111,10 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
-                                                                        // {
-                                                                        //   accessor: 'ass_code', title: 'Assessment Code', sortable: true, render: (row) => {
-                                                                        //     const isMobileView = window.innerWidth <= 768;
-                                                                        //     if (isMobileView) {
-                                                                        //       return (
-                                                                        //         <div className="table-row">
-                                                                        //           <span className="label">Assessment Code </span>
-                                                                        //           <span className="data">{row.ass_code}</span>
-                                                                        //         </div>
-                                                                        //       );
-                                                                        //     } else {
-                                                                        //       return row.ass_code; // or return an empty string, or a different JSX element
-                                                                        //     }
-                                                                        //   },
-                                                                        // },
                                                                         {
                                                                             accessor: 'tour_type',
                                                                             title: 'Usage Type',
@@ -3064,9 +4178,10 @@ const Invoice: React.FC = () => {
                                                                                 }
                                                                             },
                                                                         },
+
                                                                         {
                                                                             accessor: 'user_name',
-                                                                            title: 'Spoc Name',
+                                                                            title: 'Spoc  Name	',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -3153,7 +4268,7 @@ const Invoice: React.FC = () => {
                                                                                 if (isMobileView) {
                                                                                     return (
                                                                                         <div className="table-row">
-                                                                                            <span className="label">Booking Date | Time</span>
+                                                                                            <span className="label">Booking Date | Time </span>
                                                                                             <span className="data">{formatDate(row.booking_date)}</span>
                                                                                         </div>
                                                                                     );
@@ -3182,6 +4297,384 @@ const Invoice: React.FC = () => {
                                                                         },
                                                                         {
                                                                             accessor: 'invoice_created',
+                                                                            title: 'Invoice Date',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Date </span>
+                                                                                            <span className="data">{formatDate(row.invoice_created)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'sub_total',
+                                                                            title: 'Invoice Amount	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Amount </span>
+                                                                                            <span className="data">{row.sub_total}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'actions',
+                                                                            title: 'Details',
+                                                                            sortable: false,
+                                                                            render: (rowData, index) => {
+                                                                                // Keep index as a second parameter
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const id = rowData.id; // Assuming id is part of rowData
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="data">
+                                                                                                <button
+                                                                                                    className="btn btn-primary datatable-icon details-button "
+                                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                                    onClick={() => handleTaxiDetailClick(rowData, index, id)} // Pass the index and id here
+                                                                                                >
+                                                                                                    Details
+                                                                                                </button>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <button
+                                                                                            className="btn btn-primary  details-button"
+                                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                                            onClick={() => handleTaxiDetailClick(rowData, index, id)} // Pass the index and id here
+                                                                                        >
+                                                                                            Details
+                                                                                        </button>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'Rating',
+                                                                            title: 'User Rating',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Userrating = () => {
+                                                                                    const { average_rating } = rowData;
+                                                                                    if (average_rating == null) {
+                                                                                        return <>No Rating</>;
+                                                                                    } else {
+                                                                                        return (
+                                                                                            <RatingWithFeedback
+                                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                                            />
+                                                                                        );
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">User Rating </span>
+                                                                                            <span className="data">{Userrating()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                    ]}
+                                                                    totalRecords={taxiPendingSpocRecords.length}
+                                                                    recordsPerPage={pageSize}
+                                                                    page={page}
+                                                                    onPageChange={(p) => setPage(p)}
+                                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                                    onRecordsPerPageChange={setPageSize}
+                                                                    sortStatus={sortStatus}
+                                                                    onSortStatusChange={setSortStatus}
+                                                                    minHeight={200}
+                                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </Tab.Panel>
+                                                        )}
+                                                    <Tab.Panel>
+                                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                {/* <form onSubmit={handleDownloadClick2}>
+                                                                                                        <button
+                                                                                                            type="submit"
+                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
+                                                                                                            disabled={buttonDisabled} // Disable button based on state
+                                                                                                        >
+                                                                                                            Download&nbsp;Invoice&nbsp;Report
+                                                                                                        </button>
+                                                                                                    </form> */}
+
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-input shadow search-width"
+                                                                    placeholder="Search..."
+                                                                    value={search}
+                                                                    onChange={(e) => setSearch(e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        {loading ? (
+                                                            <div className="loader custom-loader item-center justify-center">
+                                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                                <DataTable
+                                                                    highlightOnHover
+                                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={taxiPendingRecordsData}
+                                                                    columns={[
+                                                                        {
+                                                                            accessor: 'reference_no',
+                                                                            title: 'Booking ID',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking ID </span>
+                                                                                            <span className="data ">
+                                                                                                {' '}
+                                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleTaxiClick(rowData)}>
+                                                                                                    {rowData.reference_no}
+                                                                                                </a>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <span className="data ">
+                                                                                            {' '}
+                                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleTaxiClick(rowData)}>
+                                                                                                {rowData.reference_no}
+                                                                                            </a>
+                                                                                        </span>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        // {
+                                                                        //   accessor: 'ass_code', title: 'Assessment Code', sortable: true, render: (row) => {
+                                                                        //     const isMobileView = window.innerWidth <= 768;
+                                                                        //     if (isMobileView) {
+                                                                        //       return (
+                                                                        //         <div className="table-row">
+                                                                        //           <span className="label">Assessment Code </span>
+                                                                        //           <span className="data">{row.ass_code}</span>
+                                                                        //         </div>
+                                                                        //       );
+                                                                        //     } else {
+                                                                        //       return row.ass_code;
+                                                                        //     }
+                                                                        //   },
+                                                                        // },
+                                                                        {
+                                                                            accessor: 'tour_type',
+                                                                            title: 'Usage Type',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Tourtype = () => {
+                                                                                    if (row.tour_type === 'Local') {
+                                                                                        return (
+                                                                                            <span>
+                                                                                                {row.tour_type} <br />
+                                                                                                <>({row.rate_name})</>
+                                                                                            </span>
+                                                                                        );
+                                                                                    } else {
+                                                                                        return row.tour_type;
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Usage Type </span>
+                                                                                            <span className="data">{Tourtype()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Tourtype();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
+
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value);
+                                                                                    }
+                                                                                }
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'user_name',
+                                                                            title: 'Spoc Name',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const spocname = () => {
+                                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                                        return <span>{row.user_name}</span>;
+                                                                                    } else {
+                                                                                        return <span>NA</span>;
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Spoc Name </span>
+                                                                                            <span className="data">{spocname()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return spocname();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'passenger_details',
+                                                                            title: 'Passenger Names',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Passenger Names </span>
+                                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'pickup_location',
+                                                                            title: 'Pickup Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Location </span>
+                                                                                            <span className="data">{row.pickup_location}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.pickup_location;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'drop_location',
+                                                                            title: 'Drop Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Drop Location </span>
+                                                                                            <span className="data">{row.drop_location || 'NA'}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.drop_location || 'NA';
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'booking_date',
+                                                                            title: 'Booking Date | Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date | Time</span>
+                                                                                            <span className="data">{formatDate(row.booking_date)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.booking_date);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'pickup_datetime',
+                                                                            title: 'Pickup Date | Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Date | Time </span>
+                                                                                            <span className="data">{formatDate(row.pickup_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.pickup_datetime);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'invoice_created',
                                                                             title: 'Invoice Date | Time',
                                                                             sortable: true,
                                                                             render: (row) => {
@@ -3194,7 +4687,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.invoice_created);
                                                                                 }
                                                                             },
                                                                         },
@@ -3212,7 +4705,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
                                                                                 }
                                                                             },
                                                                         },
@@ -3230,7 +4723,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.spoc_accept_time);
                                                                                 }
                                                                             },
                                                                         },
@@ -3259,7 +4752,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return approve(); // or return an empty string, or a different JSX element
+                                                                                    return approve();
                                                                                 }
                                                                             },
                                                                         },
@@ -3296,7 +4789,7 @@ const Invoice: React.FC = () => {
                                                                         //             </div>
                                                                         //           );
                                                                         //         } else {
-                                                                        //           return comment(); // or return an empty string, or a different JSX element
+                                                                        //           return comment();
                                                                         //         }
                                                                         //       },
                                                                         // },
@@ -3397,7 +4890,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
@@ -3476,7 +4969,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -3506,7 +4999,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Tourtype(); // or return an empty string, or a different JSX element
+                                                                                    return Tourtype();
                                                                                 }
                                                                             },
                                                                         },
@@ -3527,7 +5020,7 @@ const Invoice: React.FC = () => {
                                                                                     } else if (lowerValue === 'spoc') {
                                                                                         value = 'Spoc (online)';
                                                                                     } else {
-                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                        value = capitalizeFirstLetter(value);
                                                                                     }
                                                                                 }
 
@@ -3564,7 +5057,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                                    return spocname();
                                                                                 }
                                                                             },
                                                                         },
@@ -3583,7 +5076,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -3601,7 +5094,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.pickup_location; // or return an empty string, or a different JSX element
+                                                                                    return row.pickup_location;
                                                                                 }
                                                                             },
                                                                         },
@@ -3620,7 +5113,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.booking_date); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.booking_date);
                                                                                 }
                                                                             },
                                                                         },
@@ -3638,7 +5131,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.pickup_datetime); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.pickup_datetime);
                                                                                 }
                                                                             },
                                                                         },
@@ -3656,7 +5149,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.invoice_created);
                                                                                 }
                                                                             },
                                                                         },
@@ -3674,7 +5167,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
                                                                                 }
                                                                             },
                                                                         },
@@ -3693,7 +5186,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return displayValue; // or return an empty string, or a different JSX element
+                                                                                    return displayValue;
                                                                                 }
                                                                             },
                                                                         },
@@ -3712,7 +5205,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return displayValue; // or return an empty string, or a different JSX element
+                                                                                    return displayValue;
                                                                                 }
                                                                             },
                                                                         },
@@ -3747,7 +5240,7 @@ const Invoice: React.FC = () => {
                                                                                         >
                                                                                             Details
                                                                                         </button>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -3778,7 +5271,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
@@ -3857,7 +5350,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -3872,7 +5365,7 @@ const Invoice: React.FC = () => {
                                                                         //         </div>
                                                                         //       );
                                                                         //     } else {
-                                                                        //       return row.ass_code; // or return an empty string, or a different JSX element
+                                                                        //       return row.ass_code;
                                                                         //     }
                                                                         //   },
                                                                         // },
@@ -3902,7 +5395,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Tourtype(); // or return an empty string, or a different JSX element
+                                                                                    return Tourtype();
                                                                                 }
                                                                             },
                                                                         },
@@ -3923,7 +5416,7 @@ const Invoice: React.FC = () => {
                                                                                     } else if (lowerValue === 'spoc') {
                                                                                         value = 'Spoc (online)';
                                                                                     } else {
-                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                        value = capitalizeFirstLetter(value);
                                                                                     }
                                                                                 }
 
@@ -3960,7 +5453,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                                    return spocname();
                                                                                 }
                                                                             },
                                                                         },
@@ -3979,7 +5472,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -3997,7 +5490,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.pickup_location; // or return an empty string, or a different JSX element
+                                                                                    return row.pickup_location;
                                                                                 }
                                                                             },
                                                                         },
@@ -4015,7 +5508,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.booking_date); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.booking_date);
                                                                                 }
                                                                             },
                                                                         },
@@ -4033,7 +5526,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.pickup_datetime); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.pickup_datetime);
                                                                                 }
                                                                             },
                                                                         },
@@ -4051,7 +5544,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.invoice_created);
                                                                                 }
                                                                             },
                                                                         },
@@ -4069,7 +5562,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
                                                                                 }
                                                                             },
                                                                         },
@@ -4087,7 +5580,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.comment_client; // or return an empty string, or a different JSX element
+                                                                                    return row.comment_client;
                                                                                 }
                                                                             },
                                                                         },
@@ -4105,7 +5598,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.rejected_by; // or return an empty string, or a different JSX element
+                                                                                    return row.rejected_by;
                                                                                 }
                                                                             },
                                                                         },
@@ -4140,7 +5633,7 @@ const Invoice: React.FC = () => {
                                                                                         >
                                                                                             Details
                                                                                         </button>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -4171,12 +5664,353 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
                                                                     ]}
                                                                     totalRecords={taxiCorreactionRecords.length}
+                                                                    recordsPerPage={pageSize}
+                                                                    page={page}
+                                                                    onPageChange={(p) => setPage(p)}
+                                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                                    onRecordsPerPageChange={setPageSize}
+                                                                    sortStatus={sortStatus}
+                                                                    onSortStatusChange={setSortStatus}
+                                                                    minHeight={200}
+                                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </Tab.Panel>
+
+                                                    <Tab.Panel>
+                                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                {/* <form onSubmit={handleDownloadClick2}>
+                                                                                                        <button
+                                                                                                            type="submit"
+                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
+                                                                                                            disabled={buttonDisabled} // Disable button based on state
+                                                                                                        >
+                                                                                                            Download&nbsp;Invoice&nbsp;Report
+                                                                                                        </button>
+                                                                                                    </form> */}
+
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-input shadow search-width"
+                                                                    placeholder="Search..."
+                                                                    value={search}
+                                                                    onChange={(e) => setSearch(e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        {loading ? (
+                                                            <div className="loader custom-loader item-center justify-center">
+                                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                                <DataTable
+                                                                    highlightOnHover
+                                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={taxiBilliedRecordsData}
+                                                                    columns={[
+                                                                        {
+                                                                            accessor: 'reference_no',
+                                                                            title: 'Booking ID',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking ID </span>
+                                                                                            <span className="data ">
+                                                                                                {' '}
+                                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleTaxiClick(rowData)}>
+                                                                                                    {rowData.reference_no}
+                                                                                                </a>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <span className="data ">
+                                                                                            {' '}
+                                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleTaxiClick(rowData)}>
+                                                                                                {rowData.reference_no}
+                                                                                            </a>
+                                                                                        </span>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        // {
+                                                                        //   accessor: 'ass_code', title: 'Assessment Code', sortable: true, render: (row) => {
+                                                                        //     const isMobileView = window.innerWidth <= 768;
+                                                                        //     if (isMobileView) {
+                                                                        //       return (
+                                                                        //         <div className="table-row">
+                                                                        //           <span className="label">Assessment Code  </span>
+                                                                        //           <span className="data">{row.ass_code}</span>
+                                                                        //         </div>
+                                                                        //       );
+                                                                        //     } else {
+                                                                        //       return row.ass_code;
+                                                                        //     }
+                                                                        //   },
+                                                                        // },
+                                                                        {
+                                                                            accessor: 'tour_type',
+                                                                            title: 'Usage Type	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Tourtype = () => {
+                                                                                    if (row.tour_type === 'Local') {
+                                                                                        return (
+                                                                                            <span>
+                                                                                                {row.tour_type} <br />
+                                                                                                <>({row.rate_name})</>
+                                                                                            </span>
+                                                                                        );
+                                                                                    } else {
+                                                                                        return row.tour_type;
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Usage Type </span>
+                                                                                            <span className="data">{Tourtype()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Tourtype();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
+
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value);
+                                                                                    }
+                                                                                }
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'user_name',
+                                                                            title: 'Spoc Name',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const spocname = () => {
+                                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                                        return <span>{row.user_name}</span>;
+                                                                                    } else {
+                                                                                        return <span>NA</span>;
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Spoc Name </span>
+                                                                                            <span className="data">{spocname()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return spocname();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'passenger_details',
+                                                                            title: 'Passenger Names',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Passenger Names </span>
+                                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'pickup_location',
+                                                                            title: 'Pickup Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Location </span>
+                                                                                            <span className="data">{row.pickup_location}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.pickup_location;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'booking_date',
+                                                                            title: 'Booking Date | Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date | Time </span>
+                                                                                            <span className="data">{formatDate(row.booking_date)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.booking_date);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'pickup_datetime',
+                                                                            title: 'Pickup Date | Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Date | Time </span>
+                                                                                            <span className="data">{formatDate(row.pickup_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.pickup_datetime);
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'sub_total',
+                                                                            title: 'Invoice Amount	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Amount </span>
+                                                                                            <span className="data">{row.sub_total}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'actions',
+                                                                            title: 'Details',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Employee Email </span>
+                                                                                            <span className="data">
+                                                                                                <button
+                                                                                                    className="btn btn-primary datatable-icon details-button "
+                                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                                    onClick={() => handleTaxiClick(rowData)}
+                                                                                                >
+                                                                                                    Details
+                                                                                                </button>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <button
+                                                                                            className="btn btn-primary  details-button"
+                                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                                            onClick={() => handleTaxiClick(rowData)}
+                                                                                        >
+                                                                                            Details
+                                                                                        </button>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'Rating',
+                                                                            title: 'User Rating',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Userrating = () => {
+                                                                                    const { average_rating } = rowData;
+                                                                                    if (average_rating == null) {
+                                                                                        return <>No Rating</>;
+                                                                                    } else {
+                                                                                        return (
+                                                                                            <RatingWithFeedback
+                                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                                            />
+                                                                                        );
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">User Rating </span>
+                                                                                            <span className="data">{Userrating()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Userrating();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                    ]}
+                                                                    totalRecords={taxiBilliedRecords.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -4234,6 +6068,23 @@ const Invoice: React.FC = () => {
                                             {/* Status tabs - same for all months */}
                                             <Tab.Group>
                                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+                                                    {admin_id !== '13' && (
+                                                        <Tab as={Fragment}>
+                                                            {({ selected }) => (
+                                                                <button
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                ${
+                                                    selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                }`}
+                                                                >
+                                                                    Pending For Spoc Approval
+                                                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                                                </button>
+                                                            )}
+                                                        </Tab>
+                                                    )}
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
@@ -4279,21 +6130,37 @@ const Invoice: React.FC = () => {
                                                             </button>
                                                         )}
                                                     </Tab>
+                                                    <Tab as={Fragment}>
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                ${
+                                                    selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                }`}
+                                                            >
+                                                                Billed | Shared For Billing
+                                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
                                                 </Tab.List>
 
                                                 <Tab.Panels>
+                                                        {admin_id !== '13' && (
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                                 {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                      <button
-                                                                                                          type="submit"
-                                                                                                          className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                          disabled={buttonDisabled} // Disable button based on state
-                                                                                                      >
+                                                                                                        <button
+                                                                                                            type="submit"
+                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
+                                                                                                            disabled={buttonDisabled} // Disable button based on state
+                                                                                                        >
                                                                                                              Download&nbsp;Invoice&nbsp;Report
-                                                                                                      </button>
-                                                                                                  </form> */}
+                                                                                                        </button>
+                                                                                                    </form> */}
 
                                                                 <input
                                                                     type="text"
@@ -4313,8 +6180,8 @@ const Invoice: React.FC = () => {
                                                                 <DataTable
                                                                     highlightOnHover
                                                                     className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
-                                                                                       border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
-                                                                    records={trainPendingRecordsData}
+                                                                                         border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={trainPendingSocRecordsData}
                                                                     columns={[
                                                                         {
                                                                             accessor: 'reference_no',
@@ -4342,10 +6209,23 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
+                                                                        // { accessor: 'assessment_code', title: 'Assessment Code / Projet Code', sortable: true , render: (row) => {
+                                                                        //     const isMobileView = window.innerWidth <= 768;
+                                                                        //     if (isMobileView) {
+                                                                        //       return (
+                                                                        //         <div className="table-row">
+                                                                        //           <span className="label">Assessment Code </span>
+                                                                        //           <span className="data">{row.assessment_code}</span>
+                                                                        //         </div>
+                                                                        //       );
+                                                                        //     } else {
+                                                                        //       return row.assessment_code; // or return an empty string, or a different JSX element
+                                                                        //     }
+                                                                        //   },},
                                                                         {
                                                                             accessor: 'created_type',
                                                                             title: 'Raised by',
@@ -4379,22 +6259,10 @@ const Invoice: React.FC = () => {
                                                                                 }
                                                                             },
                                                                         },
-                                                                        // { accessor: 'assessment_code', title: 'Assessment Code', sortable: true , render: (row) => {
-                                                                        //     const isMobileView = window.innerWidth <= 768;
-                                                                        //     if (isMobileView) {
-                                                                        //       return (
-                                                                        //         <div className="table-row">
-                                                                        //           <span className="label">Assessment Code </span>
-                                                                        //           <span className="data">{row.assessment_code}</span>
-                                                                        //         </div>
-                                                                        //       );
-                                                                        //     } else {
-                                                                        //       return row.assessment_code; // or return an empty string, or a different JSX element
-                                                                        //     }
-                                                                        //   },},
+
                                                                         {
                                                                             accessor: 'user_name',
-                                                                            title: 'Spoc Name	',
+                                                                            title: 'Spoc Name',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -4544,6 +6412,353 @@ const Invoice: React.FC = () => {
                                                                                 }
                                                                             },
                                                                         },
+
+                                                                        {
+                                                                            accessor: 'actions',
+                                                                            title: 'Details',
+                                                                            sortable: false,
+                                                                            render: (rowData, index) => {
+                                                                                // Keep index as a second parameter
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const id = rowData.id; // Assuming id is part of rowData
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Details</span>
+                                                                                            <span className="data">
+                                                                                                <button
+                                                                                                    className="btn btn-primary datatable-icon details-button "
+                                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                                    onClick={() => handleTrainDetailClick(rowData, index, id)} // Pass the index and id here
+                                                                                                >
+                                                                                                    Details
+                                                                                                </button>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <button
+                                                                                            className="btn btn-primary details-button"
+                                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                                            onClick={() => handleTrainDetailClick(rowData, index, id)} // Pass the index and id here
+                                                                                        >
+                                                                                            Details
+                                                                                        </button>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'Rating',
+                                                                            title: 'User Rating',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Userrating = () => {
+                                                                                    const { average_rating } = rowData;
+                                                                                    if (average_rating == null) {
+                                                                                        return <>No Rating</>;
+                                                                                    } else {
+                                                                                        return (
+                                                                                            <RatingWithFeedback
+                                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                                            />
+                                                                                        );
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">User Rating </span>
+                                                                                            <span className="data">{Userrating()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                    ]}
+                                                                    totalRecords={trainPendingSpocRecords.length}
+                                                                    recordsPerPage={pageSize}
+                                                                    page={page}
+                                                                    onPageChange={(p) => setPage(p)}
+                                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                                    onRecordsPerPageChange={setPageSize}
+                                                                    sortStatus={sortStatus}
+                                                                    onSortStatusChange={setSortStatus}
+                                                                    minHeight={200}
+                                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </Tab.Panel>
+                                                        )}
+                                                    <Tab.Panel>
+                                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                {/* <form onSubmit={handleDownloadClick2}>
+                                                                                                      <button
+                                                                                                          type="submit"
+                                                                                                          className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
+                                                                                                          disabled={buttonDisabled} // Disable button based on state
+                                                                                                      >
+                                                                                                             Download&nbsp;Invoice&nbsp;Report
+                                                                                                      </button>
+                                                                                                  </form> */}
+
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-input shadow search-width"
+                                                                    placeholder="Search..."
+                                                                    value={search}
+                                                                    onChange={(e) => setSearch(e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        {loading ? (
+                                                            <div className="loader custom-loader item-center justify-center">
+                                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                                <DataTable
+                                                                    highlightOnHover
+                                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                                                       border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={trainPendingRecordsData}
+                                                                    columns={[
+                                                                        {
+                                                                            accessor: 'reference_no',
+                                                                            title: 'Booking ID',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking ID</span>
+                                                                                            <span className="data ">
+                                                                                                {' '}
+                                                                                                <a className=" cursor-pointer hover:underline color-text" onClick={() => handleTrainClick(rowData)}>
+                                                                                                    {rowData.reference_no}
+                                                                                                </a>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <span className="data ">
+                                                                                            {' '}
+                                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleTrainClick(rowData)}>
+                                                                                                {rowData.reference_no}
+                                                                                            </a>
+                                                                                        </span>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
+
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value);
+                                                                                    }
+                                                                                }
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        // { accessor: 'assessment_code', title: 'Assessment Code', sortable: true , render: (row) => {
+                                                                        //     const isMobileView = window.innerWidth <= 768;
+                                                                        //     if (isMobileView) {
+                                                                        //       return (
+                                                                        //         <div className="table-row">
+                                                                        //           <span className="label">Assessment Code </span>
+                                                                        //           <span className="data">{row.assessment_code}</span>
+                                                                        //         </div>
+                                                                        //       );
+                                                                        //     } else {
+                                                                        //       return row.assessment_code;
+                                                                        //     }
+                                                                        //   },},
+                                                                        {
+                                                                            accessor: 'user_name',
+                                                                            title: 'Spoc Name	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const spocname = () => {
+                                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                                        return <span>{row.user_name}</span>;
+                                                                                    } else {
+                                                                                        return <span>NA</span>;
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Spoc Name </span>
+                                                                                            <span className="data">{spocname()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return spocname();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'passenger_details',
+                                                                            title: 'Passenger Names',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Passenger Names </span>
+                                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'from_city',
+                                                                            title: 'Pickup Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Location </span>
+                                                                                            <span className="data">{row.from_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.from_city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'to_city',
+                                                                            title: 'Drop Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Drop Location </span>
+                                                                                            <span className="data">{row.to_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.to_city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'booking_datetime',
+                                                                            title: 'Booking Date | Time',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date | Time</span>
+                                                                                            <span className="data">{formatDate(rowData.booking_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span>{formatDate(rowData.booking_datetime)}</span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'date_of_journey',
+                                                                            title: 'Pickup Date | Time',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Date | Time</span>
+                                                                                            <span className="data">{formatDate(rowData.date_of_journey)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span>{formatDate(rowData.date_of_journey)}</span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'invoice_created',
+                                                                            title: 'Invoice Date | Time',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Date | Time </span>
+                                                                                            <span className="data">{formatDate(rowData.invoice_created)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(rowData.invoice_created);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'sub_total',
+                                                                            title: 'Invoice Amount	',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label align-right">Invoice Amount </span>
+                                                                                            <span className="data align-right">{rowData.sub_total}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <p className="align-right">{rowData.sub_total}</p>;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         {
                                                                             accessor: 'spoc_accept_time',
                                                                             title: 'SPOC Clearance Date|time	',
@@ -4559,7 +6774,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return displayValue; // or return an empty string, or a different JSX element
+                                                                                    return displayValue;
                                                                                 }
                                                                             },
                                                                         },
@@ -4601,7 +6816,7 @@ const Invoice: React.FC = () => {
                                                                                                 <span style={{ color: 'green' }}>Approved</span>
                                                                                             )}
                                                                                         </div>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -4651,7 +6866,7 @@ const Invoice: React.FC = () => {
                                                                         //           ) : (
                                                                         //               <div>{rowData.comment_client}</div>
                                                                         //           )}
-                                                                        //       </div>; // or return an empty string, or a different JSX element
+                                                                        //       </div>;
                                                                         //         }
                                                                         //       },
 
@@ -4754,7 +6969,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
@@ -4833,7 +7048,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -4854,7 +7069,7 @@ const Invoice: React.FC = () => {
                                                                                     } else if (lowerValue === 'spoc') {
                                                                                         value = 'Spoc (online)';
                                                                                     } else {
-                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                        value = capitalizeFirstLetter(value);
                                                                                     }
                                                                                 }
 
@@ -4892,7 +7107,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                                    return spocname();
                                                                                 }
                                                                             },
                                                                         },
@@ -4911,7 +7126,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -4929,7 +7144,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.from_city; // or return an empty string, or a different JSX element
+                                                                                    return row.from_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -4947,7 +7162,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.to_city; // or return an empty string, or a different JSX element
+                                                                                    return row.to_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -4965,7 +7180,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span>{formatDate(rowData.booking_datetime)}</span>; // or return an empty string, or a different JSX element
+                                                                                    return <span>{formatDate(rowData.booking_datetime)}</span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -4983,7 +7198,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span>{formatDate(rowData.date_of_journey)}</span>; // or return an empty string, or a different JSX element
+                                                                                    return <span>{formatDate(rowData.date_of_journey)}</span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -5001,7 +7216,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(rowData.invoice_created); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(rowData.invoice_created);
                                                                                 }
                                                                             },
                                                                         },
@@ -5019,7 +7234,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <p className="align-right">{rowData.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                    return <p className="align-right">{rowData.sub_total}</p>;
                                                                                 }
                                                                             },
                                                                         },
@@ -5038,7 +7253,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return displayValue; // or return an empty string, or a different JSX element
+                                                                                    return displayValue;
                                                                                 }
                                                                             },
                                                                         },
@@ -5057,7 +7272,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return displayValue; // or return an empty string, or a different JSX element
+                                                                                    return displayValue;
                                                                                 }
                                                                             },
                                                                         },
@@ -5092,7 +7307,7 @@ const Invoice: React.FC = () => {
                                                                                         >
                                                                                             Details
                                                                                         </button>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -5123,7 +7338,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
@@ -5202,7 +7417,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -5223,7 +7438,7 @@ const Invoice: React.FC = () => {
                                                                                     } else if (lowerValue === 'spoc') {
                                                                                         value = 'Spoc (online)';
                                                                                     } else {
-                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                        value = capitalizeFirstLetter(value);
                                                                                     }
                                                                                 }
 
@@ -5262,7 +7477,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                                    return spocname();
                                                                                 }
                                                                             },
                                                                         },
@@ -5281,7 +7496,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -5299,7 +7514,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.from_city; // or return an empty string, or a different JSX element
+                                                                                    return row.from_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -5317,7 +7532,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.to_city; // or return an empty string, or a different JSX element
+                                                                                    return row.to_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -5335,7 +7550,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span>{formatDate(rowData.booking_datetime)}</span>; // or return an empty string, or a different JSX element
+                                                                                    return <span>{formatDate(rowData.booking_datetime)}</span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -5353,7 +7568,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span>{formatDate(rowData.date_of_journey)}</span>; // or return an empty string, or a different JSX element
+                                                                                    return <span>{formatDate(rowData.date_of_journey)}</span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -5371,7 +7586,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(rowData.invoice_created); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(rowData.invoice_created);
                                                                                 }
                                                                             },
                                                                         },
@@ -5390,7 +7605,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return rowData.comment_client; // or return an empty string, or a different JSX element
+                                                                                    return rowData.comment_client;
                                                                                 }
                                                                             },
                                                                         },
@@ -5408,7 +7623,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return rowData.rejected_by; // or return an empty string, or a different JSX element
+                                                                                    return rowData.rejected_by;
                                                                                 }
                                                                             },
                                                                         },
@@ -5443,7 +7658,7 @@ const Invoice: React.FC = () => {
                                                                                         >
                                                                                             Details
                                                                                         </button>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -5474,12 +7689,329 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
                                                                     ]}
                                                                     totalRecords={trainCorreactionRecords.length}
+                                                                    recordsPerPage={pageSize}
+                                                                    page={page}
+                                                                    onPageChange={(p) => setPage(p)}
+                                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                                    onRecordsPerPageChange={setPageSize}
+                                                                    sortStatus={sortStatus}
+                                                                    onSortStatusChange={setSortStatus}
+                                                                    minHeight={200}
+                                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </Tab.Panel>
+
+                                                    <Tab.Panel>
+                                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                {/* <form onSubmit={handleDownloadClick2}>
+                                                                                                      <button
+                                                                                                          type="submit"
+                                                                                                          className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
+                                                                                                          disabled={buttonDisabled} // Disable button based on state
+                                                                                                      >
+                                                                                                             Download&nbsp;Invoice&nbsp;Report
+                                                                                                      </button>
+                                                                                                  </form> */}
+
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-input shadow search-width"
+                                                                    placeholder="Search..."
+                                                                    value={search}
+                                                                    onChange={(e) => setSearch(e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        {loading ? (
+                                                            <div className="loader custom-loader item-center justify-center">
+                                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                                <DataTable
+                                                                    highlightOnHover
+                                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                                                       border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={trainBilliedRecordsData}
+                                                                    columns={[
+                                                                        {
+                                                                            accessor: 'reference_no',
+                                                                            title: 'Booking ID',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking ID</span>
+                                                                                            <span className="data ">
+                                                                                                {' '}
+                                                                                                <a className=" cursor-pointer hover:underline color-text" onClick={() => handleTrainClick(rowData)}>
+                                                                                                    {rowData.reference_no}
+                                                                                                </a>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <span className="data ">
+                                                                                            {' '}
+                                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleTrainClick(rowData)}>
+                                                                                                {rowData.reference_no}
+                                                                                            </a>
+                                                                                        </span>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
+
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value);
+                                                                                    }
+                                                                                }
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        // { accessor: 'user_name', title: 'Assessment Code', sortable: true },
+                                                                        // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
+                                                                        {
+                                                                            accessor: 'user_name',
+                                                                            title: 'Spoc Name	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const spocname = () => {
+                                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                                        return <span>{row.user_name}</span>;
+                                                                                    } else {
+                                                                                        return <span>NA</span>;
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Spoc Name </span>
+                                                                                            <span className="data">{spocname()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return spocname();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'passenger_details',
+                                                                            title: 'Passenger Names',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Passenger Names </span>
+                                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'from_city',
+                                                                            title: 'Pickup Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Location </span>
+                                                                                            <span className="data">{row.from_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.from_city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'to_city',
+                                                                            title: 'Drop Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Drop Location </span>
+                                                                                            <span className="data">{row.to_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.to_city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'booking_datetime',
+                                                                            title: 'Booking Date | Time',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date | Time</span>
+                                                                                            <span className="data">{formatDate(rowData.booking_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span>{formatDate(rowData.booking_datetime)}</span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'date_of_journey',
+                                                                            title: 'Pickup Date | Time',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Date | Time</span>
+                                                                                            <span className="data">{formatDate(rowData.date_of_journey)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span>{formatDate(rowData.date_of_journey)}</span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'sub_total',
+                                                                            title: 'Invoice Amount	',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Amount </span>
+                                                                                            <span className="data">{rowData.sub_total}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <p className="align-right">{rowData.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        // { accessor: 't', title: 'Invoice Amount	', sortable: true },
+
+                                                                        {
+                                                                            accessor: 'actions',
+                                                                            title: 'Details',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Details </span>
+                                                                                            <span className="data">
+                                                                                                <button
+                                                                                                    className="btn btn-primary datatable-icon details-button "
+                                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                                    onClick={() => handleTrainClick(rowData)}
+                                                                                                >
+                                                                                                    Details
+                                                                                                </button>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <button
+                                                                                            className="btn btn-primary details-button"
+                                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                                            onClick={() => handleTrainClick(rowData)}
+                                                                                        >
+                                                                                            Details
+                                                                                        </button>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'Rating',
+                                                                            title: 'User Rating',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Userrating = () => {
+                                                                                    const { average_rating } = rowData;
+                                                                                    if (average_rating == null) {
+                                                                                        return <>No Rating</>;
+                                                                                    } else {
+                                                                                        return (
+                                                                                            <RatingWithFeedback
+                                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                                            />
+                                                                                        );
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">User Rating </span>
+                                                                                            <span className="data">{Userrating()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Userrating();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                    ]}
+                                                                    totalRecords={trainBilliedRecords.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -5537,6 +8069,23 @@ const Invoice: React.FC = () => {
                                             {/* Status tabs - same for all months */}
                                             <Tab.Group>
                                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+                                                    {admin_id !== '13' && (
+                                                        <Tab as={Fragment}>
+                                                            {({ selected }) => (
+                                                                <button
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                ${
+                                                    selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                }`}
+                                                                >
+                                                                    Pending For Spoc Approval
+                                                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                                                </button>
+                                                            )}
+                                                        </Tab>
+                                                    )}
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
@@ -5582,21 +8131,37 @@ const Invoice: React.FC = () => {
                                                             </button>
                                                         )}
                                                     </Tab>
+                                                    <Tab as={Fragment}>
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                ${
+                                                    selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                }`}
+                                                            >
+                                                                Billed | Shared For Billing
+                                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
                                                 </Tab.List>
 
                                                 <Tab.Panels>
+                                                        {admin_id !== '13' && (
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                                 {/* <form onSubmit={handleDownloadClick2}>
-                                                    <button
-                                                        type="submit"
-                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                        disabled={buttonDisabled} // Disable button based on state
-                                                    >
-                                                        Download&nbsp;Invoice&nbsp;Report
-                                                    </button>
-                                                </form> */}
+                                                                                                        <button
+                                                                                                            type="submit"
+                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
+                                                                                                            disabled={buttonDisabled} // Disable button based on state
+                                                                                                        >
+                                                                                                            Download&nbsp;Invoice&nbsp;Report
+                                                                                                        </button>
+                                                                                                    </form> */}
 
                                                                 <input
                                                                     type="text"
@@ -5616,8 +8181,8 @@ const Invoice: React.FC = () => {
                                                                 <DataTable
                                                                     highlightOnHover
                                                                     className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
-                                                                                                          border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
-                                                                    records={busPendingRecordsData}
+                                                                                                                                                              border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={busPendingSocRecordsData}
                                                                     columns={[
                                                                         {
                                                                             accessor: 'reference_no',
@@ -5645,7 +8210,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -5682,6 +8247,7 @@ const Invoice: React.FC = () => {
                                                                                 }
                                                                             },
                                                                         },
+
                                                                         // {
                                                                         //     accessor: 'assessment_code',
                                                                         //     title: 'Assessment Code',
@@ -5691,7 +8257,7 @@ const Invoice: React.FC = () => {
                                                                         //         if (isMobileView) {
                                                                         //             return (
                                                                         //                 <div className="table-row">
-                                                                        //                     <span className="label">Assessment Code</span>
+                                                                        //                     <span className="label">Assessment Code </span>
                                                                         //                     <span className="data">{row.assessment_code}</span>
                                                                         //                 </div>
                                                                         //             );
@@ -5843,12 +8409,361 @@ const Invoice: React.FC = () => {
                                                                                 if (isMobileView) {
                                                                                     return (
                                                                                         <div className="table-row">
+                                                                                            <span className="label align-right">Invoice Amount </span>
+                                                                                            <span className="data align-right">{row.sub_total}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'actions',
+                                                                            title: 'Details',
+                                                                            sortable: false,
+                                                                            render: (rowData, index) => {
+                                                                                // Keep index as a second parameter
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const id = rowData.id; // Assuming id is part of rowData
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Details </span>
+                                                                                            <span className="data">
+                                                                                                <button
+                                                                                                    className="btn btn-primary datatable-icon details-button "
+                                                                                                    onClick={() => handleBusDetailClick(rowData, index, id)} // Pass the index and id here
+                                                                                                >
+                                                                                                    Details
+                                                                                                </button>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <button
+                                                                                            className="btn btn-primary details-button"
+                                                                                            onClick={() => handleBusDetailClick(rowData, index, id)} // Pass the index and id here
+                                                                                        >
+                                                                                            Details
+                                                                                        </button>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'Rating',
+                                                                            title: 'User Rating',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Userrating = () => {
+                                                                                    const { average_rating } = rowData;
+                                                                                    if (average_rating == null) {
+                                                                                        return <>No Rating</>;
+                                                                                    } else {
+                                                                                        return (
+                                                                                            <RatingWithFeedback
+                                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                                            />
+                                                                                        );
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">User Rating </span>
+                                                                                            <span className="data">{Userrating()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                    ]}
+                                                                    totalRecords={busPendingSpocRecords.length}
+                                                                    recordsPerPage={pageSize}
+                                                                    page={page}
+                                                                    onPageChange={(p) => setPage(p)}
+                                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                                    onRecordsPerPageChange={setPageSize}
+                                                                    sortStatus={sortStatus}
+                                                                    onSortStatusChange={setSortStatus}
+                                                                    minHeight={200}
+                                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </Tab.Panel>
+                                                        )}
+                                                    <Tab.Panel>
+                                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                {/* <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Invoice&nbsp;Report
+                                                    </button>
+                                                </form> */}
+
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-input shadow search-width"
+                                                                    placeholder="Search..."
+                                                                    value={search}
+                                                                    onChange={(e) => setSearch(e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        {loading ? (
+                                                            <div className="loader custom-loader item-center justify-center">
+                                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                                <DataTable
+                                                                    highlightOnHover
+                                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                                                                          border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={busPendingRecordsData}
+                                                                    columns={[
+                                                                        {
+                                                                            accessor: 'reference_no',
+                                                                            title: 'Booking ID',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking ID </span>
+                                                                                            <span className="data ">
+                                                                                                {' '}
+                                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleBusClick(rowData)}>
+                                                                                                    {rowData.reference_no}
+                                                                                                </a>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <span className="data ">
+                                                                                            {' '}
+                                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleBusClick(rowData)}>
+                                                                                                {rowData.reference_no}
+                                                                                            </a>
+                                                                                        </span>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
+
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value);
+                                                                                    }
+                                                                                }
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        // {
+                                                                        //     accessor: 'assessment_code',
+                                                                        //     title: 'Assessment Code',
+                                                                        //     sortable: true,
+                                                                        //     render: (row) => {
+                                                                        //         const isMobileView = window.innerWidth <= 768;
+                                                                        //         if (isMobileView) {
+                                                                        //             return (
+                                                                        //                 <div className="table-row">
+                                                                        //                     <span className="label">Assessment Code</span>
+                                                                        //                     <span className="data">{row.assessment_code}</span>
+                                                                        //                 </div>
+                                                                        //             );
+                                                                        //         } else {
+                                                                        //             return row.assessment_code;
+                                                                        //         }
+                                                                        //     },
+                                                                        // },
+                                                                        {
+                                                                            accessor: 'user_name',
+                                                                            title: 'Spoc Name	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const spocname = () => {
+                                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                                        return <span>{row.user_name}</span>;
+                                                                                    } else {
+                                                                                        return <span>NA</span>;
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Spoc Name </span>
+                                                                                            <span className="data">{spocname()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return spocname();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'passenger_details',
+                                                                            title: 'Passenger Names',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Passenger Names </span>
+                                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'pickup_city',
+                                                                            title: 'Pickup Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Location </span>
+                                                                                            <span className="data">{row.pickup_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.pickup_city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'drop_city',
+                                                                            title: 'Drop Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Drop Location </span>
+                                                                                            <span className="data">{row.drop_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.drop_city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'booking_datetime',
+                                                                            title: 'Booking Date | Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date | Time </span>
+                                                                                            <span className="data">{formatDate(row.booking_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.booking_datetime);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'date_of_journey',
+                                                                            title: 'Pickup Date | Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Date | Time </span>
+                                                                                            <span className="data">{formatDate(row.date_of_journey)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.date_of_journey);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'invoice_created',
+                                                                            title: 'Invoice Date | Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Date | Time </span>
+                                                                                            <span className="data">{formatDate(row.invoice_created)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.invoice_created);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'sub_total',
+                                                                            title: 'Invoice Amount	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
                                                                                             <span className="label">Invoice Amount </span>
                                                                                             <span className="data">{row.sub_total}</span>
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
                                                                                 }
                                                                             },
                                                                         },
@@ -5880,7 +8795,7 @@ const Invoice: React.FC = () => {
                                                                                                 ? 'NA'
                                                                                                 : formatDate(row.spoc_accept_time)}
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -5920,7 +8835,7 @@ const Invoice: React.FC = () => {
                                                                                                 <span style={{ color: 'green' }}>Approved</span>
                                                                                             )}
                                                                                         </div>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -6021,7 +8936,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
@@ -6100,7 +9015,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -6121,7 +9036,7 @@ const Invoice: React.FC = () => {
                                                                                     } else if (lowerValue === 'spoc') {
                                                                                         value = 'Spoc (online)';
                                                                                     } else {
-                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                        value = capitalizeFirstLetter(value);
                                                                                     }
                                                                                 }
 
@@ -6158,7 +9073,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                                    return spocname();
                                                                                 }
                                                                             },
                                                                         },
@@ -6177,7 +9092,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -6195,7 +9110,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.pickup_city; // or return an empty string, or a different JSX element
+                                                                                    return row.pickup_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -6213,7 +9128,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.drop_city; // or return an empty string, or a different JSX element
+                                                                                    return row.drop_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -6231,7 +9146,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.booking_datetime);
                                                                                 }
                                                                             },
                                                                         },
@@ -6249,7 +9164,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.date_of_journey); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.date_of_journey);
                                                                                 }
                                                                             },
                                                                         },
@@ -6267,7 +9182,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.invoice_created);
                                                                                 }
                                                                             },
                                                                         },
@@ -6285,7 +9200,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
                                                                                 }
                                                                             },
                                                                         },
@@ -6317,7 +9232,7 @@ const Invoice: React.FC = () => {
                                                                                                 ? 'NA'
                                                                                                 : formatDate(row.spoc_accept_time)}
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -6349,7 +9264,7 @@ const Invoice: React.FC = () => {
                                                                                                 ? 'NA'
                                                                                                 : formatDate(row.admin_accept_time)}
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -6379,7 +9294,7 @@ const Invoice: React.FC = () => {
                                                                                         <button className="btn btn-primary details-button" onClick={() => handleBusClick(rowData)}>
                                                                                             Details
                                                                                         </button>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -6410,7 +9325,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
@@ -6489,7 +9404,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -6510,7 +9425,7 @@ const Invoice: React.FC = () => {
                                                                                     } else if (lowerValue === 'spoc') {
                                                                                         value = 'Spoc (online)';
                                                                                     } else {
-                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                        value = capitalizeFirstLetter(value);
                                                                                     }
                                                                                 }
 
@@ -6542,7 +9457,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                                    return row.user_name;
                                                                                 }
                                                                             },
                                                                         },
@@ -6560,7 +9475,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.pickup_city; // or return an empty string, or a different JSX element
+                                                                                    return row.pickup_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -6578,7 +9493,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.drop_city; // or return an empty string, or a different JSX element
+                                                                                    return row.drop_city;
                                                                                 }
                                                                             },
                                                                         },
@@ -6596,7 +9511,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.booking_datetime);
                                                                                 }
                                                                             },
                                                                         },
@@ -6614,7 +9529,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.date_of_journey); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.date_of_journey);
                                                                                 }
                                                                             },
                                                                         },
@@ -6632,7 +9547,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.invoice_created);
                                                                                 }
                                                                             },
                                                                         },
@@ -6650,7 +9565,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
                                                                                 }
                                                                             },
                                                                         },
@@ -6668,7 +9583,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.comment_client; // or return an empty string, or a different JSX element
+                                                                                    return row.comment_client;
                                                                                 }
                                                                             },
                                                                         },
@@ -6686,7 +9601,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.rejected_by; // or return an empty string, or a different JSX element
+                                                                                    return row.rejected_by;
                                                                                 }
                                                                             },
                                                                         },
@@ -6716,7 +9631,7 @@ const Invoice: React.FC = () => {
                                                                                         <button className="btn btn-primary details-button" onClick={() => handleBusClick(rowData)}>
                                                                                             Details
                                                                                         </button>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -6747,12 +9662,296 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
                                                                     ]}
                                                                     totalRecords={busCorreactionRecords.length}
+                                                                    recordsPerPage={pageSize}
+                                                                    page={page}
+                                                                    onPageChange={(p) => setPage(p)}
+                                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                                    onRecordsPerPageChange={setPageSize}
+                                                                    sortStatus={sortStatus}
+                                                                    onSortStatusChange={setSortStatus}
+                                                                    minHeight={200}
+                                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </Tab.Panel>
+                                                    <Tab.Panel>
+                                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                {/* <form onSubmit={handleDownloadClick2}>
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
+                                                        disabled={buttonDisabled} // Disable button based on state
+                                                    >
+                                                        Download&nbsp;Invoice&nbsp;Report
+                                                    </button>
+                                                </form> */}
+
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-input shadow search-width"
+                                                                    placeholder="Search..."
+                                                                    value={search}
+                                                                    onChange={(e) => setSearch(e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        {loading ? (
+                                                            <div className="loader custom-loader item-center justify-center">
+                                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                                <DataTable
+                                                                    highlightOnHover
+                                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                    border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={busBilliedRecordsData}
+                                                                    columns={[
+                                                                        {
+                                                                            accessor: 'reference_no',
+                                                                            title: 'Booking ID',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking ID</span>
+                                                                                            <span className="data ">
+                                                                                                {' '}
+                                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleBusClick(rowData)}>
+                                                                                                    {rowData.reference_no}
+                                                                                                </a>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <span className="data ">
+                                                                                            {' '}
+                                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleBusClick(rowData)}>
+                                                                                                {rowData.reference_no}
+                                                                                            </a>
+                                                                                        </span>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
+
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value);
+                                                                                    }
+                                                                                }
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        // { accessor: 'user_name', title: 'Assessment Code', sortable: true },
+                                                                        // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
+                                                                        {
+                                                                            accessor: 'user_name',
+                                                                            title: 'SPOC ID|Name	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">SPOC ID | Name </span>
+                                                                                            <span className="data">{row.user_name}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.user_name;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'pickup_city',
+                                                                            title: 'Pickup Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Location </span>
+                                                                                            <span className="data">{row.pickup_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.pickup_city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'drop_city',
+                                                                            title: 'Drop Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Drop Location </span>
+                                                                                            <span className="data">{row.drop_city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.drop_city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'booking_datetime',
+                                                                            title: 'Booking Date | Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date | Time </span>
+                                                                                            <span className="data">{formatDate(row.booking_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.booking_datetime);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'date_of_journey',
+                                                                            title: 'Pickup Date | Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Pickup Date | Time </span>
+                                                                                            <span className="data">{formatDate(row.date_of_journey)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.date_of_journey);
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'sub_total',
+                                                                            title: 'Invoice Amount	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Amount </span>
+                                                                                            <span className="data">{row.sub_total}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'actions',
+                                                                            title: 'Details',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Details </span>
+                                                                                            <span className="data">
+                                                                                                <button
+                                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                                    onClick={() => handleBusClick(rowData)}
+                                                                                                >
+                                                                                                    Details
+                                                                                                </button>{' '}
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <button className="btn btn-primary details-button" onClick={() => handleBusClick(rowData)}>
+                                                                                            Details
+                                                                                        </button>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'Rating',
+                                                                            title: 'User Rating',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Userrating = () => {
+                                                                                    const { average_rating } = rowData;
+                                                                                    if (average_rating == null) {
+                                                                                        return <>No Rating</>;
+                                                                                    } else {
+                                                                                        return (
+                                                                                            <RatingWithFeedback
+                                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                                            />
+                                                                                        );
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">User Rating </span>
+                                                                                            <span className="data">{Userrating()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Userrating();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                    ]}
+                                                                    totalRecords={busBilliedRecords.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -6773,7 +9972,7 @@ const Invoice: React.FC = () => {
                                 </Tab.Panels>
                             </Tab.Group>
                         </Tab.Panel>
-                        {/* Hote Booking */}
+                        {/* Hotel Booking */}
                         <Tab.Panel>
                             {/* Month tabs */}
                             <Tab.Group
@@ -6810,6 +10009,23 @@ const Invoice: React.FC = () => {
                                             {/* Status tabs - same for all months */}
                                             <Tab.Group>
                                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+                                                    {admin_id !== '13' && (
+                                                        <Tab as={Fragment}>
+                                                            {({ selected }) => (
+                                                                <button
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                ${
+                                                    selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                }`}
+                                                                >
+                                                                    Pending For Spoc Approval
+                                                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                                                </button>
+                                                            )}
+                                                        </Tab>
+                                                    )}
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
@@ -6855,9 +10071,25 @@ const Invoice: React.FC = () => {
                                                             </button>
                                                         )}
                                                     </Tab>
+                                                    <Tab as={Fragment}>
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                ${
+                                                    selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                }`}
+                                                            >
+                                                                Billed | Shared For Billing
+                                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
                                                 </Tab.List>
 
                                                 <Tab.Panels>
+                                                        {admin_id !== '13' && (
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
@@ -6879,8 +10111,8 @@ const Invoice: React.FC = () => {
                                                                 <DataTable
                                                                     highlightOnHover
                                                                     className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
-                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
-                                                                    records={hotelPendingRecordsData}
+                                                                                         border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={hotelPendingSocRecordsData}
                                                                     columns={[
                                                                         {
                                                                             accessor: 'reference_no',
@@ -6908,7 +10140,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -6945,6 +10177,7 @@ const Invoice: React.FC = () => {
                                                                                 }
                                                                             },
                                                                         },
+
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name',
@@ -6970,7 +10203,6 @@ const Invoice: React.FC = () => {
                                                                                 }
                                                                             },
                                                                         },
-
                                                                         {
                                                                             accessor: 'passenger_details',
                                                                             title: 'Guest(s)',
@@ -6990,19 +10222,7 @@ const Invoice: React.FC = () => {
                                                                                 }
                                                                             },
                                                                         },
-                                                                        //  { accessor: 'ass_code', title: 'Assessment Code', sortable: true , render: (row) => {
-                                                                        //     const isMobileView = window.innerWidth <= 768;
-                                                                        //     if (isMobileView) {
-                                                                        //       return (
-                                                                        //         <div className="table-row">
-                                                                        //           <span className="label">Assessment Code</span>
-                                                                        //           <span className="data">{row.ass_code}</span>
-                                                                        //         </div>
-                                                                        //       );
-                                                                        //     } else {
-                                                                        //       return row.ass_code; // or return an empty string, or a different JSX element
-                                                                        //     }
-                                                                        //   }, },
+
                                                                         {
                                                                             accessor: 'city',
                                                                             title: 'Location',
@@ -7113,6 +10333,380 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                         {
+                                                                            accessor: 'invoice_created',
+                                                                            title: 'Invoice Date',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Date</span>
+                                                                                            <span className="data">{formatDate(row.invoice_created)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'sub_total',
+                                                                            title: 'Invoice Amount	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Amount</span>
+                                                                                            <span className="data">{row.sub_total}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'actions',
+                                                                            title: 'Details',
+                                                                            sortable: false,
+                                                                            render: (rowData, index) => {
+                                                                                // Keep index as a second parameter
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const id = rowData.id; // Assuming id is part of rowData
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="data">
+                                                                                                <button
+                                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                                    onClick={() => handleHotelDetailClick(rowData, index, id)} // Pass the index and id here
+                                                                                                >
+                                                                                                    Details
+                                                                                                </button>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <button
+                                                                                            className="btn btn-primary  details-button"
+                                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                                            onClick={() => handleHotelDetailClick(rowData, index, id)} // Pass the index and id here
+                                                                                        >
+                                                                                            Details
+                                                                                        </button>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'Rating',
+                                                                            title: 'User Rating',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Userrating = () => {
+                                                                                    const { average_rating } = rowData;
+                                                                                    if (average_rating == null) {
+                                                                                        return <>No Rating</>;
+                                                                                    } else {
+                                                                                        return (
+                                                                                            <RatingWithFeedback
+                                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                                            />
+                                                                                        );
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">User Rating </span>
+                                                                                            <span className="data">{Userrating()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                    ]}
+                                                                    totalRecords={hotelPendingSpocRecords.length}
+                                                                    recordsPerPage={pageSize}
+                                                                    page={page}
+                                                                    onPageChange={(p) => setPage(p)}
+                                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                                    onRecordsPerPageChange={setPageSize}
+                                                                    sortStatus={sortStatus}
+                                                                    onSortStatusChange={setSortStatus}
+                                                                    minHeight={200}
+                                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </Tab.Panel>
+                                                        )}
+                                                    <Tab.Panel>
+                                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-input shadow search-width"
+                                                                    placeholder="Search..."
+                                                                    value={search}
+                                                                    onChange={(e) => setSearch(e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        {loading ? (
+                                                            <div className="loader custom-loader item-center justify-center">
+                                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                                <DataTable
+                                                                    highlightOnHover
+                                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={hotelPendingRecordsData}
+                                                                    columns={[
+                                                                        {
+                                                                            accessor: 'reference_no',
+                                                                            title: 'Booking ID',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking ID</span>
+                                                                                            <span className="data ">
+                                                                                                {' '}
+                                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleHotelClick(rowData)}>
+                                                                                                    {rowData.reference_no}
+                                                                                                </a>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <span className="data ">
+                                                                                            {' '}
+                                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleHotelClick(rowData)}>
+                                                                                                {rowData.reference_no}
+                                                                                            </a>
+                                                                                        </span>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
+
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value);
+                                                                                    }
+                                                                                }
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'user_name',
+                                                                            title: 'Spoc Name',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const spocname = () => {
+                                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                                        return <span>{row.user_name}</span>;
+                                                                                    } else {
+                                                                                        return <span>NA</span>;
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Spoc Name</span>
+                                                                                            <span className="data">{spocname()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return spocname();
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'passenger_details',
+                                                                            title: 'Guest(s)',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Guest(s)</span>
+                                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        //  { accessor: 'ass_code', title: 'Assessment Code', sortable: true , render: (row) => {
+                                                                        //     const isMobileView = window.innerWidth <= 768;
+                                                                        //     if (isMobileView) {
+                                                                        //       return (
+                                                                        //         <div className="table-row">
+                                                                        //           <span className="label">Assessment Code</span>
+                                                                        //           <span className="data">{row.ass_code}</span>
+                                                                        //         </div>
+                                                                        //       );
+                                                                        //     } else {
+                                                                        //       return row.ass_code;
+                                                                        //     }
+                                                                        //   }, },
+                                                                        {
+                                                                            accessor: 'city',
+                                                                            title: 'Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Location</span>
+                                                                                            <span className="data">{row.city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'booking_date',
+                                                                            title: 'Booking Date',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date</span>
+                                                                                            <span className="data">{formatDate(row.booking_date)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.booking_date);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'arrival_datetime',
+                                                                            title: 'Check-In Date|Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Check-In Date|Time</span>
+                                                                                            <span className="data">{formatDate(row.arrival_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.arrival_datetime);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'dep_datetime',
+                                                                            title: 'Check-Out Date|Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Check-Out Date|Time</span>
+                                                                                            <span className="data">{formatDate(row.dep_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.dep_datetime);
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'days',
+                                                                            title: 'Room Nights',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Room Nights</span>
+                                                                                            <span className="data">{row.days}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.days;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'assigned_room_type',
+                                                                            title: 'Room Type ',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date | Time</span>
+                                                                                            <span className="data">{row.assigned_room_type}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.assigned_room_type;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
                                                                             accessor: 'spoc_accept_time',
                                                                             title: 'SPOC Clearance Date|time',
                                                                             render: (row) => {
@@ -7125,7 +10719,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.spoc_accept_time; // or return an empty string, or a different JSX element
+                                                                                    return row.spoc_accept_time;
                                                                                 }
                                                                             },
                                                                         },
@@ -7166,7 +10760,7 @@ const Invoice: React.FC = () => {
                                                                                                 <span style={{ color: 'green' }}>Approved</span>
                                                                                             )}
                                                                                         </div>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -7216,7 +10810,7 @@ const Invoice: React.FC = () => {
                                                                         //         ) : (
                                                                         //             <div>{rowData.comment_client}</div>
                                                                         //         )}
-                                                                        //     </div>; // or return an empty string, or a different JSX element
+                                                                        //     </div>;
                                                                         //       }
                                                                         //     },
 
@@ -7318,7 +10912,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
@@ -7387,7 +10981,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -7408,7 +11002,7 @@ const Invoice: React.FC = () => {
                                                                                     } else if (lowerValue === 'spoc') {
                                                                                         value = 'Spoc (online)';
                                                                                     } else {
-                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                        value = capitalizeFirstLetter(value);
                                                                                     }
                                                                                 }
 
@@ -7445,7 +11039,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                                    return spocname();
                                                                                 }
                                                                             },
                                                                         },
@@ -7464,7 +11058,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -7483,7 +11077,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.city; // or return an empty string, or a different JSX element
+                                                                                    return row.city;
                                                                                 }
                                                                             },
                                                                         },
@@ -7501,7 +11095,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.booking_date); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.booking_date);
                                                                                 }
                                                                             },
                                                                         },
@@ -7519,7 +11113,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.arrival_datetime); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.arrival_datetime);
                                                                                 }
                                                                             },
                                                                         },
@@ -7537,11 +11131,11 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.dep_datetime); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.dep_datetime);
                                                                                 }
                                                                             },
                                                                         },
-                                                                        // { accessor: 'room_occupancy', title: 'Room Occupancy', sortable: true },
+
                                                                         {
                                                                             accessor: 'days',
                                                                             title: 'Room Nights',
@@ -7556,7 +11150,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.days; // or return an empty string, or a different JSX element
+                                                                                    return row.days;
                                                                                 }
                                                                             },
                                                                         },
@@ -7574,7 +11168,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.assigned_room_type; // or return an empty string, or a different JSX element
+                                                                                    return row.assigned_room_type;
                                                                                 }
                                                                             },
                                                                         },
@@ -7593,7 +11187,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return displayValue; // or return an empty string, or a different JSX element
+                                                                                    return displayValue;
                                                                                 }
                                                                             },
                                                                         },
@@ -7611,12 +11205,10 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return displayValue; // or return an empty string, or a different JSX element
+                                                                                    return displayValue;
                                                                                 }
                                                                             },
                                                                         },
-                                                                        // { accessor: 'status_company', title: 'Approve', sortable: true },
-                                                                        // { accessor: '', title: 'Comment', sortable: true },
 
                                                                         {
                                                                             accessor: 'actions',
@@ -7649,7 +11241,7 @@ const Invoice: React.FC = () => {
                                                                                         >
                                                                                             Details
                                                                                         </button>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -7680,7 +11272,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
@@ -7749,7 +11341,7 @@ const Invoice: React.FC = () => {
                                                                                                 {rowData.reference_no}
                                                                                             </a>
                                                                                         </span>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -7770,7 +11362,7 @@ const Invoice: React.FC = () => {
                                                                                     } else if (lowerValue === 'spoc') {
                                                                                         value = 'Spoc (online)';
                                                                                     } else {
-                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                        value = capitalizeFirstLetter(value);
                                                                                     }
                                                                                 }
 
@@ -7796,7 +11388,7 @@ const Invoice: React.FC = () => {
                                                                         //         </div>
                                                                         //       );
                                                                         //     } else {
-                                                                        //       return row.ass_code; // or return an empty string, or a different JSX element
+                                                                        //       return row.ass_code;
                                                                         //     }
                                                                         //   },},
                                                                         // {
@@ -7837,7 +11429,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                                    return spocname();
                                                                                 }
                                                                             },
                                                                         },
@@ -7856,7 +11448,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
                                                                                 }
                                                                             },
                                                                         },
@@ -7874,7 +11466,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.city; // or return an empty string, or a different JSX element
+                                                                                    return row.city;
                                                                                 }
                                                                             },
                                                                         },
@@ -7893,7 +11485,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.booking_date); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.booking_date);
                                                                                 }
                                                                             },
                                                                         },
@@ -7911,7 +11503,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.arrival_datetime); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.arrival_datetime);
                                                                                 }
                                                                             },
                                                                         },
@@ -7929,7 +11521,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.dep_datetime); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.dep_datetime);
                                                                                 }
                                                                             },
                                                                         },
@@ -7948,7 +11540,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.days; // or return an empty string, or a different JSX element
+                                                                                    return row.days;
                                                                                 }
                                                                             },
                                                                         },
@@ -7966,7 +11558,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.assigned_room_type; // or return an empty string, or a different JSX element
+                                                                                    return row.assigned_room_type;
                                                                                 }
                                                                             },
                                                                         },
@@ -7984,7 +11576,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
+                                                                                    return formatDate(row.invoice_created);
                                                                                 }
                                                                             },
                                                                         },
@@ -8002,7 +11594,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
                                                                                 }
                                                                             },
                                                                         },
@@ -8020,7 +11612,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.comment_client; // or return an empty string, or a different JSX element
+                                                                                    return row.comment_client;
                                                                                 }
                                                                             },
                                                                         },
@@ -8038,7 +11630,7 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return row.rejected_by; // or return an empty string, or a different JSX element
+                                                                                    return row.rejected_by;
                                                                                 }
                                                                             },
                                                                         },
@@ -8073,7 +11665,7 @@ const Invoice: React.FC = () => {
                                                                                         >
                                                                                             Details
                                                                                         </button>
-                                                                                    ); // or return an empty string, or a different JSX element
+                                                                                    );
                                                                                 }
                                                                             },
                                                                         },
@@ -8104,12 +11696,437 @@ const Invoice: React.FC = () => {
                                                                                         </div>
                                                                                     );
                                                                                 } else {
-                                                                                    return Userrating(); // or return an empty string, or a different JSX element
+                                                                                    return Userrating();
                                                                                 }
                                                                             },
                                                                         },
                                                                     ]}
                                                                     totalRecords={hotelCorreactionRecords.length}
+                                                                    recordsPerPage={pageSize}
+                                                                    page={page}
+                                                                    onPageChange={(p) => setPage(p)}
+                                                                    recordsPerPageOptions={PAGE_SIZES}
+                                                                    onRecordsPerPageChange={setPageSize}
+                                                                    sortStatus={sortStatus}
+                                                                    onSortStatusChange={setSortStatus}
+                                                                    minHeight={200}
+                                                                    paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </Tab.Panel>
+
+                                                    <Tab.Panel>
+                                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-input shadow search-width"
+                                                                    placeholder="Search..."
+                                                                    value={search}
+                                                                    onChange={(e) => setSearch(e.target.value)}
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                        {loading ? (
+                                                            <div className="loader custom-loader item-center justify-center">
+                                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                                <DataTable
+                                                                    highlightOnHover
+                                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                                                    records={hotelBilliedRecordsData}
+                                                                    columns={[
+                                                                        {
+                                                                            accessor: 'reference_no',
+                                                                            title: 'Booking ID',
+                                                                            sortable: true,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking ID</span>
+                                                                                            <span className="data ">
+                                                                                                {' '}
+                                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleHotelClick(rowData)}>
+                                                                                                    {rowData.reference_no}
+                                                                                                </a>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <span className="data ">
+                                                                                            {' '}
+                                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleHotelClick(rowData)}>
+                                                                                                {rowData.reference_no}
+                                                                                            </a>
+                                                                                        </span>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
+
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value);
+                                                                                    }
+                                                                                }
+
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        // { accessor: 'ass_code', title: 'Assessment Code', sortable: true , render: (row) => {
+                                                                        //     const isMobileView = window.innerWidth <= 768;
+                                                                        //     if (isMobileView) {
+                                                                        //       return (
+                                                                        //         <div className="table-row">
+                                                                        //           <span className="label">Assessment Code</span>
+                                                                        //           <span className="data">{row.ass_code}</span>
+                                                                        //         </div>
+                                                                        //       );
+                                                                        //     } else {
+                                                                        //       return row.ass_code;
+                                                                        //     }
+                                                                        //   },},
+                                                                        // {
+                                                                        //     accessor: 'Passengers',
+                                                                        //     title: 'Guest(s)',
+                                                                        //     sortable: false,
+                                                                        //     render: (rowData: RowData) => (
+                                                                        //         <div>
+                                                                        //             {Array.isArray(rowData.Passengers) ? rowData.Passengers.map((passenger: any, index: number) => (
+                                                                        //                 <div key={index}>
+                                                                        //                     <p>{passenger.people_name}</p>
+                                                                        //                     <p>{passenger.people_contact}</p>
+                                                                        //                 </div>
+                                                                        //             )) : null}
+                                                                        //         </div>
+                                                                        //     ),
+                                                                        // },
+
+                                                                        // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
+                                                                        {
+                                                                            accessor: 'user_name',
+                                                                            title: 'Spoc Name	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const spocname = () => {
+                                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                                        return <span>{row.user_name}</span>;
+                                                                                    } else {
+                                                                                        return <span>NA</span>;
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Spoc Name</span>
+                                                                                            <span className="data">{spocname()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return spocname();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'passenger_details',
+                                                                            title: 'Guest(s)',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Guest(s)</span>
+                                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'city',
+                                                                            title: 'Location',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Location</span>
+                                                                                            <span className="data">{row.city}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.city;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        // { accessor: 'pickup_location', title: 'Pickup Location', sortable: true },
+                                                                        {
+                                                                            accessor: 'booking_date',
+                                                                            title: 'Booking Date | Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date</span>
+                                                                                            <span className="data">{formatDate(row.booking_date)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.booking_date);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'arrival_datetime',
+                                                                            title: 'Check-In Date|Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Check-In Date|Time</span>
+                                                                                            <span className="data">{formatDate(row.arrival_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.arrival_datetime);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'dep_datetime',
+                                                                            title: 'Check-Out Date|Time',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Check-Out Date|Time</span>
+                                                                                            <span className="data">{formatDate(row.dep_datetime)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.dep_datetime);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        // { accessor: 'pickup_datetime', title: 'Pickup Date | Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
+                                                                        {
+                                                                            accessor: 'days',
+                                                                            title: 'Room Nights',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Room Nights</span>
+                                                                                            <span className="data">{row.days}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.days;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'assigned_room_type',
+                                                                            title: 'Room Type ',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Booking Date | Time</span>
+                                                                                            <span className="data">{row.assigned_room_type}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.assigned_room_type;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'invoice_created',
+                                                                            title: 'Invoice Date',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Date</span>
+                                                                                            <span className="data">{formatDate(row.invoice_created)}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return formatDate(row.invoice_created);
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'sub_total',
+                                                                            title: 'Invoice Amount	',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Invoice Amount</span>
+                                                                                            <span className="data">{row.sub_total}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return <p className="align-right">{row.sub_total}</p>;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'comment_client',
+                                                                            title: 'Client Comment',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Client Comment</span>
+                                                                                            <span className="data">{row.comment_client}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.comment_client;
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'rejected_by',
+                                                                            title: 'Correaction Requested By',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Correaction Requested By</span>
+                                                                                            <span className="data">{row.rejected_by}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return row.rejected_by;
+                                                                                }
+                                                                            },
+                                                                        },
+
+                                                                        {
+                                                                            accessor: 'actions',
+                                                                            title: 'Details',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Details</span>
+                                                                                            <span className="data">
+                                                                                                <button
+                                                                                                    className="btn btn-primary datatable-icon details-button"
+                                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                                    onClick={() => handleHotelClick(rowData)}
+                                                                                                >
+                                                                                                    Details
+                                                                                                </button>
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return (
+                                                                                        <button
+                                                                                            className="btn btn-primary  details-button"
+                                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                                            onClick={() => handleHotelClick(rowData)}
+                                                                                        >
+                                                                                            Details
+                                                                                        </button>
+                                                                                    );
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                        {
+                                                                            accessor: 'Rating',
+                                                                            title: 'User Rating',
+                                                                            sortable: false,
+                                                                            render: (rowData) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                const Userrating = () => {
+                                                                                    const { average_rating } = rowData;
+                                                                                    if (average_rating == null) {
+                                                                                        return <>No Rating</>;
+                                                                                    } else {
+                                                                                        return (
+                                                                                            <RatingWithFeedback
+                                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                                            />
+                                                                                        );
+                                                                                    }
+                                                                                };
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">User Rating </span>
+                                                                                            <span className="data">{Userrating()}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return Userrating();
+                                                                                }
+                                                                            },
+                                                                        },
+                                                                    ]}
+                                                                    totalRecords={hotelBilliedRecords.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -8130,11 +12147,9 @@ const Invoice: React.FC = () => {
                                 </Tab.Panels>
                             </Tab.Group>
                         </Tab.Panel>
-                        {/* Other main tab panels... */}
                     </Tab.Panels>
                 </Tab.Group>
             </div>
-            {/* )} */}
         </div>
     );
 };

@@ -270,28 +270,66 @@ const Outstation = React.memo(({ OnSave, defaultData, currentStep }: outstationF
       console.error('Error fetching cities:', error);
     }
   };
-  const handlePickupChange = (selectedOption: SingleValue<PickupOption>, fieldName: string) => {
-    if (selectedOption) {
-      setFormData({ ...formData, pickupCity: selectedOption.value });
-      setFormData((prevFormData) => ({
-        ...prevFormData,
-        [fieldName]: selectedOption ? selectedOption.value : '',
-        taxiType: '', // Reset taxiType when pickupCity changes
-      }));
-      setpickupcity(selectedOption ? selectedOption.label : '');
-      handleInputChange('City_name', selectedOption.label)
-    } else {
-      // Handle the case when the selection is cleared
-      setFormData({ ...formData, pickupCity: '' });
-    }
-    if (selectedOption) {
-      clearErrors(fieldName);
-      setInputError((prevErrors) => ({
-        ...prevErrors,
-        [fieldName]: '',
-      }));
-    }
-  };
+  // const handlePickupChange = (selectedOption: SingleValue<PickupOption>, fieldName: string) => {
+  //   if (selectedOption) {
+  //     setFormData({ ...formData, pickupCity: selectedOption.value });
+  //     setFormData((prevFormData) => ({
+  //       ...prevFormData,
+  //       [fieldName]: selectedOption ? selectedOption.value : '',
+  //       taxiType: '', // Reset taxiType when pickupCity changes
+  //     }));
+  //     setpickupcity(selectedOption ? selectedOption.label : '');
+  //     handleInputChange('City_name', selectedOption.label)
+  //   } else {
+  //     // Handle the case when the selection is cleared
+  //     setFormData({ ...formData, pickupCity: '' });
+  //   }
+  //   if (selectedOption) {
+  //     clearErrors(fieldName);
+  //     setInputError((prevErrors) => ({
+  //       ...prevErrors,
+  //       [fieldName]: '',
+  //     }));
+  //   }
+  // };
+
+      const handlePickupChange = (selectedOption: SingleValue<PickupOption>, fieldName: string) => {
+          if (selectedOption) {
+              const updatedFormData = {
+                  ...formData,
+                  pickupCity: selectedOption.value,
+                  [fieldName]: selectedOption.value,
+                  taxiType: '', // Reset taxiType
+                  packages: '', // Reset packages
+              };
+  
+              setFormData(updatedFormData);
+              localStorage.setItem('Local_formData', JSON.stringify(updatedFormData));
+  
+              setpickupcity(selectedOption.label);
+  
+              // Only update City_name in formData once
+              setFormData((prev) => ({
+                  ...prev,
+                  City_name: selectedOption.label,
+              }));
+  
+              clearErrors(fieldName);
+              setInputError((prevErrors) => ({
+                  ...prevErrors,
+                  [fieldName]: '',
+              }));
+          } else {
+              const updatedFormData = {
+                  ...formData,
+                  pickupCity: '',
+                  packages: '',
+              };
+              setFormData(updatedFormData);
+              localStorage.setItem('Local_formData', JSON.stringify(updatedFormData));
+          }
+      };
+  
 
   //Taxi type
   const [taxiType, setTaxiType] = useState<TaxiType[]>([]);
@@ -792,7 +830,14 @@ useEffect(() => {
                     id="ctnSelect1"
                     className={`form-select  input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                     value={formData.taxiType}
-                    onChange={(e) => handleInputChange('taxiType', e.target.value)}
+                    // onChange={(e) => handleInputChange('taxiType', e.target.value)}
+                        onChange={(e) => {
+                                        handleInputChange('taxiType', e.target.value);
+                                        setFormData((prevFormData) => ({
+                                            ...prevFormData,
+                                            packages: '', // Reset packages when taxiType changes
+                                        }));
+                                    }}
                     // onBlur={() => handleInputBlur('taxiType')}
                     onInput={(e) => handle}
                     disabled={Isdisabled}

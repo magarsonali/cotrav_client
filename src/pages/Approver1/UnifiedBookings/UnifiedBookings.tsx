@@ -4,11 +4,14 @@ import { useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { IRootState } from '../../../store';
 import { API_BASE_URL } from '../../API';
-import { Dialog, Transition } from '@headlessui/react';
+import { Dialog, Tab, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
 import { allowedNodeEnvironmentFlags } from 'node:process';
 import IconLoader from '../../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
+import { useDispatch } from 'react-redux';
+import useAuth from '../../UseAuth';
+import { setPageTitle } from '../../../store/themeConfigSlice';
 interface RowData {
     id: string;
     master_booking_id: string;
@@ -49,6 +52,11 @@ interface InputState {
     reason_cancel: string;
 }
 const MasterBooking = () => {
+    useAuth();
+    const dispatch = useDispatch();
+    useEffect(() => {
+        dispatch(setPageTitle('Trip Booking'));
+    }, [dispatch]);
     const navigate = useNavigate();
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const access_token = localStorage.getItem(`approver1_access_token`);
@@ -60,8 +68,10 @@ const MasterBooking = () => {
     const [loading3, setloading3] = useState(false);
     const [Cancelpreview, setCancelPreview] = useState(false);
     const [Detailpreview, setDetailpreview] = useState(false);
-    const [MasterBooking, setmasterbooking] = useState<RowData[]>([]);
-    const [MasterBookingData, setMasterBookingData] = useState<RowData[]>([]);
+    const [MasterActiveBooking, setMasterActiveBooking] = useState<RowData[]>([]);
+    const [MasterActiveBookingData, setMasterActiveBookingData] = useState<RowData[]>([]);
+    const [MasterArchiveBooking, setMasterArchiveBooking] = useState<RowData[]>([]);
+    const [MasterArchiveBookingData, setMasterArchiveBookingData] = useState<RowData[]>([]);
     const [Bookingdetails, setBookingdetails] = useState<BookingDetails>();
     const [AllBookingDetails, setAllBookingdetails] = useState<AllBookingsDetails[]>([]);
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'first_journey_date', direction: 'asc' });
@@ -82,12 +92,11 @@ const MasterBooking = () => {
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
     }
-
     useEffect(() => {
         // Fetch data from API
-        fetchData4();
+        fecthActive();
     }, []);
-    const fetchData4 = async () => {
+    const fecthActive = async () => {
         try {
             setloading(true);
             if (access_token) {
@@ -97,7 +106,7 @@ const MasterBooking = () => {
                 formData.append('access_token', access_token);
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/masterbookings/getAllAuthoneMasterBookings`, {
+                const response = await fetch(`${API_BASE_URL}/masterbookings/getAllAuthoneActiveMasterBookings`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -118,8 +127,8 @@ const MasterBooking = () => {
                 // console.log(BookingId);
 
                 if (Array.isArray(Bookings)) {
-                    setmasterbooking(Bookings);
-                    setMasterBookingData(Bookings.slice(0, pageSize));
+                    setMasterActiveBooking(Bookings);
+                    setMasterActiveBookingData(Bookings.slice(0, pageSize));
                 } else {
                     console.error('Error: Response data is not an array');
                 }
@@ -130,9 +139,56 @@ const MasterBooking = () => {
             // console.error('Error fetching data');
         }
     };
-    // sorting oof datatable
+
     useEffect(() => {
-        const filtered = MasterBooking.filter((record) => {
+        // Fetch data from API
+        fectchArchive();
+    }, []);
+    const fectchArchive = async () => {
+        try {
+            setloading(true);
+            if (access_token) {
+                //const access_token = 'd92d735b71b8e23a2a94605efee6c07c'; // Replace this with your actual access token
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                //console.log(JSON.stringify({ access_token, status }));
+                const response = await fetch(`${API_BASE_URL}/masterbookings/getAllAuthoneArchievedMasterBookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response;
+                const Bookings = data.Bookings;
+                // const Bookingid=Bookings.bookings;
+                // setBookingId(BookingId)
+                // const AllBookings=Bookings.all_references[0];
+                // console.log(BookingId);
+
+                if (Array.isArray(Bookings)) {
+                    setMasterArchiveBooking(Bookings);
+                    setMasterArchiveBookingData(Bookings.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+            }
+            setloading(false);
+        } catch (error) {
+            setloading(false);
+            // console.error('Error fetching data');
+        }
+    };
+    useEffect(() => {
+        const filtered = MasterActiveBooking.filter((record) => {
             const searchText = search.toLowerCase();
             return Object.values(record).some((value) => {
                 if (value === null || value === undefined) return false;
@@ -159,8 +215,38 @@ const MasterBooking = () => {
         const endIndex = startIndex + pageSize;
         const paginated = sorted.slice(startIndex, endIndex);
 
-        setMasterBookingData(paginated);
-    }, [MasterBooking, search, sortStatus, page, pageSize]);
+        setMasterActiveBookingData(paginated);
+    }, [MasterActiveBooking, search, sortStatus, page, pageSize]);
+    useEffect(() => {
+        const filtered = MasterArchiveBooking.filter((record) => {
+            const searchText = search.toLowerCase();
+            return Object.values(record).some((value) => {
+                if (value === null || value === undefined) return false;
+                return String(value).toLowerCase().includes(searchText);
+            });
+        });
+
+        const sorted = [...filtered].sort((a, b) => {
+            const { columnAccessor, direction } = sortStatus;
+            let aValue = a[columnAccessor];
+            let bValue = b[columnAccessor];
+
+            if (columnAccessor === 'first_journey_date') {
+                aValue = new Date(aValue).getTime();
+                bValue = new Date(bValue).getTime();
+            }
+
+            if (aValue < bValue) return direction === 'asc' ? -1 : 1;
+            if (aValue > bValue) return direction === 'asc' ? 1 : -1;
+            return 0;
+        });
+
+        const startIndex = (page - 1) * pageSize;
+        const endIndex = startIndex + pageSize;
+        const paginated = sorted.slice(startIndex, endIndex);
+
+        setMasterArchiveBookingData(paginated);
+    }, [MasterArchiveBooking, search, sortStatus, page, pageSize]);
 
     const handleDetail = async (rowdata: RowData) => {
         if (access_token) {
@@ -580,7 +666,7 @@ const MasterBooking = () => {
                                                 )}
                                                 <table className="w-full">
                                                     <tbody>
-                                                        {AllBookingDetails.map((Data, index) => (
+                                                        {(AllBookingDetails || []).map((Data, index) => (
                                                             <React.Fragment key={index}>
                                                                 <tr style={{ border: 'none' }}>
                                                                     <td colSpan={4} className="text-center p-1">
@@ -799,248 +885,495 @@ const MasterBooking = () => {
             </div>
             <div className="panel">
                 <div className="">
-                    <div className="flex flex-col mb-5 gap-5">
-                        <div className="ltr:ml-auto rtl:mr-auto ">
-                            <div>
-                                <input type="text" className="form-input w-auto shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                            </div>
-                        </div>
-                    </div>
-                    {loading ? ( // Display loader if loading state is true
-                        <div className="loader custom-loader item-center justify-center w-full">
-                            <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-                        </div>
-                    ) : (
-                        <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                            <DataTable
-                                highlightOnHover
-                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                    <Tab.Group>
+                        <Tab.List className="font-bold mt-3 flex justify-center border-b border-white-light dark:border-[#191e3a]">
+                            <Tab as={Fragment}>
+                                {({ selected }) => (
+                                    <button
+                                        className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                            ${
+                                                                                selected
+                                                                                    ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                                    : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                            }`}
+                                    >
+                                        Active Bookings
+                                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
+                            <Tab as={Fragment}>
+                                {({ selected }) => (
+                                    <button
+                                        className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                            ${
+                                                                                selected
+                                                                                    ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                                    : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                            }`}
+                                    >
+                                        Archive Bookings
+                                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
+                        </Tab.List>
+                        <Tab.Panels>
+                            <Tab.Panel>
+                                    <div className="panel mt-6">
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                                    <div className="ltr:ml-auto rtl:mr-auto">
+                                        <input
+                                            type="text"
+                                            className="form-input w-auto shadow search-width"
+                                            placeholder="Search..."
+                                            value={search}
+                                            onChange={(e) => {
+                                                setSearch(e.target.value);
+                                                setPage(1);
+                                            }}
+                                        />
+                                    </div>
+                                </div>
+                                {loading ? ( // Display loader if loading state is true
+                                    <div className="loader custom-loader item-center justify-center w-full">
+                                        <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                    </div>
+                                ) : (
+                                    <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                        <DataTable
+                                            highlightOnHover
+                                            className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                  border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
-                                records={MasterBookingData}
-                                columns={[
-                                    {
-                                        accessor: 'master_booking_id',
-                                        title: 'Trip ID',
-                                        sortable: true,
-                                        render: (rowData) => {
-                                            const isMobileView = window.innerWidth <= 768;
-                                            if (isMobileView) {
-                                                return (
-                                                    <div className="table-row">
-                                                        <span className="label">Trip ID </span>
-                                                        <span className="data ">
-                                                            {' '}
-                                                            <a className=" cursor-pointer color-text">{rowData.master_booking_id}</a>
-                                                        </span>
-                                                    </div>
-                                                );
-                                            } else {
-                                                return (
-                                                    <span className="data ">
-                                                        {' '}
-                                                        <a className=" cursor-pointer color-text">{rowData.master_booking_id}</a>
-                                                    </span>
-                                                ); // or return an empty string, or a different JSX element
-                                            }
-                                        },
-                                    },
-                                    {
-                                        accessor: '',
-                                        title: 'Project Code',
-                                        sortable: true,
-                                        render: (row: RowData) => {
-                                            const isMobileView = window.innerWidth <= 768;
+                                            records={MasterActiveBookingData}
+                                            columns={[
+                                                {
+                                                    accessor: 'master_booking_id',
+                                                    title: 'Trip ID',
+                                                    sortable: true,
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Trip ID </span>
+                                                                    <span className="data ">
+                                                                        {' '}
+                                                                        <a className=" cursor-pointer color-text">{rowData.master_booking_id}</a>
+                                                                    </span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return (
+                                                                <span className="data ">
+                                                                    {' '}
+                                                                    <a className=" cursor-pointer color-text">{rowData.master_booking_id}</a>
+                                                                </span>
+                                                            ); // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                                {
+                                                    accessor: '',
+                                                    title: 'Project Code',
+                                                    sortable: true,
+                                                    render: (row: RowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
 
-                                            if (isMobileView) {
-                                                return (
-                                                    <div className="table-row">
-                                                        <span className="label">Project Code</span>
-                                                        <span className="data">{row.ass_code}</span>
-                                                    </div>
-                                                );
-                                            } else {
-                                                return row.ass_code; // or return an empty string, or a different JSX element
-                                            }
-                                        },
-                                    },
-                                    {
-                                        accessor: 'remark',
-                                        title: 'Remark	',
-                                        sortable: true,
-                                        render: (row) => {
-                                            const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Project Code</span>
+                                                                    <span className="data">{row.ass_code}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.ass_code; // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                                {
+                                                    accessor: 'remark',
+                                                    title: 'Remark	',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
 
-                                            if (isMobileView) {
-                                                return (
-                                                    <div className="table-row">
-                                                        <span className="label">Remark</span>
-                                                        <span className="data">{row.remark}</span>
-                                                    </div>
-                                                );
-                                            } else {
-                                                return row.remark; // or return an empty string, or a different JSX element
-                                            }
-                                        },
-                                    },
-                                    {
-                                        accessor: 'first_journey_date',
-                                        title: 'Journey Date | Time',
-                                        sortable: true,
-                                        render: (row) => {
-                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                            if (isMobileView) {
-                                                return (
-                                                    <div className="table-row">
-                                                        <span className="label">Journey Date | Time </span>
-                                                        <span className="data">{formatDate(row.first_journey_date)}</span>
-                                                    </div>
-                                                );
-                                            } else {
-                                                return formatDate(row.first_journey_date); // or return an empty string, or a different JSX element
-                                            }
-                                        },
-                                    },
-                                    {
-                                        accessor: 'all_references',
-                                        title: 'All Booking ID',
-                                        sortable: true,
-                                        render: (row) => {
-                                            const isMobileView = window.innerWidth <= 768;
-                                            const handleClick = (refNo: string) => {
-                                                const selectedBooking = row.bookings?.find((b: any) => b.reference_no === refNo);
-                                                console.log('Clicked booking:', selectedBooking);
-                                                if (selectedBooking) {
-                                                    const { id, module } = selectedBooking;
-                                                    Handledetailpages(module, id); // Send module and id
-                                                }
-                                                // Example: navigate or trigger modal
-                                                // navigate('/booking-detail', { state: { booking: selectedBooking } });
-                                            };
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Remark</span>
+                                                                    <span className="data">{row.remark}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.remark; // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                                {
+                                                    accessor: 'first_journey_date',
+                                                    title: 'Journey Date | Time',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Journey Date | Time </span>
+                                                                    <span className="data">{formatDate(row.first_journey_date)}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return formatDate(row.first_journey_date); // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                                {
+                                                    accessor: 'all_references',
+                                                    title: 'All Booking ID',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        const handleClick = (refNo: string) => {
+                                                            const selectedBooking = row.bookings?.find((b: any) => b.reference_no === refNo);
+                                                            console.log('Clicked booking:', selectedBooking);
+                                                            if (selectedBooking) {
+                                                                const { id, module } = selectedBooking;
+                                                                Handledetailpages(module, id); // Send module and id
+                                                            }
+                                                            // Example: navigate or trigger modal
+                                                            // navigate('/booking-detail', { state: { booking: selectedBooking } });
+                                                        };
 
-                                            const renderedRefs = row.bookings?.map((b: any, index: number) => (
-                                                <span key={index} className="text-blue-600 cursor-pointer hover:underline mr-2" onClick={() => handleClick(b.reference_no)}>
-                                                    {b.reference_no}
-                                                </span>
-                                            ));
+                                                        const renderedRefs = row.bookings?.map((b: any, index: number) => (
+                                                            <span key={index} className="text-blue-600 cursor-pointer hover:underline mr-2" onClick={() => handleClick(b.reference_no)}>
+                                                                {b.reference_no}
+                                                            </span>
+                                                        ));
 
-                                            if (isMobileView) {
-                                                return (
-                                                    <div className="table-row">
-                                                        <span className="label font-semibold">All Booking ID </span>
-                                                        <span className="data">{renderedRefs}</span>
-                                                    </div>
-                                                );
-                                            } else {
-                                                return renderedRefs;
-                                            }
-                                        },
-                                    },
-                                    {
-                                        accessor: 'Approve_booking',
-                                        title: 'Approve Booking',
-                                        sortable: false,
-                                        render: (rowData) => {
-                                            const isMobileView = window.innerWidth <= 768;
-                                            if (isMobileView) {
-                                                return (
-                                                    <div className="table-row">
-                                                        <span className="label">Approve Booking </span>
-                                                        <span className="data">{renderAcceptButton(rowData)}</span>
-                                                    </div>
-                                                );
-                                            } else {
-                                                return renderAcceptButton(rowData); // or return an empty string, or a different JSX element
-                                            }
-                                        },
-                                    },
-                                    {
-                                        accessor: 'Reject_booking',
-                                        title: 'Reject Booking',
-                                        sortable: false,
-                                        render: (rowData) => {
-                                            const isMobileView = window.innerWidth <= 768;
-                                            const Rejectbooking = () => {
-                                                const id = rowData.id;
-                                                const isCancelled = cancelledIds.includes(id);
-                                                const { is_vendor_approved } = rowData;
-                                                const { is_rejected } = rowData;
-                                                const { is_vendor_rejected } = rowData;
-                                                const { is_cancelled } = rowData;
-                                                if (is_vendor_approved === 1 || is_vendor_rejected === 1 || is_rejected === 1 || is_cancelled == 1) {
-                                                    return null; // Hide the Cancel button
-                                                }
-                                                return isCancelled ? (
-                                                    <p style={{ color: 'red' }}>Rejected</p>
-                                                ) : (
-                                                    <button className="btn btn-danger datatable-icon danger" onClick={() => handleReject(rowData)}>
-                                                        Reject
-                                                    </button>
-                                                );
-                                            };
-                                            if (isMobileView) {
-                                                return (
-                                                    <div className="table-row">
-                                                        <span className="label">Reject Booking</span>
-                                                        <span className="data">{Rejectbooking()}</span>
-                                                    </div>
-                                                );
-                                            } else {
-                                                return Rejectbooking(); // or return an empty string, or a different JSX element
-                                            }
-                                        },
-                                    },
-                                    {
-                                        accessor: 'Details',
-                                        title: 'Details',
-                                        sortable: false,
-                                        render: (rowData) => {
-                                            const isMobileView = window.innerWidth <= 768;
-                                            if (isMobileView) {
-                                                return (
-                                                    <div className="table-row">
-                                                        <span className="label">Detail </span>
-                                                        <span className="data">
-                                                            <button
-                                                                key={rowData.master_booking_id}
-                                                                className="btn btn-primary button_color datatable-icon"
-                                                                onClick={() => {
-                                                                    handleDetail(rowData), setDetailpreview(true);
-                                                                }}
-                                                            >
-                                                                Details
-                                                            </button>
-                                                        </span>
-                                                    </div>
-                                                );
-                                            } else {
-                                                return (
-                                                    <button
-                                                        key={rowData.master_booking_id}
-                                                        className="btn btn-primary button_color"
-                                                        onClick={() => {
-                                                            handleDetail(rowData), setDetailpreview(true);
-                                                        }}
-                                                    >
-                                                        Details
-                                                    </button>
-                                                ); // or return an empty string, or a different JSX element
-                                            }
-                                        },
-                                    },
-                                ]}
-                                totalRecords={MasterBooking.length}
-                                recordsPerPage={pageSize}
-                                page={page}
-                                onPageChange={(p) => setPage(p)}
-                                recordsPerPageOptions={PAGE_SIZES}
-                                onRecordsPerPageChange={setPageSize}
-                                sortStatus={sortStatus}
-                                onSortStatusChange={setSortStatus}
-                                minHeight={200}
-                                paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                            />
-                        </div>
-                    )}
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label font-semibold">All Booking ID </span>
+                                                                    <span className="data">{renderedRefs}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return renderedRefs;
+                                                        }
+                                                    },
+                                                },
+                                                {
+                                                    accessor: 'Approve_booking',
+                                                    title: 'Approve Booking',
+                                                    sortable: false,
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Approve Booking </span>
+                                                                    <span className="data">{renderAcceptButton(rowData)}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return renderAcceptButton(rowData); // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                                {
+                                                    accessor: 'Reject_booking',
+                                                    title: 'Reject Booking',
+                                                    sortable: false,
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        const Rejectbooking = () => {
+                                                            const id = rowData.id;
+                                                            const isCancelled = cancelledIds.includes(id);
+                                                            const { is_vendor_approved } = rowData;
+                                                            const { is_rejected } = rowData;
+                                                            const { is_vendor_rejected } = rowData;
+                                                            const { is_cancelled } = rowData;
+                                                            if (is_vendor_approved === 1 || is_vendor_rejected === 1 || is_rejected === 1 || is_cancelled == 1) {
+                                                                return null; // Hide the Cancel button
+                                                            }
+                                                            return isCancelled ? (
+                                                                <p style={{ color: 'red' }}>Rejected</p>
+                                                            ) : (
+                                                                <button className="btn btn-danger datatable-icon danger" onClick={() => handleReject(rowData)}>
+                                                                    Reject
+                                                                </button>
+                                                            );
+                                                        };
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Reject Booking</span>
+                                                                    <span className="data">{Rejectbooking()}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return Rejectbooking(); // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                                {
+                                                    accessor: 'Details',
+                                                    title: 'Details',
+                                                    sortable: false,
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Detail </span>
+                                                                    <span className="data">
+                                                                        <button
+                                                                            key={rowData.master_booking_id}
+                                                                            className="btn btn-primary button_color datatable-icon"
+                                                                            onClick={() => {
+                                                                                handleDetail(rowData), setDetailpreview(true);
+                                                                            }}
+                                                                        >
+                                                                            Details
+                                                                        </button>
+                                                                    </span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return (
+                                                                <button
+                                                                    key={rowData.master_booking_id}
+                                                                    className="btn btn-primary button_color"
+                                                                    onClick={() => {
+                                                                        handleDetail(rowData), setDetailpreview(true);
+                                                                    }}
+                                                                >
+                                                                    Details
+                                                                </button>
+                                                            ); // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                            ]}
+                                            totalRecords={MasterActiveBooking.length}
+                                            recordsPerPage={pageSize}
+                                            page={page}
+                                            onPageChange={(p) => setPage(p)}
+                                            recordsPerPageOptions={PAGE_SIZES}
+                                            onRecordsPerPageChange={setPageSize}
+                                            sortStatus={sortStatus}
+                                            onSortStatusChange={setSortStatus}
+                                            minHeight={200}
+                                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                        />
+                                    </div>
+                                )}
+                                </div>
+                            </Tab.Panel>
+                            <Tab.Panel>
+                                    <div className="panel mt-6">
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                                    <div className="ltr:ml-auto rtl:mr-auto">
+                                        <input
+                                            type="text"
+                                            className="form-input w-auto shadow search-width"
+                                            placeholder="Search..."
+                                            value={search}
+                                            onChange={(e) => {
+                                                setSearch(e.target.value);
+                                                setPage(1);
+                                            }}
+                                        />
+                                    </div>
+                                </div>
+                                {loading ? ( // Display loader if loading state is true
+                                    <div className="loader custom-loader item-center justify-center w-full">
+                                        <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                    </div>
+                                ) : (
+                                    <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                        <DataTable
+                                            highlightOnHover
+                                            className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                                 border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
+                                            records={MasterArchiveBookingData}
+                                            columns={[
+                                                {
+                                                    accessor: 'master_booking_id',
+                                                    title: 'Trip ID',
+                                                    sortable: true,
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Trip ID </span>
+                                                                    <span className="data ">
+                                                                        {' '}
+                                                                        <a className=" cursor-pointer color-text">{rowData.master_booking_id}</a>
+                                                                    </span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return (
+                                                                <span className="data ">
+                                                                    {' '}
+                                                                    <a className=" cursor-pointer color-text">{rowData.master_booking_id}</a>
+                                                                </span>
+                                                            ); // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                                {
+                                                    accessor: '',
+                                                    title: 'Project Code',
+                                                    sortable: true,
+                                                    render: (row: RowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Project Code</span>
+                                                                    <span className="data">{row.ass_code}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.ass_code; // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                                {
+                                                    accessor: 'remark',
+                                                    title: 'Remark	',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Remark</span>
+                                                                    <span className="data">{row.remark}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.remark; // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                                {
+                                                    accessor: 'first_journey_date',
+                                                    title: 'Journey Date | Time',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Journey Date | Time </span>
+                                                                    <span className="data">{formatDate(row.first_journey_date)}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return formatDate(row.first_journey_date); // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                                {
+                                                    accessor: 'all_references',
+                                                    title: 'All Booking ID',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        const handleClick = (refNo: string) => {
+                                                            const selectedBooking = row.bookings?.find((b: any) => b.reference_no === refNo);
+                                                            console.log('Clicked booking:', selectedBooking);
+                                                            if (selectedBooking) {
+                                                                const { id, module } = selectedBooking;
+                                                                Handledetailpages(module, id); // Send module and id
+                                                            }
+                                                            // Example: navigate or trigger modal
+                                                            // navigate('/booking-detail', { state: { booking: selectedBooking } });
+                                                        };
+
+                                                        const renderedRefs = row.bookings?.map((b: any, index: number) => (
+                                                            <span key={index} className="text-blue-600 cursor-pointer hover:underline mr-2" onClick={() => handleClick(b.reference_no)}>
+                                                                {b.reference_no}
+                                                            </span>
+                                                        ));
+
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label font-semibold">All Booking ID </span>
+                                                                    <span className="data">{renderedRefs}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return renderedRefs;
+                                                        }
+                                                    },
+                                                },
+
+                                                {
+                                                    accessor: 'Details',
+                                                    title: 'Details',
+                                                    sortable: false,
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Detail </span>
+                                                                    <span className="data">
+                                                                        <button
+                                                                            key={rowData.master_booking_id}
+                                                                            className="btn btn-primary button_color datatable-icon"
+                                                                            onClick={() => {
+                                                                                handleDetail(rowData), setDetailpreview(true);
+                                                                            }}
+                                                                        >
+                                                                            Details
+                                                                        </button>
+                                                                    </span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return (
+                                                                <button
+                                                                    key={rowData.master_booking_id}
+                                                                    className="btn btn-primary button_color"
+                                                                    onClick={() => {
+                                                                        handleDetail(rowData), setDetailpreview(true);
+                                                                    }}
+                                                                >
+                                                                    Details
+                                                                </button>
+                                                            ); // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
+                                            ]}
+                                            totalRecords={MasterArchiveBooking.length}
+                                            recordsPerPage={pageSize}
+                                            page={page}
+                                            onPageChange={(p) => setPage(p)}
+                                            recordsPerPageOptions={PAGE_SIZES}
+                                            onRecordsPerPageChange={setPageSize}
+                                            sortStatus={sortStatus}
+                                            onSortStatusChange={setSortStatus}
+                                            minHeight={200}
+                                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                        />
+                                    </div>
+                                )}
+                                </div>
+                            </Tab.Panel>
+                        </Tab.Panels>
+                    </Tab.Group>
                 </div>
             </div>
         </>

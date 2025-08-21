@@ -91,10 +91,8 @@ type LocalFormProps = {
     OnSave: (name: string, data: FormData, step: number) => void;
     defaultData?: FormData;
     currentStep: number;
-
 };
 const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormProps) => {
-
     const access_token = localStorage.getItem('access_token');
     const admin_id = localStorage.getItem('employee_admin_id') || '';
     const user_type = localStorage.getItem('userRole');
@@ -116,21 +114,22 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
         control,
         clearErrors,
     } = useForm();
-    const [formData, setFormData] = useState<FormData>(defaultData || {
-        pickupCity: '',
-        taxiType: '',
-        pickupLocation: '',
-        dropLocation: '',
-        packages: '',
-        pickupDateTime: '',
-        days: '0',
-        remark: '',
-        City_name: '',
-        Taxi_name: '',
-        package_name: '',
-        Is_editable: '',
-    });
-
+    const [formData, setFormData] = useState<FormData>(
+        defaultData || {
+            pickupCity: '',
+            taxiType: '',
+            pickupLocation: '',
+            dropLocation: '',
+            packages: '',
+            pickupDateTime: '',
+            days: '0',
+            remark: '',
+            City_name: '',
+            Taxi_name: '',
+            package_name: '',
+            Is_editable: '',
+        }
+    );
 
     useEffect(() => {
         const shouldFetch = defaultData && defaultData.pickupCity && defaultData.taxiType;
@@ -165,7 +164,6 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                         } else {
                             setPackage([]);
                         }
-
                     } catch (err) {
                         console.error('API Error:', err);
                     }
@@ -179,18 +177,13 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
             setIsedit(true);
             Setshowadd(false);
         }
-
     }, [defaultData]);
 
-
-
-
     const validation = (e: any) => {
-
         let valid = true;
         const error: Partial<FormData> = {};
         if (!formData.pickupCity) {
-            error.pickupCity = "Select the Pickup City";
+            error.pickupCity = 'Select the Pickup City';
             valid = false;
         }
         if (!formData.taxiType) {
@@ -227,19 +220,18 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
         }
         if (valid) {
             setPreviewModal(true);
-
         }
-
-    }
+    };
 
     const handleSave = () => {
+        
         localStorage.removeItem('Local_formData');
         // console.log('After remove:', localStorage.getItem('formData'));
         // localStorage.setItem('Journey_Date', formData.pickupDateTime);
         // setFormData(prev => ({ ...prev, Is_Add: 1 }));
         const formName = `Local`;
         const ActiveStep = currentStep;
-        OnSave(formName, formData, ActiveStep);  // send data to parent    
+        OnSave(formName, formData, ActiveStep); // send data to parent
     };
 
     const handle = (fieldName: keyof InputState, value: string) => {
@@ -247,20 +239,19 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
             const updatedData = { ...prevData, [fieldName]: value };
             // Save to localStorage
             localStorage.setItem('Local_formData', JSON.stringify(updatedData));
+            console.log(updatedData);
             return updatedData;
         });
         setInputError((prevValues) => ({
             ...prevValues,
             [fieldName]: '',
-        }))
+        }));
     };
-
 
     //PICKUP CITY
     useEffect(() => {
         fetchCities();
     }, []);
-
 
     const [Pickupoptions, setPickupOptions] = useState<PickupOption[]>([]);
     const [Pickupcity, setpickupcity] = useState('');
@@ -295,24 +286,38 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
     };
     const handlePickupChange = (selectedOption: SingleValue<PickupOption>, fieldName: string) => {
         if (selectedOption) {
-            setFormData({ ...formData, pickupCity: selectedOption.value });
-            setFormData((prevFormData) => ({
-                ...prevFormData,
-                [fieldName]: selectedOption ? selectedOption.value : '',
-                taxiType: '', // Reset taxiType when pickupCity changes
+            const updatedFormData = {
+                ...formData,
+                pickupCity: selectedOption.value,
+                [fieldName]: selectedOption.value,
+                taxiType: '', // Reset taxiType
+                packages: '', // Reset packages
+            };
+
+            setFormData(updatedFormData);
+            localStorage.setItem('Local_formData', JSON.stringify(updatedFormData));
+
+            setpickupcity(selectedOption.label);
+
+            // Only update City_name in formData once
+            setFormData((prev) => ({
+                ...prev,
+                City_name: selectedOption.label,
             }));
-            setpickupcity(selectedOption ? selectedOption.label : '');
-            handleInputChange('City_name', selectedOption.label)
-        } else {
-            // Handle the case when the selection is cleared
-            setFormData({ ...formData, pickupCity: '' });
-        }
-        if (selectedOption) {
+
             clearErrors(fieldName);
             setInputError((prevErrors) => ({
                 ...prevErrors,
                 [fieldName]: '',
             }));
+        } else {
+            const updatedFormData = {
+                ...formData,
+                pickupCity: '',
+                packages: '',
+            };
+            setFormData(updatedFormData);
+            localStorage.setItem('Local_formData', JSON.stringify(updatedFormData));
         }
     };
 
@@ -361,7 +366,6 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
         }
     };
     const handleInputChange = async (fieldName: keyof InputState, value: any) => {
-
         setFormData((prevData) => {
             const updatedData = { ...prevData, [fieldName]: value };
             // Save to localStorage
@@ -373,9 +377,8 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
         if (fieldName === 'taxiType') {
             const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
             setSelectedTaxiName(selectedTaxi ? selectedTaxi.name : '');
-            handleInputChange('Taxi_name', selectedTaxi?.name)
+            handleInputChange('Taxi_name', selectedTaxi?.name);
         }
-
 
         try {
             if (fieldName === 'pickupCity' || fieldName === 'taxiType') {
@@ -384,7 +387,7 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
 
                 // Check if both pickupCity2 and taxiType2 are selected
                 if (newPickupCity && newTaxiType) {
-                    fetchPackageData(newPickupCity, newTaxiType)
+                    fetchPackageData(newPickupCity, newTaxiType);
                 } else {
                     // console.log('Please select both pickupCity2 and taxiType2');
                     // Handle case where one or both fields are not selected
@@ -515,7 +518,6 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                 [fieldName]: formattedAddress || 'NA',
             }));
         }
-
     };
 
     //PACKAGE
@@ -527,7 +529,7 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
 
         // Set the package name if a valid package is selected
         setselectedpackagename(selectedPackage ? selectedPackage.package_name : '');
-        handleInputChange('package_name', selectedPackage?.package_name)
+        handleInputChange('package_name', selectedPackage?.package_name);
         setFormData((prevValues) => ({
             ...prevValues,
             packages: selectedId,
@@ -545,8 +547,6 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
     // const getCurrentDateTime = () => {
     //     return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     // };
-
-
 
     const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
@@ -610,11 +610,10 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
         // }
     };
 
-
     //Handleclear
     const handleClear = () => {
         setPreviewModal(false);
-    }
+    };
 
     //Date format
     function formatDatePreivew(input: any) {
@@ -634,7 +633,7 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
         return `${day} ${month} ${year} | ${formattedHours}:${minutes} ${period}`;
     }
 
-    //Styling of SELECT 
+    //Styling of SELECT
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
             ...styles,
@@ -671,7 +670,7 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
         <>
             <div className="mb-5">
                 <Transition appear show={Previewmodal} as={Fragment}>
-                    <Dialog as="div" open={Previewmodal} onClose={() => { }}>
+                    <Dialog as="div" open={Previewmodal} onClose={() => {}}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -685,7 +684,7 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '50%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -695,25 +694,24 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                                     leaveFrom="opacity-100 scale-100"
                                     leaveTo="opacity-0 scale-95"
                                 >
-                                    <Dialog.Panel
-                                        as="div"
-                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
-                                    >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Preview Booking Details</div>
                                             <button
                                                 type="button"
                                                 className="text-white-dark hover:text-dark"
                                                 style={{ color: 'red' }}
-                                                onClick={() => { handleClear() }}
+                                                onClick={() => {
+                                                    handleClear();
+                                                }}
                                             >
                                                 <IconX />
                                             </button>
                                         </div>
                                         <div className="p-4">
                                             <>
-                                                <div className='mb-2 flex justify-center'>
-                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                <div className="mb-2 flex justify-center">
+                                                    <span style={{ fontSize: '12px', color: 'green' }}>Please review the booking details before proceeding</span>
                                                 </div>
                                                 <table>
                                                     <tbody>
@@ -724,55 +722,54 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                                                                     </tr>
                                                                 )} */}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{Pickupcity || formData.City_name}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup city</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{Pickupcity || formData.City_name}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Taxi Type </td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedTaxiName || formData.Taxi_name}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Taxi Type </td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{selectedTaxiName || formData.Taxi_name}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Location</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formData.pickupLocation}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup Location</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{formData.pickupLocation}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Drop Location</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formData.dropLocation || 'NA'}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Drop Location</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{formData.dropLocation || 'NA'}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date | Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(formData.pickupDateTime)}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Pickup Date | Time</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{formatDatePreivew(formData.pickupDateTime)}</td>
                                                         </tr>
 
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedPackageName || formData.package_name}</td>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Selected Package</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">{selectedPackageName || formData.package_name}</td>
                                                         </tr>
-
                                                     </tbody>
                                                 </table>
                                             </>
-
-
 
                                             <div className="mt-4 flex items-center justify-end">
                                                 <button
                                                     type="button"
                                                     className="btn btn-danger danger test2 mr-2"
-                                                    onClick={() => { handleClear() }}
-
+                                                    onClick={() => {
+                                                        handleClear();
+                                                    }}
                                                 >
                                                     Back
                                                 </button>
                                                 <button
                                                     type="button"
                                                     className="btn btn-success button_color test2"
-                                                    onClick={() => { handleSave(), localStorage.removeItem('formData') }}
-                                                // disabled={buttonDisabled}
+                                                    onClick={() => {
+                                                        handleSave(), localStorage.removeItem('formData');
+                                                    }}
+                                                    // disabled={buttonDisabled}
                                                 >
                                                     Add
                                                 </button>
-
                                             </div>
                                         </div>
                                     </Dialog.Panel>
@@ -782,13 +779,14 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                     </Dialog>
                 </Transition>
             </div>
-            <div className='p-2'>
-
+            <div className="p-2">
                 <div className="bg-white space-y-2">
                     <div className="grid lg:grid-cols-3 gap-1">
                         {/* Pickup City */}
                         <div className="flex flex-row items-center w-full gap-1 mt-2">
-                            <label className="w-1/4">Pickup City<span className='text-red-500'>*</span></label>
+                            <label className="w-1/4">
+                                Pickup City<span className="text-red-500">*</span>
+                            </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Select
                                     id="pickupCity"
@@ -804,28 +802,34 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                                     isClearable
                                     placeholder="--Select--"
                                     classNamePrefix="select"
-                                    menuPlacement='auto'
+                                    menuPlacement="auto"
                                     styles={selectStyles}
                                     isDisabled={Isdisabled}
                                 />
-                                {InputError.pickupCity && <div className='error sm:pl-[calc(-1%+0.5rem)] pl-0'>{InputError.pickupCity}</div>}
+                                {InputError.pickupCity && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0">{InputError.pickupCity}</div>}
                             </div>
-
                         </div>
 
-
                         <div className="flex flex-row items-center w-full gap-1 mt-2">
-                            <label className="w-1/4">Taxi Type<span className='text-red-500'>*</span></label>
+                            <label className="w-1/4">
+                                Taxi Type<span className="text-red-500">*</span>
+                            </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <select
                                     id="ctnSelect1"
                                     className={`form-select input-length ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                     value={formData.taxiType}
-                                    onChange={(e) => handleInputChange('taxiType', e.target.value)}
+                                    // onChange={(e) => handleInputChange('taxiType', e.target.value)}
+                                    onChange={(e) => {
+                                        handleInputChange('taxiType', e.target.value);
+                                        setFormData((prevFormData) => ({
+                                            ...prevFormData,
+                                            packages: '', // Reset packages when taxiType changes
+                                        }));
+                                    }}
                                     // onBlur={() => handleInputBlur('taxiType')}
                                     onInput={(e) => handle}
                                     disabled={Isdisabled}
-
                                 >
                                     <option value="">--Select--</option>
                                     {taxiType.length > 0 &&
@@ -834,22 +838,24 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                                                 {Taxi.name}
                                             </option>
                                         ))}
-
                                 </select>
 
-                                {InputError.taxiType && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.taxiType}</div>}
+                                {InputError.taxiType && <div className="error sm:pl-[calc(-1%+0.3rem)] pl-0">{InputError.taxiType}</div>}
                             </div>
-
                         </div>
 
                         <div className="flex flex-row items-center w-full gap-1 mt-2">
-                            <label className="w-1/4">Select Package<span className='text-red-500'>*</span></label>
+                            <label className="w-1/4">
+                                Select Package<span className="text-red-500">*</span>
+                            </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <select
                                     id="ctnSelect1"
                                     className={`form-select input-length ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                     value={formData.packages}
-                                    onChange={(e) => { handleselectedPackage(e) }}
+                                    onChange={(e) => {
+                                        handleselectedPackage(e);
+                                    }}
                                     disabled={Isdisabled}
                                 >
                                     <option value="">--Select--</option>
@@ -859,12 +865,14 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                                         </option>
                                     ))}
                                 </select>
-                                {InputError.packages && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.packages}</div>}
+                                {InputError.packages && <div className="error sm:pl-[calc(-1%+0.3rem)] pl-0">{InputError.packages}</div>}
                             </div>
                         </div>
 
                         <div className="flex flex-row items-center w-full gap-1 mt-2">
-                            <label className="w-1/4">Pickup Location<span className='text-red-500'>*</span></label>
+                            <label className="w-1/4">
+                                Pickup Location<span className="text-red-500">*</span>
+                            </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <ReactGoogleAutocomplete
                                     apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
@@ -880,11 +888,9 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                                     // isSearchable={true}
                                     ref={pickupRef}
                                 />
-                                {InputError.pickupLocation && <div className='error sm:pl-[calc(-1%+0.5rem)] pl-0'>{InputError.pickupLocation}</div>}
+                                {InputError.pickupLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0">{InputError.pickupLocation}</div>}
                             </div>
-
                         </div>
-
 
                         <div className="flex flex-row items-center w-full gap-1 mt-2">
                             <label className="w-1/4">Drop Location</label>
@@ -906,11 +912,10 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                             </div>
                         </div>
 
-
-
-
                         <div className="flex flex-row items-center w-full gap-1 mt-2">
-                            <label className="w-1/4">Pickup Date | Time<span className='text-red-500'>*</span></label>
+                            <label className="w-1/4">
+                                Pickup Date | Time<span className="text-red-500">*</span>
+                            </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
                                     name="pickup_time_from"
@@ -943,13 +948,12 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                                         );
                                     }}
                                 />
-                                {InputError.pickupDateTime && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.pickupDateTime}</div>}
+                                {InputError.pickupDateTime && <div className="error sm:pl-[calc(-1%+0.3rem)] pl-0">{InputError.pickupDateTime}</div>}
                             </div>
-
                         </div>
                         <div className="flex flex-row items-center w-full gap-1 mt-2">
                             <label htmlFor="horizontalEmail" className="w-1/4 ">
-                                Remark<span className='text-red-500'>*</span>
+                                Remark<span className="text-red-500">*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <div className="autocomplete-container" style={{ position: 'relative' }}>
@@ -966,21 +970,21 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                                             handleInputChange('remark', alphanumericValue);
                                             clearErrors('remark');
                                         }}
-                                        autoComplete='off'
+                                        autoComplete="off"
                                         disabled={Isdisabled}
                                     />
                                 </div>
-                                {InputError.remark && <div className='error sm:pl-[calc(-1%+0.5rem)] pl-0'>{InputError.remark}</div>}
+                                {InputError.remark && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0">{InputError.remark}</div>}
                             </div>
                         </div>
-
                     </div>
                     {Isedit && !Showadd && (
                         <div className="flex justify-end mt-1">
-
                             <button
                                 type="button"
-                                onClick={() => { setIsdisabled(false), Setshowadd(true) }}
+                                onClick={() => {
+                                    setIsdisabled(false), Setshowadd(true);
+                                }}
                                 className="btn btn-primary button_color text-white px-4 py-2 rounded"
                             >
                                 Edit
@@ -991,17 +995,11 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
                     {/* Buttons */}
                     {Showadd && (
                         <div className="flex justify-end mt-1">
-
-                            <button
-                                type="button"
-                                onClick={validation}
-                                className="btn btn-primary button_color text-white px-4 py-2 rounded"
-                            >
+                            <button type="button" onClick={validation} className="btn btn-primary button_color text-white px-4 py-2 rounded">
                                 Add
                             </button>
                         </div>
                     )}
-
                 </div>
             </div>
         </>
@@ -1009,4 +1007,3 @@ const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormPro
 });
 
 export default LocalForm;
-

@@ -11,8 +11,11 @@
     --variable--footer-text1:#ffffff;
     --variable--footer--text2:#785eff;  
     --variable--fontFamily: Nunito, sans-serif;
+    --variable--Card_bgColor : #eeeeff;
 }
-
+.card_background{
+    background-color: var(--variable--Card_bgColor);
+}
 .header-theme {
     background-color: var(--variable--header--bgcolor) !important;
 }
@@ -29,6 +32,7 @@
 .Font-family{
     font-family: var(--variable--fontFamily)!important;
 }
+
 
 .form-select {
     height: 28px !important;
@@ -90,6 +94,7 @@
 
 .custom-hover-test:hover {
     text-decoration: underline;
+    color: var(--variable--footer-maincolor) !important
 
 }
 
@@ -636,7 +641,8 @@ label {
 }
 
 .link {
-    color: blue;
+    color: var(--variable--footer-maincolor) !important
+    /* color: blue; */
 }
 
 .a:hover {
@@ -1308,4 +1314,12 @@ select option:disabled {
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     color: var(--variable--body--text2) !important;
+}
+/* global.css or index.css */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
 }

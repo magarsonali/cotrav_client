@@ -17,6 +17,7 @@ import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
 import moment from 'moment';
 import { ReactSortable } from 'react-sortablejs';
+import useAuth from '../../UseAuth';
 
 interface Travelpolicy {
     taxi_budget: string;
@@ -58,6 +59,7 @@ interface ItemInterface {
     name: string;
 }
 const Masterbookingform = React.memo(() => {
+    useAuth();
     const navigate = useNavigate();
     const access_token = localStorage.getItem('access_token');
     const currentRole = localStorage.getItem('currentRole');
@@ -256,6 +258,7 @@ const Masterbookingform = React.memo(() => {
         const sameOptionsBefore = selectedOptions.slice(0, index).filter(opt => opt === option).length;
         return `${option}_${sameOptionsBefore + 1}`;
     };
+    
 
     const handleFormSave = useCallback((formName: any, data: any, activeStep: number) => {
         setFormsData((prevFormsData) => {
@@ -295,7 +298,8 @@ const Masterbookingform = React.memo(() => {
         const isLastStep = activeStep === selectedOptions.length - 1;
 
         if (isLastStep) {
-            validate(); // Submit
+            console.log('hello');
+            // validate(data); // Submit
         } else {
             const nextUncompletedStep = selectedOptions.findIndex(
                 (_, index) => !completedSteps[index] && index > activeStep
@@ -447,6 +451,7 @@ const Masterbookingform = React.memo(() => {
     const validate = () => {
         let valid = true;
         const error: Partial<FormData> = {};
+        console.log(inputValues);
         if (!inputValues.reason_booking) {
             error.reason_booking = 'Enter Remark',
                 valid = false

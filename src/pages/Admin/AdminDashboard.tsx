@@ -58,9 +58,9 @@ interface Spoc {
 }
 const dashborad: React.FC = () => {
     useAuth();
-    const dispatch = useDispatch();
+    
     const navigate = useNavigate();
-
+const dispatch = useDispatch();
     useEffect(() => {
         dispatch(setPageTitle('Dashboard'));
     }, [dispatch]);

@@ -1028,7 +1028,7 @@ const AddHotelBookings: React.FC = () => {
     };
     return (
         <div>
-            {loading && (
+        {loading && (
                 <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
                     <div className=" theme loader mb-4">
                         <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />

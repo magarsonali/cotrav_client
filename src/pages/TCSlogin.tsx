@@ -693,6 +693,7 @@ const TCSlogin = () => {
                 localStorage.setItem('employee_client_name', roleData.client_name);
                 localStorage.setItem('employee_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('employee_fontfamily', selectedFont);
+                document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--body--maincolor', roleData.colors.Body['main color']);
@@ -915,7 +916,6 @@ const TCSlogin = () => {
                 document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor3']));
                 document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor4']));
                 document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor5']));
-                // document.documentElement.style.setProperty('--variable--fontFamily', roleData.font_family);
                 document.documentElement.style.setProperty('--variable--fontFamily', selectedFont);
 
                 // console.log(roleData.website_logo)
