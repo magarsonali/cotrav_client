@@ -973,7 +973,7 @@ const MasterBooking = () => {
                                                                                             : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                                                     }`}
                                 >
-                                    Archive Bookings
+                                    Archived Bookings
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                 </button>
                             )}

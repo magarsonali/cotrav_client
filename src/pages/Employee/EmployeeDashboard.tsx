@@ -436,7 +436,7 @@ const dashboard: React.FC = () => {
             // console.error('Error fetching data:', error);
         }
     };
-const formatDate = (dateString: string) => {
+    const formatDate = (dateString: string) => {
         const date = new Date(dateString);
 
         if (isNaN(date.getTime())) {
@@ -491,124 +491,93 @@ const formatDate = (dateString: string) => {
         return `${formattedDate} | ${formattedTime}`;
     };
     const tourTypeMap: Record<number, string> = {
-  1: "Local",
-  2: "Outstation",
-  3: "Radio",
-};
+        1: 'Local',
+        2: 'Outstation',
+        3: 'Radio',
+    };
     return (
         <div>
             <div className="p-6 panel">
-                <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">UPCOMING BOOKINGS</h5>
-            <div className="flex gap-4 overflow-x-auto p-4 scrollbar-hide">
-                
- {bookings?.bus && (
-  <UpcomingCard
-    type="bus"
-    title={
-      bookings.bus.master_booking_id
-        ? `TRIP BOOKING - ${bookings.bus.bus_type_allocated}`
-        : bookings.bus.bus_type_allocated
-    }
-    subtitle={`${bookings.bus.pickup_city} → ${bookings.bus.drop_city}`}
-    details={formatDate(bookings.bus.pickup_datetime_taxivaxi)}
-    pnrOrInfo={bookings.bus.pnr_number}
-    buttons={[
-      { label: "Ticket", onClick: () => window.open(bookings.bus.ticket, "_blank") },
-    ]}
-        onClick={() =>
-      navigate(`/Employee/Bus/view/${bookings.bus.id}`)
-    } // 👈 redirect here
-  />
-)}
+                {bookings !== null && (
+                    <>
+                        <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">UPCOMING BOOKINGS</h5>
+                        <div className="flex gap-4 overflow-x-auto p-4 scrollbar-hide">
+                            {bookings?.bus && (
+                                <UpcomingCard
+                                    type="bus"
+                                    title={`${bookings.bus.bus_type_allocated}`}
+                                    BookingId={bookings.bus.reference_no}
+                                    subtitle={`${bookings.bus.pickup_city} → ${bookings.bus.drop_city}`}
+                                    details={formatDate(bookings.bus.pickup_datetime_taxivaxi)}
+                                    pnrOrInfo={bookings.bus.pnr_number}
+                                    buttons={[
+                                        {
+                                            label: 'Ticket',
+                                            href: bookings.bus.ticket,
+                                        },
+                                    ]}
+                                    // buttons={[{ label: "Ticket", href: "/ticket" }]}
+                                    onClick={() => navigate(`/Employee/Bus/view/${bookings.bus.id}`)} // 👈 redirect here
+                                />
+                            )}
 
-  {bookings?.flight && (
-    <UpcomingCard
-      type="flight"
-    //   title={`${bookings.flight.flight_name} (${bookings.flight.flight_number})`}
-    title={
-      bookings.flight.master_booking_id
-        ? `TRIP BOOKING - ${bookings.flight.flight_name}`
-        : bookings.flight.flight_name
-    }
-        
-      subtitle={`${bookings.flight.from_city} → ${bookings.flight.to_city}` } 
-      details={formatDate(bookings.flight.departure_datetime_taxivaxi)}
-      pnrOrInfo={(bookings.flight.pnr_number)  }
-      buttons={[
-        { label: "Ticket", onClick: () => window.open(bookings.flight.ticket, "_blank") },
-        { label: "Voucher" , onClick: () => window.open(bookings.flight.voucher, "_blank") },
-      ]}
-          onClick={() =>
-      navigate(`/Employee/Flight/view/${bookings.flight.id}`)
-    } // 👈 redirect here
-    />
-  )}
+                            {bookings?.flight && (
+                                <UpcomingCard
+                                    type="flight"
+                                    title={`${bookings.flight.flight_name}`}
+                                    subtitle={`${bookings.flight.from_city} → ${bookings.flight.to_city}`}
+                                    BookingId={bookings.flight.reference_no}
+                                    details={formatDate(bookings.flight.departure_datetime_taxivaxi)}
+                                    pnrOrInfo={bookings.flight.pnr_number}
+                                    buttons={[
+                                        bookings.flight.ticket && { label: 'Ticket', href: bookings.flight.ticket },
+                                        bookings.flight.boarding_pass && { label: 'Boarding Pass', href: bookings.flight.boarding_pass },
+                                    ].filter(Boolean)} // 👈 removes null/false values
+                                    onClick={() => navigate(`/Employee/Flight/view/${bookings.flight.id}`)}
+                                />
+                            )}
 
+                            {bookings?.hotel && (
+                                <UpcomingCard
+                                    type="hotel"
+                                    title={bookings.hotel.assigned_hotel}
+                                    BookingId={bookings.hotel.reference_no}
+                                    subtitle={bookings.hotel.assigned_hotel_address}
+                                    details={`${formatDate(bookings.hotel.arrival_datetime)} → ${formatDate(bookings.hotel.dep_datetime)}`}
+                                    buttons={[bookings.hotel.voucher && { label: 'Voucher', href: bookings.hotel.voucher }].filter(Boolean)}
+                                    onClick={() => navigate(`/Employee/Hotel/view/${bookings.hotel.id}`)}
+                                />
+                            )}
 
-  {bookings?.hotel && (
-    <UpcomingCard
-      type="hotel"
-      title={
-      bookings.hotel.master_booking_id
-        ? `TRIP BOOKING - ${bookings.hotel.assigned_hotel}`
-        : bookings.hotel.assigned_hotel
-    }
-    //   title={bookings.hotel.assigned_hotel}
-      subtitle={bookings.hotel.assigned_hotel_address}
-      details={`${formatDate(bookings.hotel.arrival_datetime)} → ${formatDate(bookings.hotel.dep_datetime)}`}
-       buttons={[
-        { label: "Voucher", onClick: () => window.open(bookings.hotel.voucher, "_blank") },
-        // { label: "Voucher" },
-      ]}
-          onClick={() =>
-      navigate(`/Employee/Hotel/view/${bookings.hotel.id}`)
-    } // 👈 redirect here
-    />
-  )}
+                            {bookings?.taxi && (
+                                <UpcomingCard
+                                    type="taxi"
+                                    title={`${tourTypeMap[bookings.taxi.tour_type] || 'Unknown'} (${bookings.taxi.taxi_model_name_o})`}
+                                    subtitle={`${bookings.taxi.pickup_location} → ${bookings.taxi.drop_location}`}
+                                    BookingId={bookings.taxi.reference_no}
+                                    details={formatDate(bookings.taxi.pickup_datetime)}
+                                    // buttons={[
+                                    //   bookings.taxi.duty_slip && { label: "Ticket", href: bookings.taxi.duty_slip },
+                                    // ].filter(Boolean)}
+                                    onClick={() => navigate(`/Employee/Taxi/view/${bookings.taxi.id}`)}
+                                />
+                            )}
 
- {bookings?.taxi && (
-  <UpcomingCard
-    type="taxi"
-    title={
-      bookings.taxi.master_booking_id
-        ? `TRIP BOOKING - ${tourTypeMap[bookings.taxi.tour_type] || "Unknown"} (${bookings.taxi.taxi_model_name_o})`
-        : `${tourTypeMap[bookings.taxi.tour_type] || "Unknown"} (${bookings.taxi.taxi_model_name_o})`
-    }
-    subtitle={`${bookings.taxi.pickup_location} → ${bookings.taxi.drop_location}`}
-    details={formatDate(bookings.taxi.pickup_datetime)}
-    buttons={[
-      { label: "Ticket", onClick: () => window.open(bookings.taxi.duty_slip, "_blank") },
-    ]}
-    onClick={() =>
-      navigate(`/Employee/Taxi/view/${bookings.taxi.id}`)
-    } // 👈 redirect here
-  />
-)}
-
-
-  
-  {bookings?.train && (
-    <UpcomingCard
-      type="train"
-      title={
-      bookings.train.master_booking_id
-        ? `TRIP BOOKING - ${bookings.train.coach_type_allocated}`
-        : bookings.train.coach_type_allocated
-    }
-    
-      subtitle={`${bookings.train.from_city} → ${bookings.train.to_city}`}
-      details={formatDate(bookings.train.date_of_journey)}
-      pnrOrInfo={bookings.train.pnr_number}
-      buttons={[
-        { label: "Ticket", onClick: () => window.open(bookings.train.ticket, "_blank") },
-      ]}
-          onClick={() =>
-      navigate(`/Employee/Train/view/${bookings.train.id}`)
-    } // 👈 redirect here
-    />
-  )}
-</div>
-
+                            {bookings?.train && (
+                                <UpcomingCard
+                                    type="train"
+                                    title={`${bookings.train.coach_type_allocated}`}
+                                    subtitle={`${bookings.train.from_city} → ${bookings.train.to_city}`}
+                                    BookingId={bookings.train.reference_no}
+                                    details={formatDate(bookings.train.date_of_journey)}
+                                    pnrOrInfo={bookings.train.pnr_number}
+                                    buttons={[bookings.train.ticket && { label: 'Ticket', href: bookings.train.ticket }].filter(Boolean)}
+                                    onClick={() => navigate(`/Employee/Train/view/${bookings.train.id}`)}
+                                />
+                            )}
+                        </div>
+                    </>
+                )}
 
                 <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">BOOKING PENDING FOR APPROVAL</h5>
                 <div className="grid grid-cols-1 lg:grid-cols-6 w-auto   ">
@@ -850,7 +819,7 @@ const formatDate = (dateString: string) => {
                                             series={chartData.series.map((series) => ({
                                                 name: series.name,
                                                 data: series.data,
-                                                color: '#503faa', // Assign color from series data
+                                                // color: '#503faa', // Assign color from series data
                                             }))}
                                             // series={chartData.series}
                                             type="bar"

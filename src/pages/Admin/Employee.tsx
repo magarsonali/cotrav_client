@@ -763,8 +763,9 @@ const Employee: React.FC = () => {
                 }
 
                 const responseData = await response.json();
+                    setLoading(false);
                 const data = responseData.response.People;
-                setLoading(false);
+            
                 const bookings = data;
                setpeople(bookings)
 

@@ -105,6 +105,7 @@ const Admin_WaterBottle = () => {
             });
 
             const data = await response.json();
+            setLoading(false);
             console.log(data);
             setBookings(data.response.Bookings || []);
         } catch (err) {
@@ -166,6 +167,7 @@ const Admin_WaterBottle = () => {
 
                 const data = await response.json();
                 const codes = data.response || [];
+                setLoading(false);
 
                 setAssessmentCodes(codes);
                 if (codes.length > 0) {

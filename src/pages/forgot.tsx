@@ -86,7 +86,7 @@ const base_url = window.location.origin;
             const data = await response.json();
             console.log(data)
             if (response.ok && data.success === '1') {
-                const  Forgetpasswordmessage= 'Mail send successfully ';
+                const  Forgetpasswordmessage= 'Reset link sent successfully on your mail id';
                 navigate('/login', { state: { Forgetpasswordmessage } });
             } 
             if(data.success === '0'){

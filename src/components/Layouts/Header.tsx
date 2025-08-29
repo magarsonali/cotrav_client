@@ -380,7 +380,7 @@ const Header: React.FC = () => {
         <header className={`z-40 ${themeConfig.semidark && themeConfig.menu === 'horizontal' ? 'dark' : ''}`}>
             <div className="shadow-sm">
                 <div className="relative bg-white flex w-full items-center px-5 py-1 dark:bg-black">
-                    <div className="horizontal-logo flex  justify-between items-center ltr:mr-2 rtl:ml-2">
+                    <div className="horizontal-logo flex  justify-between items-center ltr:mr-2 rtl:ml-2 ">
                         {!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5 ? (
                             <Link to="/">
                                 {' '}
@@ -394,7 +394,7 @@ const Header: React.FC = () => {
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Admin/Dashboard')}
-                                            style={{ width: '150px', height: '30px' }}
+                                            style={{ width: "100px", maxHeight: "60px" }}
                                             src={`${web_logo}`}
                                             alt="logo"
                                         />
@@ -406,7 +406,7 @@ const Header: React.FC = () => {
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Spoc/Dashboard')}
-                                            style={{ width: '150px', height: '30px' }}
+                                        style={{ width: "100px", maxHeight: "60px" }}
                                             src={`${web_logo}`}
                                             alt="logo"
                                         />
@@ -418,7 +418,7 @@ const Header: React.FC = () => {
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Approver1/Dashboard')}
-                                            style={{ width: '150px', height: '30px' }}
+                                                style={{ width: "100px", maxHeight: "60px" }}
                                             src={`${web_logo}`}
                                             alt="logo"
                                         />
@@ -430,7 +430,7 @@ const Header: React.FC = () => {
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Approver2/Dashboard')}
-                                            style={{ width: '150px', height: '30px' }}
+                                                style={{ width: "100px", maxHeight: "60px" }}
                                             src={`${web_logo}`}
                                             alt="logo"
                                         />
@@ -442,7 +442,7 @@ const Header: React.FC = () => {
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Employee/Dashboard')}
-                                            style={{ width: '150px', height: '30px' }}
+                                            style={{ width: "100px", maxHeight: "60px" }}
                                             src={`${web_logo}`}
                                             alt="logo"
                                         />

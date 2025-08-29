@@ -1140,42 +1140,60 @@ const Flight: React.FC = () => {
     const [flightOptions, setFlightOptions] = useState<FlightOption[]>([]);
 
     const handleDetailsButtonClick = async (rowData: any) => {
-        try {
-            if (access_token) {
-                const booking_id = rowData.id;
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('booking_id', booking_id);
+    try {
+        if (access_token) {
+            const booking_id = rowData.id;
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('booking_id', booking_id);
 
-                // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/flights/getCotravFlightOptions`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            const response = await fetch(`${API_BASE_URL}/flights/getCotravFlightOptions`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
 
-                const responseData = await response.json();
-                const data = responseData.data;
+            const responseData = await response.json();
+            const data = responseData.data;
+
+            if (responseData.success === "1" && data.length > 0) {
+                // ✅ Show modal only if flights exist
                 setFlightOptions(data);
                 setModal6(true);
+            } else {
+                // ❌ No flights → Show SweetAlert
+                Swal.fire({
+                    icon: "info",
+                    title: "No Flights Available",
+                    text: "No flight options are available for this booking.",
+                    confirmButtonColor: "#3085d6",
+                    confirmButtonText: "Okay"
+                });
             }
-        } catch (error) {
-            // console.error('Error fetching data:', error);
         }
-    };
+    } catch (error) {
+        Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: "Something went wrong while fetching flight options.",
+            confirmButtonColor: "#d33",
+        });
+        console.error('Error fetching data:', error);
+    }
+};
     const [selectedFlights, setSelectedFlights] = useState<string[]>([]);
     const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>, flight: any) => {
         const { checked, value } = e.target;
 
         setSelectedFlights((prev) => {
             if (checked && prev.length >= 2) {
-                // Show SweetAlert if more than 2 checkboxes are selected
+            
                 Swal.fire({
                     icon: 'warning',
                     title: 'Limit Reached',
@@ -1186,7 +1204,7 @@ const Flight: React.FC = () => {
 
             return checked
                 ? [...prev, value] // Add flight ID
-                : prev.filter((id) => id !== value); // Remove flight ID
+                : prev.filter((id) => id !== value); 
         });
     };
 
@@ -1322,6 +1340,7 @@ const Flight: React.FC = () => {
         setModal5(false);
         setModal6(false);
         setSelectedFlights([]);
+        setSelectedFare({});
         setInputValues({
             fromdate: '',
             todate: '',
@@ -1340,6 +1359,18 @@ const Flight: React.FC = () => {
         if (!text) return ''; // Return empty string if text is null or undefined
         return String(text).replace(/,/g, '<br/>');
     };
+    const [selectedFare, setSelectedFare] = useState<{ [flightId: string]: number }>({});
+const handleFareCheckboxChange = (
+  flightId: string,
+  fareIndex: number,
+  fare: { price: number; fare_type: string }
+) => {
+  setSelectedFare((prev) => ({
+    ...prev,
+    [flightId]: fareIndex, // store which fare is chosen for this flight
+  }));
+};
+
     return (
         <div>
             {(loading2 || loading3) && (
@@ -1451,26 +1482,52 @@ const Flight: React.FC = () => {
                                                                     </td>
                                                                     <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Flights.via}</td>
                                                                     <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Flights.duration}</td>
-                                                                    <td key={index} className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                        {Flights.fare_details &&
-                                                                            (() => {
-                                                                                try {
-                                                                                    const fareDetails = JSON.parse(Flights.fare_details);
-                                                                                    return fareDetails.map((fare: { price: number; fare_type: string }, fareIndex: number) => (
-                                                                                        <div key={fareIndex} className="mb-1">
-                                                                                            {fare.price} <br />
-                                                                                            <p className="text-gray-600">
-                                                                                                {fare.fare_type} <br />
-                                                                                                {Flights.is_refundable === '0' ? 'Not Refundable' : 'Refundable'}
-                                                                                            </p>
-                                                                                        </div>
-                                                                                    ));
-                                                                                } catch (error) {
-                                                                                    console.error('Invalid JSON in fare_details:', error);
-                                                                                    return <p className="text-red-500">Error loading fare details</p>;
-                                                                                }
-                                                                            })()}
-                                                                    </td>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+    {Flights.fare_details &&
+        (() => {
+            try {
+                const fareDetails = JSON.parse(Flights.fare_details);
+
+                return fareDetails.map(
+                    (fare: { price: number; fare_type: string }, fareIndex: number) => (
+                        <div key={fareIndex} className="mb-1 flex items-center gap-2">
+                            {/* Checkbox only if multiple fares */}
+                            {fareDetails.length > 1 && (
+                                <input
+                                    type="checkbox"
+                                    value={`${Flights.id}-${fareIndex}`}
+                                    checked={
+                                        selectedFare[Flights.id] === fareIndex
+                                    }
+                                    disabled={
+                                        selectedFare[Flights.id] !== undefined &&
+                                        selectedFare[Flights.id] !== fareIndex
+                                    }
+                                    onChange={() =>
+                                        handleFareCheckboxChange(Flights.id, fareIndex, fare)
+                                    }
+                                    className="form-checkbox h-4 w-4 text-blue-600"
+                                />
+                            )}
+                            <div>
+                                {fare.price} <br />
+                                <p className="text-gray-600">
+                                    {fare.fare_type} <br />
+                                    {Flights.is_refundable === '0'
+                                        ? 'Not Refundable'
+                                        : 'Refundable'}
+                                </p>
+                            </div>
+                        </div>
+                    )
+                );
+            } catch (error) {
+                console.error('Invalid JSON in fare_details:', error);
+                return <p className="text-red-500">Error loading fare details</p>;
+            }
+        })()}
+</td>
+
                                                                 </tr>
                                                                 <tr>
                                                                     <td colSpan={9} className="p-1 bg-gray-100"></td>

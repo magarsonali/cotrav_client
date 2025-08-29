@@ -249,10 +249,12 @@ const Profile: React.FC = () => {
     useEffect(() => {
         if (DefaultUser === 'user' && selectedRole) {
             fetchData();
+        
         }
     }, [selectedRole, DefaultUser]);
 
     const fetchData = async () => {
+        
         try {
             const accessToken = localStorage.getItem(`${selectedRole}_access_token`);
             const apiUrlMap: Record<string, string> = {
@@ -268,7 +270,7 @@ const Profile: React.FC = () => {
                 formData.append('access_token', accessToken);
 
                 if (selectedRole === 'admin') {
-                    formData.append('year', '2024');
+                    formData.append('year', '2025');
                 }
 
                 const response = await fetch(apiUrlMap[selectedRole], {
@@ -324,8 +326,10 @@ const Profile: React.FC = () => {
         fetchdata2();
     }, []);
     const fetchdata2 = async () => {
+        
         try {
-            if (UserRole2) {
+            if (userRole == 'spoc') {
+                    console.log('hi');
                 if (access_token) {
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -352,9 +356,9 @@ const Profile: React.FC = () => {
 
                     // console.log(Bus);
                 }
-            } else if (UserRole1) {
+            } else if (userRole ==='admin') {
                 if (access_token) {
-                    const year = '2024';
+                    const year = '2025';
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
 
@@ -381,7 +385,8 @@ const Profile: React.FC = () => {
                     setTotal_tom(data.tom_total_bookings_count || 0);
                     setTotal_user(data.total_active_users || 0);
                 }
-            } else if (UserRole3) {
+            } else if (userRole === 'approver1') {
+            
                 if (access_token) {
                     // If access_token exists, proceed with making the API call
                     //  const access_token ='946ab99acc42861779a74fa59d4f89ee';
@@ -414,7 +419,7 @@ const Profile: React.FC = () => {
                     setTotal_tom(data.tom_total_bookings_count || 0);
                     setTotal_user(data.total_active_users || 0);
                 }
-            } else if (UserRole4) {
+            } else if (userRole === 'approver2') {
                 if (access_token) {
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -438,6 +443,38 @@ const Profile: React.FC = () => {
                     setTotal_pa(data.pa_total_bookings_count || 0);
                     setTotal_tom(data.tom_total_bookings_count || 0);
                     setTotal_user(data.total_active_users || 0);
+                }
+            
+                } else if (userRole === 'employee') {
+                if (access_token) {
+                    const formData = new URLSearchParams();
+                    formData.append('access_token', access_token);
+
+                    const response = await fetch(`${API_BASE_URL}/employee/employeehome`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const responseData = await response.json();
+                    const data = responseData.response.UpcomingBookings;
+                    setBus(data.bus_bookings_count || 0);
+                    setTaxi(data.taxi_bookings_count || 0);
+                    setTrain(data.train_bookings_count || 0);
+                    setFlight(data.flight_bookings_count || 0);
+                    setHotel(data.hotel_bookings_count || 0);
+                    setTotal_uc(data.total_bookings_count || 0);
+
+                    const TotalBookings= responseData.response.TotalBookings;
+                    setTotal_booking(TotalBookings.total_bookings_count || 0);
+                    const TomorrowBookings = responseData.response.TomorrowBookings
+                
+                    setTotal_tom(TomorrowBookings.total_bookings_count || 0);
+                    const PendingApprovalBookings = responseData.response.PendingApprovalBookings;
+                    setTotal_pa(PendingApprovalBookings.total_bookings_count || 0);
+
+                    // setTotal_user(data.total_active_users || 0);
                 }
             }
         } catch (error) { }

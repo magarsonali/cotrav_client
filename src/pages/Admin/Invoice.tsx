@@ -97,14 +97,14 @@ const Invoice: React.FC = () => {
 
     const months = useMemo(() => {
         const list = [];
-        for (let m = startMonth; m < currentMonth; m++) {
+        for (let m = startMonth; m <= currentMonth; m++) {
             list.push({ name: monthNames[m], index: m });
         }
         return list;
     }, [currentMonth]);
 
-    const defaultMonthIndex = months.length - 1;
-    // const defaultMonthIndex = months.findIndex(month => month.index === currentMonth);
+    // const defaultMonthIndex = months.length - 1;
+    const defaultMonthIndex = months.findIndex(month => month.index === currentMonth);
 
     const [flightMonthIndex, setFlightMonthIndex] = useState(defaultMonthIndex);
     const [taxiMonthIndex, setTaxiMonthIndex] = useState(defaultMonthIndex);
@@ -953,10 +953,10 @@ const Invoice: React.FC = () => {
     }, [search, flightCorreactionRecords, sortStatus]);
     //flight Billied / Shared for Billing
 
-    useEffect(() => {
+useEffect(() => {
         // Ensure the data is sorted initially and when data updates
         const sortedData = [...filghtBilliedRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setflightCorreactionRecordsData(sortedData.slice(0, pageSize));
+        setflightBilliedRecordsData(sortedData.slice(0, pageSize));
     }, [filghtBilliedRecords]);
 
     useEffect(() => {
@@ -969,7 +969,7 @@ const Invoice: React.FC = () => {
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
         );
 
-        setflightCorreactionRecordsData(sortedData.slice(from, to));
+        setflightBilliedRecordsData(sortedData.slice(from, to));
     }, [page, pageSize, filghtBilliedRecords, sortStatus]);
 
     useEffect(() => {
@@ -981,9 +981,9 @@ const Invoice: React.FC = () => {
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
         );
 
-        setflightCorreactionRecordsData(sortedData.slice(0, pageSize));
+        setflightBilliedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, filghtBilliedRecords, sortStatus]);
+    }, [search, filghtBilliedRecords, sortStatus])
     //Taxi pending Spoc
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
