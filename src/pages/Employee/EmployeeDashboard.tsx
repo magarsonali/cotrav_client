@@ -49,12 +49,18 @@ const dashboard: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+        
         document.documentElement.style.setProperty('--variable--pie--shade1', themeColor.Pie_chart_color['shadeColor1']);
         document.documentElement.style.setProperty('--variable--pie--shade2', themeColor.Pie_chart_color['shadeColor2']);
         document.documentElement.style.setProperty('--variable--pie--shade3', themeColor.Pie_chart_color['shadeColor3']);
         document.documentElement.style.setProperty('--variable--pie--shade4', themeColor.Pie_chart_color['shadeColor4']);
         document.documentElement.style.setProperty('--variable--pie--shade5', themeColor.Pie_chart_color['shadeColor5']);
     }
+    const storedCardColor = localStorage.getItem(`${currentRole}_card_bg_color`);
+if (storedCardColor) {
+  document.documentElement.style.setProperty('--variable--Card_bgColor', storedCardColor);
+}
+
     const themecolor = getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
     const shade1 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade1').trim();
     const shade2 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade2').trim();
