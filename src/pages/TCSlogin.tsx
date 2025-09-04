@@ -761,6 +761,7 @@ const TCSlogin = () => {
                 localStorage.setItem('customer_care', roleData.customer_care);
                 localStorage.setItem('spoc_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('spoc_fontfamily', selectedFont);
+                document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));
@@ -806,6 +807,7 @@ const TCSlogin = () => {
                 localStorage.setItem('customer_care', roleData.customer_care);
                 localStorage.setItem('approver1_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('approver1_fontfamily', selectedFont);
+                document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));
@@ -850,6 +852,7 @@ const TCSlogin = () => {
                 localStorage.setItem('customer_care', roleData.customer_care);
                 localStorage.setItem('approver2_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('approver2_fontfamily', selectedFont);
+                document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));
@@ -900,7 +903,7 @@ const TCSlogin = () => {
                 localStorage.setItem('admin_has_biiling', roleData.has_billing_admin_auth_level );
                 localStorage.setItem('admin_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('admin_fontfamily', selectedFont);
-
+                document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));

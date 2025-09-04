@@ -1188,7 +1188,7 @@ const AddTaxiBookings: React.FC = () => {
         } else {
             setInputValues((prevValues) => ({
                 ...prevValues,
-                Flight_Type: 'Select a City First', // Show placeholder when no city is selected
+                Flight_Type: 'Select Flight Type', // Show placeholder when no city is selected
             }));
         }
     }, [fromCityIsoCountry, ToCityIsoCountry]);

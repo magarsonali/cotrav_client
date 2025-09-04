@@ -360,9 +360,9 @@ const MasterBooking = () => {
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         }).then(() => {
-                            location.reload(); // Reload the page after clicking OK
+                            location.reload(); 
                         });
-                        // Set a timeout to transition from "Accepted" to hidden after 2 seconds
+                        
                         setTimeout(() => {
                             setAcceptIds((prevIds) => prevIds.filter((acceptId) => acceptId !== id));
                             setHiddenIds((prevIds) => {
@@ -396,7 +396,7 @@ const MasterBooking = () => {
         }
     };
 
-    // Function to render accept button with proper status
+
     const renderAcceptButton = (rowData: RowData) => {
         const id = rowData.id;
         const isAccepted = acceptIds.includes(id);

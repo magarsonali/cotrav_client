@@ -101,7 +101,7 @@ const Hotel: React.FC = () => {
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'arrival_datetime', direction: 'asc' });
     const access_token = localStorage.getItem('approver1_access_token');
     const currentRole = localStorage.getItem('currentRole');
-    const has_auth_level = localStorage.getItem('has_auth_level_after_options') ?? 0;
+    const has_auth_level_after_options = localStorage.getItem('has_auth_level_after_options') ?? 0;
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
@@ -2422,7 +2422,7 @@ const Hotel: React.FC = () => {
                                                             sortable: false,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                if (has_auth_level === '1') {
+                                                                if (has_auth_level_after_options === '1') {
                                                                     return isMobileView ? (
                                                                         <div className="table-row">
                                                                             <span className="label">Approve Booking</span>

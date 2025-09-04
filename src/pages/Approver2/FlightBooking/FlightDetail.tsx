@@ -104,6 +104,12 @@ interface FlightOption {
     return_date: string;
     is_approved: string;
     Faredetails?: FareDetail[];
+    fares: FareDetail[];
+    booking_id: string;
+    flight_option_fare_id: string;
+    is_approved_old: string;
+    fare_type: string;
+    isApproved: string;
 }
 interface FareDetail {
     fare_type: string;
@@ -298,8 +304,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('booking_id', booking_id);
 
-                // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/flights/getCotravFlightOptions`, {
+                const response = await fetch(`${API_BASE_URL}/flights/getCotravFlightOptions_new`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -307,54 +312,100 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     body: formData.toString(),
                 });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
+                if (!response.ok) throw new Error('Network response was not ok');
 
                 const responseData = await response.json();
-                const data = responseData.data;
-                setFlightOptions(data);
-                setModal6(true);
+                const unapprovedData = responseData.data.unapprove_flight_option || [];
+                const approvedData = responseData.data.approve_flight_option || [];
+
+                // Add a marker field so UI knows which are approved
+                const taggedUnapproved = unapprovedData.map((f: any) => ({
+                    ...f,
+                    isApproved: false,
+                }));
+                const taggedApproved = approvedData.map((f: any) => ({
+                    ...f,
+                    isApproved: true,
+                }));
+
+                // Merge both arrays
+                const allFlightOptions = [...taggedUnapproved, ...taggedApproved];
+
+                if (responseData.success === '1' && allFlightOptions.length > 0) {
+                    setFlightOptions(allFlightOptions);
+                    setModal6(true);
+                } else {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'No Flights Available',
+                        text: 'No flight options are available for this booking.',
+                        confirmButtonColor: '#3085d6',
+                        confirmButtonText: 'Okay',
+                        customClass: 'sweet-alerts',
+                    });
+                }
             }
         } catch (error) {
-            // console.error('Error fetching data:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Something went wrong while fetching flight options.',
+                confirmButtonColor: '#d33',
+            });
+            console.error('Error fetching data:', error);
         }
     };
+
     const [selectedFlights, setSelectedFlights] = useState<string[]>([]);
-    const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>, flight: any) => {
-        const { checked, value } = e.target;
+    const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>, flight: any, index: number) => {
+        const { checked } = e.target;
+        // Create a unique identifier by combining flight ID with index
+        const uniqueId = `${flight.id}-${index}`;
 
         setSelectedFlights((prev) => {
             if (checked && prev.length >= 2) {
-                // Show SweetAlert if more than 2 checkboxes are selected
                 Swal.fire({
                     icon: 'warning',
                     title: 'Limit Reached',
                     text: 'You can only select up to 2 flights.',
+                    customClass: 'sweet-alerts',
                 });
-                return prev; // Prevent adding the flight
+                return prev;
             }
 
             return checked
-                ? [...prev, value] // Add flight ID
-                : prev.filter((id) => id !== value); // Remove flight ID
+                ? [...prev, uniqueId] // Add unique ID
+                : prev.filter((id) => id !== uniqueId);
         });
     };
-
-    const handleApproveFlightSBT = async (selectedFlights: any) => {
+    const handleApproveFlightSBT = async () => {
         try {
-            if (access_token) {
-                const id = JSON.stringify(selectedFlights);
+            if (access_token && selectedFlights.length > 0) {
+                // Prepare the flight options data in the required format
+                const flightOptionsData = selectedFlights.map((uniqueId) => {
+                    const fareId = selectedFare[uniqueId]; // Get selected fare ID
 
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('flight_option_ids', id); // Append the correctly formatted ID
+                    return {
+                        flight_fare_id: fareId, // Use the fare ID directly
+                    };
+                });
 
-                console.log('Form Data:', formData.toString());
+                // Get booking_id from the first selected flight
+                const firstUniqueId = selectedFlights[0];
+                const firstFlightIndex = parseInt(firstUniqueId.split('-')[1], 10);
+                const booking_id = flightOptions[firstFlightIndex]?.booking_id || '';
+
+                // Prepare the request body
+                const requestBody = {
+                    booking_id: booking_id,
+                    flight_options: flightOptionsData,
+                };
+
+                console.log('Request payload:', requestBody); // For debugging
 
                 const confirmation = await Swal.fire({
                     title: 'Approve Options',
-                    html: `<span style="color: green;">Are you sure you want to approve this flight option?</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve these flight options?</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -363,39 +414,52 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
-                    // Immediately show "Accepted"
+                    // Show loading state
                     Swal.fire({
-                        title: 'Options Approved',
-                        html: `<span style="color: green;">The options have been successfully approved</span>`,
-                        icon: 'success',
-                        customClass: 'sweet-alerts',
+                        title: 'Processing...',
+                        text: 'Please wait while we approve your flight options',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        },
                     });
 
-                    setAcceptIds((prevIds) => [...prevIds, id]);
-
-                    // Proceed with acceptance
-                    const response = await fetch(`${API_BASE_URL}/flights/approveFlightOptions`, {
+                    const response = await fetch(`${API_BASE_URL}/flights/approveFlightOptions_new`, {
                         method: 'POST',
                         headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
+                            Origin: '*',
+                            'Access-Control-Request-Method': 'POST',
                         },
-                        body: formData.toString(),
+                        body: JSON.stringify(requestBody),
                     });
 
                     const data = await response.json();
-                    console.log(data);
+
                     if (response.ok && data.success === '1') {
+                        Swal.fire({
+                            title: 'Options Approved',
+                            html: `<span style="color: green;">The options have been successfully approved</span>`,
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        });
                         setModal6(false);
+                        // Optionally refresh your data here
                     } else {
-                        // Handle error or display error message
                         Swal.fire({
                             title: 'Something Went Wrong',
-                            text: 'Please Try Later',
+                            text: data.message || 'Please Try Later',
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
                     }
                 }
+            } else {
+                Swal.fire({
+                    title: 'No Selection',
+                    text: 'Please select at least one flight option to approve',
+                    icon: 'warning',
+                    customClass: 'sweet-alerts',
+                });
             }
         } catch (error) {
             Swal.fire({
@@ -403,9 +467,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 text: 'An error occurred while processing your request. Please try again later.',
                 icon: 'error',
             });
+            console.error('Error approving flight options:', error);
         }
     };
+    const [selectedFare, setSelectedFare] = useState<{ [flightId: string]: string }>({});
 
+    const handleFareCheckboxChange = (flightId: string, fareId: string) => {
+        setSelectedFare((prev) => ({
+            ...prev,
+            [flightId]: fareId, // store unique fareId per flight
+        }));
+    };
     const Approve = async () => {
         try {
             if (access_token) {
@@ -535,7 +607,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                 window.location.reload(); // Reload the page after the user clicks "OK"
                             }
                         });
-                    }  else {
+                    } else {
                         const message = data.error;
                         // setloading3(false);
                         // Handle error or display error message
@@ -614,8 +686,16 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues: any) => ({ ...prevValues, [field]: value }));
     };
-
+useEffect(() => {
+    if (!modal6) {
+        // Reset selections when modal closes
+        setSelectedFlights([]);
+        setSelectedFare({});
+    }
+}, [modal6]);
     const handleClear = () => {
+            setSelectedFlights([]);
+    setSelectedFare({});
         setModal6(false);
         setModal4(false);
         setModal3(false);
@@ -723,6 +803,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
             TravelPolicy();
         }
     }, [ParamsId]);
+
     return (
         <div className="panel">
             {(loading2 || loading3) && (
@@ -736,7 +817,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
 
             <div className="mb-5">
                 <Transition appear show={modal6} as={Fragment}>
-                    <Dialog as="div" open={modal6} onClose={() => setModal6(true)}>
+                    <Dialog as="div" open={modal6} onClose={() => setModal6(false)}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -762,109 +843,193 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-5xl overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Flight Options</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal6(false)}>
                                                 <IconX />
                                             </button>
                                         </div>
 
-                                        <div className="p-3 pt-2  space-y-5">
+                                        <div className="p-3 pt-2 space-y-5">
                                             <div className="overflow-x-auto">
                                                 <table className="table-auto w-full border-collapse border border-gray-300">
                                                     {/* Table Header */}
                                                     <thead>
-                                                        {/* <tr>
-                                                            <th colSpan={9} className="theme_color text-white text-left px-2 py-2 ">
-                                                                Flight Options
-                                                                
-                                                            </th>
-                                                        </tr> */}
                                                         <tr className="theme_color-200" style={{ fontSize: '12px' }}>
-                                                            <th className="border border-gray-300  theme_color text-white px-1 py-1 ">Select</th>
-                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Flight Name</th>
-                                                            <th className="border border-gray-300  theme_color text-white px-2 py-2 ">Departure</th>
-                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Arival</th>
-                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Via</th>
-                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Duration</th>
-                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Total Price</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-1 py-1">Select</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2">Flight Name</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2">Departure</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2">Arrival</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2">Via</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2">Duration</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2">Total Price</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2">Status</th>
                                                         </tr>
                                                     </thead>
                                                     {/* Table Body */}
                                                     <tbody>
-                                                        {flightOptions.map((Flights, index) => (
-                                                            <>
-                                                                <tr key={index} className="hover:bg-gray-50">
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-center">
-                                                                        <input
-                                                                            type="checkbox"
-                                                                            value={Flights.id}
-                                                                            onChange={(e) => handleCheckboxChange(e, Flights)}
-                                                                            disabled={Flights.is_approved === '1' || (selectedFlights.length >= 2 && !selectedFlights.includes(Flights.id))}
-                                                                            className="form-checkbox h-4 w-4 text-blue-600"
-                                                                        />
-                                                                    </td>
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                        <div className="flex items-center">
-                                                                            <div className="flex flex-col items-start mr-2">
-                                                                                {Array.from(new Set(Flights.carrier.split(',').map((carrier: string) => carrier.trim()))) // Get unique values
-                                                                                    .map((carrier, index) => (
-                                                                                        <img
-                                                                                            key={index}
-                                                                                            src={`https://devapi.taxivaxi.com/airline_logo_images/${carrier}.png`}
-                                                                                            alt={Flights.airline_name}
-                                                                                            className="w-8 h-6 mb-1" // Adds spacing between images
-                                                                                        />
-                                                                                    ))}
-                                                                            </div>
+                                                        {(() => {
+                                                            // Group flights by flight number and departure time
+                                                            const flightGroups = new Map();
 
-                                                                            <div className="ml-2">
-                                                                                {Flights.flight_no} <br />
-                                                                                {Flights.airline_name}
-                                                                            </div>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                        {formatDate(Flights.departure_time)}
-                                                                        <br />
-                                                                        <p className="text-gray-600">{Flights.from_city}</p>
-                                                                    </td>
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                        {formatDate(Flights.arrival_time)}
-                                                                        <br />
-                                                                        <p className="text-gray-600">{Flights.to_city}</p>
-                                                                    </td>
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Flights.via}</td>
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Flights.duration}</td>
-                                                                    <td key={index} className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                        {Flights.fare_details &&
-                                                                            (() => {
-                                                                                try {
-                                                                                    const fareDetails = JSON.parse(Flights.fare_details);
-                                                                                    return fareDetails.map((fare: { price: number; fare_type: string }, fareIndex: number) => (
-                                                                                        <div key={fareIndex} className="mb-1 ">
-                                                                                            {fare.price} <br />
-                                                                                            <p className="text-gray-600">
-                                                                                                {fare.fare_type} <br />
-                                                                                                {Flights.is_refundable === '0' ? 'Not Refundable' : 'Refundable'}
-                                                                                            </p>
+                                                            flightOptions.forEach((flight, index) => {
+                                                                const key = `${flight.flight_no}-${flight.departure_time}-${flight.isApproved ? 'approved' : 'unapproved'}`;
+                                                                if (!flightGroups.has(key)) {
+                                                                    flightGroups.set(key, []);
+                                                                }
+                                                                flightGroups.get(key).push({ ...flight, originalIndex: index });
+                                                            });
+
+                                                            // Render each flight group
+                                                            return Array.from(flightGroups.entries()).map(([key, flightsInGroup], groupIndex) => {
+                                                                const firstFlight = flightsInGroup[0];
+                                                                const uniqueFlightId = `${firstFlight.id}-${groupIndex}`;
+
+                                                                // Check if this flight is approved - use the isApproved field we added
+                                                                const isApproved =
+                                                                    firstFlight.isApproved || firstFlight.is_approved_old === '1' || firstFlight.flight_option_fare_id || firstFlight.fare_type;
+
+                                                                // Combine all fares from all flights in this group and remove duplicates
+                                                                const allFares = flightsInGroup.flatMap((flight: any) => {
+                                                                    if (flight.fares && flight.fares.length > 0) {
+                                                                        return flight.fares;
+                                                                    }
+                                                                    // For approved flights without fares array, create a fare object from the flight data
+                                                                    if (isApproved && !flight.fares) {
+                                                                        return [
+                                                                            {
+                                                                                flight_option_fare_id: flight.flight_option_fare_id,
+                                                                                fare_type: flight.fare_type,
+                                                                                price: flight.price,
+                                                                                source: flight.source,
+                                                                                // is_approved: "1"
+                                                                            },
+                                                                        ];
+                                                                    }
+                                                                    return [];
+                                                                });
+
+                                                                // Remove duplicate fares based on flight_option_fare_id
+                                                                const uniqueFares = allFares.reduce((acc: any[], fare: any) => {
+                                                                    if (!acc.some((f) => f.flight_option_fare_id === fare.flight_option_fare_id)) {
+                                                                        acc.push(fare);
+                                                                    }
+                                                                    return acc;
+                                                                }, []);
+
+                                                                return (
+                                                                    <React.Fragment key={uniqueFlightId}>
+                                                                        <tr className="hover:bg-gray-50">
+                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-center">
+                                                                                {!isApproved ? (
+                                                                                    <input
+                                                                                        type="checkbox"
+                                                                                        value={uniqueFlightId}
+                                                                                        onChange={(e) => handleCheckboxChange(e, firstFlight, groupIndex)}
+                                                                                        disabled={selectedFlights.length >= 2 && !selectedFlights.includes(uniqueFlightId)}
+                                                                                        className="form-checkbox h-4 w-4 text-blue-600"
+                                                                                    />
+                                                                                ) : (
+                                                                                    <span className="text-green-600">✓</span>
+                                                                                )}
+                                                                            </td>
+                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                                <div className="flex items-center">
+                                                                                    <div className="flex flex-col items-start mr-2">
+                                                                                        {Array.from(new Set(firstFlight.carrier.split(',').map((carrier: string) => carrier.trim()))).map(
+                                                                                            (carrier, index) => (
+                                                                                                <img
+                                                                                                    key={index}
+                                                                                                    src={`https://devapi.taxivaxi.com/airline_logo_images/${carrier}.png`}
+                                                                                                    alt={firstFlight.airline_name}
+                                                                                                    className="w-8 h-6 mb-1"
+                                                                                                />
+                                                                                            )
+                                                                                        )}
+                                                                                    </div>
+                                                                                    <div className="ml-2">
+                                                                                        {firstFlight.flight_no} <br />
+                                                                                        {firstFlight.airline_name}
+                                                                                        {/* {isApproved && <span className="text-green-600 text-xs block">✓ Approved</span>} */}
+                                                                                    </div>
+                                                                                </div>
+                                                                            </td>
+                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                                {formatDate(firstFlight.departure_time)}
+                                                                                <br />
+                                                                                <p className="text-gray-600">{firstFlight.from_city}</p>
+                                                                            </td>
+                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                                {formatDate(firstFlight.arrival_time)}
+                                                                                <br />
+                                                                                <p className="text-gray-600">{firstFlight.to_city}</p>
+                                                                            </td>
+                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{firstFlight.via}</td>
+                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{firstFlight.duration}</td>
+                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                                {uniqueFares.length > 0 ? (
+                                                                                    uniqueFares.map((fare: any) => (
+                                                                                        <div key={fare.flight_option_fare_id} className="mb-1 flex items-center gap-2">
+                                                                                            {!isApproved ? (
+                                                                                                <input
+                                                                                                    type="radio"
+                                                                                                    name={`fare-${uniqueFlightId}`}
+                                                                                                    value={fare.flight_option_fare_id}
+                                                                                                    checked={selectedFare[uniqueFlightId] === fare.flight_option_fare_id}
+                                                                                                    onChange={() => handleFareCheckboxChange(uniqueFlightId, fare.flight_option_fare_id)}
+                                                                                                    className="form-radio h-4 w-4 text-blue-600"
+                                                                                                    disabled={!selectedFlights.includes(uniqueFlightId)}
+                                                                                                />
+                                                                                            ) : (
+                                                                                                <span className="text-green-600"></span>
+                                                                                            )}
+                                                                                            <div>
+                                                                                                <p className="font-semibold">
+                                                                                                    {fare.price} <br />
+                                                                                                </p>
+                                                                                                <p className="text-gray-600">
+                                                                                                    {fare.fare_type} <br />
+                                                                                                    {firstFlight.is_refundable === '0' ? 'Not Refundable' : 'Refundable'}
+                                                                                                    <br />
+                                                                                                    {fare.source && `Source: ${fare.source}`}
+                                                                                                    {fare.is_approved === '1' && <span className="text-green-600 block">✓ Approved</span>}
+                                                                                                </p>
+                                                                                            </div>
                                                                                         </div>
-                                                                                    ));
-                                                                                } catch (error) {
-                                                                                    console.error('Invalid JSON in fare_details:', error);
-                                                                                    return <p className="text-red-500">Error loading fare details</p>;
-                                                                                }
-                                                                            })()}
-                                                                    </td>
-                                                                </tr>
-                                                            </>
-                                                        ))}
+                                                                                    ))
+                                                                                ) : isApproved ? (
+                                                                                    <div>
+                                                                                        {firstFlight.price} <br />
+                                                                                        <p className="text-gray-600">
+                                                                                            {firstFlight.fare_type} <br />
+                                                                                            {firstFlight.is_refundable === '0' ? 'Not Refundable' : 'Refundable'}
+                                                                                            {firstFlight.source && ` • Source: ${firstFlight.source}`}
+                                                                                        </p>
+                                                                                    </div>
+                                                                                ) : (
+                                                                                    <p className="text-gray-500">No fares available</p>
+                                                                                )}
+                                                                            </td>
+                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                                {isApproved ? (
+                                                                                    <span className="text-green-600 font-bold">Approved</span>
+                                                                                ) : (
+                                                                                    <span className="text-orange-600">Pending</span>
+                                                                                )}
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td colSpan={8} className="p-1 bg-gray-100"></td>
+                                                                        </tr>
+                                                                    </React.Fragment>
+                                                                );
+                                                            });
+                                                        })()}
                                                     </tbody>
                                                 </table>
                                             </div>
-                                            {/* Close Button */}
 
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button className="btn btn-success" onClick={() => handleApproveFlightSBT(selectedFlights)}>
-                                                    Approve Flights
+                                                <button className="btn btn-success" onClick={() => handleApproveFlightSBT()}>
+                                                    Approve Selected Flights
                                                 </button>
                                             </div>
                                         </div>

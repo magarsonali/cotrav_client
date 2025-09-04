@@ -789,7 +789,7 @@ const Flightform = React.memo(({ OnSave, defaultData, currentStep }: FLightFormP
                                     <input
                                         type='text'
                                         id="Flight_Type"
-                                        placeholder="Select First City"
+                                        placeholder="Select Flight Type"
                                         className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                         value={formData.Flight_Type}
                                         readOnly

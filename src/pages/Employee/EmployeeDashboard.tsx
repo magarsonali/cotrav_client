@@ -126,7 +126,7 @@ if (storedCardColor) {
                 });
                 const data = await response.json();
                 if (data && data.response) {
-                    console.log(data.response.Bookings);
+                    // console.log(data.response.Bookings);
                     setBookings(data.response.Bookings);
                 }
             }
