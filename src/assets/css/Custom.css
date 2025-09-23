@@ -296,7 +296,7 @@ tr {
 
 .nav-item:hover .nav-color,
 .nav-item:hover .nav-icon-color {
-    color: var(--variable--header--bgcolor);
+    color: var(--variable--body--text1);
     /* Change this to your desired hover color */
     font-weight: bold;
     /* Makes the text bold */

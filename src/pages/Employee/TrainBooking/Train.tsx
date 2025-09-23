@@ -621,6 +621,16 @@ const Train: React.FC = () => {
     // Function to handle cancellation request
     const handleCancel = async (rowData: RowData) => {
         const { reference_no: referenceNo } = rowData;
+            if (!InputValues.Comment.trim()) {
+                    Swal.fire({
+                        // title: 'Error',
+                        title: 'Cancellation reason is required',
+                        confirmButtonColor: '#d33',
+                        // icon: 'error',
+                        customClass: 'sweet-alerts',
+                    });
+                    return; // Exit if the comment is empty
+                }
         try {
             if (access_token) {
                 const reference_no = rowData.reference_no;
@@ -987,7 +997,7 @@ const Train: React.FC = () => {
                                                                 if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
                                                                     return <span>{row.user_name}</span>;
                                                                 } else {
-                                                                    return <span>NA</span>;
+                                                                    return <span>{row.user_name}</span>;
                                                                 }
                                                             };
                                                             if (isMobileView) {
@@ -1281,7 +1291,7 @@ const Train: React.FC = () => {
                                                                 if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
                                                                     return <span>{row.user_name}</span>;
                                                                 } else {
-                                                                    return <span>NA</span>;
+                                                                    return <span>{row.user_name}</span>;
                                                                 }
                                                             };
                                                             if (isMobileView) {
@@ -1627,7 +1637,7 @@ const Train: React.FC = () => {
                                                                 if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
                                                                     return <span>{row.user_name}</span>;
                                                                 } else {
-                                                                    return <span>NA</span>;
+                                                                    return <span>{row.user_name}</span>;
                                                                 }
                                                             };
                                                             if (isMobileView) {
@@ -1951,7 +1961,7 @@ const Train: React.FC = () => {
                                                                 if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
                                                                     return <span>{row.user_name}</span>;
                                                                 } else {
-                                                                    return <span>NA</span>;
+                                                                    return <span>{row.user_name}</span>;
                                                                 }
                                                             };
                                                             if (isMobileView) {

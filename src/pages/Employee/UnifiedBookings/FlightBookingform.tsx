@@ -466,46 +466,43 @@ const Flightform = React.memo(({ OnSave, defaultData, currentStep }: FLightFormP
     //         field.onChange(formattedDate);
     //     }
     // };
+    // console.log(formData.departure_date);
     const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
-        if (dates.length) {
-            const date = dates[0];
+    if (dates.length) {
+        const date = dates[0];
 
-            // Round minutes to the nearest 5
-            const roundMinutes = (minutes: number) => {
-                return Math.ceil(minutes / 5) * 5;
-            };
+        const roundMinutes = (minutes: number) => {
+            return Math.ceil(minutes / 5) * 5;
+        };
 
-            let selectedMinutes = roundMinutes(date.getMinutes());
+        let selectedMinutes = roundMinutes(date.getMinutes());
 
-            // If rounded minutes are 60, increment the hour
-            if (selectedMinutes === 60) {
-                date.setHours(date.getHours() + 1);
-                selectedMinutes = 0;
-            }
-
-            date.setMinutes(selectedMinutes);
-
-            // Format and update the field value
-            const formattedDate = formatDate(date);
-            handleInputChange('departure_date', formattedDate);
-            field.onChange(formattedDate);
+        if (selectedMinutes === 60) {
+            date.setHours(date.getHours() + 1);
+            selectedMinutes = 0;
         }
-    };
 
+        date.setMinutes(selectedMinutes);
+
+        const formattedDate = formatDate(date);
+        
+         handleInputChange('departure_date', formattedDate);
+        field.onChange(formattedDate);
+    }
+};
 
     const [minDateTo, setMinDateTo] = useState<any | null>(null);
 
-    useEffect(() => {
-        if (formData.departure_date) {
-            const minDate = formatDateTime(formData.departure_date);
-            // Set the minDate to the same day as pickup_time_from
-            // minDate.setHours(0, 0, 0, 0);
-            setMinDateTo(minDate);
-            // console.log(minDate);
-        } else {
-            setMinDateTo(null); // No min date if pickup_time_from is not set
-        }
-    }, [formData.departure_date]);
+useEffect(() => {
+    if (formData.departure_date && typeof formData.departure_date === 'string') {
+        const minDate = formatDateTime(formData.departure_date);
+        setMinDateTo(minDate);
+    } else {
+        setMinDateTo(null);
+    }
+}, [formData.departure_date]);
+
+
     const formatDateTime = (dateTime: any) => {
         const [date, time] = dateTime.split(' ');
         const [year, month, day] = date.split('-');
@@ -738,7 +735,7 @@ const Flightform = React.memo(({ OnSave, defaultData, currentStep }: FLightFormP
                                         onChange={(e) => {
                                             const val = e.target.value;
                                             setFromCityInput(val);
-                                            // handleInputChange('from_city', e.target.value);
+                                            handleInputChange('from_city', e.target.value);
                                             clearErrors('from_city');
                                         }}
                                         autoComplete="off"
@@ -825,7 +822,7 @@ const Flightform = React.memo(({ OnSave, defaultData, currentStep }: FLightFormP
                                                             minDate: "today",
                                                             onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
                                                         }}
-                                                        value={formData.departure_date} // Set value once
+                                                        value={value} // Set value once
                                                         placeholder="DD-MM-YYYY"
                                                         className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                                         onChange={onChange} // Set onChange

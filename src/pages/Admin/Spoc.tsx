@@ -333,7 +333,7 @@ const OrderSorting: React.FC = () => {
             newErrors.email = 'Email is invalid';
         }
 
-        if (!inputValues.username) newErrors.username = 'Username is required';
+        // if (!inputValues.username) newErrors.username = 'Username is required';
         // } else if (!/\S+@\S+\.\S+/.test(inputValues.username)) {
         //     newErrors.username = 'Username is invalid';
         // }
@@ -352,11 +352,11 @@ const OrderSorting: React.FC = () => {
             if (access_token) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('group_id', inputValues.username);
+                formData.append('group_id', inputValues.email);
                 formData.append('subgroup_id', subgroupId);
-                formData.append('user_id', subgroupId);
+                // formData.append('user_id', subgroupId);
                 formData.append('user_cid', inputValues.user_cid);
-                formData.append('username', inputValues.username);
+                formData.append('username', inputValues.email);
                 formData.append('user_name', inputValues.user_name);
                 formData.append('email', inputValues.email);
                 formData.append('status', inputValues.status);
@@ -449,8 +449,8 @@ const OrderSorting: React.FC = () => {
             if (access_token && subgroupId && grouId) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('group_id', grouId);
-                formData.append('subgroup_id', subgroupId);
+                // formData.append('group_id', grouId);
+                // formData.append('subgroup_id', subgroupId);
                 formData.append('date_of_birth', inputValues.date_of_birth);
                 formData.append('user_id', inputValues.user_id);
                 formData.append('user_cid', inputValues.user_cid);
@@ -780,7 +780,7 @@ const OrderSorting: React.FC = () => {
                                                                     </div>
                                                                 </div>
 
-                                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                                {/* <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                                         UserName<span className='text-red-500'>*</span>
                                                                     </label>
@@ -796,7 +796,7 @@ const OrderSorting: React.FC = () => {
                                                                         />
                                                                         {errors.username && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.username}</div>}
                                                                     </div>
-                                                                </div>
+                                                                </div> */}
 
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1372,7 +1372,7 @@ const OrderSorting: React.FC = () => {
                                 },
                                 {
                                     accessor: 'user_name',
-                                    title: 'User Name',
+                                    title: 'Spoc Name',
                                     sortable: true,
                                     render: (row) => {
                                         const isMobileView = window.innerWidth <= 768;

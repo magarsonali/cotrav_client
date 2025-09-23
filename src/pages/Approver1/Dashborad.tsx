@@ -615,7 +615,16 @@ const dashboard: React.FC = () => {
             default:
                 return;
         }
-
+        if (!InputValues.Comment.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Rejection reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
         const formData = new URLSearchParams();
         formData.append('access_token', access_token);
         formData.append('booking_id', id);
@@ -1526,7 +1535,7 @@ const dashboard: React.FC = () => {
                                               ]
                                             : []),
 
-                                         { label: 'Reject', onClick: () => handleReject('hotel', bookings.hotel) },
+                                        { label: 'Reject', onClick: () => handleReject('hotel', bookings.hotel) },
                                     ]}
                                     // buttons={[
                                     //     ...((has_auth_level_after_options === '1' && bookings.hotel.if_hotel_sbt_option_avaiilable === '1') || has_auth_level_after_options == '0'

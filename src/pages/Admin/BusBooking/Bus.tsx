@@ -2391,28 +2391,28 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                        {
+                                                            {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
-                                                                        return <span>{row.user_name}</span>;
-                                                                    } else {
-                                                                        return <span>NA</span>;
-                                                                    }
-                                                                };
+                                                                // const spocname = () => {
+                                                                //     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                //         return <span>{row.user_name}</span>;
+                                                                //     } else {
+                                                                //         return <span>NA</span>;
+                                                                //     }
+                                                                // };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Spoc Name </span>
-                                                                            <span className="data">{spocname()}</span>
+                                                                            <span className="label">Spoc Name</span>
+                                                                            <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                    return row.user_name; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2802,28 +2802,28 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                        {
+                                                            {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
-                                                                        return <span>{row.user_name}</span>;
-                                                                    } else {
-                                                                        return <span>NA</span>;
-                                                                    }
-                                                                };
+                                                                // const spocname = () => {
+                                                                //     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                //         return <span>{row.user_name}</span>;
+                                                                //     } else {
+                                                                //         return <span>NA</span>;
+                                                                //     }
+                                                                // };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Spoc Name </span>
-                                                                            <span className="data">{spocname()}</span>
+                                                                            <span className="label">Spoc Name</span>
+                                                                            <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                    return row.user_name; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3047,28 +3047,28 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                        {
+                                                            {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
-                                                                        return <span>{row.user_name}</span>;
-                                                                    } else {
-                                                                        return <span>NA</span>;
-                                                                    }
-                                                                };
+                                                                // const spocname = () => {
+                                                                //     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                //         return <span>{row.user_name}</span>;
+                                                                //     } else {
+                                                                //         return <span>NA</span>;
+                                                                //     }
+                                                                // };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Spoc Name </span>
-                                                                            <span className="data">{spocname()}</span>
+                                                                            <span className="label">Spoc Name</span>
+                                                                            <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                    return row.user_name; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3420,28 +3420,28 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                        {
+                                                            {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
-                                                                        return <span>{row.user_name}</span>;
-                                                                    } else {
-                                                                        return <span>NA</span>;
-                                                                    }
-                                                                };
+                                                                // const spocname = () => {
+                                                                //     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                //         return <span>{row.user_name}</span>;
+                                                                //     } else {
+                                                                //         return <span>NA</span>;
+                                                                //     }
+                                                                // };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Spoc Name </span>
-                                                                            <span className="data">{spocname()}</span>
+                                                                            <span className="label">Spoc Name</span>
+                                                                            <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                    return row.user_name; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3908,28 +3908,28 @@ const Bus: React.FC = () => {
                                                         //         }
                                                         //     },
                                                         // },
-                                                        {
+                                                            {
                                                             accessor: 'user_name',
-                                                            title: 'Spoc Name	',
+                                                            title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
-                                                                        return <span>{row.user_name}</span>;
-                                                                    } else {
-                                                                        return <span>NA</span>;
-                                                                    }
-                                                                };
+                                                                // const spocname = () => {
+                                                                //     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                //         return <span>{row.user_name}</span>;
+                                                                //     } else {
+                                                                //         return <span>NA</span>;
+                                                                //     }
+                                                                // };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Spoc Name </span>
-                                                                            <span className="data">{spocname()}</span>
+                                                                            <span className="label">Spoc Name</span>
+                                                                            <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                    return row.user_name; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4244,28 +4244,28 @@ const Bus: React.FC = () => {
                                                         //         }
                                                         //     },
                                                         // },
-                                                        {
+                                                            {
                                                             accessor: 'user_name',
-                                                            title: 'Spoc Name	',
+                                                            title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
-                                                                        return <span>{row.user_name}</span>;
-                                                                    } else {
-                                                                        return <span>NA</span>;
-                                                                    }
-                                                                };
+                                                                // const spocname = () => {
+                                                                //     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                //         return <span>{row.user_name}</span>;
+                                                                //     } else {
+                                                                //         return <span>NA</span>;
+                                                                //     }
+                                                                // };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Spoc Name </span>
-                                                                            <span className="data">{spocname()}</span>
+                                                                            <span className="label">Spoc Name</span>
+                                                                            <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                    return row.user_name; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4671,26 +4671,26 @@ const Bus: React.FC = () => {
 
                                                         {
                                                             accessor: 'user_name',
-                                                            title: 'Spoc Name	',
+                                                            title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
-                                                                        return <span>{row.user_name}</span>;
-                                                                    } else {
-                                                                        return <span>NA</span>;
-                                                                    }
-                                                                };
+                                                                // const spocname = () => {
+                                                                //     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                //         return <span>{row.user_name}</span>;
+                                                                //     } else {
+                                                                //         return <span>NA</span>;
+                                                                //     }
+                                                                // };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Spoc Name </span>
-                                                                            <span className="data">{spocname()}</span>
+                                                                            <span className="label">Spoc Name</span>
+                                                                            <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                    return row.user_name; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -5398,28 +5398,28 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                        {
+                                                            {
                                                             accessor: 'user_name',
-                                                            title: 'Spoc Name	',
+                                                            title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
-                                                                        return <span>{row.user_name}</span>;
-                                                                    } else {
-                                                                        return <span>NA</span>;
-                                                                    }
-                                                                };
+                                                                // const spocname = () => {
+                                                                //     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                //         return <span>{row.user_name}</span>;
+                                                                //     } else {
+                                                                //         return <span>NA</span>;
+                                                                //     }
+                                                                // };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Spoc Name </span>
-                                                                            <span className="data">{spocname()}</span>
+                                                                            <span className="label">Spoc Name</span>
+                                                                            <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                    return row.user_name; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -5726,28 +5726,28 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                        {
+                                                            {
                                                             accessor: 'user_name',
-                                                            title: 'Spoc Name	',
+                                                            title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
-                                                                        return <span>{row.user_name}</span>;
-                                                                    } else {
-                                                                        return <span>NA</span>;
-                                                                    }
-                                                                };
+                                                                // const spocname = () => {
+                                                                //     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                //         return <span>{row.user_name}</span>;
+                                                                //     } else {
+                                                                //         return <span>NA</span>;
+                                                                //     }
+                                                                // };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Spoc Name </span>
-                                                                            <span className="data">{spocname()}</span>
+                                                                            <span className="label">Spoc Name</span>
+                                                                            <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocname(); // or return an empty string, or a different JSX element
+                                                                    return row.user_name; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

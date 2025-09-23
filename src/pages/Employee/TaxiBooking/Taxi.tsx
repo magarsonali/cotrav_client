@@ -619,6 +619,16 @@ const Taxi: React.FC = () => {
     };
     // Function to handle cancellation request
     const handleCancel = async (rowData: RowData) => {
+        if (!InputValues.Comment.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Cancellation reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
         const { reference_no: referenceNo } = rowData;
         try {
             if (access_token) {
@@ -1010,7 +1020,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
 
-                                                        {
+                                                    {
                                                             accessor: 'spoc_details.spoc_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -1021,7 +1031,7 @@ const Taxi: React.FC = () => {
                                                                     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
                                                                         return <span>{spocName}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>;
+                                                                        return <span>{spocName}</span>;
                                                                     }
                                                                 };
                                                                 if (isMobileView) {
@@ -1367,7 +1377,7 @@ const Taxi: React.FC = () => {
                                                                     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
                                                                         return <span>{spocName}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>;
+                                                                        return <span>{spocName}</span>;
                                                                     }
                                                                 };
                                                                 if (isMobileView) {
@@ -1769,7 +1779,7 @@ const Taxi: React.FC = () => {
                                                                     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
                                                                         return <span>{spocName}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>;
+                                                                        return <span>{spocName}</span>;
                                                                     }
                                                                 };
                                                                 if (isMobileView) {
@@ -2124,7 +2134,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
 
-                                                        {
+                                                    {
                                                             accessor: 'spoc_details.spoc_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -2135,7 +2145,7 @@ const Taxi: React.FC = () => {
                                                                     if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
                                                                         return <span>{spocName}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>;
+                                                                        return <span>{spocName}</span>;
                                                                     }
                                                                 };
                                                                 if (isMobileView) {

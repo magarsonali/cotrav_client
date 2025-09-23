@@ -749,7 +749,7 @@ if (userAgent.includes('Edg/')) {
                                 {!showRoleDropdown && !showOtp && (
                                     <p className="text-center">
                                         <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange} />I accept all the{' '}
-                                        <a href="https://cotrav.co/terms-and-conditions" style={{ color: '#50C879' }}>
+                                        <a href="#" style={{ color: '#50C879' }}>
                                             Terms & Conditions
                                         </a>
                                     </p>

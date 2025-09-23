@@ -102,7 +102,7 @@ const Header: React.FC = () => {
     const DefaultUser = localStorage.getItem('user');
     const has_trip_booking_access = localStorage.getItem(`${currentRole}_has_trip_booking_access`) || '';
     const web_logo = localStorage.getItem(`${currentRole}_web_logo`);
-
+console.log(web_logo)
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;

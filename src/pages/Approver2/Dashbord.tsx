@@ -879,7 +879,16 @@ const dashboard: React.FC = () => {
         if (!access_token || !rowData) return;
 
         const { id, reference_no, type } = rowData;
-
+if (!InputValues.Comment.trim()) {
+                        Swal.fire({
+                            // title: 'Error',
+                            title: 'Rejection reason is required',
+                            confirmButtonColor: '#d33',
+                            // icon: 'error',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Exit if the comment is empty
+                    }
         // decide endpoint
         let endpoint = '';
         switch (type) {

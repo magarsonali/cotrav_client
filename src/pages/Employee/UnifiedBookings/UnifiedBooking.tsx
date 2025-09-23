@@ -381,6 +381,16 @@ const MasterBooking = () => {
                 formData.append('booking_details', JSON.stringify(selectedData));
                 formData.append('reason', InputValues.reason);
                 formData.append('master_booking_id', selectedMasterbooking);
+                if (!InputValues.reason) {
+                    Swal.fire({
+                        title: 'Cancellation Denied',
+                        text: 'Cancellation Reason Is Required.',
+                        icon: 'error',
+                        customClass: 'sweet-alerts',
+                    });
+                    return;
+                }
+
                 // console.log(formData.toString());
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
