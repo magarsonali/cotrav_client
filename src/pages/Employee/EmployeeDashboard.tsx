@@ -40,6 +40,7 @@ const dashboard: React.FC = () => {
     const [hotel, sethotel] = useState(['']);
     const [total, settotal] = useState(['']);
     const currentRole = localStorage.getItem('currentRole');
+    const ticket_price = localStorage.getItem(`${currentRole}_ticket_price`);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
@@ -527,21 +528,34 @@ if (storedCardColor) {
                                 />
                             )}
 
-                            {bookings?.flight && (
-                                <UpcomingCard
-                                    type="flight"
-                                    title={`${bookings.flight.flight_name}`}
-                                    subtitle={`${bookings.flight.from_city} → ${bookings.flight.to_city}`}
-                                    BookingId={bookings.flight.reference_no}
-                                    details={formatDate(bookings.flight.departure_datetime_taxivaxi)}
-                                    pnrOrInfo={bookings.flight.pnr_number}
-                                    buttons={[
-                                        bookings.flight.ticket && { label: 'Ticket', href: bookings.flight.ticket },
-                                        bookings.flight.boarding_pass && { label: 'Boarding Pass', href: bookings.flight.boarding_pass },
-                                    ].filter(Boolean)} // 👈 removes null/false values
-                                    onClick={() => navigate(`/Employee/Flight/view/${bookings.flight.id}`)}
-                                />
-                            )}
+{bookings?.flight && (() => {
+    const buttons = [
+        
+        ticket_price === "1" && bookings.flight.ticket
+            ? { label: "Ticket", href: bookings.flight.ticket }
+            : null,
+
+        ticket_price === "0"
+            ? { label: "Voucher", href: bookings.flight.voucher }
+            : null,
+    
+        bookings.flight.boarding_pass
+            ? { label: "Boarding Pass", href: bookings.flight.boarding_pass }
+            : null,
+    ].filter(Boolean) as { label: string; href: string }[];
+
+    return (
+        <UpcomingCard
+            type="flight"
+            title={`${bookings.flight.flight_name}`}
+            subtitle={`${bookings.flight.from_city} → ${bookings.flight.to_city}`}
+            BookingId={bookings.flight.reference_no}
+            details={formatDate(bookings.flight.departure_datetime_taxivaxi)}
+            buttons={buttons}
+            onClick={() => navigate(`/Employee/Flight/view/${bookings.flight.id}`)}
+        />
+    );
+})()}
 
                             {bookings?.hotel && (
                                 <UpcomingCard
@@ -801,7 +815,7 @@ if (storedCardColor) {
                         <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                             <h6 className="font-bold mt-2 text-xs text-center">TOTAL BOOKINGS</h6>
                             {loading ? ( // Display loader if loading state is true
-                                <div className="loader custom-loader item-center justify-center">
+                                <div className="theme loader custom-loader item-center justify-center">
                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                 </div>
                             ) : (
@@ -838,7 +852,7 @@ if (storedCardColor) {
                         </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
-                        <div className="loader custom-loader item-center justify-center">
+                        <div className="theme loader custom-loader item-center justify-center">
                             <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                         </div>
                     ) : (

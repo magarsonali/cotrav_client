@@ -154,6 +154,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [DepartureDate, setDepartureDate] = useState('');
     const [referenceno, setreferenceno] = useState('');
     const currentRole = localStorage.getItem('currentRole');
+    const ticket_price = localStorage.getItem(`${currentRole}_ticket_price`);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
@@ -686,16 +687,16 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues: any) => ({ ...prevValues, [field]: value }));
     };
-useEffect(() => {
-    if (!modal6) {
-        // Reset selections when modal closes
+    useEffect(() => {
+        if (!modal6) {
+            // Reset selections when modal closes
+            setSelectedFlights([]);
+            setSelectedFare({});
+        }
+    }, [modal6]);
+    const handleClear = () => {
         setSelectedFlights([]);
         setSelectedFare({});
-    }
-}, [modal6]);
-    const handleClear = () => {
-            setSelectedFlights([]);
-    setSelectedFare({});
         setModal6(false);
         setModal4(false);
         setModal3(false);
@@ -1202,8 +1203,10 @@ useEffect(() => {
             {renderNavigationButtons()}
 
             {loading ? ( // Display loader if loading state is true
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
                 </div>
             ) : (
                 <div className="  ">
@@ -2306,10 +2309,37 @@ useEffect(() => {
                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                     <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                                 </tr>
-                                                                <tr>
+                                                                {ticket_price === '1' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">
+                                                                            {Data.ticket ? (
+                                                                                <a href={Data.ticket} target="_blank" style={{ color: 'blue' }}>
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                            )}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">
+                                                                            {Data.voucher ? (
+                                                                                <a href={Data.voucher} target="_blank" style={{ color: 'blue' }}>
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>voucher Not Available</span>
+                                                                            )}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+                                                                {/* <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type </td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
-                                                                </tr>
+                                                                </tr> */}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">From </td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
@@ -2633,7 +2663,7 @@ useEffect(() => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                        {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                 <div className="py-5 px-6 cards-top-border">
                                                     <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -2645,16 +2675,16 @@ useEffect(() => {
                                                                         <td className="mb-5 mr-5 table-cell title">Invoice Date | Time </td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.created)}</td>
                                                                     </tr>
-                                                                    {/* {Data && (
+                                                                    {Data && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Ticket Price </td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                         </tr>
-                                                                    )} */}
-                                                                    {/* <tr>
+                                                                    )}
+                                                                    <tr>
                                                 <td className="mb-5 mr-5 table-cell">Management Fees</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
-                                            </tr> */}
+                                            </tr>
 
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Voucher</td>
@@ -2675,7 +2705,7 @@ useEffect(() => {
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> */}
                                     </div>
 
                                     <div className="grid-rows-2">

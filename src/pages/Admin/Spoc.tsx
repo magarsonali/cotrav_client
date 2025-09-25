@@ -21,6 +21,7 @@ import * as XLSX from 'xlsx';
 import IconUser from '../../components/Icon/IconUser';
 import useAuth from '../UseAuth';
 import { colors } from 'react-select/dist/declarations/src/theme';
+import Select from 'react-select';
 interface InputState {
     group_id: string;
     subgroup_id: string;
@@ -75,7 +76,6 @@ const OrderSorting: React.FC = () => {
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
 
     const [showPopup, setShowPopup] = useState<boolean>(false);
-    
 
     const [modal1, setModal1] = useState(false);
     const [modal2, setModal2] = useState(false);
@@ -94,18 +94,18 @@ const OrderSorting: React.FC = () => {
     const access_token = localStorage.getItem('admin_access_token');
     const [errors, setErrors] = useState<Partial<InputState>>({});
     const currentRole = localStorage.getItem('currentRole');
-    const Admin_id = localStorage.getItem(`${currentRole}_admin_id`) ||'';
-    const has_reporting_manager =localStorage.getItem(`${currentRole}_has_reporting_manager`)||'';
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const Admin_id = localStorage.getItem(`${currentRole}_admin_id`) || '';
+    const has_reporting_manager = localStorage.getItem(`${currentRole}_has_reporting_manager`) || '';
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
-      }
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+    }
     const [activeTab, setActiveTab] = useState<any>(1);
     const [activeTab1, setActiveTab1] = useState<any>(1);
     // const [activeTab2, setActiveTab2] = useState<any>(1);
@@ -487,59 +487,59 @@ const OrderSorting: React.FC = () => {
                         confirmButtonText: 'ok',
                         customClass: 'sweet-alerts',
                     });
-                    if(confirmation.isConfirmed){
-                    const response = await fetch(`${API_BASE_URL}/editSpoc`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData,
-                    });
-                    const data = await response.json();
-                    // console.log('Response:', response);
-                    // console.log('Data:', data);
+                    if (confirmation.isConfirmed) {
+                        const response = await fetch(`${API_BASE_URL}/editSpoc`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData,
+                        });
+                        const data = await response.json();
+                        // console.log('Response:', response);
+                        // console.log('Data:', data);
 
-                    if (response.ok && data.success === '1') {
-                        const message = data.response.message; // Corrected access to the success message
-                        // console.log('Success Message:', message);
-                        setModal1(false);
-                        window.location.reload();
-                        setInputValues({
-                            user_name: '',
-                            group_id: '',
-                            subgroup_id: '',
-                            username: '',
-                            user_cid: '',
-                            email: '',
-                            user_contact: '',
-                            status: '',
-                            user_id: '',
-                            gender: '',
-                            subgroup_name: '',
-                            date_of_birth: '',
-                        });
-                        setCheckboxValues({
-                            is_bus: false,
-                            is_train: false,
-                            is_flight: false,
-                            is_local: false,
-                            is_outstation: false,
-                            is_hotel: false,
-                            is_radio: false,
-                            is_meal: false,
-                            is_frro: false,
-                        });
-                        navigate('/Admin/Spoc', { state: { message } });
-                    } else {
-                        const message2 = data.error;
-                        Swal.fire({
-                            // icon: 'error',
-                            title: 'Something Went Wrong',
-                            customClass: 'sweet-alerts',
-                            text: message2, // Your error message
-                        });
+                        if (response.ok && data.success === '1') {
+                            const message = data.response.message; // Corrected access to the success message
+                            // console.log('Success Message:', message);
+                            setModal1(false);
+                            window.location.reload();
+                            setInputValues({
+                                user_name: '',
+                                group_id: '',
+                                subgroup_id: '',
+                                username: '',
+                                user_cid: '',
+                                email: '',
+                                user_contact: '',
+                                status: '',
+                                user_id: '',
+                                gender: '',
+                                subgroup_name: '',
+                                date_of_birth: '',
+                            });
+                            setCheckboxValues({
+                                is_bus: false,
+                                is_train: false,
+                                is_flight: false,
+                                is_local: false,
+                                is_outstation: false,
+                                is_hotel: false,
+                                is_radio: false,
+                                is_meal: false,
+                                is_frro: false,
+                            });
+                            navigate('/Admin/Spoc', { state: { message } });
+                        } else {
+                            const message2 = data.error;
+                            Swal.fire({
+                                // icon: 'error',
+                                title: 'Something Went Wrong',
+                                customClass: 'sweet-alerts',
+                                text: message2, // Your error message
+                            });
+                        }
                     }
-                }
                 }
             }
         } catch (error) {
@@ -730,7 +730,7 @@ const OrderSorting: React.FC = () => {
                                                             <form className="space-y-3">
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Empolyee ID<span className='text-red-500'>*</span>
+                                                                        Empolyee ID<span className="text-red-500">*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -747,7 +747,7 @@ const OrderSorting: React.FC = () => {
 
                                                                 <div className="flex flex-row items-center w-full gap-8 sm:gap-4">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Name<span className='text-red-500'>*</span>
+                                                                        Name<span className="text-red-500">*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -764,7 +764,7 @@ const OrderSorting: React.FC = () => {
 
                                                                 <div className="flex flex-row items-center w-full gap-8 sm:gap-4">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Email<span className='text-red-500'>*</span>
+                                                                        Email<span className="text-red-500">*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -800,7 +800,7 @@ const OrderSorting: React.FC = () => {
 
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Contact Number<span className='text-red-500'>*</span>
+                                                                        Contact Number<span className="text-red-500">*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -827,7 +827,7 @@ const OrderSorting: React.FC = () => {
                                                             <form className="space-y-3">
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Gender<span className='text-red-500'>*</span>
+                                                                        Gender<span className="text-red-500">*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <select
@@ -845,58 +845,51 @@ const OrderSorting: React.FC = () => {
                                                                         {errors.gender && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.gender}</div>}
                                                                     </div>
                                                                 </div>
-
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Sub Group<span className='text-red-500'>*</span>
+                                                                        Sub Group<span className="text-red-500">*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                        <select
+                                                                        <Select
                                                                             id="ctnSelect1"
-                                                                            className="form-select"
-                                                                            value={inputValues.group_id}
-                                                                            onChange={(e) => handleInputChange('group_id', e.target.value)}
-                                                                            required
-                                                                        >
-                                                                            <option>--Select--</option>
-                                                                            {subgroup.length > 0 &&
-                                                                                subgroup.map((SubGroup) => (
-                                                                                    <option key={SubGroup.group_id} value={SubGroup.subgroup_name}>
-                                                                                        {SubGroup.subgroup_name}
-                                                                                    </option>
-                                                                                ))}
-                                                                        </select>
-                                                                        {errors.group_id && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.group_id}</div>}
+                                                                            options={subgroup.map((SubGroup) => ({
+                                                                                value: SubGroup.subgroup_name,
+                                                                                label: SubGroup.subgroup_name,
+                                                                            }))}
+                                                                            value={inputValues.group_id ? { value: inputValues.group_id, label: inputValues.group_id } : null}
+                                                                            onChange={(selected: any) => handleInputChange('group_id', selected?.value || '')}
+                                                                            placeholder="--Select--"
+                                                                            className="Select input"
+                                                                            classNamePrefix="select"
+                                                                        />
+                                                                        {errors.group_id && <div className="error sm:pl-[calc(%+0.5rem)] sm:text-sm mt-1">{errors.group_id}</div>}
                                                                     </div>
                                                                 </div>
 
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Acquire SPOC<span className='text-red-500'>*</span>
+                                                                        Acquire SPOC<span className="text-red-500">*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
-                                                                        <select
+                                                                        <Select
                                                                             id="ctnSelect1"
-                                                                            className="form-select "
-                                                                            value={inputValues.user_cid}
-                                                                            onChange={(e) => handleInputChange('user_cid', e.target.value)}
-                                                                            required
-                                                                        >
-                                                                            <option>--Select--</option>
-                                                                            {employeeId.length > 0 &&
-                                                                                employeeId.map((employee) => (
-                                                                                    <option key={employee.user_cid} value={employee.user_cid}>
-                                                                                        {employee.user_cid}
-                                                                                    </option>
-                                                                                ))}
-                                                                        </select>
-                                                                        {errors.user_cid && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.user_cid}</div>}
+                                                                            options={employeeId.map((employee) => ({
+                                                                                value: employee.user_cid,
+                                                                                label: employee.user_cid,
+                                                                            }))}
+                                                                            value={inputValues.user_cid ? { value: inputValues.user_cid, label: inputValues.user_cid } : null}
+                                                                            onChange={(selected: any) => handleInputChange('user_cid', selected?.value || '')}
+                                                                            placeholder="--Select--"
+                                                                            className="Select input"
+                                                                            classNamePrefix="select"
+                                                                        />
+                                                                        {errors.user_cid && <div className="error sm:pl-[calc(%+0.5rem)] sm:text-sm mt-1">{errors.user_cid}</div>}
                                                                     </div>
                                                                 </div>
 
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Status<span className='text-red-500'>*</span>
+                                                                        Status<span className="text-red-500">*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <select
@@ -917,7 +910,7 @@ const OrderSorting: React.FC = () => {
                                                                 <div className="Row">
                                                                     <div className="flex flex-row items-center w-full gap-1 sm:gap-4 ">
                                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                            Service Type<span className='text-red-500'>*</span>
+                                                                            Service Type<span className="text-red-500">*</span>
                                                                         </label>
                                                                         <div className="row">
                                                                             <div className="grid grid-cols-4">
@@ -950,15 +943,15 @@ const OrderSorting: React.FC = () => {
                                                                                     <span className="test2">Hotel</span>
                                                                                 </label>
                                                                                 {Admin_id && (
-                                                                                <label className="inline-flex">
-                                                                                    <input
-                                                                                        type="checkbox"
-                                                                                        className="form-checkbox w-3 h-3"
-                                                                                        checked={checkboxValues.is_radio}
-                                                                                        onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
-                                                                                    />
-                                                                                    <span className="test2">Radio</span>
-                                                                                </label>
+                                                                                    <label className="inline-flex">
+                                                                                        <input
+                                                                                            type="checkbox"
+                                                                                            className="form-checkbox w-3 h-3"
+                                                                                            checked={checkboxValues.is_radio}
+                                                                                            onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
+                                                                                        />
+                                                                                        <span className="test2">Radio</span>
+                                                                                    </label>
                                                                                 )}
                                                                             </div>
                                                                             <div className="grid grid-cols-4">
@@ -1197,21 +1190,21 @@ const OrderSorting: React.FC = () => {
                                                     </select>
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
-                                                <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Service Type
                                                     </label>
                                                     <div className="row">
                                                         <div className=" grid grid-cols-4">
                                                             {Admin_id && (
-                                                            <label className="inline-flex ml-2">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_radio}
-                                                                    onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Radio</span>
-                                                            </label>
+                                                                <label className="inline-flex ml-2">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        className="form-checkbox w-3 h-3"
+                                                                        checked={checkboxValues.is_radio}
+                                                                        onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
+                                                                    />
+                                                                    <span className="test2">Radio</span>
+                                                                </label>
                                                             )}
                                                             <label className="inline-flex ml-2">
                                                                 <input
@@ -1329,26 +1322,28 @@ const OrderSorting: React.FC = () => {
                     <div className="ltr:ml-auto rtl:mr-auto flex gap-2 grid lg:grid-cols-3">
                         <div>
                             <button className="btn btn-success test2 button_color mr-2" onClick={handleDownloadClick} disabled={buttonDisabled}>
-                                Download&nbsp;User&nbsp;List
+                                Download&nbsp;Spoc&nbsp;List
                             </button>
                         </div>
                         <div>
                             <button className="btn btn-success test2 mr-2  button_color" onClick={() => setModal2(true)}>
-                                Add&nbsp;New&nbsp;User
+                                Add&nbsp;New&nbsp;Spoc
                             </button>
                         </div>
                         <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
                 </div>
                 {loading ? (
-                    <div className="loader custom-loader item-center justify-center">
-                        <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                        <div className="theme loader mb-4">
+                            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                        </div>
                     </div>
                 ) : (
                     <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                        <DataTable
+                            highlightOnHover
+                            className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                             records={recordsData}
                             columns={[
@@ -1424,46 +1419,46 @@ const OrderSorting: React.FC = () => {
                                         }
                                     },
                                 },
-                                ...(has_reporting_manager !=='1'
+                                ...(has_reporting_manager !== '1'
                                     ? [
-                                {
-                                    accessor: 'subgroup_name',
-                                    title: 'Sub Group name',
-                                    sortable: true,
-                                    render: (row :any) => {
-                                        const isMobileView = window.innerWidth <= 768;
-                                        if (isMobileView) {
-                                            return (
-                                                <div className="table-row">
-                                                    <span className="label">Sub Group name </span>
-                                                    <span className="data">{row.subgroup_name}</span>
-                                                </div>
-                                            );
-                                        } else {
-                                            return row.subgroup_name; // or return an empty string, or a different JSX element
-                                        }
-                                    },
-                                },
-                                {
-                                    accessor: 'group_name',
-                                    title: 'Group name',
-                                    sortable: true,
-                                    render: (row :any) => {
-                                        const isMobileView = window.innerWidth <= 768;
-                                        if (isMobileView) {
-                                            return (
-                                                <div className="table-row">
-                                                    <span className="label">Group name </span>
-                                                    <span className="data">{row.group_name}</span>
-                                                </div>
-                                            );
-                                        } else {
-                                            return row.group_name; // or return an empty string, or a different JSX element
-                                        }
-                                    },
-                                },
-                            ]
-                            : []),
+                                          {
+                                              accessor: 'subgroup_name',
+                                              title: 'Sub Group name',
+                                              sortable: true,
+                                              render: (row: any) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                      return (
+                                                          <div className="table-row">
+                                                              <span className="label">Sub Group name </span>
+                                                              <span className="data">{row.subgroup_name}</span>
+                                                          </div>
+                                                      );
+                                                  } else {
+                                                      return row.subgroup_name; // or return an empty string, or a different JSX element
+                                                  }
+                                              },
+                                          },
+                                          {
+                                              accessor: 'group_name',
+                                              title: 'Group name',
+                                              sortable: true,
+                                              render: (row: any) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                      return (
+                                                          <div className="table-row">
+                                                              <span className="label">Group name </span>
+                                                              <span className="data">{row.group_name}</span>
+                                                          </div>
+                                                      );
+                                                  } else {
+                                                      return row.group_name; // or return an empty string, or a different JSX element
+                                                  }
+                                              },
+                                          },
+                                      ]
+                                    : []),
                                 {
                                     accessor: 'status',
                                     title: 'Status',
@@ -1474,7 +1469,7 @@ const OrderSorting: React.FC = () => {
                                             if (rowData.status === '1') {
                                                 return <span style={{ color: 'green' }}>Active</span>;
                                             } else if (rowData.status === '0') {
-                                                return <span style={{ color: 'orange' }}>DeActive</span>;
+                                                return <span style={{ color: 'orange' }}>InActive</span>;
                                             }
                                             return null;
                                         };
@@ -1493,7 +1488,7 @@ const OrderSorting: React.FC = () => {
                                     //     if (rowData.status === '1') {
                                     //         return <span style={{ color: 'green' }}>Active</span>;
                                     //     } else if (rowData.status === '0') {
-                                    //         return <span style={{ color: 'orange' }}>DeActive</span>;
+                                    //         return <span style={{ color: 'orange' }}>InActive</span>;
                                     //     }
                                     //     return null;
                                     // },

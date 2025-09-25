@@ -1033,8 +1033,10 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                     </div>
                     <div className="">
                         {loading ? ( // Display loader if loading state is true
-                            <div className="loader custom-loader item-center justify-center">
-                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                <div className="theme loader mb-4">
+                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                </div>
                             </div>
                         ) : (
                             <div>
@@ -1166,26 +1168,26 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                            {(() => {
-                                                                                const type = Data.created_type;
+                                                                                        {(() => {
+                                                                                            const type = Data.created_type;
 
-                                                                                if (!type || type === 'NA' || type === '') {
-                                                                                    return 'NA';
-                                                                                }
+                                                                                            if (!type || type === 'NA' || type === '') {
+                                                                                                return 'NA';
+                                                                                            }
 
-                                                                                const lowerType = type.toLowerCase();
+                                                                                            const lowerType = type.toLowerCase();
 
-                                                                                if (lowerType === 'taxivaxi') {
-                                                                                    return 'Cotrav (offline)';
-                                                                                } else if (lowerType === 'employee') {
-                                                                                    return 'Employee (online)';
-                                                                                } else if (lowerType === 'spoc') {
-                                                                                    return 'Spoc (online)';
-                                                                                } else {
-                                                                                    return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
-                                                                                }
-                                                                            })()}
-                                                                        </td>
+                                                                                            if (lowerType === 'taxivaxi') {
+                                                                                                return 'Cotrav (offline)';
+                                                                                            } else if (lowerType === 'employee') {
+                                                                                                return 'Employee (online)';
+                                                                                            } else if (lowerType === 'spoc') {
+                                                                                                return 'Spoc (online)';
+                                                                                            } else {
+                                                                                                return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                                            }
+                                                                                        })()}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 {has_assessment_codes ? (
                                                                                     <tr>
@@ -1524,26 +1526,26 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                            {(() => {
-                                                                                const type = Data.created_type;
+                                                                                        {(() => {
+                                                                                            const type = Data.created_type;
 
-                                                                                if (!type || type === 'NA' || type === '') {
-                                                                                    return 'NA';
-                                                                                }
+                                                                                            if (!type || type === 'NA' || type === '') {
+                                                                                                return 'NA';
+                                                                                            }
 
-                                                                                const lowerType = type.toLowerCase();
+                                                                                            const lowerType = type.toLowerCase();
 
-                                                                                if (lowerType === 'taxivaxi') {
-                                                                                    return 'Cotrav (offline)';
-                                                                                } else if (lowerType === 'employee') {
-                                                                                    return 'Employee (online)';
-                                                                                } else if (lowerType === 'spoc') {
-                                                                                    return 'Spoc (online)';
-                                                                                } else {
-                                                                                    return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
-                                                                                }
-                                                                            })()}
-                                                                        </td>
+                                                                                            if (lowerType === 'taxivaxi') {
+                                                                                                return 'Cotrav (offline)';
+                                                                                            } else if (lowerType === 'employee') {
+                                                                                                return 'Employee (online)';
+                                                                                            } else if (lowerType === 'spoc') {
+                                                                                                return 'Spoc (online)';
+                                                                                            } else {
+                                                                                                return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                                            }
+                                                                                        })()}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 {has_assessment_codes ? (
                                                                                     <tr>
@@ -1797,27 +1799,27 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
-                                                                                <td className="mb-5 mr-5 table-cell">
-                                                                            {(() => {
-                                                                                const type = Data.created_type;
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {(() => {
+                                                                                            const type = Data.created_type;
 
-                                                                                if (!type || type === 'NA' || type === '') {
-                                                                                    return 'NA';
-                                                                                }
+                                                                                            if (!type || type === 'NA' || type === '') {
+                                                                                                return 'NA';
+                                                                                            }
 
-                                                                                const lowerType = type.toLowerCase();
+                                                                                            const lowerType = type.toLowerCase();
 
-                                                                                if (lowerType === 'taxivaxi') {
-                                                                                    return 'Cotrav (offline)';
-                                                                                } else if (lowerType === 'employee') {
-                                                                                    return 'Employee (online)';
-                                                                                } else if (lowerType === 'spoc') {
-                                                                                    return 'Spoc (online)';
-                                                                                } else {
-                                                                                    return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
-                                                                                }
-                                                                            })()}
-                                                                        </td>
+                                                                                            if (lowerType === 'taxivaxi') {
+                                                                                                return 'Cotrav (offline)';
+                                                                                            } else if (lowerType === 'employee') {
+                                                                                                return 'Employee (online)';
+                                                                                            } else if (lowerType === 'spoc') {
+                                                                                                return 'Spoc (online)';
+                                                                                            } else {
+                                                                                                return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                                            }
+                                                                                        })()}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 {has_assessment_codes ? (
                                                                                     <tr>
@@ -2071,26 +2073,26 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                            {(() => {
-                                                                                const type = Data.created_type;
+                                                                                        {(() => {
+                                                                                            const type = Data.created_type;
 
-                                                                                if (!type || type === 'NA' || type === '') {
-                                                                                    return 'NA';
-                                                                                }
+                                                                                            if (!type || type === 'NA' || type === '') {
+                                                                                                return 'NA';
+                                                                                            }
 
-                                                                                const lowerType = type.toLowerCase();
+                                                                                            const lowerType = type.toLowerCase();
 
-                                                                                if (lowerType === 'taxivaxi') {
-                                                                                    return 'Cotrav (offline)';
-                                                                                } else if (lowerType === 'employee') {
-                                                                                    return 'Employee (online)';
-                                                                                } else if (lowerType === 'spoc') {
-                                                                                    return 'Spoc (online)';
-                                                                                } else {
-                                                                                    return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
-                                                                                }
-                                                                            })()}
-                                                                        </td>
+                                                                                            if (lowerType === 'taxivaxi') {
+                                                                                                return 'Cotrav (offline)';
+                                                                                            } else if (lowerType === 'employee') {
+                                                                                                return 'Employee (online)';
+                                                                                            } else if (lowerType === 'spoc') {
+                                                                                                return 'Spoc (online)';
+                                                                                            } else {
+                                                                                                return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                                            }
+                                                                                        })()}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 {has_assessment_codes ? (
                                                                                     <tr>
@@ -2341,26 +2343,26 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                            {(() => {
-                                                                                const type = Data.created_type;
+                                                                                        {(() => {
+                                                                                            const type = Data.created_type;
 
-                                                                                if (!type || type === 'NA' || type === '') {
-                                                                                    return 'NA';
-                                                                                }
+                                                                                            if (!type || type === 'NA' || type === '') {
+                                                                                                return 'NA';
+                                                                                            }
 
-                                                                                const lowerType = type.toLowerCase();
+                                                                                            const lowerType = type.toLowerCase();
 
-                                                                                if (lowerType === 'taxivaxi') {
-                                                                                    return 'Cotrav (offline)';
-                                                                                } else if (lowerType === 'employee') {
-                                                                                    return 'Employee (online)';
-                                                                                } else if (lowerType === 'spoc') {
-                                                                                    return 'Spoc (online)';
-                                                                                } else {
-                                                                                    return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
-                                                                                }
-                                                                            })()}
-                                                                        </td>
+                                                                                            if (lowerType === 'taxivaxi') {
+                                                                                                return 'Cotrav (offline)';
+                                                                                            } else if (lowerType === 'employee') {
+                                                                                                return 'Employee (online)';
+                                                                                            } else if (lowerType === 'spoc') {
+                                                                                                return 'Spoc (online)';
+                                                                                            } else {
+                                                                                                return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                                            }
+                                                                                        })()}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 {has_assessment_codes ? (
                                                                                     <tr>
@@ -2568,7 +2570,19 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                                     <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                                 </tr>
-
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                                        {Data.duty_slip ? (
+                                                                                            <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                                {' '}
+                                                                                                Click To Open
+                                                                                            </a>
+                                                                                        ) : (
+                                                                                            <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                        )}
+                                                                                    </td>
+                                                                                </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
@@ -2613,27 +2627,27 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
-                                                                                <td className="mb-5 mr-5 table-cell">
-                                                                            {(() => {
-                                                                                const type = Data.created_type;
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {(() => {
+                                                                                            const type = Data.created_type;
 
-                                                                                if (!type || type === 'NA' || type === '') {
-                                                                                    return 'NA';
-                                                                                }
+                                                                                            if (!type || type === 'NA' || type === '') {
+                                                                                                return 'NA';
+                                                                                            }
 
-                                                                                const lowerType = type.toLowerCase();
+                                                                                            const lowerType = type.toLowerCase();
 
-                                                                                if (lowerType === 'taxivaxi') {
-                                                                                    return 'Cotrav (offline)';
-                                                                                } else if (lowerType === 'employee') {
-                                                                                    return 'Employee (online)';
-                                                                                } else if (lowerType === 'spoc') {
-                                                                                    return 'Spoc (online)';
-                                                                                } else {
-                                                                                    return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
-                                                                                }
-                                                                            })()}
-                                                                        </td>
+                                                                                            if (lowerType === 'taxivaxi') {
+                                                                                                return 'Cotrav (offline)';
+                                                                                            } else if (lowerType === 'employee') {
+                                                                                                return 'Employee (online)';
+                                                                                            } else if (lowerType === 'spoc') {
+                                                                                                return 'Spoc (online)';
+                                                                                            } else {
+                                                                                                return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                                            }
+                                                                                        })()}
+                                                                                    </td>
                                                                                 </tr>
                                                                                 {has_assessment_codes ? (
                                                                                     <tr>
@@ -2737,7 +2751,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {Data.is_invoice == '1' && (
+                                                        {/* {Data.is_invoice == '1' && (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                                 <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                     <div className="py-7 px-6 cards-top-border">
@@ -2750,10 +2764,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.created)}</td>
                                                                                     </tr>
 
-                                                                                    {/* <tr>
-                                                                                                                                            <td className="mb-5 mr-5 table-cell title">Ticket Price</td>
-                                                                                                                                            <td className="mb-5 mr-5 table-cell">{Company.total_ex_surcharge}</td>
-                                                                                                                                        </tr> */}
+                                                                            
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Ticket</td>
                                                                                         <td className="mb-5 mr-5 table-cell title">
@@ -2778,7 +2789,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        )}
+                                                        )} */}
                                                         {has_auth_level == '1' && (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">

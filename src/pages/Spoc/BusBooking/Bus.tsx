@@ -113,7 +113,7 @@ const Bus: React.FC = () => {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'date_of_journey', direction: 'asc' });
-const [loading, setLoading] = useState(true); // State to track loading
+    const [loading, setLoading] = useState(true); // State to track loading
     const [loading2, setLoading2] = useState(false);
     const [loading3, setLoading3] = useState(false); // State to track loading
     const [loading4, setLoading4] = useState(false);
@@ -1022,16 +1022,16 @@ const [loading, setLoading] = useState(true); // State to track loading
     // Function to handle cancellation request
     const handleCancel = async (rowData: RowData) => {
         const { reference_no: referenceNo } = rowData;
-            if (!InputValues.Comment1.trim()) {
-                    Swal.fire({
-                        // title: 'Error',
-                        title: 'Cancellation reason is required',
-                        confirmButtonColor: '#d33',
-                        // icon: 'error',
-                        customClass: 'sweet-alerts',
-                    });
-                    return; // Exit if the comment is empty
-                }
+        if (!InputValues.Comment1.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Cancellation reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
         try {
             if (access_token) {
                 const reference_no = rowData.reference_no;
@@ -1378,14 +1378,14 @@ const [loading, setLoading] = useState(true); // State to track loading
                     <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
                 </div>
             )}
-                {loading4 && (
-                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                                <div className="theme loader mb-4">
-                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                                </div>
-                                <p className="text-md theme-text font-semibold"> Cancelling your booking, please wait...</p>
-                            </div>
-                        )}
+            {loading4 && (
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold"> Cancelling your booking, please wait...</p>
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={modal3} as={Fragment}>
                     <Dialog as="div" open={modal3} onClose={() => setModal3(false)}>
@@ -1912,8 +1912,10 @@ const [loading, setLoading] = useState(true); // State to track loading
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1987,7 +1989,7 @@ const [loading, setLoading] = useState(true); // State to track loading
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -2260,8 +2262,10 @@ const [loading, setLoading] = useState(true); // State to track loading
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2335,7 +2339,7 @@ const [loading, setLoading] = useState(true); // State to track loading
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -2514,8 +2518,10 @@ const [loading, setLoading] = useState(true); // State to track loading
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2867,8 +2873,10 @@ const [loading, setLoading] = useState(true); // State to track loading
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2942,7 +2950,7 @@ const [loading, setLoading] = useState(true); // State to track loading
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -3304,8 +3312,10 @@ const [loading, setLoading] = useState(true); // State to track loading
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3380,7 +3390,7 @@ const [loading, setLoading] = useState(true); // State to track loading
                                                         },
 
                                                         // { accessor: 'assessment_code', title: 'Assessment Code', sortable: true },
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -3747,8 +3757,10 @@ const [loading, setLoading] = useState(true); // State to track loading
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4068,8 +4080,10 @@ const [loading, setLoading] = useState(true); // State to track loading
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4143,7 +4157,7 @@ const [loading, setLoading] = useState(true); // State to track loading
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -4407,8 +4421,10 @@ const [loading, setLoading] = useState(true); // State to track loading
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4484,7 +4500,7 @@ const [loading, setLoading] = useState(true); // State to track loading
 
                                                         // { accessor: 'user_name', title: 'Assessment Code', sortable: true },
                                                         // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -4745,8 +4761,10 @@ const [loading, setLoading] = useState(true); // State to track loading
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5058,8 +5076,10 @@ const [loading, setLoading] = useState(true); // State to track loading
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5163,7 +5183,7 @@ const [loading, setLoading] = useState(true); // State to track loading
                                                         },
                                                         // { accessor: 'Bill no', title: 'Bill ID | Date', sortable: true ,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>},
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,

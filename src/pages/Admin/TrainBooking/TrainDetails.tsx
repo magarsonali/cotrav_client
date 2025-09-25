@@ -135,7 +135,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const [loading2, setLoading2] = useState(false);
     const [loading3, setLoading3] = useState(false); // State to track loading
-   // State to track loading
+    // State to track loading
     const [modal1, setModal1] = useState(false);
     const [modal2, setModal2] = useState(false);
     const [Apierror, setApierror] = useState('');
@@ -1164,8 +1164,10 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                 )}
             </div>
             {loading ? ( // Display loader if loading state is true
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
                 </div>
             ) : (
                 <div>

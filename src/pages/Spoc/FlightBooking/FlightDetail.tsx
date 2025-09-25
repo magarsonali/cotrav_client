@@ -155,6 +155,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [policydata, setPolicyData] = useState<TravelPolicy[]>([]);
     const has_auth_level = localStorage.getItem('spoc_has_auth_level') || '';
     const has_assessment_codes = localStorage.getItem('spoc_has_assessment_codes') == '1';
+
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
@@ -181,6 +182,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [Apierror, setApierror] = useState('');
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
     const currentRole = localStorage.getItem('currentRole');
+    const ticket_price = localStorage.getItem(`${currentRole}_ticket_price`);
     const Admin_id = localStorage.getItem(`${currentRole}_admin_id`);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
@@ -3264,6 +3266,33 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                         <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                                     </tr>
+                                                                    {ticket_price === '1' ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">
+                                                                                {Data.ticket ? (
+                                                                                    <a href={Data.ticket} target="_blank" style={{ color: 'blue' }}>
+                                                                                        Click To Open
+                                                                                    </a>
+                                                                                ) : (
+                                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                )}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">
+                                                                                {Data.voucher ? (
+                                                                                    <a href={Data.voucher} target="_blank" style={{ color: 'blue' }}>
+                                                                                        Click To Open
+                                                                                    </a>
+                                                                                ) : (
+                                                                                    <span style={{ color: 'red' }}>Voucher Not Available</span>
+                                                                                )}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
@@ -3619,7 +3648,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                        {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full h-full bg-white card_shadow rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className=" theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -3655,7 +3684,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> */}
                                         {Data.created_type == 'Spoc' ||
                                             (Data.created_type == 'spoc' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -3806,6 +3835,27 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                         <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                                     </tr>
+                                                                    {ticket_price === '1' ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">
+                                                                                {Data.ticket ? (
+                                                                                    <a href={Data.ticket} target="_blank" style={{ color: 'blue' }}>
+                                                                                        Click To Open
+                                                                                    </a>
+                                                                                ) : (
+                                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                )}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">
+                                                                                <span style={{ color: 'green' }}>Voucher Available</span>
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
@@ -4162,7 +4212,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                        {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -4198,7 +4248,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> */}
                                         {Data.created_type == 'Spoc' ||
                                             (Data.created_type == 'spoc' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">

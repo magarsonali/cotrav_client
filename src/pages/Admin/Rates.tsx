@@ -30,7 +30,7 @@ interface RowData {
     booking_type: string;
 }
 
-const Rate : React.FC = () => {
+const Rate: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -50,19 +50,19 @@ const Rate : React.FC = () => {
     const access_token = localStorage.getItem('admin_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
-    const [download , setDownload] =useState([]);
+    const [download, setDownload] = useState([]);
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
 
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
-      }
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+    }
     useEffect(() => {
         // Fetch data from API
         fetchData();
@@ -95,7 +95,7 @@ const Rate : React.FC = () => {
                 const data = responseData.response.Rates;
                 // console.log(data );
                 const bookings = data;
-                setDownload(bookings)
+                setDownload(bookings);
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings);
                     setRecordsData(bookings.slice(0, pageSize));
@@ -151,9 +151,8 @@ const Rate : React.FC = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-    useEffect
+    useEffect;
 
- 
     const fetchDownloadData = async (): Promise<any> => {
         try {
             if (access_token) {
@@ -169,49 +168,48 @@ const Rate : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-    
-          const responseData = await response.json();
-          
-        //  console.log(responseData);
-          return responseData.response.Rates; // Return the AssCodes array
+
+                const responseData = await response.json();
+
+                //  console.log(responseData);
+                return responseData.response.Rates; // Return the AssCodes array
+            }
+        } catch (error) {
+            // console.error('Error fetching data', error);
+            throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
-     } catch (error) {
-          // console.error('Error fetching data', error);
-          throw error; // Ensure to throw the error to be caught in handleDownloadClick
-        }
-      };
-      const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
-      const handleDownloadClick = async () => {
+    };
+    const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
+    const handleDownloadClick = async () => {
         try {
             setButtonDisabled(true);
-          const data = await fetchDownloadData();
-        //   console.log('Fetched data:', data);
-          if (data && Array.isArray(data)) {
-            downloadExcel(data);
-          } else {
-            
-            Swal.fire({
-              title: 'No Data Found',
-              // text: 'Please fill in at least one field to proceed.',
-              customClass: 'sweet-alerts',
-              confirmButtonText: 'OK',
-          });
-          }
+            const data = await fetchDownloadData();
+            //   console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel(data);
+            } else {
+                Swal.fire({
+                    title: 'No Data Found',
+                    // text: 'Please fill in at least one field to proceed.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+            }
         } catch (error) {
-          // console.error('Error downloading data:', error);
-        }finally{
+            // console.error('Error downloading data:', error);
+        } finally {
             setButtonDisabled(false);
         }
-      };
-    
-      const downloadExcel = (data: any) => {
+    };
+
+    const downloadExcel = (data: any) => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
         const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
         const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
         saveAs(blob, 'Rates.xlsx');
-      };
+    };
     return (
         <div>
             {/* {loading ? ( // Display loader if loading state is true
@@ -219,170 +217,225 @@ const Rate : React.FC = () => {
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : ( */}
-                <div className="panel mt-6 Font-family">
-                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                        <h5 className="font-semibold text-sm dark:text-white-light test flex"><IconDollarSignCircle className='w-10 h-5 px-1'/>Rates</h5>
-                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
-                                <div className="grid lg:grid-cols-1 ltr:ml-auto rtl:mr-auto gap-2">
-                                
-                        <button className="btn btn-success button_color test2" onClick={handleDownloadClick} disabled={buttonDisabled}>
-                                  Download&nbsp;Rates
+            <div className="panel mt-6 Font-family">
+                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                    <h5 className="font-semibold text-sm dark:text-white-light test flex">
+                        <IconDollarSignCircle className="w-10 h-5 px-1" />
+                        Rates
+                    </h5>
+                    <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 ">
+                            <div className="grid lg:grid-cols-1 ltr:ml-auto rtl:mr-auto gap-2">
+                                <button className="btn btn-success button_color test2" onClick={handleDownloadClick} disabled={buttonDisabled}>
+                                    Download&nbsp;Rates
                                 </button>
-                           
-                                    {/* <button className="btn btn-success button_color">Fare T&C</button>
-                                    <button className="btn btn-success button_color">Signed Fare Docs</button> */}
-                              
 
-                                </div>
+                                {/* <button className="btn btn-success button_color">Fare T&C</button>
+                                    <button className="btn btn-success button_color">Signed Fare Docs</button> */}
                             </div>
-                            <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                <div className="ltr:ml-auto rtl:mr-auto ">
-                                    <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                </div>
+                        </div>
+                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                            <div className="ltr:ml-auto rtl:mr-auto ">
+                                <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                             </div>
                         </div>
                     </div>
-                    {loading ? ( 
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
-            ) : (
-              <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-              <DataTable
-                  highlightOnHover
-                  className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                {loading ? (
+                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                        <div className="theme loader mb-4">
+                            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                        </div>
+                    </div>
+                ) : (
+                    <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                        <DataTable
+                            highlightOnHover
+                            className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                              border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                             records={recordsData}
                             columns={[
-                                { accessor: 'city_name', title: 'City', sortable: true,render: (row) => {
-                                  const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                  if (isMobileView) {
-                                    return (
-                                      <div className="table-row">
-                                        <span className="label">City</span>
-                                        <span className="data">{row.city_name}</span>
-                                      </div>
-                                    );
-                                  } else {
-                                    return row.city_name; // or return an empty string, or a different JSX element
-                                  }
-                                },},
-                                { accessor: 'package_name', title: 'Package Name', sortable: true,render: (row) =>{
-                                  const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                  if (isMobileView) {
-                                    return ( <div className="table-row mobile-only ">
-                                      <span className="label">Package Name</span>
-                                      <span className="data">{row.package_name}</span>
-                                    </div>
-                                   );
-                                } else {
-                                  return row.package_name; // or return an empty string, or a different JSX element
-                                }
-                              }, },
-                                { accessor: 'taxi_type', title: 'Taxi Type	', sortable: true ,render: (row) => {
-                                  const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                  if (isMobileView) {
-                                    return ( <div className="table-row mobile-only ">
-                                      <span className="label">Taxi Type</span>
-                                      <span className="data">{row.taxi_type}</span>
-                                    </div>
-                                   );
-                                  } else {
-                                    return row.taxi_type; // or return an empty string, or a different JSX element
-                                  }
-                                },},
-                                { accessor: 'tour_type', title: 'Tour Type', sortable: true ,render: (row) => {
-                                  const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                  if (isMobileView) {
-                                    return ( <div className="table-row mobile-only">
-                                      <span className="label">Tour Type</span>
-                                      <span className="data">{row.tour_type_name}</span>
-                                    </div>
-                                  );
-                                } else {
-                                  return row.tour_type_name; // or return an empty string, or a different JSX element
-                                }
-                              }, },
-                                { accessor: 'kms', title: 'Kms Include', sortable: true ,render: (row) => {
-                                  const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                  if (isMobileView) {
-                                    return (<div className="table-row mobile-only">
-                                      <span className="label">kms Include</span>
-                                      <span className="data">{row.kms}</span>
-                                    </div>
-                                   );
-                                  } else {
-                                    return row.kms; // or return an empty string, or a different JSX element
-                                  }
-                                }, },
-                                { accessor: 'hours', title: 'Hours Include', sortable: true,render: (row) => {
-                                  const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                  if (isMobileView) {
-                                    return (
-                                    <div className="table-row mobile-only">
-                                      <span className="label">Hours Include</span>
-                                      <span className="data">{row.hours}</span>
-                                    </div>
-                                   );
-                                  } else {
-                                    return row.hours; // or return an empty string, or a different JSX element
-                                  }
-                                },},
-                                { accessor: 'km_rate', title: 'Extra Kms Charges', sortable: true ,render: (row) => {
-                                  const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                  if (isMobileView) {
-                                    return (
-                                    <div className="table-row mobile-only">
-                                      <span className="label">Extra Kms Charges</span>
-                                      <span className="data">{row.km_rate}</span>
-                                    </div>
-                                   );
-                                  } else {
-                                    return row.km_rate; // or return an empty string, or a different JSX element
-                                  }
-                                }, },
-                                { accessor: 'hour_rate', title: 'Extra Hours Rate', sortable: true,render: (row) => {
-                                  const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                  if (isMobileView) {
-                                    return (
-                                    <div className="table-row mobile-only">
-                                      <span className="label">Extra Hours Rate</span>
-                                      <span className="data">{row.hour_rate}</span>
-                                    </div>
-                                   );
-                                  } else {
-                                    return row.hour_rate; // or return an empty string, or a different JSX element
-                                  }
-                                },  },
-                                { accessor: 'base_rate', title: ' Base Rate', sortable: true,render: (row) => {
-                                  const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                  if (isMobileView) {
-                                    return (
-                                    <div className="table-row mobile-only">
-                                      <span className="label">Base Rate</span>
-                                      <span className="data">{row.base_rate}</span>
-                                    </div>
-                                   );
-                                  } else {
-                                    return row.base_rate; // or return an empty string, or a different JSX element
-                                  }
-                                },  },
-                                { accessor: 'night_rate', title: 'Driver/Night Charges', sortable: true,render: (row) => {
-                                  const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                  if (isMobileView) {
-                                    return (
-                                    <div className="table-row mobile-only">
-                                      <span className="label">Driver/Night Charges</span>
-                                      <span className="data">{row.night_rate}</span>
-                                    </div>
-                                   );
-                                  } else {
-                                    return row.night_rate; // or return an empty string, or a different JSX element
-                                  }
-                                }, },
+                                {
+                                    accessor: 'city_name',
+                                    title: 'City',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">City</span>
+                                                    <span className="data">{row.city_name}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.city_name; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'package_name',
+                                    title: 'Package Name',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row mobile-only ">
+                                                    <span className="label">Package Name</span>
+                                                    <span className="data">{row.package_name}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.package_name; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'taxi_type',
+                                    title: 'Taxi Type	',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row mobile-only ">
+                                                    <span className="label">Taxi Type</span>
+                                                    <span className="data">{row.taxi_type}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.taxi_type; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'tour_type',
+                                    title: 'Tour Type',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row mobile-only">
+                                                    <span className="label">Tour Type</span>
+                                                    <span className="data">{row.tour_type_name}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.tour_type_name; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'kms',
+                                    title: 'Kms Include',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row mobile-only">
+                                                    <span className="label">kms Include</span>
+                                                    <span className="data">{row.kms}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.kms; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'hours',
+                                    title: 'Hours Include',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row mobile-only">
+                                                    <span className="label">Hours Include</span>
+                                                    <span className="data">{row.hours}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.hours; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'km_rate',
+                                    title: 'Extra Kms Charges',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row mobile-only">
+                                                    <span className="label">Extra Kms Charges</span>
+                                                    <span className="data">{row.km_rate}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.km_rate; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'hour_rate',
+                                    title: 'Extra Hours Rate',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row mobile-only">
+                                                    <span className="label">Extra Hours Rate</span>
+                                                    <span className="data">{row.hour_rate}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.hour_rate; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'base_rate',
+                                    title: ' Base Rate',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row mobile-only">
+                                                    <span className="label">Base Rate</span>
+                                                    <span className="data">{row.base_rate}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.base_rate; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'night_rate',
+                                    title: 'Driver/Night Charges',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row mobile-only">
+                                                    <span className="label">Driver/Night Charges</span>
+                                                    <span className="data">{row.night_rate}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.night_rate; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
                             ]}
-                            
                             totalRecords={initialRecords.length}
                             recordsPerPage={pageSize}
                             page={page}
@@ -394,9 +447,9 @@ const Rate : React.FC = () => {
                             minHeight={200}
                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                         />
-                        
-                    </div>  )}
-                </div>
+                    </div>
+                )}
+            </div>
             {/* )} */}
         </div>
     );

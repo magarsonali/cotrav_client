@@ -1012,7 +1012,7 @@ const Taxi: React.FC = () => {
                                 return newHiddenIds;
                             });
                         }, 50000);
-                    }  else {
+                    } else {
                         const message = data.error;
                         // setloading3(false);
                         // Handle error or display error message
@@ -1428,8 +1428,10 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1838,8 +1840,10 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2120,8 +2124,10 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2508,8 +2514,10 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2994,8 +3002,10 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3293,8 +3303,10 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3610,8 +3622,10 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3947,8 +3961,10 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4264,8 +4280,10 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4566,8 +4584,10 @@ const Taxi: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">

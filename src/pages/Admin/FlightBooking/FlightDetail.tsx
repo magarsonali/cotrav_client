@@ -152,6 +152,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
     const [Apierror, setApierror] = useState('');
     const has_auth_level = localStorage.getItem('admin_has_auth_level');
     const currentRole = localStorage.getItem('currentRole');
+    const ticket_price = localStorage.getItem(`${currentRole}_ticket_price`);
     const Admin_id = localStorage.getItem(`${currentRole}_admin_id`);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
@@ -1229,8 +1230,10 @@ const ActiveUnassignFlightDetail: React.FC = () => {
             {Data && (
                 <div>
                     {loading ? ( // Display loader if loading state is true
-                        <div className="loader custom-loader item-center justify-center">
-                            <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                        <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                            <div className="theme loader mb-4">
+                                <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                            </div>
                         </div>
                     ) : (
                         <div>
@@ -4019,15 +4022,33 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Invoice Date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.created)}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Ticket</td>
-                                                                            <td className="mb-5 mr-5 table-cell title">
-                                                                                <a href={Data.ticket} target="blank" style={{ color: 'blue' }}>
-                                                                                    {' '}
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            </td>
-                                                                        </tr>
+                                                                        {ticket_price === '1' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">
+                                                                                    {Data.ticket ? (
+                                                                                        <a href={Data.ticket} target="_blank" style={{ color: 'blue' }}>
+                                                                                            Click To Open
+                                                                                        </a>
+                                                                                    ) : (
+                                                                                        <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                    )}
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">
+                                                                                    {Data.voucher ? (
+                                                                                        <a href={Data.voucher} target="_blank" style={{ color: 'blue' }}>
+                                                                                            Click To Open
+                                                                                        </a>
+                                                                                    ) : (
+                                                                                        <span style={{ color: 'red' }}>voucher Not Available</span>
+                                                                                    )}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
@@ -4530,15 +4551,33 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                                     </tr>
 
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Ticket</td>
-                                                                                        <td className="mb-5 mr-5 table-cell title">
-                                                                                            <a href={Data.ticket} target="blank" style={{ color: 'blue' }}>
-                                                                                                {' '}
-                                                                                                Click To Open
-                                                                                            </a>
-                                                                                        </td>
-                                                                                    </tr>
+                                                                                    {ticket_price === '1' ? (
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">
+                                                                                                {Data.ticket ? (
+                                                                                                    <a href={Data.ticket} target="_blank" style={{ color: 'blue' }}>
+                                                                                                        Click To Open
+                                                                                                    </a>
+                                                                                                ) : (
+                                                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                                )}
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    ) : (
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">
+                                                                                                {Data.voucher ? (
+                                                                                                    <a href={Data.voucher} target="_blank" style={{ color: 'blue' }}>
+                                                                                                        Click To Open
+                                                                                                    </a>
+                                                                                                ) : (
+                                                                                                    <span style={{ color: 'red' }}>voucher Not Available</span>
+                                                                                                )}
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    )}
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>

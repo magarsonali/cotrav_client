@@ -1151,7 +1151,7 @@ const dispatch = useDispatch();
                     {/* <span className="badge bg-primary/10 text-primary py-1.5 dark:bg-primary dark:text-white">IN PROGRESS</span> */}
                 </div>
                 {loading ? ( // Display loader if loading state is true
-                    <div className="loader custom-loader item-center justify-center">
+                    <div className="theme loader custom-loader item-center justify-center">
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                     </div>
                 ) : (
@@ -1201,7 +1201,7 @@ const dispatch = useDispatch();
                     </div>
                 )}
                 {loading ? ( // Display loader if loading state is true
-                    <div className="loader custom-loader item-center justify-center">
+                    <div className="theme loader custom-loader item-center justify-center">
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                     </div>
                 ) : (
@@ -1275,7 +1275,7 @@ const dispatch = useDispatch();
                     </div>
                 )}
                 {loading ? ( // Display loader if loading state is true
-                    <div className="loader custom-loader item-center justify-center">
+                    <div className="theme loader custom-loader item-center justify-center">
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                     </div>
                 ) : (
@@ -1341,7 +1341,7 @@ const dispatch = useDispatch();
                 )}
 
                 {loading ? ( // Display loader if loading state is true
-                    <div className="loader custom-loader item-center justify-center">
+                    <div className="theme loader custom-loader item-center justify-center">
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                     </div>
                 ) : (
@@ -1399,7 +1399,7 @@ const dispatch = useDispatch();
                     </div>
                 )}
                 {loading ? ( // Display loader if loading state is true
-                    <div className="loader custom-loader item-center justify-center">
+                    <div className="theme loader custom-loader item-center justify-center">
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                     </div>
                 ) : (
@@ -1473,7 +1473,7 @@ const dispatch = useDispatch();
                 )}
 
                 {/* {loading ? ( // Display loader if loading state is true
-            <div className="loader custom-loader item-center justify-center">
+            <div className="theme loader custom-loader item-center justify-center">
                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
             </div>
         ) : (

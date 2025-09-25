@@ -132,7 +132,7 @@ const Hotel: React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const [loading2, setLoading2] = useState(false);
     const [loading3, setLoading3] = useState(false); // State to track loading
-   // State to track loading
+    // State to track loading
     const [assessment, setAssessment] = useState<Assessment_code[]>([]);
     const admin_id = localStorage.getItem('admin_admin_id');
     const [modal1, setModal1] = useState(false);
@@ -1199,6 +1199,7 @@ const Hotel: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading2(true);
                     const response = await fetch(`${API_BASE_URL}/hotels/adminClearHotelInvoice`, {
                         method: 'POST',
                         headers: {
@@ -1207,6 +1208,7 @@ const Hotel: React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
+                    setLoading2(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Approved',
@@ -1275,6 +1277,7 @@ const Hotel: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
+                    setLoading3(true);
                     const response = await fetch(`${API_BASE_URL}/hotels/adminCommentHotelInvoice`, {
                         method: 'POST',
                         headers: {
@@ -1284,7 +1287,7 @@ const Hotel: React.FC = () => {
                     });
 
                     const data = await response.json();
-
+                    setLoading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -1365,7 +1368,7 @@ const Hotel: React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
-setLoading2(false);
+                    setLoading2(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Approved',
@@ -1587,7 +1590,7 @@ setLoading2(false);
     };
     return (
         <div>
-{(loading2 || loading3) && (
+            {(loading2 || loading3) && (
                 <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
                     <div className="theme loader mb-4">
                         <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
@@ -2018,7 +2021,7 @@ setLoading2(false);
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '50%', margin: 'auto' }}>
+                        <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -2371,8 +2374,10 @@ setLoading2(false);
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2808,8 +2813,10 @@ setLoading2(false);
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3082,8 +3089,10 @@ setLoading2(false);
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3496,8 +3505,10 @@ setLoading2(false);
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3740,7 +3751,11 @@ setLoading2(false);
                                                                                 </p>
                                                                             </>
                                                                         );
-                                                                    } else if (row.status_company === 'Rejected | Approver' || row.status_company == 'TBA | Rejected | Approver' || row.status_company === 'TBA | Cancelled | SPOC') {
+                                                                    } else if (
+                                                                        row.status_company === 'Rejected | Approver' ||
+                                                                        row.status_company == 'TBA | Rejected | Approver' ||
+                                                                        row.status_company === 'TBA | Cancelled | SPOC'
+                                                                    ) {
                                                                         return (
                                                                             <>
                                                                                 <span style={{ color: 'red' }}>{row.status_company} </span>
@@ -3989,8 +4004,10 @@ setLoading2(false);
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4342,8 +4359,10 @@ setLoading2(false);
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4813,8 +4832,10 @@ setLoading2(false);
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5170,8 +5191,10 @@ setLoading2(false);
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5589,8 +5612,10 @@ setLoading2(false);
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5972,8 +5997,10 @@ setLoading2(false);
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -6094,7 +6121,7 @@ setLoading2(false);
                                                         // },
 
                                                         // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,

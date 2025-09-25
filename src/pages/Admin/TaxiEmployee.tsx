@@ -117,15 +117,15 @@ const TaxiEmployee: React.FC = () => {
 
     const access_token = localStorage.getItem('admin_access_token');
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
     }
     const navigate = useNavigate();
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -522,11 +522,8 @@ const TaxiEmployee: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-
                 if (confirmation.isConfirmed) {
                     if (response.ok && data.success === '1') {
-
-
                         const message = data.response.message; // Corrected access to the success message
                         // console.log('Success Message:', message);
                         setModal1(false);
@@ -708,7 +705,6 @@ const TaxiEmployee: React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-
                 Swal.fire({
                     title: 'No Data Found',
                     // text: 'Please fill in at least one field to proceed.',
@@ -770,9 +766,7 @@ const TaxiEmployee: React.FC = () => {
         const isChecked = event.target.checked;
 
         // Update the 'is_deleted' status immediately
-        const updatedServiceDates = serviceDates.map((date) =>
-            date.id === id ? { ...date, is_deleted: isChecked ? '0' : '1' } : date
-        );
+        const updatedServiceDates = serviceDates.map((date) => (date.id === id ? { ...date, is_deleted: isChecked ? '0' : '1' } : date));
         // console.log(updatedServiceDates);
 
         // Update the service dates state
@@ -906,13 +900,11 @@ const TaxiEmployee: React.FC = () => {
                                                         // placeholder="Select Spoc"
                                                         required
                                                     />
-
-
                                                 </div>
                                                 {errors.spoc_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_name}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Tagging Start Date<span className='text-red-500'>*</span>
+                                                        Tagging Start Date<span className="text-red-500">*</span>
                                                     </label>
                                                     <input
                                                         id="horizontalEmail"
@@ -924,7 +916,7 @@ const TaxiEmployee: React.FC = () => {
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Tagging End Date<span className='text-red-500'>*</span>
+                                                        Tagging End Date<span className="text-red-500">*</span>
                                                     </label>
                                                     <input
                                                         id="horizontalEmail"
@@ -1220,7 +1212,7 @@ const TaxiEmployee: React.FC = () => {
 
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Tagging Start Date<span className='text-red-500'>*</span>
+                                                                        Tagging Start Date<span className="text-red-500">*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -1237,7 +1229,7 @@ const TaxiEmployee: React.FC = () => {
                                                                 </div>
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Tagging End Date<span className='text-red-500'>*</span>
+                                                                        Tagging End Date<span className="text-red-500">*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -1439,7 +1431,6 @@ const TaxiEmployee: React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-4 max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-
                                             <div className="text-sm font-bold">All Service Dates</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal4(false)}>
                                                 <IconX />
@@ -1448,7 +1439,7 @@ const TaxiEmployee: React.FC = () => {
                                         <div className="p-5">
                                             <table className="w-full">
                                                 <thead>
-                                                    <tr className='theme_color text-white'>
+                                                    <tr className="theme_color text-white">
                                                         <th className="mb-3 mr-2 text-xs">Sr No.</th>
                                                         <th className="mb-3 mr-2  text-xs">Region Name</th>
                                                         <th className="mb-3 mr-2 text-xs">Spoc Name</th>
@@ -1506,8 +1497,10 @@ const TaxiEmployee: React.FC = () => {
                 </Transition>
             </div>
             {loading ? ( // Display loader if loading state is true
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
                 </div>
             ) : (
                 <div className="panel mt-6">
@@ -1629,11 +1622,11 @@ const TaxiEmployee: React.FC = () => {
                                             return (
                                                 <div className="table-row">
                                                     <span className="label">Age </span>
-                                                    <span className="data">{row.age ||'NA'}</span>
+                                                    <span className="data">{row.age || 'NA'}</span>
                                                 </div>
                                             );
                                         } else {
-                                            return row.age||"NA"; // or return an empty string, or a different JSX element
+                                            return row.age || 'NA'; // or return an empty string, or a different JSX element
                                         }
                                     },
                                 },

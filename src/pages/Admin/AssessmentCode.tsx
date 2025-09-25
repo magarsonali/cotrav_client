@@ -82,10 +82,10 @@ const Assessment: React.FC = () => {
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
     }
     const access_token = localStorage.getItem('admin_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -206,7 +206,6 @@ const Assessment: React.FC = () => {
                     body: formData.toString(),
                 });
 
-
                 if (confirmation.isConfirmed) {
                     const data = await response.json();
                     // console.log('Response:', response);
@@ -244,7 +243,6 @@ const Assessment: React.FC = () => {
         }
     };
 
-
     const handleEditAssessment = async (e: any) => {
         e.preventDefault();
 
@@ -273,7 +271,6 @@ const Assessment: React.FC = () => {
                     confirmButtonText: 'Edit',
                     customClass: 'sweet-alerts',
                 });
-
 
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/editAssessmentCode`, {
@@ -307,7 +304,7 @@ const Assessment: React.FC = () => {
                     }
                 }
             }
-        } catch { }
+        } catch {}
     };
 
     const fetchData = async () => {
@@ -559,7 +556,6 @@ const Assessment: React.FC = () => {
                     // console.log('Success Message:', message);
                     setModal5(false);
                     navigate('/Admin/ProjectCode', { state: { message } });
-
                 } else {
                     const message2 = 'Service Date Was Not Deleted!!!';
                     Swal.fire({
@@ -615,7 +611,6 @@ const Assessment: React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-
                 Swal.fire({
                     title: 'No Data Found',
                     // text: 'Please fill in at least one field to proceed.',
@@ -655,12 +650,11 @@ const Assessment: React.FC = () => {
             From_Date: '',
             To_Date: '',
             status: '',
-        })
-    }
+        });
+    };
 
-    //Download the Basic excel sheet for a Bulk Booking 
+    //Download the Basic excel sheet for a Bulk Booking
     const handleDownload = () => {
-
         const data = [
             {
                 'Code Name': 'A123',
@@ -676,12 +670,10 @@ const Assessment: React.FC = () => {
             },
         ];
 
-
         const worksheet = XLSX.utils.json_to_sheet(data);
 
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
-
 
         const excelBuffer = XLSX.write(workbook, {
             bookType: 'xlsx',
@@ -697,7 +689,6 @@ const Assessment: React.FC = () => {
     };
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const [file, setFile] = useState<File | null>(null);
-
 
     const handleUploadClick = () => {
         fileInputRef.current?.click();
@@ -719,7 +710,7 @@ const Assessment: React.FC = () => {
                     title: 'Authentication Required',
                     text: 'Please log in to continue.',
                     customClass: 'sweet-alerts',
-                    confirmButtonColor: '#f27474'
+                    confirmButtonColor: '#f27474',
                 });
                 return;
             }
@@ -755,7 +746,6 @@ const Assessment: React.FC = () => {
 
             // Clear the file input
             if (e.target) e.target.value = '';
-
         } catch (error) {
             console.error('Upload failed:', error);
             Swal.fire({
@@ -763,7 +753,7 @@ const Assessment: React.FC = () => {
                 title: 'Upload Failed',
                 text: error instanceof Error ? error.message : 'File upload failed. Please try again.',
                 confirmButtonColor: '#d33',
-                customClass: 'sweet-alerts'
+                customClass: 'sweet-alerts',
             });
         }
     };
@@ -804,10 +794,9 @@ const Assessment: React.FC = () => {
                                         </div>
                                         <div className="p-5 ml-3">
                                             <form className="space-y-2" onSubmit={handleSubmit}>
-
                                                 <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalAssessment_Code" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Project Code<span className='text-red-500'>*</span>
+                                                        Project Code<span className="text-red-500">*</span>
                                                     </label>
 
                                                     <input
@@ -819,18 +808,11 @@ const Assessment: React.FC = () => {
                                                         className="form-input"
                                                     />
                                                     {/* {errors.Assessment_Code && <div className="text-red-500 test2">{errors.Assessment_Code}</div>} */}
-
-
-
                                                 </div>
-                                                {errors.Assessment_Code && (
-                                                    <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1 ">
-                                                        {errors.Assessment_Code}
-                                                    </div>
-                                                )}
+                                                {errors.Assessment_Code && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1 ">{errors.Assessment_Code}</div>}
                                                 <div className="flex flex-row items-center w-full gap-2  sm:gap-4">
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Code Description<span className='text-red-500'>*</span>
+                                                        Code Description<span className="text-red-500">*</span>
                                                     </label>
 
                                                     <input
@@ -841,22 +823,14 @@ const Assessment: React.FC = () => {
                                                         onChange={(e) => handleInputChange('Code_Desc', e.target.value)}
                                                         className="form-input"
                                                     />
-
-
-
                                                 </div>
-                                                {errors.Code_Desc && (
-                                                    <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">
-                                                        {errors.Code_Desc}
-                                                    </div>
-                                                )}
-
+                                                {errors.Code_Desc && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.Code_Desc}</div>}
 
                                                 {has_assessment_code_validity == '1' && (
                                                     <>
                                                         <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                             <label htmlFor="horizontalFrom_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                From Date<span className='text-red-500'>*</span>
+                                                                From Date<span className="text-red-500">*</span>
                                                             </label>
 
                                                             <input
@@ -866,18 +840,11 @@ const Assessment: React.FC = () => {
                                                                 value={inputValues.From_Date}
                                                                 onChange={(e) => handleInputChange('From_Date', e.target.value)}
                                                             />
-
-
-
                                                         </div>
-                                                        {errors.From_Date && (
-                                                            <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
-                                                                {errors.From_Date}
-                                                            </div>
-                                                        )}
+                                                        {errors.From_Date && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">{errors.From_Date}</div>}
                                                         <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                             <label htmlFor="horizontalTo_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                To Date<span className='text-red-500'>*</span>
+                                                                To Date<span className="text-red-500">*</span>
                                                             </label>
 
                                                             <input
@@ -888,14 +855,8 @@ const Assessment: React.FC = () => {
                                                                 onChange={(e) => handleInputChange('To_Date', e.target.value)}
                                                                 min={inputValues.From_Date ? new Date(minToDate).toISOString().split('T')[0] : ''}
                                                             />
-
-
                                                         </div>
-                                                        {errors.To_Date && (
-                                                            <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">
-                                                                {errors.To_Date}
-                                                            </div>
-                                                        )}
+                                                        {errors.To_Date && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.To_Date}</div>}
                                                     </>
                                                 )}
 
@@ -903,7 +864,7 @@ const Assessment: React.FC = () => {
                                                     <>
                                                         <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                             <label htmlFor="horizontalService_From" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                Service From Date<span className='text-red-500'>*</span>
+                                                                Service From Date<span className="text-red-500">*</span>
                                                             </label>
 
                                                             <input
@@ -913,18 +874,11 @@ const Assessment: React.FC = () => {
                                                                 value={inputValues.Service_From}
                                                                 onChange={(e) => handleInputChange('Service_From', e.target.value)}
                                                             />
-
-
-
                                                         </div>
-                                                        {errors.Service_From && (
-                                                            <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1 ">
-                                                                {errors.Service_From}
-                                                            </div>
-                                                        )}
+                                                        {errors.Service_From && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1 ">{errors.Service_From}</div>}
                                                         <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                             <label htmlFor="horizontalService_To" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                Service To Date<span className='text-red-500'>*</span>
+                                                                Service To Date<span className="text-red-500">*</span>
                                                             </label>
                                                             <input
                                                                 id="horizontalService_To"
@@ -934,16 +888,8 @@ const Assessment: React.FC = () => {
                                                                 onChange={(e) => handleInputChange('Service_To', e.target.value)}
                                                                 min={inputValues.Service_From ? new Date(minToDate2).toISOString().split('T')[0] : ''}
                                                             />
-
-
-
-
                                                         </div>
-                                                        {errors.Service_To && (
-                                                            <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
-                                                                {errors.Service_To}
-                                                            </div>
-                                                        )}
+                                                        {errors.Service_To && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">{errors.Service_To}</div>}
                                                     </>
                                                 )}
                                                 <div className="mt-8 flex items-center justify-end">
@@ -1183,8 +1129,10 @@ const Assessment: React.FC = () => {
                 </Transition>
             </div>
             {loading ? ( // Display loader if loading state is true
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
                 </div>
             ) : (
                 <div className="panel mt-6">
@@ -1199,8 +1147,10 @@ const Assessment: React.FC = () => {
                         </div>
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-
-                        <h5 className="font-semibold text-sm dark:text-white-light flex"><IconCode className='w-10 h-5 px-1' />Project Code</h5>
+                        <h5 className="font-semibold text-sm dark:text-white-light flex">
+                            <IconCode className="w-10 h-5 px-1" />
+                            Project Code
+                        </h5>
 
                         <div className="grid lg:grid-cols-5 ltr:ml-auto rtl:mr-auto flex gap-2">
                             {has_assessment_code_validity === '0' && (
@@ -1211,22 +1161,12 @@ const Assessment: React.FC = () => {
                                 </div>
                             )}
                             {has_assessment_code_validity === '0' && (
-
                                 <div>
                                     {/* Hidden file input */}
-                                    <input
-                                        type="file"
-                                        ref={fileInputRef}
-                                        onChange={handleFileChange}
-                                        style={{ display: 'none' }}
-                                        accept=".xlsx, .xls"
-                                    />
+                                    <input type="file" ref={fileInputRef} onChange={handleFileChange} style={{ display: 'none' }} accept=".xlsx, .xls" />
 
                                     {/* Upload button that triggers the hidden file input */}
-                                    <button
-                                        className="btn btn-success button_color"
-                                        onClick={handleUploadClick}
-                                    >
+                                    <button className="btn btn-success button_color" onClick={handleUploadClick}>
                                         Upload&nbsp;Sample&nbsp;Sheet
                                     </button>
                                 </div>
@@ -1253,7 +1193,10 @@ const Assessment: React.FC = () => {
                             records={recordsData}
                             columns={[
                                 {
-                                    accessor: 'assessment_code', title: 'Code Name', sortable: true, render: (row) => {
+                                    accessor: 'assessment_code',
+                                    title: 'Code Name',
+                                    sortable: true,
+                                    render: (row) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1263,12 +1206,15 @@ const Assessment: React.FC = () => {
                                                 </div>
                                             );
                                         } else {
-                                            return (row.assessment_code); // or return an empty string, or a different JSX element
+                                            return row.assessment_code; // or return an empty string, or a different JSX element
                                         }
                                     },
                                 },
                                 {
-                                    accessor: 'code_desc', title: 'Code description', sortable: true, render: (row) => {
+                                    accessor: 'code_desc',
+                                    title: 'Code description',
+                                    sortable: true,
+                                    render: (row) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1278,50 +1224,49 @@ const Assessment: React.FC = () => {
                                                 </div>
                                             );
                                         } else {
-                                            return (row.code_desc); // or return an empty string, or a different JSX element
+                                            return row.code_desc; // or return an empty string, or a different JSX element
                                         }
                                     },
                                 },
-                                ...(has_assessment_code_validity == "1"
+                                ...(has_assessment_code_validity == '1'
                                     ? [
-                                        {
-                                            accessor: 'from_date',
-                                            title: 'Valid From',
-                                            sortable: true,
-                                            render: (row: any) => {
-                                                const isMobileView = window.innerWidth <= 768;
-                                                if (isMobileView) {
-                                                    return (
-                                                        <div className="table-row">
-                                                            <span className="label">Valid From </span>
-                                                            <span className="data">{formatDate(row.from_date)}</span>
-                                                        </div>
-                                                    );
-                                                } else {
-                                                    return (formatDate(row.from_date)); // or return an empty string, or a different JSX element
-                                                }
-                                            },
-
-                                        },
-                                        {
-                                            accessor: 'to_date',
-                                            title: 'Valid Till',
-                                            sortable: true,
-                                            render: (row: any) => {
-                                                const isMobileView = window.innerWidth <= 768;
-                                                if (isMobileView) {
-                                                    return (
-                                                        <div className="table-row">
-                                                            <span className="label">Valid Till </span>
-                                                            <span className="data">{formatDate(row.to_date)}</span>
-                                                        </div>
-                                                    );
-                                                } else {
-                                                    return (formatDate(row.to_date)); // or return an empty string, or a different JSX element
-                                                }
-                                            },
-                                        },
-                                    ]
+                                          {
+                                              accessor: 'from_date',
+                                              title: 'Valid From',
+                                              sortable: true,
+                                              render: (row: any) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                      return (
+                                                          <div className="table-row">
+                                                              <span className="label">Valid From </span>
+                                                              <span className="data">{formatDate(row.from_date)}</span>
+                                                          </div>
+                                                      );
+                                                  } else {
+                                                      return formatDate(row.from_date); // or return an empty string, or a different JSX element
+                                                  }
+                                              },
+                                          },
+                                          {
+                                              accessor: 'to_date',
+                                              title: 'Valid Till',
+                                              sortable: true,
+                                              render: (row: any) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                      return (
+                                                          <div className="table-row">
+                                                              <span className="label">Valid Till </span>
+                                                              <span className="data">{formatDate(row.to_date)}</span>
+                                                          </div>
+                                                      );
+                                                  } else {
+                                                      return formatDate(row.to_date); // or return an empty string, or a different JSX element
+                                                  }
+                                              },
+                                          },
+                                      ]
                                     : []),
                                 {
                                     accessor: 'is_active',
@@ -1336,56 +1281,56 @@ const Assessment: React.FC = () => {
                                                 return <span style={{ color: 'red' }}>InActive</span>;
                                             }
                                             return null;
-                                        }
+                                        };
                                         if (isMobileView) {
                                             return (
                                                 <div className="table-row">
-                                                    <span className="label">Status  </span>
+                                                    <span className="label">Status </span>
                                                     <span className="data">{statuslabel()}</span>
                                                 </div>
                                             );
                                         } else {
-                                            return (statuslabel()); // or return an empty string, or a different JSX element
+                                            return statuslabel(); // or return an empty string, or a different JSX element
                                         }
                                     },
-
                                 },
                                 ...(has_project_code !== '1'
                                     ? [
-                                        {
-                                            accessor: '',
-                                            title: 'Service Dates',
-                                            sortable: true,
-                                            render: (rowData: any) => {
-                                                const isMobileView = window.innerWidth <= 768;
-                                                if (isMobileView) {
-                                                    return (
-                                                        <div className="table-row">
-                                                            <span className="label">Service Dates  </span>
-                                                            <span className="data">
-                                                                <div onClick={() => handleservice(rowData)}>
-                                                                    <IconPlus className='datatable-icon' />
-                                                                </div>
-                                                                <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
-                                                                    <IconEye className='datatable-icon' />
-                                                                </div>
-                                                            </span>
-                                                        </div>
-                                                    );
-                                                } else {
-                                                    return <div className="flex">
-                                                        <div onClick={() => handleservice(rowData)}>
-                                                            <IconPlus className='datatable-icon' />
-                                                        </div>
-                                                        <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
-                                                            <IconEye className='datatable-icon' />
-                                                        </div>
-                                                    </div>; // or return an empty string, or a different JSX element
-                                                }
-                                            },
-
-                                        },
-                                    ]
+                                          {
+                                              accessor: '',
+                                              title: 'Service Dates',
+                                              sortable: true,
+                                              render: (rowData: any) => {
+                                                  const isMobileView = window.innerWidth <= 768;
+                                                  if (isMobileView) {
+                                                      return (
+                                                          <div className="table-row">
+                                                              <span className="label">Service Dates </span>
+                                                              <span className="data">
+                                                                  <div onClick={() => handleservice(rowData)}>
+                                                                      <IconPlus className="datatable-icon" />
+                                                                  </div>
+                                                                  <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
+                                                                      <IconEye className="datatable-icon" />
+                                                                  </div>
+                                                              </span>
+                                                          </div>
+                                                      );
+                                                  } else {
+                                                      return (
+                                                          <div className="flex">
+                                                              <div onClick={() => handleservice(rowData)}>
+                                                                  <IconPlus className="datatable-icon" />
+                                                              </div>
+                                                              <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
+                                                                  <IconEye className="datatable-icon" />
+                                                              </div>
+                                                          </div>
+                                                      ); // or return an empty string, or a different JSX element
+                                                  }
+                                              },
+                                          },
+                                      ]
                                     : []),
                                 {
                                     accessor: 'edit',
@@ -1396,19 +1341,20 @@ const Assessment: React.FC = () => {
                                         if (isMobileView) {
                                             return (
                                                 <div className="table-row">
-                                                    <span className="label">Edit  </span>
+                                                    <span className="label">Edit </span>
                                                     <span className="data" onClick={() => handleEditClick(rowData)}>
-                                                        <IconPencil className='datatable-icon' />
+                                                        <IconPencil className="datatable-icon" />
                                                     </span>
                                                 </div>
                                             );
                                         } else {
-                                            return <div onClick={() => handleEditClick(rowData)}>
-                                                <IconPencil />
-                                            </div>; // or return an empty string, or a different JSX element
+                                            return (
+                                                <div onClick={() => handleEditClick(rowData)}>
+                                                    <IconPencil />
+                                                </div>
+                                            ); // or return an empty string, or a different JSX element
                                         }
                                     },
-
                                 },
                             ]}
                             totalRecords={initialRecords.length}
@@ -1459,7 +1405,7 @@ const Assessment: React.FC = () => {
                                             </button>
                                         </div>
                                         <div className="p-5">
-                                            <table >
+                                            <table>
                                                 <thead>
                                                     <tr>
                                                         <th className="mb-5 mr-5 text-xs">Sr No.</th>

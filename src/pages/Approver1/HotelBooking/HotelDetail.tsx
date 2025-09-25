@@ -100,7 +100,7 @@ interface PackageData {
     created: string;
     comment_taxivaxi: string;
     comment_client: string;
-    from_city:string;
+    from_city: string;
 }
 interface Invoice {
     total: string;
@@ -529,7 +529,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                 window.location.reload(); // Reload the page after the user clicks "OK"
                             }
                         });
-                    }  else {
+                    } else {
                         const message = data.error;
                         // setloading3(false);
                         // Handle error or display error message
@@ -564,33 +564,35 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 <div className="flex justify-center gap-2">
                     {Data && (
                         <>
-                            {Data.status === 'Pending for Approval' || Data.status === 'TBA Unassigned | Pending for Approval' && Data.journey_id == '0' && (
-                                <>
-                                    {has_auth_level === '1' ? (
-                                        sbtBooking === '1' ? (
-                                            <button type="submit" className="btn btn-outline-success" onClick={handleDetailsButtonClick}>
+                            {Data.status === 'Pending for Approval' ||
+                                (Data.status === 'TBA Unassigned | Pending for Approval' && Data.journey_id == '0' && (
+                                    <>
+                                        {has_auth_level === '1' ? (
+                                            sbtBooking === '1' ? (
+                                                <button type="submit" className="btn btn-outline-success" onClick={handleDetailsButtonClick}>
+                                                    Approve
+                                                </button>
+                                            ) : null
+                                        ) : (
+                                            <button type="submit" className="btn btn-outline-success" onClick={Approve}>
                                                 Approve
                                             </button>
-                                        ) : null
-                                    ) : (
-                                        <button type="submit" className="btn btn-outline-success" onClick={Approve}>
-                                            Approve
+                                        )}
+
+                                        <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
+                                            Reject
                                         </button>
-                                    )}
+                                    </>
+                                ))}
 
-                                    <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
-                                        Reject
-                                    </button>
-                                </>
-                            )}
-
-                            {Data.status == 'Approved' || Data.status =='TBA | Approved' && Data.status_auth_taxivaxi == '0' && Data.journey_id == '0' && (
-                                <>
-                                    <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
-                                        Reject
-                                    </button>
-                                </>
-                            )}
+                            {Data.status == 'Approved' ||
+                                (Data.status == 'TBA | Approved' && Data.status_auth_taxivaxi == '0' && Data.journey_id == '0' && (
+                                    <>
+                                        <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
+                                            Reject
+                                        </button>
+                                    </>
+                                ))}
                             {/* {Data.booking_status == 'Rejected By Approver' && Data.status_auth_taxivaxi == '0' &&(
                     <>
                        <button type='submit' className='btn btn-outline-success' onClick={Approve}>
@@ -947,8 +949,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
             </div>
 
             {loading ? ( // Display loader if loading state is true
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
                 </div>
             ) : (
                 <div className="">
@@ -1001,15 +1005,15 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr> */}
                                                                 <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    {Admin_id == '1' && (
-<tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                </tr>
+                                                                {Admin_id == '1' && (
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">From City</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                     </tr>
-                                                                    )}
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
@@ -1264,15 +1268,15 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr> */}
                                                                 <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    {Admin_id == '1' && (
-<tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                </tr>
+                                                                {Admin_id == '1' && (
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">From City</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                     </tr>
-                                                                    )}
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
@@ -1488,7 +1492,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {(Data.status == 'Pending for Approval'  || Data.status == 'TBA Unassigned | Pending for Approval') && (
+                            {(Data.status == 'Pending for Approval' || Data.status == 'TBA Unassigned | Pending for Approval') && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1527,15 +1531,15 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr> */}
                                                                 <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    {Admin_id == '1' && (
-<tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                </tr>
+                                                                {Admin_id == '1' && (
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">From City</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                     </tr>
-                                                                    )}
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
@@ -1790,15 +1794,15 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr> */}
                                                                 <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    {Admin_id == '1' && (
-<tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                </tr>
+                                                                {Admin_id == '1' && (
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">From City</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                     </tr>
-                                                                    )}
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
@@ -2060,15 +2064,15 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr> */}
                                                                 <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    {Admin_id == '1' && (
-<tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                </tr>
+                                                                {Admin_id == '1' && (
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">From City</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                     </tr>
-                                                                    )}
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
@@ -2331,15 +2335,15 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr> */}
                                                                 <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    {Admin_id == '1' && (
-<tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                </tr>
+                                                                {Admin_id == '1' && (
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">From City</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                     </tr>
-                                                                    )}
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
@@ -2600,15 +2604,15 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr> */}
                                                                 <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    {Admin_id == '1' && (
-<tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                </tr>
+                                                                {Admin_id == '1' && (
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">From City</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                     </tr>
-                                                                    )}
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
@@ -2863,15 +2867,15 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr> */}
                                                                 <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    {Admin_id == '1' && (
-<tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                </tr>
+                                                                {Admin_id == '1' && (
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">From City</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                     </tr>
-                                                                    )}
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
@@ -3158,6 +3162,18 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title "> Booking Status</td>
                                                                         <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                                     </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">
+                                                                            {Data.voucher ? (
+                                                                                <a href={Data.voucher} target="_blank" rel="noopener noreferrer" style={{ color: 'blue', textDecoration: 'underline' }}>
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Voucher is not available</span>
+                                                                            )}
+                                                                        </td>
+                                                                    </tr>
                                                                     {/* <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                                 <td className="mb-5 mr-5 table-cell">
@@ -3166,19 +3182,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                     {Data.room_type_2_name}
                                                                 </td>
                                                             </tr> */}
-                                                            
 
-                                                        
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title "> Visiting City </td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                     </tr>
-                                                                        
+
                                                                     {Admin_id == '1' && (
-<tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">From City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
-                                                                    </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">From City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
+                                                                        </tr>
                                                                     )}
 
                                                                     <tr>
@@ -3332,7 +3346,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                        {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-5 px-6 cards-top-border">
                                                     <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -3344,11 +3358,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Invoice Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.created)}</td>
                                                                     </tr>
-                                                                    {/* <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Ticket Price</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.total}</td>
-                                                </tr> */}
-
+                                                                
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Voucher</td>
                                                                         <td className="mb-5 mr-5 table-cell title">
@@ -3372,7 +3382,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> */}
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -3533,6 +3543,18 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                         <td className="mb-5 mr-5 table-cell title text-red-500">{Data.taxivaxi_reject_reason}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">
+                                                                            {Data.voucher ? (
+                                                                                <a href={Data.voucher} target="_blank" rel="noopener noreferrer" style={{ color: 'blue', textDecoration: 'underline' }}>
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Voucher is not available</span>
+                                                                            )}
+                                                                        </td>
                                                                     </tr>
                                                                     {/* <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
@@ -3697,7 +3719,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                        {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                 <div className="py-5 px-6 cards-top-border">
                                                     <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -3709,25 +3731,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Invoice Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.created)}</td>
                                                                     </tr>
-                                                                    {/* <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Ticket Price</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.total}</td>
-                                                </tr> */}
-
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Voucher</td>
-                                                                        <td className="mb-5 mr-5 table-cell title">
-                                                                            {Data.voucher ? (
-                                                                                <a href={Data.voucher} target="_blank" rel="noopener noreferrer" style={{ color: 'blue', textDecoration: 'underline' }}>
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <span style={{ color: 'red' }}>Voucher is not available</span>
-                                                                            )}
-                                                                        </td>
-                                                                    </tr>
-
-                                                                    <tr>
+                                                            <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                     </tr>
@@ -3737,7 +3741,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> */}
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -3903,15 +3907,15 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr> */}
                                                                 <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    {Admin_id == '1' && (
-<tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                </tr>
+                                                                {Admin_id == '1' && (
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">From City</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                     </tr>
-                                                                    )}
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
@@ -4179,10 +4183,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                     </tr>
                                                                     {Admin_id == '1' && (
-<tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">From City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
-                                                                    </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">From City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
+                                                                        </tr>
                                                                     )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
@@ -4447,10 +4451,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                     </tr>
                                                                     {Admin_id == '1' && (
-<tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">From City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
-                                                                    </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">From City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
+                                                                        </tr>
                                                                     )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>

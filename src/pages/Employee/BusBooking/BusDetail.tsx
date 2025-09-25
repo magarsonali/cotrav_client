@@ -1068,8 +1068,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 {Data && (
                     <div>
                         {loading ? ( // Display loader if loading state is true
-                            <div className="loader custom-loader item-center justify-center">
-                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                <div className="theme loader mb-4">
+                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                </div>
                             </div>
                         ) : (
                             <div>
@@ -1406,6 +1408,21 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                         </tr>
                                                                         <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                            {InvoiceData.map((invoice, index) => (
+                                                                                <td className="mb-5 mr-5 table-cell title">
+                                                                                    {invoice.ticket ? (
+                                                                                        <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
+                                                                                            {' '}
+                                                                                            Click To Open
+                                                                                        </a>
+                                                                                    ) : (
+                                                                                        <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                    )}
+                                                                                </td>
+                                                                            ))}
+                                                                        </tr>
+                                                                        <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Bus Priority Requested</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.bus_type_priority_1}
@@ -1612,7 +1629,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                                {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                         <div className="py-5 px-6 cards-top-border">
                                                             <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -1650,7 +1667,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
+                                                </div> */}
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2928,6 +2945,21 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.spoc_cancel_date)}</td>
                                                                         </tr>
                                                                         <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                            {InvoiceData.map((invoice, index) => (
+                                                                                <td className="mb-5 mr-5 table-cell title">
+                                                                                    {invoice.ticket ? (
+                                                                                        <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
+                                                                                            {' '}
+                                                                                            Click To Open
+                                                                                        </a>
+                                                                                    ) : (
+                                                                                        <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                    )}
+                                                                                </td>
+                                                                            ))}
+                                                                        </tr>
+                                                                        <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Bus Priority Requested</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.bus_type_priority_1}
@@ -3077,7 +3109,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
-                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                                {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                         <div className="py-5 px-6 cards-top-border">
                                                             <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -3115,7 +3147,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
+                                                </div> */}
                                                 {Data.created_type == 'Spoc' ||
                                                     (Data.created_type == 'spoc' && (
                                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">

@@ -519,16 +519,16 @@ const Flight: React.FC = () => {
     // Function to handle cancellation request
     const handleCancel = async (rowData: RowData) => {
         const { reference_no: referenceNo } = rowData;
-            if (!InputValues.Comment.trim()) {
-                    Swal.fire({
-                        // title: 'Error',
-                        title: 'Cancellation reason is required',
-                        confirmButtonColor: '#d33',
-                        // icon: 'error',
-                        customClass: 'sweet-alerts',
-                    });
-                    return; // Exit if the comment is empty
-                }
+        if (!InputValues.Comment.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Cancellation reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
         try {
             if (access_token) {
                 const reference_no = rowData.reference_no;
@@ -817,8 +817,10 @@ const Flight: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1119,8 +1121,10 @@ const Flight: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1467,8 +1471,10 @@ const Flight: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1780,8 +1786,10 @@ const Flight: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">

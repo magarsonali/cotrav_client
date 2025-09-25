@@ -428,7 +428,7 @@ const Dashboard: React.FC = () => {
     return (
         <div>
             {/* {loading ? ( // Display loader if loading state is true
-                <div className="loader custom-loader item-center justify-center">
+                <div className="theme loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : ( */}
@@ -501,7 +501,7 @@ const Dashboard: React.FC = () => {
                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                             <h6 className="font-bold mt-2 text-sm text-center">Upcoming Bookings</h6>
                             {loading ? ( // Display loader if loading state is true
-                                <div className="loader custom-loader item-center justify-center">
+                                <div className="theme loader custom-loader item-center justify-center">
                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                 </div>
                             ) : (
@@ -521,7 +521,7 @@ const Dashboard: React.FC = () => {
                             <h6 className="font-bold mt-2 text-sm text-center">Trips Today/Tomorrow</h6>
 
                             {loading ? ( // Display loader if loading state is true
-                                <div className="loader custom-loader item-center justify-center">
+                                <div className="theme loader custom-loader item-center justify-center">
                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                 </div>
                             ) : (
@@ -549,7 +549,7 @@ const Dashboard: React.FC = () => {
                             <h6 className="font-bold mt-2 text-sm text-center">Invoice - Pending Approval</h6>
 
                             {loading ? ( // Display loader if loading state is true
-                                <div className="loader custom-loader item-center justify-center">
+                                <div className="theme loader custom-loader item-center justify-center">
                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                 </div>
                             ) : (

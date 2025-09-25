@@ -1522,8 +1522,10 @@ const Detail: React.FC = () => {
                 {Data && (
                     <div>
                         {loading ? ( // Display loader if loading state is true
-                            <div className="loader custom-loader item-center justify-center">
-                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                <div className="theme loader mb-4">
+                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                </div>
                             </div>
                         ) : (
                             <div>
@@ -2608,6 +2610,19 @@ const Detail: React.FC = () => {
                                                                                     <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                                 </tr>
                                                                                 <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">
+                                                                                            {Data.duty_slip ? (
+                                                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                                    {' '}
+                                                                                                    Click To Open
+                                                                                                </a>
+                                                                                            ) : (
+                                                                                                <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                            )}
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>
                                                                                 </tr>
@@ -2735,7 +2750,7 @@ const Detail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {Data.invoice_status_str == 'Pending SPOC Approval' && (
+                                                        {/* {Data.invoice_status_str == 'Pending SPOC Approval' && (
                                                             <div>
                                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                     <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2859,7 +2874,7 @@ const Detail: React.FC = () => {
                                                                 </div>
                                                             </>
                                                         )}
-                                                        {/* <div className="grid grid-rows-7"> */}
+                                                    
                                                         {Data.invoice_status_str == 'Cleared for Billing' && (
                                                             <>
                                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -2940,18 +2955,18 @@ const Detail: React.FC = () => {
                                                                                             <td className="mb-5 mr-5 table-cell">No Email Attatchment</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell title">Duty Slip</td>
-                                                                                            <td className="mb-5 mr-5 table-cell title">
-                                                                                                {/* {!isFileAvailable ? (
-                                                                                                    <span style={{ color: 'red' }}>Duty Slip Not Available</span>
-                                                                                                ) : ( */}
+                                                                                        <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">
+                                                                                            {Data.duty_slip ? (
                                                                                                 <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                                     {' '}
                                                                                                     Click To Open
                                                                                                 </a>
-                                                                                                {/* )} */}
-                                                                                            </td>
-                                                                                        </tr>
+                                                                                            ) : (
+                                                                                                <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                            )}
+                                                                                        </td>
+                                                                                    </tr>
                                                                                         <tr>
                                                                                             <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
@@ -2998,7 +3013,7 @@ const Detail: React.FC = () => {
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    {/* </div> */}
+                                                                
                                                                 </div>
                                                             </>
                                                         )}
@@ -3185,7 +3200,7 @@ const Detail: React.FC = () => {
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        )}
+                                                        )} */}
                                                         {Data.created_type == 'Spoc' ||
                                                             (Data.created_type == 'spoc' && (
                                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">

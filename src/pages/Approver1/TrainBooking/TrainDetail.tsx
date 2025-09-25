@@ -71,6 +71,10 @@ interface PackageData {
     user_email: string;
     auth_reject_reason: string;
     reference_no: string;
+    preferred_trains: string;
+    comment_client : string;
+    pickup_datetime_taxivaxi : string;
+    comment_taxivaxi: string;
 }
 interface Invoice {
     total: string;
@@ -413,7 +417,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                 window.location.reload(); // Reload the page after the user clicks "OK"
                             }
                         });
-                    }  else {
+                    } else {
                         const message = data.error;
                         // setloading3(false);
                         // Handle error or display error message
@@ -684,8 +688,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             {Data && (
                 <div>
                     {loading ? ( // Display loader if loading state is true
-                        <div className="loader custom-loader item-center justify-center">
-                            <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                        <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                            <div className="theme loader mb-4">
+                                <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                            </div>
                         </div>
                     ) : (
                         <div className=" ">
@@ -2206,10 +2212,21 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title ">Booking Status</td>
                                                                     <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                 </tr>
-                                                                {/* <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                            <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                        </tr> */}
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                    {InvoiceData.map((invoice, index) => (
+                                                                        <td className="mb-5 mr-5 table-cell title">
+                                                                            {invoice.ticket ? (
+                                                                                <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
+                                                                                    {' '}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                            )}
+                                                                        </td>
+                                                                    ))}
+                                                                </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title ">Coach Priority Requested</td>
                                                                     <td className="mb-5 mr-5 table-cell">
@@ -2235,7 +2252,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Trains</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.preferred_trains}</td>
                                                                 </tr>
                                                                 {Data && (
                                                                     <tr>
@@ -2352,27 +2369,27 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title ">Assign Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_assign_time)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Coach Type</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.coach_type_allocated}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.coach_type_allocated}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Train Name</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.train_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.train_name}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Train Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.train_number}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.train_number}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Quota Used</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.quota}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.quota}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">PNR Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.pnr_number}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Boarding point</td>
@@ -2380,7 +2397,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title ">Boarding Date Time </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime_taxivaxi)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime_taxivaxi)}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -2388,7 +2405,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                        {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                 <div className="py-5 px-6 cards-top-border">
                                                     <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
@@ -2401,14 +2418,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title ">Invoice Date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
                                                                         </tr>
-                                                                        {/* <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Ticket Price</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{invoice.total}</td>
-                                                                        </tr> */}
-                                                                        {/* <tr>
-                                          <td className="mb-5 mr-5 table-cell">Management Fees</td>
-                                          <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
-                                      </tr> */}
+                                                                        
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Ticket</td>
@@ -2434,7 +2444,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> */}
 
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2445,11 +2455,11 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Client Comment</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.comment_taxivaxi || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>

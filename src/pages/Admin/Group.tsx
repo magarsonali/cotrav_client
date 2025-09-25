@@ -51,7 +51,7 @@ interface InputState {
     auth_name2: string;
     group_name2: string;
 }
-const Group : React.FC = () => {
+const Group: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     // const navigate = useNavigate();
@@ -80,16 +80,16 @@ const Group : React.FC = () => {
     const Admin_id = localStorage.getItem('admin_admin_id');
     const navigate = useNavigate();
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
-        const defaultFont = 'Nunito, sans-serif';
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
-      }
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+    }
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
     const [inputValues, setInputValues] = useState({
@@ -145,7 +145,7 @@ const Group : React.FC = () => {
                 [field]: '',
             });
         }
-    }
+    };
     const handleCheckboxChange = (name: string, value: boolean) => {
         setCheckboxValues((prevState) => ({
             ...prevState,
@@ -170,7 +170,7 @@ const Group : React.FC = () => {
             return;
         }
     };
-  
+
     useEffect(() => {
         // Fetch data from API
         fetchData();
@@ -198,12 +198,12 @@ const Group : React.FC = () => {
                 }
 
                 const responseData = await response.json();
-               
+
                 // console.log(responseData);
                 const data = responseData.response.Groups;
                 // console.log(data);
                 const bookings = data;
-                // 
+                //
 
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings);
@@ -231,7 +231,7 @@ const Group : React.FC = () => {
     useEffect(() => {
         const filteredData = initialRecords.filter((item) => {
             return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
+        });
         setRecordsData(filteredData.slice(0, pageSize));
         setPage(1);
     }, [search]);
@@ -290,7 +290,7 @@ const Group : React.FC = () => {
     };
     const handleSubmit = async () => {
         if (!validateForm()) return;
-       
+
         try {
             // console.log('hello');
             if (access_token) {
@@ -298,7 +298,7 @@ const Group : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 // formData.append('budget', budget);
-    
+
                 formData.append('group_name', inputValues.group_name);
                 formData.append('auth_name', inputValues.auth_name);
                 formData.append('auth_cid', inputValues.approve_id);
@@ -312,12 +312,12 @@ const Group : React.FC = () => {
                 formData.append('is_hotel', checkboxValues.is_hotel.toString());
                 formData.append('is_train', checkboxValues.is_train.toString());
                 formData.append('is_flight', checkboxValues.is_flight.toString());
-              
-// console.log(formData.toString());
+
+                // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Add New Group ',
                     // html: '<span style="color: green;">Are you sure you want to approve this hotel booking?</span>',
-                    html:'<span style="color:green">Are you sure you want to add new group ?</span>' ,
+                    html: '<span style="color:green">Are you sure you want to add new group ?</span>',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -325,7 +325,7 @@ const Group : React.FC = () => {
                     confirmButtonText: 'Add',
                     customClass: 'sweet-alerts',
                 });
-    
+
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/addGroup`, {
                         method: 'POST',
@@ -338,20 +338,20 @@ const Group : React.FC = () => {
                     // console.log(data);
                     if (response.ok && data.success === '1') {
                         const message = data.response.message;
-                        
+
                         setModal2(false);
                         window.location.reload();
                         setInputValues({
                             group_auth_email: '',
-        group_auth_contact: '',
-        approve_password: '',
-        auth_name: '',
-        approve_id: '',
-        group_name: '',
+                            group_auth_contact: '',
+                            approve_password: '',
+                            auth_name: '',
+                            approve_id: '',
+                            group_name: '',
 
-        group_auth_email2: '',
-        auth_name2: '',
-        group_name2: '',
+                            group_auth_email2: '',
+                            auth_name2: '',
+                            group_name2: '',
                         });
                         setCheckboxValues({
                             is_bus: false,
@@ -367,21 +367,21 @@ const Group : React.FC = () => {
 
                         navigate('/Admin/Group', { state: { message } });
                     } else {
-                            const message2 = data.error;
-                            Swal.fire({
-                                // icon: 'error',
-                                title: 'Something Went Wrong',
-                                customClass: 'sweet-alerts',
-                                text: message2, // Your error message
-                            });
-                        }
+                        const message2 = data.error;
+                        Swal.fire({
+                            // icon: 'error',
+                            title: 'Something Went Wrong',
+                            customClass: 'sweet-alerts',
+                            text: message2, // Your error message
+                        });
+                    }
                 }
             }
         } catch (error) {
             // console.error('Error fetching data:', error);
         }
     };
-    
+
     const handleEdit = async () => {
         try {
             if (access_token) {
@@ -389,25 +389,24 @@ const Group : React.FC = () => {
                 formData.append('access_token', access_token);
 
                 // if (parseInt(budget) === 0) {
-                    formData.append('group_name', inputValues.group_name2);
-                    formData.append('auth_name', inputValues.auth_name2);
-                    
-                   
-                    formData.append('auth_email ', inputValues.group_auth_email2);
-                    formData.append('is_outstation ', checkboxValues.is_outstation.toString());
-                    formData.append('is_bus', checkboxValues.is_bus.toString());
-                    formData.append('is_radio', checkboxValues.is_radio.toString());
-                    formData.append('is_local', checkboxValues.is_local.toString());
+                formData.append('group_name', inputValues.group_name2);
+                formData.append('auth_name', inputValues.auth_name2);
 
-                    const response = await fetch(`${API_BASE_URL}/editGroup`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData,
-                    });
-                    const responseData = await response.json();
-                }
+                formData.append('auth_email ', inputValues.group_auth_email2);
+                formData.append('is_outstation ', checkboxValues.is_outstation.toString());
+                formData.append('is_bus', checkboxValues.is_bus.toString());
+                formData.append('is_radio', checkboxValues.is_radio.toString());
+                formData.append('is_local', checkboxValues.is_local.toString());
+
+                const response = await fetch(`${API_BASE_URL}/editGroup`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData,
+                });
+                const responseData = await response.json();
+            }
             // }
         } catch (error) {
             // console.error('Error fetching data:', error);
@@ -466,64 +465,62 @@ const Group : React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-    
-          const responseData = await response.json();
-        //   console.log(responseData);
-          return responseData.response.Groups; // Return the AssCodes array
+
+                const responseData = await response.json();
+                //   console.log(responseData);
+                return responseData.response.Groups; // Return the AssCodes array
+            }
+        } catch (error) {
+            //   console.error('Error fetching data', error);
+            throw error; // Ensure to throw the error to be caught in handleDownloadClick
         }
-     } catch (error) {
-        //   console.error('Error fetching data', error);
-          throw error; // Ensure to throw the error to be caught in handleDownloadClick
-        }
-      };
-      const [buttonDisabled, setButtonDisabled] = useState(false); 
-      const handleDownloadClick = async () => {
+    };
+    const [buttonDisabled, setButtonDisabled] = useState(false);
+    const handleDownloadClick = async () => {
         try {
             setButtonDisabled(true);
-          const data = await fetchDownloadData();
-        //   console.log('Fetched data:', data);
-          if (data && Array.isArray(data)) {
-            downloadExcel(data);
-          } else {
-           
-            Swal.fire({
-                title: 'No Data Found',
-                // text: 'Please fill in at least one field to proceed.',
-                customClass: 'sweet-alerts',
-                confirmButtonText: 'OK',
-            });
-          }
+            const data = await fetchDownloadData();
+            //   console.log('Fetched data:', data);
+            if (data && Array.isArray(data)) {
+                downloadExcel(data);
+            } else {
+                Swal.fire({
+                    title: 'No Data Found',
+                    // text: 'Please fill in at least one field to proceed.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+            }
         } catch (error) {
-        //   console.error('Error downloading data:', error);
-        }
-        finally{
+            //   console.error('Error downloading data:', error);
+        } finally {
             setButtonDisabled(false);
         }
-      };
-    
-      const downloadExcel = (data: any) => {
+    };
+
+    const downloadExcel = (data: any) => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
         const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
         const blob = new Blob([excelBuffer], { type: 'application/octet-stream' });
         saveAs(blob, 'Group.xlsx');
-      };
-      const isMobileView = window.innerWidth <= 768;
-    const handleModel = async() =>{
+    };
+    const isMobileView = window.innerWidth <= 768;
+    const handleModel = async () => {
         setModal1(false);
         setModal2(false);
         setInputValues({
             group_auth_email: '',
-group_auth_contact: '',
-approve_password: '',
-auth_name: '',
-approve_id: '',
-group_name: '',
+            group_auth_contact: '',
+            approve_password: '',
+            auth_name: '',
+            approve_id: '',
+            group_name: '',
 
-group_auth_email2: '',
-auth_name2: '',
-group_name2: '',
+            group_auth_email2: '',
+            auth_name2: '',
+            group_name2: '',
         });
         setCheckboxValues({
             is_bus: false,
@@ -536,7 +533,7 @@ group_name2: '',
             is_meal: false,
             is_frro: false,
         });
-    }
+    };
     return (
         <div>
             <div className="mb-5">
@@ -575,7 +572,7 @@ group_name2: '',
                                             <form className="space-y-3">
                                                 <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Group Name<span className='text-red-500'>*</span>
+                                                        Group Name<span className="text-red-500">*</span>
                                                     </label>
                                                     <input
                                                         id="horizontalName"
@@ -588,7 +585,7 @@ group_name2: '',
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Authenticator Name<span className='text-red-500'>*</span>
+                                                        Authenticator Name<span className="text-red-500">*</span>
                                                     </label>
                                                     <input
                                                         id="horizontalEmail"
@@ -601,7 +598,7 @@ group_name2: '',
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Authenticator Email<span className='text-red-500'>*</span>
+                                                        Authenticator Email<span className="text-red-500">*</span>
                                                     </label>
                                                     <input
                                                         id="horizontalUserName"
@@ -614,7 +611,7 @@ group_name2: '',
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Tour Type<span className='text-red-500'>*</span>
+                                                        Tour Type<span className="text-red-500">*</span>
                                                     </label>
                                                     <label className="inline-flex ml-2 ">
                                                         <input
@@ -699,7 +696,7 @@ group_name2: '',
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Add New Group</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={handleModel}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleModel}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -707,9 +704,9 @@ group_name2: '',
                                             <form className="space-y-3">
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2 ">
-                                                        Group Name<span className='text-red-500'>*</span>
+                                                        Group Name<span className="text-red-500">*</span>
                                                     </label>
-                                                   
+
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -718,19 +715,13 @@ group_name2: '',
                                                         onChange={(e) => handleInputChange('group_name', e.target.value)}
                                                         className="form-input "
                                                     />
-                                                    
-                                                   
                                                 </div>
-                                                {errors.group_name && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
-                                                    {errors.group_name}
-                                                </div>
-                                            )}
+                                                {errors.group_name && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">{errors.group_name}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4  sm:ltr:mr-2 rtl:ml-2">
-                                                        Group Approver Name<span className='text-red-500'>*</span>
+                                                        Group Approver Name<span className="text-red-500">*</span>
                                                     </label>
-                                                   
+
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -739,20 +730,14 @@ group_name2: '',
                                                         onChange={(e) => handleInputChange('auth_name', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                     
-                                               
                                                 </div>
-                                                {errors.auth_name && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
-                                                    {errors.auth_name}
-                                                </div>
-                                            )}
-                                               
+                                                {errors.auth_name && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">{errors.auth_name}</div>}
+
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className=" w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Group Approver Email<span className='text-red-500'>*</span>
+                                                        Group Approver Email<span className="text-red-500">*</span>
                                                     </label>
-                                                   
+
                                                     <input
                                                         id="horizontalName"
                                                         type="email"
@@ -761,20 +746,14 @@ group_name2: '',
                                                         onChange={(e) => handleInputChange('group_auth_email', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                   
-                                                  
-                                                </div> 
-                                                {errors.group_auth_email && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">
-                                                    {errors.group_auth_email}
                                                 </div>
-                                            )}
-                                                
+                                                {errors.group_auth_email && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.group_auth_email}</div>}
+
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Group Approver Employee ID<span className='text-red-500'>*</span>
+                                                        Group Approver Employee ID<span className="text-red-500">*</span>
                                                     </label>
-                                                   
+
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -783,40 +762,28 @@ group_name2: '',
                                                         onChange={(e) => handleInputChange('approve_id', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                   
-                                              
                                                 </div>
-                                                {errors.approve_id && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">
-                                                    {errors.approve_id}
-                                                </div>
-                                            )}
+                                                {errors.approve_id && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.approve_id}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Group Approver Contact No<span className='text-red-500'>*</span>
+                                                        Group Approver Contact No<span className="text-red-500">*</span>
                                                     </label>
-                                                   
+
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
                                                         placeholder="Group Approver Contact Number"
                                                         value={inputValues.group_auth_contact}
-                                                        
                                                         onChange={(e) => handleInputChange('group_auth_contact', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                    
                                                 </div>
-                                                {errors.group_auth_contact && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
-                                                    {errors.group_auth_contact}
-                                                </div>
-                                            )}
+                                                {errors.group_auth_contact && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">{errors.group_auth_contact}</div>}
                                                 <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Approver Password<span className='text-red-500'>*</span>
+                                                        Approver Password<span className="text-red-500">*</span>
                                                     </label>
-                                                   
+
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -825,96 +792,90 @@ group_name2: '',
                                                         onChange={(e) => handleInputChange('approve_password', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                    
-                                                    </div>
-                                                    {errors.approve_password && (
-                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
-                                                    {errors.approve_password}
                                                 </div>
+                                                {errors.approve_password && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">{errors.approve_password}</div>}
 
-                                            )}
-                                               
-                                               <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
+                                                <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Tour Type<span className='text-red-500'>*</span>
+                                                        Tour Type<span className="text-red-500">*</span>
                                                     </label>
                                                     <div className="Row ml-4">
                                                         <div className="grid  grid-cols-4 ">
                                                             <div>
-                                                            <label className="inline-flex ml-2">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_local}
-                                                                    onChange={(e) => handleCheckboxChange('is_local', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Local</span>
-                                                            </label>
+                                                                <label className="inline-flex ml-2">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        className="form-checkbox w-3 h-3"
+                                                                        checked={checkboxValues.is_local}
+                                                                        onChange={(e) => handleCheckboxChange('is_local', e.target.checked)}
+                                                                    />
+                                                                    <span className="test2">Local</span>
+                                                                </label>
 
-                                                            <label className="inline-flex ml-2 ">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_outstation}
-                                                                    onChange={(e) => handleCheckboxChange('is_outstation', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Outstation</span>
-                                                            </label>
+                                                                <label className="inline-flex ml-2 ">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        className="form-checkbox w-3 h-3"
+                                                                        checked={checkboxValues.is_outstation}
+                                                                        onChange={(e) => handleCheckboxChange('is_outstation', e.target.checked)}
+                                                                    />
+                                                                    <span className="test2">Outstation</span>
+                                                                </label>
                                                             </div>
                                                             <div>
-                                                            <label className="inline-flex ml-2 ">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_bus}
-                                                                    onChange={(e) => handleCheckboxChange('is_bus', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Bus</span>
-                                                            </label>
-                                                            <br/>
-                                                            <label className="inline-flex ml-2 ">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_train}
-                                                                    onChange={(e) => handleCheckboxChange('is_train', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Train</span>
-                                                            </label>
+                                                                <label className="inline-flex ml-2 ">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        className="form-checkbox w-3 h-3"
+                                                                        checked={checkboxValues.is_bus}
+                                                                        onChange={(e) => handleCheckboxChange('is_bus', e.target.checked)}
+                                                                    />
+                                                                    <span className="test2">Bus</span>
+                                                                </label>
+                                                                <br />
+                                                                <label className="inline-flex ml-2 ">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        className="form-checkbox w-3 h-3"
+                                                                        checked={checkboxValues.is_train}
+                                                                        onChange={(e) => handleCheckboxChange('is_train', e.target.checked)}
+                                                                    />
+                                                                    <span className="test2">Train</span>
+                                                                </label>
                                                             </div>
                                                             <div>
-                                                            <label className="inline-flex ml-2 ">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_flight}
-                                                                    onChange={(e) => handleCheckboxChange('is_flight', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Flight</span>
-                                                            </label>
-                                                            <br/>
-                                                            <label className="inline-flex ml-2 ">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_radio}
-                                                                    onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Radio</span>
-                                                            </label>
+                                                                <label className="inline-flex ml-2 ">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        className="form-checkbox w-3 h-3"
+                                                                        checked={checkboxValues.is_flight}
+                                                                        onChange={(e) => handleCheckboxChange('is_flight', e.target.checked)}
+                                                                    />
+                                                                    <span className="test2">Flight</span>
+                                                                </label>
+                                                                <br />
+                                                                <label className="inline-flex ml-2 ">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        className="form-checkbox w-3 h-3"
+                                                                        checked={checkboxValues.is_radio}
+                                                                        onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
+                                                                    />
+                                                                    <span className="test2">Radio</span>
+                                                                </label>
                                                             </div>
                                                             <div>
-                                                            <label className="inline-flex ml-2 ">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-checkbox w-3 h-3"
-                                                                    checked={checkboxValues.is_hotel}
-                                                                    onChange={(e) => handleCheckboxChange('is_hotel', e.target.checked)}
-                                                                />
-                                                                <span className="test2">Hotel</span>
-                                                            </label>
-                                                            <br/>
-                                                            {/* <label className="inline-flex ml-2 ">
+                                                                <label className="inline-flex ml-2 ">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        className="form-checkbox w-3 h-3"
+                                                                        checked={checkboxValues.is_hotel}
+                                                                        onChange={(e) => handleCheckboxChange('is_hotel', e.target.checked)}
+                                                                    />
+                                                                    <span className="test2">Hotel</span>
+                                                                </label>
+                                                                <br />
+                                                                {/* <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -949,140 +910,173 @@ group_name2: '',
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : ( */}
-                <div className="panel mt-6">
-                    {message && (
-                        <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
-                            {message}
-                        </div>
-                    )}
-                    {message2 && (
-                        <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
-                            {message2}
-                        </div>
-                    )}
-                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
-                        <h5 className="font-semibold text-sm dark:text-white-light flex"><IconUsers className='w-10 h-5'/>Group</h5>
-                        <div className="grid lg:grid-cols-3 ltr:ml-auto rtl:mr-auto flex gap-2">
+            <div className="panel mt-6">
+                {message && (
+                    <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                        {message}
+                    </div>
+                )}
+                {message2 && (
+                    <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
+                        {message2}
+                    </div>
+                )}
+                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                    <h5 className="font-semibold text-sm dark:text-white-light flex">
+                        <IconUsers className="w-10 h-5" />
+                        Group
+                    </h5>
+                    <div className="grid lg:grid-cols-3 ltr:ml-auto rtl:mr-auto flex gap-2">
                         <div>
-                        <button className="btn btn-success test2 button_color mr-2" onClick={handleDownloadClick} disabled={buttonDisabled}>
-                                  Download&nbsp;Group&nbsp;List
-                                </button>
-                            </div>
-                            <div>
-                                <button className="btn btn-success button_color test2 mr-2 " onClick={() => setModal2(true)}>
-                                    Add&nbsp;New&nbsp;Group
-                                </button>
-                            </div>
-                            <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                            <button className="btn btn-success test2 button_color mr-2" onClick={handleDownloadClick} disabled={buttonDisabled}>
+                                Download&nbsp;Group&nbsp;List
+                            </button>
+                        </div>
+                        <div>
+                            <button className="btn btn-success button_color test2 mr-2 " onClick={() => setModal2(true)}>
+                                Add&nbsp;New&nbsp;Group
+                            </button>
+                        </div>
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                    </div>
+                </div>
+                {loading ? (
+                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                        <div className="theme loader mb-4">
+                            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
                         </div>
                     </div>
-                    {loading ? ( 
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-                </div>
-            ) : (
-                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                <DataTable
-                    highlightOnHover
-                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                ) : (
+                    <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                        <DataTable
+                            highlightOnHover
+                            className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
-                        records={recordsData}
-                        columns={[
-                            { accessor: 'group_name', title: 'Group Name', sortable: true,render: (row) => {
-                                const isMobileView = window.innerWidth <= 768;
-                                if (isMobileView) {
-                                  return (
-                                    <div className="table-row">
-                                      <span className="label">Group Name</span>
-                                      <span className="data">{row.group_name}</span>
-                                    </div>
-                                  );
-                                } else {
-                                  return row.group_name; // or return an empty string, or a different JSX element
-                                }
-                              }, },
-                            { accessor: 'zone_name', title: 'Zone', sortable: true,render: (row) => {
-                                const isMobileView = window.innerWidth <= 768;
-                                if (isMobileView) {
-                                  return (
-                                    <div className="table-row">
-                                      <span className="label">Zone</span>
-                                      <span className="data">{row.zone_name}</span>
-                                    </div>
-                                  );
-                                } else {
-                                  return row.zone_name; // or return an empty string, or a different JSX element
-                                }
-                              }, },
-                            { accessor: 'group_auth_cid', title: 'Group Auth Employee ID', sortable: true ,render: (row) => {
-                                const isMobileView = window.innerWidth <= 768;
-                                if (isMobileView) {
-                                  return (
-                                    <div className="table-row">
-                                      <span className="label">Group Auth Employee ID</span>
-                                      <span className="data">{row.group_auth_cid}</span>
-                                    </div>
-                                  );
-                                } else {
-                                  return row.group_auth_cid; // or return an empty string, or a different JSX element
-                                }
-                              },},
-                            { accessor: 'group_auth_name', title: 'Group Auth Name', sortable: true ,render: (row) => {
-                                const isMobileView = window.innerWidth <= 768;
-                                if (isMobileView) {
-                                  return (
-                                    <div className="table-row">
-                                      <span className="label">Group Auth Name</span>
-                                      <span className="data">{row.group_auth_name}</span>
-                                    </div>
-                                  );
-                                } else {
-                                  return row.group_auth_name; // or return an empty string, or a different JSX element
-                                }
-                              }, },
-                            { accessor: 'group_auth_email', title: 'Group Auth Email', sortable: true ,render: (row) => {
-                                const isMobileView = window.innerWidth <= 768;
-                                if (isMobileView) {
-                                  return (
-                                    <div className="table-row">
-                                      <span className="label">Group Auth Email</span>
-                                      <span className="data">{row.group_auth_email}</span>
-                                    </div>
-                                  );
-                                } else {
-                                  return row.group_auth_email; // or return an empty string, or a different JSX element
-                                }
-                              },},
-                            { accessor: 'group_auth_contact', title: 'Group Auth Contact', sortable: true ,render: (row) => {
-                                const isMobileView = window.innerWidth <= 768;
-                                if (isMobileView) {
-                                  return (
-                                    <div className="table-row">
-                                      <span className="label">Group Auth Contact</span>
-                                      <span className="data">{row.group_auth_contact}</span>
-                                    </div>
-                                  );
-                                } else {
-                                  return row.group_auth_contact; // or return an empty string, or a different JSX element
-                                }
-                              },},
-                        
-                        ]}
-                        totalRecords={initialRecords.length}
-                        recordsPerPage={pageSize}
-                        page={page}
-                        onPageChange={(p) => setPage(p)}
-                        recordsPerPageOptions={PAGE_SIZES}
-                        onRecordsPerPageChange={setPageSize}
-                        sortStatus={sortStatus}
-                        onSortStatusChange={setSortStatus}
-                        minHeight={200}
-                        paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                        
-                    />
-
-                    </div>  )}
-                </div>
+                            records={recordsData}
+                            columns={[
+                                {
+                                    accessor: 'group_name',
+                                    title: 'Group Name',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Group Name</span>
+                                                    <span className="data">{row.group_name}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.group_name; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'zone_name',
+                                    title: 'Zone',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Zone</span>
+                                                    <span className="data">{row.zone_name}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.zone_name; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'group_auth_cid',
+                                    title: 'Group Auth Employee ID',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Group Auth Employee ID</span>
+                                                    <span className="data">{row.group_auth_cid}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.group_auth_cid; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'group_auth_name',
+                                    title: 'Group Auth Name',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Group Auth Name</span>
+                                                    <span className="data">{row.group_auth_name}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.group_auth_name; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'group_auth_email',
+                                    title: 'Group Auth Email',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Group Auth Email</span>
+                                                    <span className="data">{row.group_auth_email}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.group_auth_email; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
+                                    accessor: 'group_auth_contact',
+                                    title: 'Group Auth Contact',
+                                    sortable: true,
+                                    render: (row) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Group Auth Contact</span>
+                                                    <span className="data">{row.group_auth_contact}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.group_auth_contact; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                            ]}
+                            totalRecords={initialRecords.length}
+                            recordsPerPage={pageSize}
+                            page={page}
+                            onPageChange={(p) => setPage(p)}
+                            recordsPerPageOptions={PAGE_SIZES}
+                            onRecordsPerPageChange={setPageSize}
+                            sortStatus={sortStatus}
+                            onSortStatusChange={setSortStatus}
+                            minHeight={200}
+                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                        />
+                    </div>
+                )}
+            </div>
             {/* )} */}
         </div>
     );

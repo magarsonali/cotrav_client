@@ -1309,6 +1309,7 @@ const Bus: React.FC = () => {
                 });
                 setModal4(false);
                 if (confirmation.isConfirmed) {
+                    setLoading2(true);
                     const response = await fetch(`${API_BASE_URL}/bus/acceptAuthAdminBusBooking`, {
                         method: 'POST',
                         headers: {
@@ -1317,7 +1318,7 @@ const Bus: React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
-
+                    setLoading2(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Approved',
@@ -1394,6 +1395,7 @@ const Bus: React.FC = () => {
 
                 if (confirmation.isConfirmed) {
                     // Proceed with cancellation
+                    setLoading3(true);
 
                     const response = await fetch(`${API_BASE_URL}/bus/rejectAuthAdminBusBooking`, {
                         method: 'POST',
@@ -1404,7 +1406,7 @@ const Bus: React.FC = () => {
                     });
 
                     const data = await response.json();
-
+                    setLoading3(false);
                     // console.log(data);
                     if (response.ok && data.success == '1') {
                         setCancelPreview(false);
@@ -1987,7 +1989,7 @@ const Bus: React.FC = () => {
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '50%', margin: 'auto' }}>
+                        <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -2316,8 +2318,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2391,7 +2395,7 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -2727,8 +2731,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2802,7 +2808,7 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -2972,8 +2978,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3047,7 +3055,7 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -3345,8 +3353,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3420,7 +3430,7 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -3815,8 +3825,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3908,7 +3920,7 @@ const Bus: React.FC = () => {
                                                         //         }
                                                         //     },
                                                         // },
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -4151,8 +4163,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4244,7 +4258,7 @@ const Bus: React.FC = () => {
                                                         //         }
                                                         //     },
                                                         // },
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -4594,8 +4608,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4967,8 +4983,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5296,8 +5314,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5398,7 +5418,7 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -5623,8 +5643,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? (
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5726,7 +5748,7 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,

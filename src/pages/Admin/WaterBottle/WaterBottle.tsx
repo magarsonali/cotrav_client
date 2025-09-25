@@ -559,14 +559,14 @@ const Admin_WaterBottle = () => {
     return (
         <div className="p-4">
             {/* <LoadingOverlay visible={loading} overlayBlur={2} /> */}
-                {loading && (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
-        <div className=" theme loader mb-4">
-            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-        </div>
-        {/* <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p> */}
-    </div>
-)}
+            {loading && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    {/* <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p> */}
+                </div>
+            )}
 
             {/* Assessment Code Tabs */}
             <ScrollArea>

@@ -574,7 +574,7 @@ const Hotel: React.FC = () => {
         setModal3(true); // Open the modal
     };
     const handleCancel = async (rowData: RowData) => {
-            if (!InputValues.Comment1.trim()) {
+        if (!InputValues.Comment1.trim()) {
             Swal.fire({
                 // title: 'Error',
                 title: 'Cancellation reason is required',
@@ -1409,58 +1409,56 @@ const Hotel: React.FC = () => {
         }
     };
     const handleSubmit = async () => {
-          try {
+        try {
+            if (!InputValues.from_city) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Missing From city',
+                    text: `From City is missing`,
+                    confirmButtonText: 'OK',
+                    customClass: 'sweet-alerts',
+                });
+                return;
+            }
 
-        if (!InputValues.from_city) {
-            Swal.fire({
-                icon: 'error',
-                title: 'Missing From city',
-                text: `From City is missing`,
-                confirmButtonText: 'OK',
-                customClass: 'sweet-alerts',
-            });
-            return;
-        }
+            const hasMissingEmployees = InputValues.employees.some((emp) => !emp.id);
+            if (hasMissingEmployees) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Missing Employee Details',
+                    text: 'One or more employee details are missing',
+                    confirmButtonText: 'OK',
+                    customClass: 'sweet-alerts',
+                });
+                return;
+            }
 
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('booking_id', currentRowData.id);
+                formData.append('no_of_seats', InputValues.room_occupancy === 'Single' ? '1' : '2');
+                formData.append('from_city', InputValues.from_city);
 
-        const hasMissingEmployees = InputValues.employees.some(emp => !emp.id);
-        if (hasMissingEmployees) {
-            Swal.fire({
-                icon: 'error',
-                title: 'Missing Employee Details',
-                text: 'One or more employee details are missing',
-                confirmButtonText: 'OK',
-                customClass: 'sweet-alerts',
-            });
-            return;
-        }
+                // Now we can safely process employees since we validated them
+                InputValues.employees.forEach((emp, index) => {
+                    formData.append(`employee_id_${index + 1}`, emp.id);
+                    formData.append(`employee_name_${index + 1}`, emp.people_name);
+                    formData.append(`contact_${index + 1}`, emp.people_contact);
+                    formData.append(`people_email_${index + 1}`, emp.people_email);
+                    formData.append(`gender_${index + 1}`, emp.gender);
+                });
 
-        if (access_token) {
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-            formData.append('booking_id', currentRowData.id);
-            formData.append('no_of_seats', InputValues.room_occupancy === 'Single' ? '1' : '2');
-            formData.append('from_city', InputValues.from_city);
+                // Rest of your API call code...
+                const response = await fetch(`${API_BASE_URL}/hotels/addHotelBookingEmployees`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
 
-            // Now we can safely process employees since we validated them
-            InputValues.employees.forEach((emp, index) => {
-                formData.append(`employee_id_${index + 1}`, emp.id);
-                formData.append(`employee_name_${index + 1}`, emp.people_name);
-                formData.append(`contact_${index + 1}`, emp.people_contact);
-                formData.append(`people_email_${index + 1}`, emp.people_email);
-                formData.append(`gender_${index + 1}`, emp.gender);
-            });
-
-            // Rest of your API call code...
-            const response = await fetch(`${API_BASE_URL}/hotels/addHotelBookingEmployees`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
-
-            const data = await response.json();
+                const data = await response.json();
 
                 if (data.success === '1') {
                     const message = data.response.Message;
@@ -1473,9 +1471,8 @@ const Hotel: React.FC = () => {
                         confirmButtonText: 'OK',
                         customClass: 'sweet-alerts',
                     }).then(() => {
-                    
                         setModal6(false);
-                    window.location.reload();
+                        window.location.reload();
                         setInputValues({
                             fromdate: '',
                             todate: '',
@@ -2495,8 +2492,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2570,7 +2569,7 @@ const Hotel: React.FC = () => {
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -2810,42 +2809,42 @@ const Hotel: React.FC = () => {
                                                                 }
                                                             },
                                                         },
-                                                        ...(admin_id === '1' 
-  ? [
-      {
-        accessor: 'EDIT',
-        title: 'Edit',
-        sortable: true,
-        render: (rowData: any) => {
-          // Only show edit button if admin_id is 1 AND no_of_seats is 0
-          if (rowData.no_of_seats!== '0') {
-            return null;
-          }
+                                                        ...(admin_id === '1'
+                                                            ? [
+                                                                  {
+                                                                      accessor: 'EDIT',
+                                                                      title: 'Edit',
+                                                                      sortable: true,
+                                                                      render: (rowData: any) => {
+                                                                          // Only show edit button if admin_id is 1 AND no_of_seats is 0
+                                                                          if (rowData.no_of_seats !== '0') {
+                                                                              return null;
+                                                                          }
 
-          const isMobileView = window.innerWidth <= 768;
-          const editButton = (
-            <button
-              onClick={() => handleEditClick(rowData)}
-              className="p-1 text-gray-500 hover:text-blue-500 focus:outline-none"
-              aria-label="Edit"
-            >
-              <IconPencil className="w-4 h-4" />
-            </button>
-          );
+                                                                          const isMobileView = window.innerWidth <= 768;
+                                                                          const editButton = (
+                                                                              <button
+                                                                                  onClick={() => handleEditClick(rowData)}
+                                                                                  className="p-1 text-gray-500 hover:text-blue-500 focus:outline-none"
+                                                                                  aria-label="Edit"
+                                                                              >
+                                                                                  <IconPencil className="w-4 h-4" />
+                                                                              </button>
+                                                                          );
 
-          if (isMobileView) {
-            return (
-              <div className="table-row">
-                <span className="label">Edit</span>
-                <span className="data">{editButton}</span>
-              </div>
-            );
-          }
-          return editButton;
-        },
-      },
-    ]
-  : []),
+                                                                          if (isMobileView) {
+                                                                              return (
+                                                                                  <div className="table-row">
+                                                                                      <span className="label">Edit</span>
+                                                                                      <span className="data">{editButton}</span>
+                                                                                  </div>
+                                                                              );
+                                                                          }
+                                                                          return editButton;
+                                                                      },
+                                                                  },
+                                                              ]
+                                                            : []),
                                                         {
                                                             accessor: 'cancel-booking',
                                                             title: 'Cancel Booking',
@@ -2934,8 +2933,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3235,8 +3236,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3310,7 +3313,7 @@ const Hotel: React.FC = () => {
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -3641,8 +3644,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4132,8 +4137,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4207,7 +4214,7 @@ const Hotel: React.FC = () => {
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -4591,8 +4598,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4666,7 +4675,7 @@ const Hotel: React.FC = () => {
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -4947,8 +4956,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5021,7 +5032,7 @@ const Hotel: React.FC = () => {
                                                                 }
                                                             },
                                                         },
-    {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -5323,8 +5334,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5398,7 +5411,7 @@ const Hotel: React.FC = () => {
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -5697,8 +5710,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -6058,8 +6073,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                            <div className="loader custom-loader item-center justify-center">
-                                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -6156,7 +6173,7 @@ const Hotel: React.FC = () => {
                                                                 }
                                                             },
                                                         },
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,

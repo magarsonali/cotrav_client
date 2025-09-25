@@ -235,7 +235,8 @@ console.log(web_logo)
                     [`${lowerCaseRole}_has_trip_booking_access`]: roleData.data.has_trip_booking_access,
                     [`${lowerCaseRole}_has_biiling`]: roleData.data.has_billing_admin_auth_level,
                     [`${lowerCaseRole}_client_name`]: roleData.data.client_name,
-                    [`${lowerCaseRole}_card_bg_color`]: roleData.data.card_bg_color,  
+                    [`${lowerCaseRole}_card_bg_color`]: roleData.data.card_bg_color,
+                    [`${lowerCaseRole}_ticket_price`]: roleData.data.show_ticket_price,
 
                 };
 
