@@ -242,71 +242,164 @@ const Assessment: React.FC = () => {
             // console.log(error);
         }
     };
+    const updateTableData = (assessmentId:any, updatedValues:any) => {
+  // Update the recordsData state
+  const updatedRecords = recordsData.map(record => {
+    if (record.assessment_id === assessmentId || record.id === assessmentId) {
+      return {
+        ...record,
+        assessment_code: updatedValues.Assessment_Code,
+        code_desc: updatedValues.Code_Desc,
+        from_date: updatedValues.From_Date,
+        to_date: updatedValues.To_Date,
+        is_active: updatedValues.status,
+        // Add other fields as needed
+      };
+    }
+    return record;
+  });
+  
+  // Update the state that holds your records
+  setRecordsData(updatedRecords);
+  
+  // Also update initialRecords if you're using it for filtering/sorting
+  const updatedInitialRecords = initialRecords.map(record => {
+    if (record.assessment_id === assessmentId || record.id === assessmentId) {
+      return {
+        ...record,
+        assessment_code: updatedValues.Assessment_Code,
+        code_desc: updatedValues.Code_Desc,
+        from_date: updatedValues.From_Date,
+        to_date: updatedValues.To_Date,
+        is_active: updatedValues.status,
+      };
+    }
+    return record;
+  });
+  
+  setInitialRecords(updatedInitialRecords);
+};
+useEffect(() => {
+  // Load any saved updates from localStorage when component mounts
+  const loadSavedUpdates = () => {
+    const savedUpdates = [];
+    
+    // Loop through all localStorage keys
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith('updatedAssessment_')) {
+        const savedData = localStorage.getItem(key);
+        if (savedData) {
+          savedUpdates.push(JSON.parse(savedData));
+        }
+      }
+    }
+    
+    // Apply the saved updates to your data
+    if (savedUpdates.length > 0) {
+      let updatedRecords = [...recordsData];
+      let updatedInitialRecords = [...initialRecords];
+      
+      savedUpdates.forEach(update => {
+        updatedRecords = updatedRecords.map(record => 
+          (record.assessment_id === update.assessment_id || record.id === update.assessment_id) 
+            ? { ...record, ...update } 
+            : record
+        );
+        
+        updatedInitialRecords = updatedInitialRecords.map(record => 
+          (record.assessment_id === update.assessment_id || record.id === update.assessment_id) 
+            ? { ...record, ...update } 
+            : record
+        );
+      });
+      
+      setRecordsData(updatedRecords);
+      setInitialRecords(updatedInitialRecords);
+    }
+  };
+  
+  loadSavedUpdates();
+}, []); // Empty dependency array means this runs once on mount
+const handleEditAssessment = async (e: any) => {
+  e.preventDefault();
+  try {
+    if (access_token) {
+      const formData = new URLSearchParams();
+      formData.append('access_token', access_token);
+      formData.append('assessment_id', inputValues.assessment_id);
+      formData.append('assessment_code', inputValues.Assessment_Code);
+      formData.append('code_desc', inputValues.Code_Desc);
+      formData.append('from_date', inputValues.From_Date);
+      formData.append('to_date', inputValues.To_Date);
+      formData.append('service_from_date', inputValues.Service_From);
+      formData.append('service_to_date', inputValues.Service_To);
+      formData.append('is_active', inputValues.status);
 
-    const handleEditAssessment = async (e: any) => {
-        e.preventDefault();
+      const confirmation = await Swal.fire({
+        title: 'Edit Project Code',
+        html: '<span style="color: green;">Are you sure you want to edit this Project Code?</span>',
+        showCancelButton: true,
+        confirmButtonColor: '#008000',
+        cancelButtonColor: '#fe2712',
+        confirmButtonText: 'Edit',
+        customClass: 'sweet-alerts',
+      });
 
-        try {
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('assessment_id', inputValues.assessment_id);
-                formData.append('assessment_code', inputValues.Assessment_Code);
-                formData.append('code_desc', inputValues.Code_Desc);
-                formData.append('from_date', inputValues.From_Date);
-                formData.append('to_date', inputValues.To_Date);
-                formData.append('service_from_date', inputValues.Service_From);
-                formData.append('service_to_date', inputValues.Service_To);
-                formData.append('is_active', inputValues.status);
-                // console.log('Request Body:', formData.toString());
+      if (confirmation.isConfirmed) {
+        const response = await fetch(`${API_BASE_URL}/editAssessmentCode`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: formData,
+        });
 
-                const confirmation = await Swal.fire({
-                    title: 'Edit Project Code',
-                    html: '<span style="color: green;">Are you sure you want to edit this Project Code?</span>',
-                    // text: '',
-                    // icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#008000',
-                    cancelButtonColor: '#fe2712 ',
-                    confirmButtonText: 'Edit',
-                    customClass: 'sweet-alerts',
-                });
+        const data = await response.json();
 
-                if (confirmation.isConfirmed) {
-                    const response = await fetch(`${API_BASE_URL}/editAssessmentCode`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData,
-                    });
-
-                    const data = await response.json();
-                    // console.log('Response:', response);
-                    // console.log('Data:', data);
-
-                    if (response.ok && data.success === '1') {
-                        const message = data.response.message; // Corrected access to the success message
-                        // console.log('Success Message:', message);
-                        window.location.reload();
-                        setModal1(false);
-
-                        navigate('/Admin/ProjectCode', { state: { message } });
-                    } else {
-                        const message2 = data.error;
-                        setModal1(false);
-                        Swal.fire({
-                            // icon: 'error',
-                            title: 'Something Went Wrong',
-                            customClass: 'sweet-alerts',
-                            text: message2, // Your error message
-                        });
-                    }
-                }
-            }
-        } catch {}
-    };
-
+        if (response.ok && data.success === '1') {
+          const message = data.response.message;
+          
+          // Save to localStorage
+          const updatedData = {
+            ...inputValues,
+            updatedAt: new Date().toISOString()
+          };
+          localStorage.setItem(`updatedAssessment_${inputValues.assessment_id}`, JSON.stringify(updatedData));
+          
+          // Update the records data without reloading
+          updateTableData(inputValues.assessment_id, inputValues);
+          
+          setModal1(false);
+          
+          Swal.fire({
+            title: 'Success!',
+            text: 'Project code updated successfully!',
+            icon: 'success',
+            customClass: 'sweet-alerts',
+          });
+          
+        } else {
+          const message2 = data.error;
+          setModal1(false);
+          Swal.fire({
+            title: 'Something Went Wrong',
+            customClass: 'sweet-alerts',
+            text: message2,
+          });
+        }
+      }
+    }
+  } catch (error) {
+    console.error('Error updating assessment:', error);
+    Swal.fire({
+      title: 'Error',
+      text: 'An error occurred while updating the project code.',
+      icon: 'error',
+      customClass: 'sweet-alerts',
+    });
+  }
+};
     const fetchData = async () => {
         try {
             if (access_token && admin_id) {

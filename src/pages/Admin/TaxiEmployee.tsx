@@ -63,6 +63,7 @@ interface InputState {
     tagging_start_date: string;
     subgroup_name: string;
     tagging_end_date: string;
+    spoc_id :string;
 }
 interface PickupOption {
     value: string;
@@ -150,6 +151,7 @@ const TaxiEmployee: React.FC = () => {
         people_id: '',
         tagging_start_date: '',
         tagging_end_date: '',
+        spoc_id:'',
     });
     const {
         register,
@@ -257,10 +259,11 @@ const TaxiEmployee: React.FC = () => {
         } else if (inputValues.aadhar_card_number.length !== 12) {
             newErrors.aadhar_card_number = 'Aadhar card number must be 12 digits long';
         }
+            if (!inputValues.spoc_name) newErrors.spoc_name = 'Spoc is required'
 
         if (!inputValues.people_email) newErrors.people_email = 'Email is required';
 
-        if (!inputValues.Location) newErrors.Location = 'Location is required';
+        // if (!inputValues.Location) newErrors.Location = 'Location is required';
         if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
         if (!inputValues.gender) newErrors.gender = 'Gender is required';
 
@@ -355,6 +358,7 @@ const TaxiEmployee: React.FC = () => {
                             tagging_end_date: '',
                             people_id: '',
                             subgroup_name: '',
+                            spoc_id:'',
                         });
                         navigate('/Admin/TaxiEmployee', { state: { message } });
                     } else {
@@ -396,6 +400,7 @@ const TaxiEmployee: React.FC = () => {
             Location: rowData.home_city,
             tagging_start_date: rowData.tagging_start_date,
             tagging_end_date: rowData.tagging_end_date,
+            spoc_id:'',
         });
         const id = rowData.id;
         setPeopleId(id);
@@ -483,6 +488,36 @@ const TaxiEmployee: React.FC = () => {
 
                 // if (!validateForm2()) return;
                 // console.log('hello');
+                if (!inputValues.spoc_id) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Missing Spoc',
+                    text: 'Please select a Spoc before saving.',
+                    confirmButtonColor: '#d33',
+                    customClass: 'sweet-alerts',
+                });
+                return; // Stop form submission
+            }
+            if (!inputValues.tagging_start_date) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Missing Tagging Start Date',
+                    text: 'Please select a Tagging Start Date before saving.',
+                    confirmButtonColor: '#d33',
+                    customClass: 'sweet-alerts',
+                });
+                return; 
+            }
+            if (!inputValues.tagging_end_date) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Missing Tagging End Date',
+                    text: 'Please select a Tagging End Date before saving.',
+                    confirmButtonColor: '#d33',
+                    customClass: 'sweet-alerts',
+                });
+                return; 
+            }
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
@@ -490,7 +525,8 @@ const TaxiEmployee: React.FC = () => {
                 formData.append('people_name', inputValues.people_name);
                 formData.append('people_cid', inputValues.people_cid);
                 formData.append('people_id', people_id);
-                formData.append('spoc_id', inputValues.spoc_name);
+            formData.append('spoc_id', inputValues.spoc_id);
+
                 formData.append('people_contact', inputValues.people_contact);
                 formData.append('people_email', inputValues.people_email);
                 formData.append('date_of_birth', inputValues.date_of_birth);
@@ -820,6 +856,7 @@ const TaxiEmployee: React.FC = () => {
                                                         value={inputValues.people_cid}
                                                         onChange={(e) => handleInputChange('people_cid', e.target.value)}
                                                         className="form-input"
+                                                        readOnly
                                                     />
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4">
@@ -889,17 +926,17 @@ const TaxiEmployee: React.FC = () => {
 
                                                     {/* React Select component */}
                                                     <Select
-                                                        id="horizontalSpocid"
-                                                        className="Select input"
-                                                        options={spocOptions}
-                                                        onChange={(selectedOption: any) => handleInputChange('spoc_name', selectedOption?.value || '')}
-                                                        // defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
+    id="horizontalSpocid"
+    className="Select input"
+    options={spocOptions} // options should look like { value: spoc_id, label: "spoc_name (subgroup_name)" }
+    onChange={(selectedOption: any) =>
+        handleInputChange('spoc_id', selectedOption?.value || '') // ✅ save ID instead of name
+    }
+    value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
+    placeholder="Select Spoc"
+    required
+/>
 
-                                                        value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
-                                                        defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
-                                                        // placeholder="Select Spoc"
-                                                        required
-                                                    />
                                                 </div>
                                                 {errors.spoc_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_name}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
@@ -1456,8 +1493,8 @@ const TaxiEmployee: React.FC = () => {
                                                             <td className="mb-3 mr-2 text-xs">{date.spoc_name}</td>
                                                             <td className="mb-3 mr-2 text-xs">{date.tagging_start_date}</td>
                                                             <td className="mb-3 mr-2 text-xs">{date.tagging_end_date}</td>
-                                                            <td className="mb-3 mr-2 text-xs">
-                                                                <label className="flex items-center">
+                                                            <td className="mb-3 mr-2 text-xs"><span className='text-red-600'>Inactive</span>
+                                                                {/* <label className="flex items-center">
                                                                     <input
                                                                         type="checkbox"
                                                                         checked={date.is_deleted === '0'} // '0' is Active, checked when Active
@@ -1472,7 +1509,7 @@ const TaxiEmployee: React.FC = () => {
                                                                     >
                                                                         {date.is_deleted === '0' ? 'Active' : 'Inactive'}
                                                                     </span>
-                                                                </label>
+                                                                </label> */}
                                                             </td>
                                                             {/* <td className="mb-5 mr-5"> */}
                                                             {/* <div onClick={(event) => handleDelete(event, date.id)} style={{ cursor: 'pointer' }}>

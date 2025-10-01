@@ -627,9 +627,6 @@ const AddHotelBookings: React.FC = () => {
         return moment(dateString, 'DD-MM-YYYY hh:mm A').format('YYYY-MM-DD HH:mm');
     };
 
-    // console.log('Check-in:', inputValues.check_in);
-    // console.log('Check-out:', inputValues.check_out);
-
     const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
     //SubmitForm
     const OnSubmit = async (e: any) => {
@@ -712,7 +709,6 @@ const AddHotelBookings: React.FC = () => {
                         const message2 = data.error;
                             const confirmation = await Swal.fire({
                             title: 'Something Went Wrong',
-                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
                             text: message2,
                             icon: 'error',
 
@@ -731,9 +727,6 @@ const AddHotelBookings: React.FC = () => {
             } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
                 const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
                 const Nearby = NearbyLocationElement.value;
-                // const admin_id_1= '1';
-                // const token ='f1f3402b6adbcf051f458ade9733abbd';
-                // console.log('hello');
                 const send_sms = '1';
                 const send_email = '1';
                 const is_cotrav_taxivaxi = '1';

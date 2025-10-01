@@ -1089,7 +1089,7 @@ const Bus: React.FC = () => {
         const [acceptIds, setAcceptIds] = useState<string[]>([]);
         const [hiddenIds, setHiddenIds] = useState<string[]>([]);
 
-        // Function to handle acceptance request
+    
         const handleAccept = async (rowData: RowData) => {
             try {
                 if (access_token) {

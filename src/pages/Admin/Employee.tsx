@@ -422,14 +422,147 @@ const Employee: React.FC = () => {
             },
         }),
     };
+const updateTableData = (peopleCid: any, updatedValues: any) => {
+    // Get the current record to preserve calculated fields
+    const currentRecord = recordsData.find(record => 
+        record.people_cid === peopleCid || record.id === peopleCid
+    );
+    
+    // Calculate age from date_of_birth
+    const calculateAge = (dob: string) => {
+        if (!dob) return 'NA';
+        const birthDate = new Date(dob);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        return age.toString();
+    };
 
-    // console.log(selectedIds);
+    // Update the recordsData state
+    const updatedRecords = recordsData.map((record) => {
+        if (record.people_cid === peopleCid || record.id === peopleCid) {
+            return {
+                ...record,
+                people_cid: updatedValues.people_cid,
+                people_contact: updatedValues.people_contact,
+                people_email: updatedValues.people_email,
+                is_active: updatedValues.is_active, // Changed from 'status' to 'is_active'
+                people_name: updatedValues.people_name,
+                spoc_id: updatedValues.spoc_id,
+                spoc_name: updatedValues.spoc_name || record.spoc_name, // Preserve spoc_name
+                designation_name: selectedDesignationId?.label || updatedValues.designation_name || record.designation_name,
+                age: calculateAge(updatedValues.date_of_birth) || record.age,
+                date_of_birth: updatedValues.date_of_birth,
+                gender: updatedValues.gender,
+                Location: updatedValues.Location,
+                aadhar_card_number: updatedValues.aadhar_card_number,
+                // Add other fields as needed
+            };
+        }
+        return record;
+    });
+
+    // Update the state that holds your records
+    setRecordsData(updatedRecords);
+
+    // Also update initialRecords if you're using it for filtering/sorting
+    const updatedInitialRecords = initialRecords.map((record) => {
+        if (record.people_cid === peopleCid || record.id === peopleCid) {
+            return {
+                ...record,
+                people_cid: updatedValues.people_cid,
+                people_contact: updatedValues.people_contact,
+                people_email: updatedValues.people_email,
+                is_active: updatedValues.is_active, // Changed from 'status' to 'is_active'
+                people_name: updatedValues.people_name,
+                spoc_id: updatedValues.spoc_id,
+                spoc_name: updatedValues.spoc_name || record.spoc_name,
+                designation_name: selectedDesignationId?.label || updatedValues.designation_name || record.designation_name,
+                age: calculateAge(updatedValues.date_of_birth) || record.age,
+                date_of_birth: updatedValues.date_of_birth,
+                gender: updatedValues.gender,
+                Location: updatedValues.Location,
+                aadhar_card_number: updatedValues.aadhar_card_number,
+            };
+        }
+        return record;
+    });
+
+    setInitialRecords(updatedInitialRecords);
+};
+    useEffect(() => {
+    // Load any saved updates from localStorage when component mounts
+    const loadSavedUpdates = () => {
+        const savedUpdates = [];
+
+        // Loop through all localStorage keys - changed to employee-specific keys
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key && key.startsWith('updatedEmployee_')) {
+                const savedData = localStorage.getItem(key);
+                if (savedData) {
+                    savedUpdates.push(JSON.parse(savedData));
+                }
+            }
+        }
+
+        // Apply the saved updates to your data
+        if (savedUpdates.length > 0) {
+            let updatedRecords = [...recordsData];
+            let updatedInitialRecords = [...initialRecords];
+
+            savedUpdates.forEach((update) => {
+                // Calculate age for saved updates
+                const calculateAge = (dob: string) => {
+                    if (!dob) return 'NA';
+                    const birthDate = new Date(dob);
+                    const today = new Date();
+                    let age = today.getFullYear() - birthDate.getFullYear();
+                    const monthDiff = today.getMonth() - birthDate.getMonth();
+                    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                        age--;
+                    }
+                    return age.toString();
+                };
+
+                updatedRecords = updatedRecords.map((record) => 
+                    (record.people_cid === update.people_cid || record.id === update.people_cid) 
+                        ? { 
+                            ...record, 
+                            ...update,
+                            age: calculateAge(update.date_of_birth) || record.age
+                        } 
+                        : record
+                );
+
+                updatedInitialRecords = updatedInitialRecords.map((record) => 
+                    (record.people_cid === update.people_cid || record.id === update.people_cid) 
+                        ? { 
+                            ...record, 
+                            ...update,
+                            age: calculateAge(update.date_of_birth) || record.age
+                        } 
+                        : record
+                );
+            });
+
+            setRecordsData(updatedRecords);
+            setInitialRecords(updatedInitialRecords);
+        }
+    };
+
+    loadSavedUpdates();
+}, []); // Empty dependency array means this runs once on mount
 
     useEffect(() => {
         fetchCities();
     }, []);
     const handleSumbit = async () => {
         try {
+            
             if (!validateForm2()) return;
 
             const confirmation = await Swal.fire({
@@ -488,25 +621,59 @@ const Employee: React.FC = () => {
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
                         // console.log('Success Message:', message);
-                        setModal1(false);
-                        window.location.reload();
-                        navigate('/Admin/Employee', { state: { message } });
-                    } else {
-                        const message2 = data.error;
-                        Swal.fire({
-                            // icon: 'error',
-                            title: 'Something Went Wrong',
-                            customClass: 'sweet-alerts',
-                            text: message2, // Your error message
-                        });
-                    }
-                }
-                // console.log(data);
+                     const updatedData = {
+                    ...inputValues,
+                    // Include calculated fields
+                    spoc_name: inputValues.spoc_name, // Make sure this is set in your form
+                    designation_name: selectedDesignationId?.label || inputValues.designation_name,
+                    age: calculateAge(inputValues.date_of_birth), // Add calculateAge function
+                    updatedAt: new Date().toISOString(),
+                };
+                
+                localStorage.setItem(`updatedEmployee_${inputValues.people_cid}`, JSON.stringify(updatedData));
+                
+                // Update the records data without reloading
+                updateTableData(inputValues.people_cid, updatedData);
+
+                setModal1(false);
+
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'Employee details updated successfully!',
+                    icon: 'success',
+                    customClass: 'sweet-alerts',
+                });
+            } else {
+                const message2 = data.error;
+                setModal1(false);
+                Swal.fire({
+                    title: 'Something Went Wrong',
+                    customClass: 'sweet-alerts',
+                    text: message2,
+                });
+            }}
             }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
+        }  catch (error) {
+        console.error('Error updating employee:', error);
+        Swal.fire({
+            title: 'Error',
+            text: 'An error occurred while updating employee details.',
+            icon: 'error',
+            customClass: 'sweet-alerts',
+        });
+    }
     };
+    const calculateAge = (dob: string) => {
+    if (!dob) return 'NA';
+    const birthDate = new Date(dob);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+    return age.toString();
+};
     const validateForm = () => {
         const newErrors: Partial<InputState> = {};
 
@@ -525,7 +692,7 @@ const Employee: React.FC = () => {
             newErrors.people_email = 'Email is invalid';
         }
         if (!inputValues.spoc_id) newErrors.spoc_id = 'Spoc is required';
-        if (!inputValues.Location) newErrors.Location = 'Location is required';
+        // if (!inputValues.Location) newErrors.Location = 'Location is required';
         if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
         if (!inputValues.gender) newErrors.gender = 'Gender is required';
         // if (!inputValues.aadhar_card_number) {
@@ -557,7 +724,7 @@ const Employee: React.FC = () => {
     const validateForm2 = () => {
         const newErrors: Partial<InputState> = {};
 
-        if (!inputValues.Location) newErrors.Location = 'Location is required';
+        // if (!inputValues.Location) newErrors.Location = 'Location is required';
         if (!inputValues.people_contact) {
             newErrors.people_contact = 'Contact Number is required';
         } else if (inputValues.people_contact.length !== 10) {
@@ -993,6 +1160,7 @@ const Employee: React.FC = () => {
                                                         value={inputValues.people_cid}
                                                         onChange={(e) => handleInputChange('people_cid', e.target.value)}
                                                         className="form-input"
+                                                        readOnly
                                                     />
                                                 </div>
 

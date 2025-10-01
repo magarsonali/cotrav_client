@@ -442,7 +442,78 @@ const OrderSorting: React.FC = () => {
             setLoading(false);
         }
     };
+    const updateTableData = (usercid: any, updatedValues: any) => {
+        // Update the recordsData state
+        const updatedRecords = recordsData.map((record) => {
+            if (record.user_cid === usercid || record.id === usercid) {
+                return {
+                    ...record,
+                    user_name: updatedValues.user_name,
+                    user_contact: updatedValues.user_contact,
+                    email: updatedValues.email,
+                    status: updatedValues.status,
+                    user_cid: updatedValues.user_cid,
+                    // is_active: updatedValues.status,
+                    // Add other fields as needed
+                };
+            }
+            return record;
+        });
 
+        // Update the state that holds your records
+        setRecordsData(updatedRecords);
+
+        // Also update initialRecords if you're using it for filtering/sorting
+        const updatedInitialRecords = initialRecords.map((record) => {
+            if (record.user_cid === usercid || record.id === usercid) {
+                return {
+                    ...record,
+                    user_name: updatedValues.user_name,
+                    user_contact: updatedValues.user_contact,
+                    email: updatedValues.email,
+                    status: updatedValues.status,
+                    user_cid: updatedValues.user_cid,
+                };
+            }
+            return record;
+        });
+
+        setInitialRecords(updatedInitialRecords);
+    };
+    useEffect(() => {
+        // Load any saved updates from localStorage when component mounts
+        const loadSavedUpdates = () => {
+            const savedUpdates = [];
+
+            // Loop through all localStorage keys
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith('updatedAssessment_')) {
+                    const savedData = localStorage.getItem(key);
+                    if (savedData) {
+                        savedUpdates.push(JSON.parse(savedData));
+                    }
+                }
+            }
+
+            // Apply the saved updates to your data
+            if (savedUpdates.length > 0) {
+                let updatedRecords = [...recordsData];
+                let updatedInitialRecords = [...initialRecords];
+
+                savedUpdates.forEach((update) => {
+                    updatedRecords = updatedRecords.map((record) => (record.user_cid === update.user_cid || record.id === update.user_cid ? { ...record, ...update } : record));
+
+                    updatedInitialRecords = updatedInitialRecords.map((record) => (record.user_cid === update.user_cid || record.id === update.user_cid ? { ...record, ...update } : record));
+                });
+
+                setRecordsData(updatedRecords);
+                setInitialRecords(updatedInitialRecords);
+            }
+        };
+
+        loadSavedUpdates();
+    }, []); // Empty dependency array means this runs once on mount
     const handleEdit = async (event: any) => {
         event.preventDefault();
         try {
@@ -467,7 +538,7 @@ const OrderSorting: React.FC = () => {
                 formData.append('is_train', checkboxValues.is_train ? '1' : '0');
                 formData.append('is_meal', checkboxValues.is_meal ? '1' : '0');
                 formData.append('is_frro', checkboxValues.is_frro ? '1' : '0');
-                console.log('Request Body:', formData.toString());
+                // console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Edit Spoc Details',
                     html: '<span style="color: green;">Are you sure you want to edit spoc details ?</span>',
@@ -499,11 +570,48 @@ const OrderSorting: React.FC = () => {
                         // console.log('Response:', response);
                         // console.log('Data:', data);
 
+                        // if (response.ok && data.success === '1') {
+                        //     const message = data.response.message; // Corrected access to the success message
+                        //     // console.log('Success Message:', message);
+                        //     setModal1(false);
+                        //     window.location.reload();
+                        //     setInputValues({
+                        //         user_name: '',
+                        //         group_id: '',
+                        //         subgroup_id: '',
+                        //         username: '',
+                        //         user_cid: '',
+                        //         email: '',
+                        //         user_contact: '',
+                        //         status: '',
+                        //         user_id: '',
+                        //         gender: '',
+                        //         subgroup_name: '',
+                        //         date_of_birth: '',
+                        //     });
+                        //     setCheckboxValues({
+                        //         is_bus: false,
+                        //         is_train: false,
+                        //         is_flight: false,
+                        //         is_local: false,
+                        //         is_outstation: false,
+                        //         is_hotel: false,
+                        //         is_radio: false,
+                        //         is_meal: false,
+                        //         is_frro: false,
+                        //     });
+                        //     navigate('/Admin/Spoc', { state: { message } });
+                        // } else {
+                        //     const message2 = data.error;
+                        //     Swal.fire({
+                        //         // icon: 'error',
+                        //         title: 'Something Went Wrong',
+                        //         customClass: 'sweet-alerts',
+                        //         text: message2, // Your error message
+                        //     });
+                        // }
                         if (response.ok && data.success === '1') {
-                            const message = data.response.message; // Corrected access to the success message
-                            // console.log('Success Message:', message);
-                            setModal1(false);
-                            window.location.reload();
+                            const message = data.response.message;
                             setInputValues({
                                 user_name: '',
                                 group_id: '',
@@ -529,14 +637,31 @@ const OrderSorting: React.FC = () => {
                                 is_meal: false,
                                 is_frro: false,
                             });
-                            navigate('/Admin/Spoc', { state: { message } });
+                            // Save to localStorage
+                            const updatedData = {
+                                ...inputValues,
+                                updatedAt: new Date().toISOString(),
+                            };
+                            localStorage.setItem(`updatedAssessment_${inputValues.user_cid}`, JSON.stringify(updatedData));
+
+                            // Update the records data without reloading
+                            updateTableData(inputValues.user_cid, inputValues);
+
+                            setModal1(false);
+
+                            Swal.fire({
+                                title: 'Success!',
+                                text: 'Spoc Details updated successfully!',
+                                icon: 'success',
+                                customClass: 'sweet-alerts',
+                            });
                         } else {
                             const message2 = data.error;
+                            setModal1(false);
                             Swal.fire({
-                                // icon: 'error',
                                 title: 'Something Went Wrong',
                                 customClass: 'sweet-alerts',
-                                text: message2, // Your error message
+                                text: message2,
                             });
                         }
                     }
@@ -583,12 +708,9 @@ const OrderSorting: React.FC = () => {
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
-
     const fetchDownloadData = async (): Promise<any> => {
         try {
             if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 // Fetch data from API
@@ -1063,6 +1185,7 @@ const OrderSorting: React.FC = () => {
                                                         value={inputValues.user_cid}
                                                         onChange={(e) => handleInputChange('user_cid', e.target.value)}
                                                         className="form-input"
+                                                        readOnly
                                                     />
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4">
