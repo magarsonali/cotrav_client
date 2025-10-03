@@ -287,7 +287,9 @@ const Train: React.FC = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Upcoming
@@ -371,7 +373,9 @@ const Train: React.FC = () => {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Archived
@@ -456,7 +460,9 @@ const Train: React.FC = () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Cancelled
@@ -540,7 +546,9 @@ const Train: React.FC = () => {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleAdd = () => {

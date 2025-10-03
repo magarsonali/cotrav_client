@@ -976,18 +976,24 @@ const Bus: React.FC = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Spoc/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleInvoiceClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Spoc/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleUnbilled = (rowData: RowData, index: number, id: any) => {
         // Navigate to home page with data
         // console.log(index);
         // console.log(id);
-        navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Spoc/Bus/view/${rowData.id}`, { state: { rowData, index, id } });
+        const url = `/Spoc/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleAdd = () => {
         navigate('/Spoc/Bus/Add_Booking');

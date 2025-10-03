@@ -273,7 +273,9 @@ const Hotel: React.FC = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Upcoming
@@ -344,7 +346,9 @@ const Hotel: React.FC = () => {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Archived
@@ -416,7 +420,9 @@ const Hotel: React.FC = () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     useEffect(() => {
         // Fetch data from API
@@ -486,7 +492,9 @@ const Hotel: React.FC = () => {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleAdd = () => {
         // Navigate to home page with data
@@ -852,10 +860,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1193,10 +1201,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1585,10 +1593,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1937,10 +1945,10 @@ const Hotel: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">

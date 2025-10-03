@@ -514,20 +514,28 @@ const Taxi: React.FC = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
+        // navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
+          const url = `/Employee/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank')
     };
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
+        // navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
+          const url = `/Employee/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank')
     };
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
+        // navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
+          const url = `/Employee/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank')
     };
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
+        // navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
+          const url = `/Employee/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank')
     };
     const handleAdd = () => {
         // Navigate to home page with data

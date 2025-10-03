@@ -1648,36 +1648,55 @@ const handleFlightClick = (rowData: RowData) => {
 }
 ;
     const handleFlightDetailClick = (rowData: RowData, index: number, id: any) => {
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData, index, id } });
+       const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     //Taxi
     const handleTaxiClick = (rowData: RowData) => {
-        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleTaxiDetailClick = (rowData: RowData, index: number, id: any) => {
-        navigate(`/Admin/Taxiview/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Admin/Taxiview/${rowData.id}`, { state: { rowData, index, id } });
+           const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     //Train
     const handleTrainClick = (rowData: RowData) => {
-        navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Train/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleTrainDetailClick = (rowData: RowData, index: number, id: any) => {
-        navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData, index, id } });
+         const url = `/Admin/Train/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
 
     //Bus
     const handleBusClick = (rowData: RowData) => {
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Bus/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
+    
     const handleBusDetailClick = (rowData: RowData, index: number, id: any) => {
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData, index, id } });
+         const url = `/Admin/Bus/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     //Hotel
     const handleHotelClick = (rowData: RowData) => {
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+              const url = `/Admin/Hotel/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleHotelDetailClick = (rowData: RowData, index: number, id: any) => {
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData, index, id } });
+              const url = `/Admin/Hotel/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
 
     const capitalizeFirstLetter = (text: string | null | undefined) => {

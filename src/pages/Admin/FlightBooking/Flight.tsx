@@ -1026,46 +1026,66 @@ const Flight: React.FC = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+            const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+           const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+           const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleUnbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+           const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handlePendingClick = (rowData: RowData, index: number, id: any) => {
         // console.log('Index:', index); // Log the index
         // console.log('Row Data:', rowData); // Optional: log the row data as well
         //  console.log('ID:', id);
         // Navigate to home page with data and index
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData, index, id } });
+           const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+           const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+           const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+           const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+           const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const replaceBrTag = (text: any) => {
         if (!text) return ''; // Return empty string if text is null or undefined

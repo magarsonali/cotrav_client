@@ -132,7 +132,7 @@ const OrderSorting: React.FC = () => {
     const [loading2, setLoading2] = useState(false);
     const [loading3, setLoading3] = useState(false); // State to track loading
     const [loading4, setLoading4] = useState(false); // State to track loading
-    
+
     const location = useLocation();
     const [message, setMessage] = useState('');
     const [message2, setMessage2] = useState('');
@@ -916,14 +916,18 @@ const OrderSorting: React.FC = () => {
 
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Spoc/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handlePendingClick = (rowData: RowData, index: number, id: any) => {
         // console.log('Index:', index); // Log the index
         // console.log('Row Data:', rowData); // Optional: log the row data as well
         //  console.log('ID:', id);
         // Navigate to home page with data and index
-        navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Spoc/Taxi/view/${rowData.id}`, { state: { rowData, index, id } });
+        const url = `/Spoc/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleAdd = () => {
@@ -997,7 +1001,7 @@ const OrderSorting: React.FC = () => {
     };
     // Function to handle cancellation request
     const handleCancel = async (rowData: RowData) => {
-            if (!InputValues.Comment1.trim()) {
+        if (!InputValues.Comment1.trim()) {
             Swal.fire({
                 // title: 'Error',
                 title: 'Cancellation reason is required',
@@ -1225,7 +1229,7 @@ const OrderSorting: React.FC = () => {
                     });
 
                     const data = await response.json();
-setLoading3(false);
+                    setLoading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -1334,14 +1338,15 @@ setLoading3(false);
     };
     return (
         <div>
-                {(loading2 || loading3) && (
+            {(loading2 || loading3) && (
                 <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
                     <div className="theme loader mb-4">
                         <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
                     </div>
                     <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
                 </div>
-            )}    {loading4 && (
+            )}{' '}
+            {loading4 && (
                 <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
                     <div className="theme loader mb-4">
                         <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
@@ -1862,10 +1867,10 @@ setLoading3(false);
                                         </div>
 
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1970,7 +1975,7 @@ setLoading3(false);
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -2256,10 +2261,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2363,7 +2368,7 @@ setLoading3(false);
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -2566,10 +2571,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2673,7 +2678,7 @@ setLoading3(false);
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -2982,10 +2987,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3089,7 +3094,7 @@ setLoading3(false);
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -3459,10 +3464,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3859,10 +3864,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3967,7 +3972,7 @@ setLoading3(false);
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -4213,10 +4218,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4320,7 +4325,7 @@ setLoading3(false);
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -4565,10 +4570,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4672,7 +4677,7 @@ setLoading3(false);
                                                                 }
                                                             },
                                                         },
-    {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -4933,10 +4938,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5068,7 +5073,7 @@ setLoading3(false);
                                                                 }
                                                             },
                                                         },
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -5258,10 +5263,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -5399,7 +5404,7 @@ setLoading3(false);
                                                                 }
                                                             },
                                                         },
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,

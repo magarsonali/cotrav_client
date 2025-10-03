@@ -1125,42 +1125,62 @@ const Hotel: React.FC = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleUnbilledClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handlePendingClick = (rowData: RowData, index: number, id: any) => {
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData, index, id } });
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleSearch = () => {
@@ -2021,7 +2041,7 @@ const Hotel: React.FC = () => {
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                        <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"

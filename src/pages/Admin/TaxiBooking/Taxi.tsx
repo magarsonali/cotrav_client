@@ -1102,48 +1102,68 @@ const Taxi: React.FC = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handlePendingClick = (rowData: RowData, index: number, id: any) => {
         // console.log('Index:', index); // Log the index
         // console.log('Row Data:', rowData); // Optional: log the row data as well
         //  console.log('ID:', id);
         // Navigate to home page with data and index
-        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData, index, id } });
+         const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
 
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
+         const url = `/Admin/Taxi/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     //Accept Bookings
     const [acceptIds, setAcceptIds] = useState<string[]>([]);

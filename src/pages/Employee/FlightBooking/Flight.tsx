@@ -221,7 +221,9 @@ const Flight: React.FC = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Upcoming
@@ -293,7 +295,9 @@ const Flight: React.FC = () => {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Archived
@@ -365,7 +369,9 @@ const Flight: React.FC = () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Cancelled
@@ -444,7 +450,9 @@ const Flight: React.FC = () => {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Employee/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Employee/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Employee/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleAdd = () => {
         // Navigate to home page with data

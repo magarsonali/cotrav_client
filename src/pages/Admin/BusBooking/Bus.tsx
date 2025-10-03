@@ -1040,35 +1040,49 @@ const Bus: React.FC = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handlePendingClick = (rowData: RowData, index: number, id: any) => {
         // console.log('Index:', index); // Log the index
         // console.log('Row Data:', rowData); // Optional: log the row data as well
         //  console.log('ID:', id);
         // Navigate to home page with data and index
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData, index, id } });
+        const url = `/Admin/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const [comments, setComments] = useState<Comments>({});
@@ -1989,7 +2003,7 @@ const Bus: React.FC = () => {
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                        <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"

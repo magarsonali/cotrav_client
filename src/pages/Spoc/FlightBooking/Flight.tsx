@@ -957,15 +957,21 @@ const OrderSorting: React.FC = () => {
 
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Spoc/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handlePendingClick = (rowData: RowData, index: number, id: any) => {
-        navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData, index, id } });
+        const url = `/Spoc/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleInvoiceClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Spoc/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleAdd = () => {
         // Navigate to home page with data

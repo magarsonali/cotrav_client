@@ -1201,15 +1201,21 @@ const Hotel: React.FC = () => {
     };
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Spoc/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleInvoiceClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Spoc/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handlePendingClick = (rowData: RowData, index: number, id: any) => {
-        navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData, index, id } });
+        // navigate(`/Spoc/Hotel/view/${rowData.id}`, { state: { rowData, index, id } });
+        const url = `/Spoc/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleAdd = () => {
         // Navigate to home page with data

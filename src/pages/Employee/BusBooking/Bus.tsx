@@ -260,7 +260,9 @@ const Bus: React.FC = () => {
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
         // console.log(rowData.booking_id);
-        navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
+        // navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
+        const url = `/Employee/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Upcoming
@@ -346,7 +348,9 @@ const Bus: React.FC = () => {
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
         // console.log(rowData.booking_id);
-        navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
+        // navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
+        const url = `/Employee/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     // Archived
@@ -432,7 +436,9 @@ const Bus: React.FC = () => {
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
         // console.log(rowData.booking_id);
-        navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
+        // navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
+        const url = `/Employee/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Cancelled
@@ -518,7 +524,9 @@ const Bus: React.FC = () => {
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
         // console.log(rowData.booking_id);
-        navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
+        // navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
+        const url = `/Employee/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleAdd = () => {
@@ -600,16 +608,16 @@ const Bus: React.FC = () => {
     // Function to handle cancellation request
     const handleCancel = async (rowData: RowData) => {
         const { reference_no: referenceNo } = rowData;
-            if (!InputValues.Comment.trim()) {
-                    Swal.fire({
-                        // title: 'Error',
-                        title: 'Cancellation reason is required',
-                        confirmButtonColor: '#d33',
-                        // icon: 'error',
-                        customClass: 'sweet-alerts',
-                    });
-                    return; // Exit if the comment is empty
-                }
+        if (!InputValues.Comment.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Cancellation reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
         try {
             if (access_token) {
                 const reference_no = rowData.reference_no;
@@ -897,10 +905,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1226,10 +1234,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1591,10 +1599,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -1922,10 +1930,10 @@ const Bus: React.FC = () => {
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
