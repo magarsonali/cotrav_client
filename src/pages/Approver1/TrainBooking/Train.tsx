@@ -331,7 +331,9 @@ const Train: React.FC = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_1/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Unassigned
@@ -363,7 +365,9 @@ const Train: React.FC = () => {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_1/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Archived
@@ -637,12 +641,16 @@ const Train: React.FC = () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_1/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_1/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //ADMIN Approval
@@ -718,7 +726,9 @@ const Train: React.FC = () => {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_1/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Unbilled
@@ -794,7 +804,9 @@ const Train: React.FC = () => {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_1/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //PENDING
@@ -870,7 +882,9 @@ const Train: React.FC = () => {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_1/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     //BilledUNpaid
     useEffect(() => {
@@ -945,7 +959,9 @@ const Train: React.FC = () => {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_1/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Billpaid
@@ -1021,7 +1037,9 @@ const Train: React.FC = () => {
     }, [search, billpaidRecords, sortStatus]);
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_1/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //canncel Booking
@@ -1111,7 +1129,7 @@ const Train: React.FC = () => {
                                 }
                             },
                         }).then(() => {
-                                setCancelledIds((prevIds) => [...prevIds, id]);
+                            setCancelledIds((prevIds) => [...prevIds, id]);
                             // location.reload(); // Reload the page after clicking OK
                         });
                         // Udate UI to reflect cancellation
@@ -1196,7 +1214,7 @@ const Train: React.FC = () => {
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         }).then(() => {
-                                setAcceptIds((prevIds) => [...prevIds, id]);
+                            setAcceptIds((prevIds) => [...prevIds, id]);
                             // location.reload(); // Reload the page after clicking OK
                         });
 

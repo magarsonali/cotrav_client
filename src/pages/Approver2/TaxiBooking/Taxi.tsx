@@ -450,7 +450,9 @@ const Taxi: React.FC = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //ASSIGNED
@@ -522,7 +524,9 @@ const Taxi: React.FC = () => {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Archived
@@ -600,7 +604,9 @@ const Taxi: React.FC = () => {
     // };
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     // const [fromdate ,setFormDate] = use
     // const Download =()=>{
@@ -727,7 +733,9 @@ const Taxi: React.FC = () => {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     ///Spocaprroval
@@ -801,7 +809,9 @@ const Taxi: React.FC = () => {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //ADMIN Approval
@@ -878,7 +888,9 @@ const Taxi: React.FC = () => {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Unbilled
@@ -954,7 +966,9 @@ const Taxi: React.FC = () => {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //PENDING
@@ -1029,7 +1043,9 @@ const Taxi: React.FC = () => {
     }, [search, pendingRecords, sortStatus]);
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     //BilledUNpaid
     useEffect(() => {
@@ -1104,7 +1120,9 @@ const Taxi: React.FC = () => {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Billpaid
@@ -1179,7 +1197,9 @@ const Taxi: React.FC = () => {
     }, [search, billpaidRecords, sortStatus]);
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/Invoice/view${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Taxi/Invoice/view${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Taxi/Invoice/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //canncel Booking
@@ -1261,7 +1281,7 @@ const Taxi: React.FC = () => {
                             customClass: 'sweet-alerts',
                         }).then(() => {
                             // location.reload(); // Reload the page after clicking OK
-                                setCancelledIds((prevIds) => [...prevIds, id]);
+                            setCancelledIds((prevIds) => [...prevIds, id]);
                         });
                         // Update UI to reflect cancellation
                         // setCancelledIds((prevIds) => [...prevIds, id]);
@@ -1353,7 +1373,7 @@ const Taxi: React.FC = () => {
                             customClass: 'sweet-alerts',
                         }).then(() => {
                             // location.reload(); // Reload the page after clicking OK
-                                setAcceptIds((prevIds) => [...prevIds, id]);
+                            setAcceptIds((prevIds) => [...prevIds, id]);
                         });
                         // Immediately show "Accepted"
                         // setAcceptIds((prevIds) => [...prevIds, id]);

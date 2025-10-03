@@ -541,7 +541,9 @@ const Flight: React.FC = () => {
     }, [search, unassignedRecords, JourneysortStatus]);
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Assigned
@@ -573,7 +575,9 @@ const Flight: React.FC = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Archived
@@ -605,7 +609,9 @@ const Flight: React.FC = () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Cancelled
@@ -637,7 +643,9 @@ const Flight: React.FC = () => {
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Spocapproval
@@ -669,7 +677,9 @@ const Flight: React.FC = () => {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //admin
@@ -700,7 +710,9 @@ const Flight: React.FC = () => {
     }, [search, adminapproRecords, sortStatus]);
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     //Unbilled
     useEffect(() => {
@@ -731,7 +743,9 @@ const Flight: React.FC = () => {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //pending
@@ -762,7 +776,9 @@ const Flight: React.FC = () => {
     }, [search, pendingRecords, sortStatus]);
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //billunpiad
@@ -794,7 +810,9 @@ const Flight: React.FC = () => {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Billpaid
@@ -826,7 +844,9 @@ const Flight: React.FC = () => {
 
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //canncel Booking
@@ -919,10 +939,9 @@ const Flight: React.FC = () => {
                             },
                         }).then(() => {
                             // location.reload(); // Reload the page after clicking OK
-                                setCancelledIds((prevIds) => [...prevIds, id]);
+                            setCancelledIds((prevIds) => [...prevIds, id]);
                         });
                         // Update UI to reflect cancellation
-                    
                     } else {
                         const message = data.error;
                         // setloading3(false);
@@ -978,8 +997,6 @@ const Flight: React.FC = () => {
                     setloading2(true);
                     // Immediately show "Accepted"
 
-                
-
                     // Proceed with acceptance
                     const response = await fetch(`${API_BASE_URL}/flights/acceptAuthtwoFlightBooking`, {
                         method: 'POST',
@@ -1001,7 +1018,7 @@ const Flight: React.FC = () => {
                             customClass: 'sweet-alerts',
                         }).then(() => {
                             // location.reload(); // Reload the page after clicking OK
-                                setAcceptIds((prevIds) => [...prevIds, id]);
+                            setAcceptIds((prevIds) => [...prevIds, id]);
                         });
                         // Set a timeout to transition from "Accepted" to hidden after 2 seconds
                         setTimeout(() => {

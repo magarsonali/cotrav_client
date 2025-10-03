@@ -441,7 +441,9 @@ const Bus: React.FC = () => {
 
         const handleActionClick1 = (rowData: RowData) => {
             // Navigate to home page with data
-            navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            // navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            const url = `/Approver_1/Bus/view/${rowData.id}`;
+            window.open(url, '_blank');
         };
 
         //Assigned
@@ -472,7 +474,9 @@ const Bus: React.FC = () => {
         }, [search, assignedRecords, JourneysortStatus]);
         const handleActionClick = (rowData: RowData) => {
             // Navigate to home page with data
-            navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            // navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            const url = `/Approver_1/Bus/view/${rowData.id}`;
+            window.open(url, '_blank');
         };
 
         //Archived
@@ -504,7 +508,9 @@ const Bus: React.FC = () => {
 
         const handleActionClick2 = (rowData: RowData) => {
             // Navigate to home page with data
-            navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            // navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            const url = `/Approver_1/Bus/view/${rowData.id}`;
+            window.open(url, '_blank');
         };
 
         //Cancelled
@@ -536,7 +542,9 @@ const Bus: React.FC = () => {
 
         const handleActionClick3 = (rowData: RowData) => {
             // Navigate to home page with data
-            navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            // navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            const url = `/Approver_1/Bus/view/${rowData.id}`;
+            window.open(url, '_blank');
         };
 
         //Spocapproval
@@ -568,7 +576,9 @@ const Bus: React.FC = () => {
 
         const handleActionClick4 = (rowData: RowData) => {
             // Navigate to home page with data
-            navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            // navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            const url = `/Approver_1/Bus/view/${rowData.id}`;
+            window.open(url, '_blank');
         };
 
         //ADMIN Approval
@@ -643,7 +653,9 @@ const Bus: React.FC = () => {
 
         const handleActionClick5 = (rowData: RowData) => {
             // Navigate to home page with data
-            navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            // navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            const url = `/Approver_1/Bus/view/${rowData.id}`;
+            window.open(url, '_blank');
         };
 
         //Unbilled
@@ -718,7 +730,9 @@ const Bus: React.FC = () => {
 
         const handleActionClick6 = (rowData: RowData) => {
             // Navigate to home page with data
-            navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            // navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            const url = `/Approver_1/Bus/view/${rowData.id}`;
+            window.open(url, '_blank');
         };
 
         //PENDING
@@ -793,7 +807,9 @@ const Bus: React.FC = () => {
 
         const handleActionClick7 = (rowData: RowData) => {
             // Navigate to home page with data
-            navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            // navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            const url = `/Approver_1/Bus/view/${rowData.id}`;
+            window.open(url, '_blank');
         };
         //BilledUNpaid
         useEffect(() => {
@@ -867,7 +883,9 @@ const Bus: React.FC = () => {
 
         const handleActionClick8 = (rowData: RowData) => {
             // Navigate to home page with data
-            navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            // navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            const url = `/Approver_1/Bus/view/${rowData.id}`;
+            window.open(url, '_blank');
         };
 
         //Billpaid
@@ -943,7 +961,9 @@ const Bus: React.FC = () => {
 
         const handleActionClick9 = (rowData: RowData) => {
             // Navigate to home page with data
-            navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            // navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+            const url = `/Approver_1/Bus/view/${rowData.id}`;
+            window.open(url, '_blank');
         };
         const [modal5, setModal5] = useState(false);
         const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
@@ -1033,7 +1053,7 @@ const Bus: React.FC = () => {
                                 },
                             }).then(() => {
                                 // location.reload(); // Reload the page after clicking OK
-                                    setCancelledIds((prevIds) => [...prevIds, id]);
+                                setCancelledIds((prevIds) => [...prevIds, id]);
                             });
 
                             // Update UI to reflect cancellation
@@ -1090,7 +1110,6 @@ const Bus: React.FC = () => {
         const [acceptIds, setAcceptIds] = useState<string[]>([]);
         const [hiddenIds, setHiddenIds] = useState<string[]>([]);
 
-    
         const handleAccept = async (rowData: RowData) => {
             try {
                 if (access_token) {
@@ -1142,7 +1161,7 @@ const Bus: React.FC = () => {
                                 customClass: 'sweet-alerts',
                             }).then(() => {
                                 // location.reload(); // Reload the page after clicking OK
-                                    setAcceptIds((prevIds) => [...prevIds, id]);
+                                setAcceptIds((prevIds) => [...prevIds, id]);
                             });
                             // Set a timeout to transition from "Accepted" to hidden after 2 seconds
                             setTimeout(() => {

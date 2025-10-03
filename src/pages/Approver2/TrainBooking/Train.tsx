@@ -456,7 +456,9 @@ const Train: React.FC = () => {
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Unassigned
@@ -533,7 +535,9 @@ const Train: React.FC = () => {
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const [message, setMessage] = useState('');
@@ -656,7 +660,9 @@ const Train: React.FC = () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Cancelled
@@ -732,7 +738,9 @@ const Train: React.FC = () => {
     }, [search, cancelledRecords, sortStatus]);
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Spocapproval
@@ -809,7 +817,9 @@ const Train: React.FC = () => {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //ADMIN Approval
@@ -885,7 +895,9 @@ const Train: React.FC = () => {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Unbilled
@@ -961,7 +973,9 @@ const Train: React.FC = () => {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //PENDING
@@ -1037,7 +1051,9 @@ const Train: React.FC = () => {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     //BilledUNpaid
     useEffect(() => {
@@ -1112,7 +1128,9 @@ const Train: React.FC = () => {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Billpaid
@@ -1188,7 +1206,9 @@ const Train: React.FC = () => {
     }, [search, billpaidRecords, sortStatus]);
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //canncel Booking
@@ -1280,11 +1300,11 @@ const Train: React.FC = () => {
                             },
                         }).then(() => {
                             // location.reload(); // Reload the page after clicking OK
-                                setCancelledIds((prevIds) => [...prevIds, id]);
+                            setCancelledIds((prevIds) => [...prevIds, id]);
                         });
                         // Update UI to reflect cancellation
                         // setCancelledIds((prevIds) => [...prevIds, id]);
-                    }  else {
+                    } else {
                         const message = data.error;
                         // setloading3(false);
                         // Handle error or display error message
@@ -1362,7 +1382,7 @@ const Train: React.FC = () => {
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         }).then(() => {
-                                setAcceptIds((prevIds) => [...prevIds, id]);
+                            setAcceptIds((prevIds) => [...prevIds, id]);
                             // location.reload(); // Reload the page after clicking OK
                         });
                         // Set a timeout to transition from "Accepted" to hidden after 2 seconds
@@ -1458,17 +1478,13 @@ const Train: React.FC = () => {
     return (
         <div>
             {(loading2 || loading3) && (
-  <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-    <div className="theme loader mb-4">
-      <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-    </div>
-    <p className="text-md theme-text font-semibold">
-      {loading2
-        ? "Approving your booking, please wait..."
-        : "Rejecting your booking, please wait..."}
-    </p>
-  </div>
-)}
+                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className="theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
+                </div>
+            )}
 
             <div className="mb-5">
                 <Transition appear show={modal5} as={Fragment}>
@@ -1855,11 +1871,11 @@ const Train: React.FC = () => {
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
-                                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                    <div className="theme loader mb-4">
+                                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                    </div>
+                                                </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                     <DataTable
@@ -2236,11 +2252,11 @@ const Train: React.FC = () => {
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
-                                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                    <div className="theme loader mb-4">
+                                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                    </div>
+                                                </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                     <DataTable
@@ -2489,11 +2505,11 @@ const Train: React.FC = () => {
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
-                                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                    <div className="theme loader mb-4">
+                                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                    </div>
+                                                </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                     <DataTable
@@ -2817,11 +2833,11 @@ const Train: React.FC = () => {
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
-                                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                    <div className="theme loader mb-4">
+                                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                    </div>
+                                                </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                     <DataTable
@@ -3541,11 +3557,11 @@ const Train: React.FC = () => {
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
-                                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                    <div className="theme loader mb-4">
+                                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                    </div>
+                                                </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                     <DataTable
@@ -3849,11 +3865,11 @@ const Train: React.FC = () => {
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
-                                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                    <div className="theme loader mb-4">
+                                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                    </div>
+                                                </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                     <DataTable
@@ -4174,11 +4190,11 @@ const Train: React.FC = () => {
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
-                                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                    <div className="theme loader mb-4">
+                                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                    </div>
+                                                </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                     <DataTable
@@ -4499,11 +4515,11 @@ const Train: React.FC = () => {
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
-                                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                    <div className="theme loader mb-4">
+                                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                    </div>
+                                                </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                     <DataTable
@@ -4794,11 +4810,11 @@ const Train: React.FC = () => {
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
-                                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                    <div className="theme loader mb-4">
+                                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                    </div>
+                                                </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                     <DataTable

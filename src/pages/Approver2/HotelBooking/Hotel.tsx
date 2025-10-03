@@ -411,7 +411,9 @@ const Hotel: React.FC = () => {
     }, [search, unassignedRecords, JourneysortStatus]);
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Assigned
@@ -487,7 +489,9 @@ const Hotel: React.FC = () => {
     }, [search, assignedRecords, JourneysortStatus]);
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Archived
@@ -564,7 +568,9 @@ const Hotel: React.FC = () => {
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Cancelled
@@ -640,7 +646,9 @@ const Hotel: React.FC = () => {
     }, [search, cancelledRecords, sortStatus]);
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Spocapproval
@@ -716,7 +724,9 @@ const Hotel: React.FC = () => {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //ADMIN Approval
@@ -791,7 +801,9 @@ const Hotel: React.FC = () => {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Unbilled
@@ -867,7 +879,9 @@ const Hotel: React.FC = () => {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //PENDING
@@ -943,7 +957,9 @@ const Hotel: React.FC = () => {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //BilledUNpaid
@@ -1020,7 +1036,9 @@ const Hotel: React.FC = () => {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Billpaid
@@ -1096,7 +1114,9 @@ const Hotel: React.FC = () => {
     }, [search, billpaidRecords, sortStatus]);
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        // navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Approver_2/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //canncel Booking
@@ -1188,7 +1208,7 @@ const Hotel: React.FC = () => {
                             },
                         }).then(() => {
                             // location.reload(); // Reload the page after clicking OK
-                                setCancelledIds((prevIds) => [...prevIds, id]);
+                            setCancelledIds((prevIds) => [...prevIds, id]);
                         });
                         // Update UI to reflect cancellation
                         // setCancelledIds((prevIds) => [...prevIds, id]);
@@ -1270,7 +1290,7 @@ const Hotel: React.FC = () => {
                             customClass: 'sweet-alerts',
                         }).then(() => {
                             // location.reload(); // Reload the page after clicking OK
-                                setAcceptIds((prevIds) => [...prevIds, id]);
+                            setAcceptIds((prevIds) => [...prevIds, id]);
                         });
                         // Set a timeout to transition from "Accepted" to hidden after 2 seconds
                         setTimeout(() => {
