@@ -1032,11 +1032,12 @@ const Bus: React.FC = () => {
                                     }
                                 },
                             }).then(() => {
-                                location.reload(); // Reload the page after clicking OK
+                                // location.reload(); // Reload the page after clicking OK
+                                    setCancelledIds((prevIds) => [...prevIds, id]);
                             });
 
                             // Update UI to reflect cancellation
-                            setCancelledIds((prevIds) => [...prevIds, id]);
+                            // setCancelledIds((prevIds) => [...prevIds, id]);
                         } else {
                             const message = data.error;
                             // setloading3(false);
@@ -1119,7 +1120,7 @@ const Bus: React.FC = () => {
                     if (confirmation.isConfirmed) {
                         setloading2(true);
                         // Immediately show "Accepted"
-                        setAcceptIds((prevIds) => [...prevIds, id]);
+                        // setAcceptIds((prevIds) => [...prevIds, id]);
 
                         // Proceed with acceptance
                         const response = await fetch(`${API_BASE_URL}/bus/acceptAuthoneBusBooking`, {
@@ -1140,7 +1141,8 @@ const Bus: React.FC = () => {
                                 icon: 'success',
                                 customClass: 'sweet-alerts',
                             }).then(() => {
-                                location.reload(); // Reload the page after clicking OK
+                                // location.reload(); // Reload the page after clicking OK
+                                    setAcceptIds((prevIds) => [...prevIds, id]);
                             });
                             // Set a timeout to transition from "Accepted" to hidden after 2 seconds
                             setTimeout(() => {
@@ -1150,7 +1152,7 @@ const Bus: React.FC = () => {
                                     localStorage.setItem('hiddenIds', JSON.stringify(newHiddenIds));
                                     return newHiddenIds;
                                 });
-                            }, 50000);
+                            }, 1800000);
                         } else {
                             const message = data.error;
                             // setloading3(false);
