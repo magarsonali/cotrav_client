@@ -916,7 +916,8 @@ const Taxi: React.FC = () => {
                                 }
                             },
                         }).then(() => {
-                            location.reload(); // Reload the page after clicking OK
+                                setCancelledIds((prevIds) => [...prevIds, id]);
+                            // location.reload(); // Reload the page after clicking OK
                         });
 
                         // Update UI to reflect cancellation
@@ -997,11 +998,12 @@ const Taxi: React.FC = () => {
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         }).then(() => {
-                            location.reload(); // Reload the page after clicking OK
+                                setAcceptIds((prevIds) => [...prevIds, id]);
+                            // location.reload(); // Reload the page after clicking OK
                         });
                         // Display success message
                         // Immediately show "Accepted"
-                        setAcceptIds((prevIds) => [...prevIds, id]);
+                        // setAcceptIds((prevIds) => [...prevIds, id]);
 
                         // Set a timeout to transition from "Accepted" to hidden after 2 seconds
                         setTimeout(() => {
@@ -1011,7 +1013,7 @@ const Taxi: React.FC = () => {
                                 localStorage.setItem('hiddenIds', JSON.stringify(newHiddenIds));
                                 return newHiddenIds;
                             });
-                        }, 50000);
+                        }, 1800000);
                     } else {
                         const message = data.error;
                         // setloading3(false);

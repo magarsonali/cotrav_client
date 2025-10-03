@@ -1243,11 +1243,12 @@ const Hotel: React.FC = () => {
                                 }
                             },
                         }).then(() => {
-                            location.reload(); // Reload the page after clicking OK
+                                setCancelledIds((prevIds) => [...prevIds, id]);
+                            // location.reload(); // Reload the page after clicking OK
                         });
 
                         // Update UI to reflect cancellation
-                        setCancelledIds((prevIds) => [...prevIds, id]);
+                        // setCancelledIds((prevIds) => [...prevIds, id]);
                     }  else {
                         const message = data.error;
                         // setloading3(false);
@@ -1307,7 +1308,7 @@ const Hotel: React.FC = () => {
                 if (confirmation.isConfirmed) {
                     setloading2(true);
                     // Immediately show "Accepted"
-                    setAcceptIds((prevIds) => [...prevIds, id]);
+                    // setAcceptIds((prevIds) => [...prevIds, id]);
 
                     // Proceed with acceptance
                     const response = await fetch(`${API_BASE_URL}/hotels/acceptAuthoneHotelBooking`, {
@@ -1329,7 +1330,8 @@ const Hotel: React.FC = () => {
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         }).then(() => {
-                            location.reload(); // Reload the page after clicking OK
+                                setAcceptIds((prevIds) => [...prevIds, id]);
+                            // location.reload(); // Reload the page after clicking OK
                         });
 
                         // Set a timeout to transition from "Accepted" to hidden after 2 seconds
@@ -1340,7 +1342,7 @@ const Hotel: React.FC = () => {
                                 localStorage.setItem('hiddenIds', JSON.stringify(newHiddenIds));
                                 return newHiddenIds;
                             });
-                        }, 50000);
+                        }, 1800000);
                     } else {
                         const message = data.error;
                         // setloading3(false);
