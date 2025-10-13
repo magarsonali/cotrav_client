@@ -102,7 +102,7 @@ const Header: React.FC = () => {
     const DefaultUser = localStorage.getItem('user');
     const has_trip_booking_access = localStorage.getItem(`${currentRole}_has_trip_booking_access`) || '';
     const web_logo = localStorage.getItem(`${currentRole}_web_logo`);
-console.log(web_logo)
+    console.log(web_logo);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
@@ -237,12 +237,11 @@ console.log(web_logo)
                     [`${lowerCaseRole}_client_name`]: roleData.data.client_name,
                     [`${lowerCaseRole}_card_bg_color`]: roleData.data.card_bg_color,
                     [`${lowerCaseRole}_ticket_price`]: roleData.data.show_ticket_price,
-
                 };
 
                 // Set localStorage values and log them
                 Object.entries(roleValues).forEach(([key, value]) => {
-                    localStorage.setItem(key, value);                     
+                    localStorage.setItem(key, value);
                     console.log(`localStorage Key: ${key}, Value: ${value}`);
                 });
 
@@ -397,7 +396,7 @@ console.log(web_logo)
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Admin/Dashboard')}
-                                            style={{ width: "100px", maxHeight: "60px" }}
+                                            style={{ width: '100px', maxHeight: '60px' }}
                                             src={`${web_logo}`}
                                             alt="logo"
                                         />
@@ -409,7 +408,7 @@ console.log(web_logo)
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Spoc/Dashboard')}
-                                        style={{ width: "100px", maxHeight: "60px" }}
+                                            style={{ width: '100px', maxHeight: '60px' }}
                                             src={`${web_logo}`}
                                             alt="logo"
                                         />
@@ -421,7 +420,7 @@ console.log(web_logo)
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Approver1/Dashboard')}
-                                                style={{ width: "100px", maxHeight: "60px" }}
+                                            style={{ width: '100px', maxHeight: '60px' }}
                                             src={`${web_logo}`}
                                             alt="logo"
                                         />
@@ -433,7 +432,7 @@ console.log(web_logo)
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Approver2/Dashboard')}
-                                                style={{ width: "100px", maxHeight: "60px" }}
+                                            style={{ width: '100px', maxHeight: '60px' }}
                                             src={`${web_logo}`}
                                             alt="logo"
                                         />
@@ -445,7 +444,7 @@ console.log(web_logo)
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Employee/Dashboard')}
-                                            style={{ width: "100px", maxHeight: "60px" }}
+                                            style={{ width: '100px', maxHeight: '60px' }}
                                             src={`${web_logo}`}
                                             alt="logo"
                                         />
@@ -875,18 +874,18 @@ console.log(web_logo)
                                     </li>
                                 )}
                                 {/* {Admin_id == '13' && ( */}
-                                    <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Invoice') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Invoice')}>
-                                        <NavLink to="/Admin/Invoice" className="nav-link">
-                                            <div className="flex items-center">
-                                                <FontAwesomeIcon
-                                                    icon={faInfoCircle}
-                                                    style={{ width: '13px' }}
-                                                    className={`nav-icon-color shrink-0 ${selected === '/Admin/Invoice' ? 'active-icon-color' : ''}`}
-                                                />
-                                                <span className={`px-1 test nav-color ${selected === '/Admin/Invoice' ? 'active-text-color' : ''}`}>{t('Invoices')}</span>
-                                            </div>
-                                        </NavLink>
-                                    </li>
+                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Invoice') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Invoice')}>
+                                    <NavLink to="/Admin/Invoice" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faInfoCircle}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Invoice' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Invoice' ? 'active-text-color' : ''}`}>{t('Invoices')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
                                 {/* )} */}
                                 {has_trip_booking_access == '1' && (
                                     <li
@@ -911,7 +910,10 @@ console.log(web_logo)
                     {UserRole2 && defaultRoute !== '/login' && (
                         <div className="hideheader testMenu header-theme themeColor">
                             <ul className="themeColor header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h">
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Spoc/Dashboard') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Dashboard')}>
+                                <li
+                                    className={`menu nav-item relative ${location.pathname.startsWith('/Spoc/Dashboard') || location.pathname.startsWith('/SPOC/Dashboard') ? 'active-nav-item' : ''}`}
+                                    onClick={() => handleSelect('/Spoc/Dashboard')}
+                                >
                                     <NavLink to="/Spoc/Dashboard" className="nav-link  ">
                                         <div className="flex items-center nav-item">
                                             <FontAwesomeIcon

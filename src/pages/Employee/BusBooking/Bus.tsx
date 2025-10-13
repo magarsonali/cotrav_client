@@ -261,7 +261,7 @@ const Bus: React.FC = () => {
         // Navigate to home page with data
         // console.log(rowData.booking_id);
         // navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
-        const url = `/Employee/Bus/view/${rowData.id}`;
+        const url = `/Employee/Bus/view/${rowData.booking_id}`;
         window.open(url, '_blank');
     };
 
@@ -349,7 +349,7 @@ const Bus: React.FC = () => {
         // Navigate to home page with data
         // console.log(rowData.booking_id);
         // navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
-        const url = `/Employee/Bus/view/${rowData.id}`;
+        const url = `/Employee/Bus/view/${rowData.booking_id}`;
         window.open(url, '_blank');
     };
 
@@ -437,7 +437,7 @@ const Bus: React.FC = () => {
         // Navigate to home page with data
         // console.log(rowData.booking_id);
         // navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
-        const url = `/Employee/Bus/view/${rowData.id}`;
+        const url = `/Employee/Bus/view/${rowData.booking_id}`;
         window.open(url, '_blank');
     };
 
@@ -525,7 +525,7 @@ const Bus: React.FC = () => {
         // Navigate to home page with data
         // console.log(rowData.booking_id);
         // navigate(`/Employee/Bus/view/${rowData.booking_id}`, { state: { rowData } });
-        const url = `/Employee/Bus/view/${rowData.id}`;
+        const url = `/Employee/Bus/view/${rowData.booking_id}`;
         window.open(url, '_blank');
     };
 

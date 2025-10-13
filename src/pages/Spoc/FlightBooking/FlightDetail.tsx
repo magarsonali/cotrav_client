@@ -800,6 +800,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
             case 'Rejected By Vendor':
+                case 'Rejected By TaxiVaxi':
             case 'Rejected By Cotrav':
             case 'Cancelled':
             case 'Cancelled By SPOC':
@@ -871,6 +872,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 BookingStatus === 'Rejected By Vendor' ||
                 BookingStatus === 'Accepted By Vendor' ||
                 BookingStatus === 'Rejected By Cotrav' ||
+                                BookingStatus === 'Rejected By TaxiVaxi' ||
                 BookingStatus === 'Accepted By Cptrav' ||
                 BookingStatus === 'Invoice Created') &&
             has_auth_level == '1'
@@ -893,7 +895,8 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
         }
 
         // Rejected Date with Icon and Arrow
-        if (BookingStatus === 'Rejected By Vendor' || BookingStatus == 'Rejected By Cotrav') {
+        if (BookingStatus === 'Rejected By Vendor' || BookingStatus == 'Rejected By Cotrav' || BookingStatus === 'Rejected By TaxiVaxi' 
+) {
             steps.push(
                 <div className="timeline-step" key="rejected">
                     {/* <FaStopCircle fill='#785eff' /> */}
@@ -4340,7 +4343,8 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {(Data.status == 'Rejected By Vendor' || Data.status == 'Rejected By Cotrav') && (
+                            {(Data.status == 'Rejected By Vendor' || Data.status == 'Rejected By Cotrav' ||                 BookingStatus === 'Rejected By TaxiVaxi'
+) && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
