@@ -39,8 +39,8 @@ interface InputState {
     // pickup_location2: string;
     // pickup_datetime2: string;
     spoc_name3: string;
-    prn_no2: string;
-    city2: string;
+    prn_no3: string;
+    city3: string;
     date3: string;
     reference_no: string;
     // pickup_location2: string;
@@ -77,8 +77,8 @@ const searchHotel: React.FC = () => {
         reference_no3: '',
         // pickup_datetime2: '',
         spoc_name3: '',
-        city2: '',
-        prn_no2: '',
+        city3: '',
+        prn_no3: '',
         date3: '',
         reference_no: '',
         // pickup_datetime2: '',
@@ -129,16 +129,15 @@ const searchHotel: React.FC = () => {
             console.error('Error fetching data');
         }
     };
-   
+
     // console.log(access_token);
-   
-   
+
     useEffect(() => {
-        if (InputValues.reference_no3 || InputValues.prn_no2 || InputValues.date3 || InputValues.spoc_name3 || InputValues.city2||InputValues.spoc_name3) {
+        if (InputValues.reference_no || InputValues.prn_no || InputValues.date || InputValues.spoc_name || InputValues.city || InputValues.spoc_name) {
             fetchData();
         }
     }, [InputValues]);
-    
+
     const fetchData = async () => {
         try {
             // Ensure access_token exists before proceeding
@@ -151,37 +150,37 @@ const searchHotel: React.FC = () => {
                 });
                 return;
             }
-    
-            setLoading(true); // Start loading state
-    
-            const user = 'cadmin';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('user', user);
-                formData.append('booking_id', InputValues.reference_no3);
-                formData.append('checkin_date', InputValues.date3);
-                formData.append('spoc_name', InputValues.spoc_name3);
-                formData.append('pnr_no', InputValues.prn_no2);
-                formData.append('city', InputValues.city2);
 
-                // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/search/searchHotelBookings `, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            setLoading(true); // Start loading state
+
+            const user = 'cadmin';
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('user', user);
+            formData.append('booking_id', InputValues.reference_no);
+            formData.append('checkin_date', InputValues.date);
+            formData.append('spoc_name', InputValues.spoc_name);
+            formData.append('pnr_no', InputValues.prn_no);
+            formData.append('city', InputValues.city);
+
+            // console.log(formData.toString());
+            const response = await fetch(`${API_BASE_URL}/search/searchHotelBookings `, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
             if (!response.ok) {
                 throw new Error('Network response was not ok');
             }
-    
+
             const responseData = await response.json();
-    
+
             if (responseData.success === '1') {
                 const bookings = responseData.response.Bookings;
-    
+
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings); // Set all fetched records
                     setRecordsData(bookings.slice(0, pageSize)); // Set data for the current page
@@ -208,105 +207,104 @@ const searchHotel: React.FC = () => {
             setLoading(false); // Ensure loading state is reset
         }
     };
-    
-// console.log(InputValues.reference_no2);
-const handleSearch = async () => {
-    try {
-        // Check if all fields are empty before making the API request
-        const { reference_no, prn_no, date, city ,spoc_name} = InputValues;
-        if (!reference_no && !prn_no && !date &&!city &&!spoc_name) {
-            Swal.fire({
-                title: 'Field Required',
-                text: 'Please fill in at least one field to proceed.',
-                customClass: 'sweet-alerts',
-                confirmButtonText: 'OK',
-            });
-            return; // Stop further execution
-        }
 
-        if (!access_token) {
-            Swal.fire({
-                title: 'Authentication Error',
-                text: 'Access token is missing or invalid.',
-                customClass: 'sweet-alerts',
-                confirmButtonText: 'OK',
-            });
-            return;
-        }
-
-        setLoading(true); // Set loading state to true while fetching data
-
-        const user = 'cadmin';
-        const formData = new URLSearchParams();
-        formData.append('access_token', access_token);
-        formData.append('user', user);
-        formData.append('booking_id', InputValues.reference_no);
-        formData.append('checkin_date', InputValues.date);
-        formData.append('spoc_name', InputValues.spoc_name);
-        formData.append('pnr_no', InputValues.prn_no);
-        formData.append('city', InputValues.city);
-
-        // console.log(formData.toString());
-        const response = await fetch(`${API_BASE_URL}/search/searchHotelBookings `, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: formData.toString(),
-        });
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-
-        const responseData = await response.json();
-
-        if (response.ok && responseData.success === '1') {
-            const bookings = responseData.response.Bookings;
-
-            if (Array.isArray(bookings)) {
-                setInitialRecords(bookings);
-                setRecordsData(bookings.slice(0, pageSize)); // Adjust page size as needed
-            } else {
-                console.error('Error: Response data is not an array');
+    // console.log(InputValues.reference_no2);
+    const handleSearch = async () => {
+        try {
+            // Check if all fields are empty before making the API request
+            const { reference_no3, prn_no3, date3, city3, spoc_name3 } = InputValues;
+            if (!reference_no3 && !prn_no3 && !date3 && !city3 && !spoc_name3) {
+                Swal.fire({
+                    title: 'Field Required',
+                    text: 'Please fill in at least one field to proceed.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+                return; // Stop further execution
             }
 
-            // Reset modal and input values after successful fetch
-            setModal2(false);
-            setInputValues({
-                reference_no3: '',
-        // pickup_datetime2: '',
-        spoc_name3: '',
-        city2: '',
-        prn_no2: '',
-        date3: '',
-        reference_no: '',
-        // pickup_datetime2: '',
-        spoc_name: '',
-        city: '',
-        prn_no: '',
-        date: '',
+            if (!access_token) {
+                Swal.fire({
+                    title: 'Authentication Error',
+                    text: 'Access token is missing or invalid.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+                return;
+            }
+
+            setLoading(true); // Set loading state to true while fetching data
+
+            const user = 'cadmin';
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('user', user);
+            formData.append('booking_id', InputValues.reference_no3);
+            formData.append('checkin_date', InputValues.date3);
+            formData.append('spoc_name', InputValues.spoc_name3);
+            formData.append('pnr_no', InputValues.prn_no3);
+            formData.append('city', InputValues.city3);
+
+            // console.log(formData.toString());
+            const response = await fetch(`${API_BASE_URL}/search/searchHotelBookings `, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
             });
-        } else {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const responseData = await response.json();
+
+            if (response.ok && responseData.success === '1') {
+                const bookings = responseData.response.Bookings;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize)); // Adjust page size as needed
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+                // Reset modal and input values after successful fetch
+                setModal2(false);
+                setInputValues({
+                    reference_no3: '',
+                    // pickup_datetime2: '',
+                    spoc_name3: '',
+                    city3: '',
+                    prn_no3: '',
+                    date3: '',
+                    reference_no: '',
+                    // pickup_datetime2: '',
+                    spoc_name: '',
+                    city: '',
+                    prn_no: '',
+                    date: '',
+                });
+            } else {
+                Swal.fire({
+                    title: 'No result found',
+                    text: responseData.error || 'Something went wrong. Please try again later.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+            }
+        } catch (error) {
+            // console.error('Error fetching data:', error);
             Swal.fire({
-                title: 'No result found',
-                text: responseData.error || 'Something went wrong. Please try again later.',
+                title: 'Error',
+                text: 'An error occurred while fetching data. Please try again later.',
                 customClass: 'sweet-alerts',
                 confirmButtonText: 'OK',
             });
+        } finally {
+            setLoading(false); // Ensure loading is stopped in both success and error cases
         }
-    } catch (error) {
-        // console.error('Error fetching data:', error);
-        Swal.fire({
-            title: 'Error',
-            text: 'An error occurred while fetching data. Please try again later.',
-            customClass: 'sweet-alerts',
-            confirmButtonText: 'OK',
-        });
-    } finally {
-        setLoading(false); // Ensure loading is stopped in both success and error cases
-    }
-};
-
+    };
 
     useEffect(() => {
         setPage(1);
@@ -354,16 +352,17 @@ const handleSearch = async () => {
 
     const handleSearchDeatils = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
-    const handleClear = async()=>{
+    const handleClear = async () => {
         setModal2(false);
         setInputValues({
             reference_no3: '',
             // pickup_datetime2: '',
             spoc_name3: '',
-            city2: '',
-            prn_no2: '',
+            city3: '',
+            prn_no3: '',
             date3: '',
             reference_no: '',
             // pickup_datetime2: '',
@@ -371,8 +370,8 @@ const handleSearch = async () => {
             city: '',
             prn_no: '',
             date: '',
-        })
-    }
+        });
+    };
 
     return (
         <div>
@@ -387,113 +386,113 @@ const handleSearch = async () => {
                     </button>
                 </div>
                 <div className="">
-                <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
-                        <Transition.Child
-                            as={Fragment}
-                            enter="ease-out duration-300"
-                            enterFrom="opacity-0"
-                            enterTo="opacity-100"
-                            leave="ease-in duration-200"
-                            leaveFrom="opacity-100"
-                            leaveTo="opacity-0"
-                        >
-                            <div className="fixed inset-0" />
-                        </Transition.Child>
-                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
-                                <Transition.Child
-                                    as={Fragment}
-                                    enter="ease-out duration-300"
-                                    enterFrom="opacity-0 scale-95"
-                                    enterTo="opacity-100 scale-100"
-                                    leave="ease-in duration-200"
-                                    leaveFrom="opacity-100 scale-100"
-                                    leaveTo="opacity-0 scale-95"
-                                >
-                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
-                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Search Hotel Booking</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
-                                                <IconX />
-                                            </button>
-                                        </div>
-                                        <div className="p-5">
-                                        <form className="space-y-5 ml-2 item-center">
-                                        <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="hotelbooking" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Booking ID
-                                        </label>
-                                        <input
-                                            id="hotelbooking"
-                                            type="text"
-                                            placeholder="Booking ID "
-                                            className="form-input text-white-dark"
-                                            value={InputValues.reference_no}
-                                            onChange={(e) => handleInputChange('reference_no', e.target.value)}
-                                        />
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="hotelprn" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            PNR NO
-                                        </label>
-                                        <input
-                                            id="hotelprn"
-                                            type="text"
-                                            placeholder="PRN"
-                                            className="form-input text-white-dark"
-                                            value={InputValues.prn_no}
-                                            onChange={(e) => handleInputChange('prn_no', e.target.value)}
-                                        />
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="hotelcity" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            City
-                                        </label>
-                                        <input
-                                            id="hotelcity"
-                                            type="text"
-                                            placeholder="City Name"
-                                            className="form-input text-white-dark"
-                                            value={InputValues.city}
-                                            onChange={(e) => handleInputChange('city', e.target.value)}
-                                        />
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col">
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Check-In Date
-                                                    </label>
-                                                    <Flatpickr
-                                                        data-enable-time
-                                                        options={{
-                                                            enableTime: false, // Disable time selection
-                                                            dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
-                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                        }}
-                                                        value={InputValues.date ? new Date(InputValues.date) : ''} // Ensure value is a valid Date or an empty string
-                                                        onChange={(date: Date[]) => {
-                                                            // Format the date as 'YYYY-MM-DD' and update the state
-                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
-                                                            handleInputChange('date', formattedDate); // Pass the formatted date to the handler
-                                                        }}
-                                                        placeholder="dd-mm-yyyy"
-                                                        className="form-input text-white-dark"
-                                                    />
-                                                </div>
-                                   
-                                    <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="hotelspoc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            SPOC Name
-                                        </label>
-                                        <input
-                                            id="horizontalPassword"
-                                            type="text"
-                                            placeholder='Spoc Name'
-                                            className="form-input text-white-dark"
-                                            value={InputValues.spoc_name}
-                                            onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                                        />
-                                        {/* <select
+                    <Transition appear show={modal2} as={Fragment}>
+                        <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
+                            <Transition.Child
+                                as={Fragment}
+                                enter="ease-out duration-300"
+                                enterFrom="opacity-0"
+                                enterTo="opacity-100"
+                                leave="ease-in duration-200"
+                                leaveFrom="opacity-100"
+                                leaveTo="opacity-0"
+                            >
+                                <div className="fixed inset-0" />
+                            </Transition.Child>
+                            <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                <div className="flex min-h-screen items-start justify-center px-4">
+                                    <Transition.Child
+                                        as={Fragment}
+                                        enter="ease-out duration-300"
+                                        enterFrom="opacity-0 scale-95"
+                                        enterTo="opacity-100 scale-100"
+                                        leave="ease-in duration-200"
+                                        leaveFrom="opacity-100 scale-100"
+                                        leaveTo="opacity-0 scale-95"
+                                    >
+                                        <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                            <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                <div className="text-sm font-bold">Search Hotel Booking</div>
+                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
+                                                    <IconX />
+                                                </button>
+                                            </div>
+                                            <div className="p-5">
+                                                <form className="space-y-5 ml-2 item-center">
+                                                    <div className="flex sm:flex-row flex-col">
+                                                        <label htmlFor="hotelbooking" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Booking ID
+                                                        </label>
+                                                        <input
+                                                            id="hotelbooking"
+                                                            type="text"
+                                                            placeholder="Booking ID "
+                                                            className="form-input text-white-dark"
+                                                            value={InputValues.reference_no3}
+                                                            onChange={(e) => handleInputChange('reference_no3', e.target.value)}
+                                                        />
+                                                    </div>
+                                                    <div className="flex sm:flex-row flex-col">
+                                                        <label htmlFor="hotelprn" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            PNR NO
+                                                        </label>
+                                                        <input
+                                                            id="hotelprn"
+                                                            type="text"
+                                                            placeholder="PRN"
+                                                            className="form-input text-white-dark"
+                                                            value={InputValues.prn_no3}
+                                                            onChange={(e) => handleInputChange('prn_no3', e.target.value)}
+                                                        />
+                                                    </div>
+                                                    <div className="flex sm:flex-row flex-col">
+                                                        <label htmlFor="hotelcity" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            City
+                                                        </label>
+                                                        <input
+                                                            id="hotelcity"
+                                                            type="text"
+                                                            placeholder="City Name"
+                                                            className="form-input text-white-dark"
+                                                            value={InputValues.city3}
+                                                            onChange={(e) => handleInputChange('city3', e.target.value)}
+                                                        />
+                                                    </div>
+                                                    <div className="flex sm:flex-row flex-col">
+                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Check-In Date
+                                                        </label>
+                                                        <Flatpickr
+                                                            data-enable-time
+                                                            options={{
+                                                                enableTime: false, // Disable time selection
+                                                                dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
+                                                                position: isRtl ? 'auto right' : 'auto left',
+                                                            }}
+                                                            value={InputValues.date3 ? new Date(InputValues.date3) : ''} // Ensure value is a valid Date or an empty string
+                                                            onChange={(date: Date[]) => {
+                                                                // Format the date as 'YYYY-MM-DD' and update the state
+                                                                const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
+                                                                handleInputChange('date3', formattedDate); // Pass the formatted date to the handler
+                                                            }}
+                                                            placeholder="dd-mm-yyyy"
+                                                            className="form-input text-white-dark"
+                                                        />
+                                                    </div>
+
+                                                    <div className="flex sm:flex-row flex-col">
+                                                        <label htmlFor="hotelspoc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            SPOC Name
+                                                        </label>
+                                                        <input
+                                                            id="horizontalPassword"
+                                                            type="text"
+                                                            placeholder="Spoc Name"
+                                                            className="form-input text-white-dark"
+                                                            value={InputValues.spoc_name3}
+                                                            onChange={(e) => handleInputChange('spoc_name3', e.target.value)}
+                                                        />
+                                                        {/* <select
                                             id="hotelspoc"
                                             className="form-select text-white-dark"
                                             value={inputValues.spoc_name3}
@@ -508,21 +507,21 @@ const handleSearch = async () => {
                                                     </option>
                                                 ))}
                                         </select> */}
-                                    </div>
-                                    <div className="button-center mt-5">
-                                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button" onClick={handleSearch}>
-                                                        Search
-                                                    </button>
                                                     </div>
-                                </form>
-                                        </div>
-                                    </Dialog.Panel>
-                                </Transition.Child>
+                                                    <div className="button-center mt-5">
+                                                        <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button" onClick={handleSearch}>
+                                                            Search
+                                                        </button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </Dialog.Panel>
+                                    </Transition.Child>
+                                </div>
                             </div>
-                        </div>
-                    </Dialog>
-                </Transition>
-            </div>
+                        </Dialog>
+                    </Transition>
+                </div>
                 {/* {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -535,26 +534,55 @@ const handleSearch = async () => {
                         className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
                         records={recordsData}
                         columns={[
-                            { accessor: 'reference_no', title: 'ID', sortable: true },
+                            {
+                                accessor: 'reference_no',
+                                title: 'Booking ID',
+                                sortable: true,
+                                render: (rowData) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                        return (
+                                            <div className="table-row">
+                                                <span className="label">Booking ID</span>
+                                                <span className="data ">
+                                                    {' '}
+                                                    <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleSearchDeatils(rowData)}>
+                                                        {rowData.reference_no}
+                                                    </a>
+                                                </span>
+                                            </div>
+                                        );
+                                    } else {
+                                        return (
+                                            <span className="data ">
+                                                {' '}
+                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleSearchDeatils(rowData)}>
+                                                    {rowData.reference_no}
+                                                </a>
+                                            </span>
+                                        ); // or return an empty string, or a different JSX element
+                                    }
+                                },
+                            },
                             { accessor: 'city', title: 'Location', sortable: true },
                             { accessor: 'assigned_hotel', title: 'Preferred/Assigned Hotel', sortable: true },
                             { accessor: 'booking_date', title: 'Booking Date Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                             { accessor: 'arrival_datetime', title: 'CheckIn DateTime', sortable: true, render: (rowData: RowData) => formatDate(rowData.arrival_datetime) },
                             { accessor: 'dep_datetime', title: 'CheckOut DateTime', sortable: true, render: (rowData: RowData) => formatDate(rowData.dep_datetime) },
                             // { accessor: 'days', title: 'Room Night', sortable: true },
-                            {
-                                accessor: 'room_type',
-                                title: 'Room Type Requested',
-                                sortable: true,
-                                render: (rowData: RowData) => {
-                                    if (rowData.room_type === '1') {
-                                        return <span>Bucket 1</span>;
-                                    } else if (rowData.status === '0') {
-                                        return <span>Bucket 0</span>;
-                                    }
-                                    return null; // Return null or a default value if the status is not 0 or 1
-                                },
-                            },
+                            // {
+                            //     accessor: 'room_type',
+                            //     title: 'Room Type Requested',
+                            //     sortable: true,
+                            //     render: (rowData: RowData) => {
+                            //         if (rowData.room_type === '1') {
+                            //             return <span>Bucket 1</span>;
+                            //         } else if (rowData.status === '0') {
+                            //             return <span>Bucket 0</span>;
+                            //         }
+                            //         return null; // Return null or a default value if the status is not 0 or 1
+                            //     },
+                            // },
                             { accessor: '', title: 'Room Type Assigned', sortable: true },
 
                             {
@@ -566,16 +594,19 @@ const handleSearch = async () => {
                                         return <span style={{ color: 'green' }}>Approved</span>;
                                     } else if (rowData.status === 'Pending for Approval') {
                                         return <span style={{ color: 'orange' }}>Pending for Approval</span>;
-                                    }
-                                    else if (rowData.status === 'Assigned and Invoice Created') {
-                                        return <span style={{ color: 'orange' }}>Assigned and Invoice Created</span>;
+                                    } else if (rowData.status === 'Assigned and Invoice Created') {
+                                        return <span style={{ color: 'green' }}>Assigned and Invoice Created</span>;
                                     } else if (rowData.status === 'Rejected By TaxiVaxi') {
                                         return <span style={{ color: 'red' }}>Rejected By TaxiVaxi</span>;
                                     } else if (rowData.status === 'Cancelled By SPOC') {
                                         return <span style={{ color: 'red' }}>Cancelled By SPOC</span>;
-                                    }  if (rowData.status === 'Booking Requested') {
+                                    
+                                        } else if (rowData.status === 'Cancelled By Employee') {
+                                        return <span style={{ color: 'red' }}>Cancelled By Employee</span>;
+                                    }
+                                    if (rowData.status === 'Booking Requested') {
                                         return <span style={{ color: 'green' }}>Booking Requested</span>;
-                                    } 
+                                    }
                                     return null; // Return null or a default value if the status is not 0 or 1
                                 },
                             },
@@ -603,7 +634,7 @@ const handleSearch = async () => {
                         paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                     />
                 </div>
-            {/* )} */}
+                {/* )} */}
             </div>
         </div>
     );

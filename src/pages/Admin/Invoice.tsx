@@ -19,8 +19,7 @@ import { format } from 'date-fns'; // Import date-fns to handle date formatting
 import 'flatpickr/dist/flatpickr.css';
 import { Popover, Rating, Text } from '@mantine/core';
 import { FaStar } from 'react-icons/fa';
-import Select from 'react-select';
-import Bus from '../Approver2/BusBookings/Bus';
+
 interface RowData {
     [key: string]: string;
     reference_no: string;
@@ -61,6 +60,10 @@ interface InputState {
     fromdate1: string;
     todate1: string;
     Data1: string;
+    reference_no: string;
+    status: string;
+    date: string;
+    service_type: string;
 }
 
 interface VisibleButtons {
@@ -216,6 +219,7 @@ const Invoice: React.FC = () => {
             formData.append('access_token', access_token);
             formData.append('month', formattedMonth);
             formData.append('year', formattedYear);
+            formData.append('billing_date_basis', 'booking_date');
 
             try {
                 setLoading(true);
@@ -300,6 +304,7 @@ const Invoice: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('month', formattedMonth);
                 formData.append('year', formattedYear);
+                formData.append('billing_date_basis', 'booking_date');
 
                 const response = await fetch(`${API_BASE_URL}/taxis/getAllAdminInvoiceTaxiBookings`, {
                     method: 'POST',
@@ -383,6 +388,7 @@ const Invoice: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('month', formattedMonth);
                 formData.append('year', formattedYear);
+                formData.append('billing_date_basis', 'booking_date');
 
                 const response = await fetch(`${API_BASE_URL}/trains/getAllAdminInvoiceTrainBookings`, {
                     method: 'POST',
@@ -462,6 +468,7 @@ const Invoice: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('month', formattedMonth);
                 formData.append('year', formattedYear);
+                formData.append('billing_date_basis', 'booking_date');
 
                 const response = await fetch(`${API_BASE_URL}/bus/getAllAdminInvoiceBusBookings`, {
                     method: 'POST',
@@ -541,6 +548,8 @@ const Invoice: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('month', formattedMonth);
                 formData.append('year', formattedYear);
+                formData.append('hotel_service_date_basis', 'checkin');
+                formData.append('billing_date_basis', 'booking_date');
 
                 const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminInvoiceHotelBookings`, {
                     method: 'POST',
@@ -627,6 +636,10 @@ const Invoice: React.FC = () => {
         people_id1: '',
         spoc_id: '',
         spoc_id1: '',
+        reference_no: '',
+        status: '',
+        date: '',
+        service_type: '',
     });
     const [visibleButtons, setVisibleButtons] = useState<VisibleButtons>({});
 
@@ -820,6 +833,10 @@ const Invoice: React.FC = () => {
             people_id1: '',
             spoc_id: '',
             spoc_id1: '',
+            reference_no: '',
+            status: '',
+            date: '',
+            service_type: '',
         });
     };
     //Flight Spoc Pending
@@ -1642,61 +1659,60 @@ const Invoice: React.FC = () => {
     }, [search, hotelCorreactionRecords, sortStatus]);
     //Navigate to the Detail Page
     //Flight
-const handleFlightClick = (rowData: RowData) => {
-  const url = `/Admin/Flight/view/${rowData.id}`;
-  window.open(url, '_blank');
-}
-;
+    const handleFlightClick = (rowData: RowData) => {
+        const url = `/Admin/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
+    };
     const handleFlightDetailClick = (rowData: RowData, index: number, id: any) => {
         // navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData, index, id } });
-       const url = `/Admin/Flight/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Flight/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     //Taxi
     const handleTaxiClick = (rowData: RowData) => {
         // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
         const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        window.open(url, '_blank');
     };
     const handleTaxiDetailClick = (rowData: RowData, index: number, id: any) => {
         // navigate(`/Admin/Taxiview/${rowData.id}`, { state: { rowData, index, id } });
-           const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     //Train
     const handleTrainClick = (rowData: RowData) => {
         // navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
-         const url = `/Admin/Train/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleTrainDetailClick = (rowData: RowData, index: number, id: any) => {
         // navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData, index, id } });
-         const url = `/Admin/Train/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     //Bus
     const handleBusClick = (rowData: RowData) => {
         // navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
-         const url = `/Admin/Bus/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
-    
+
     const handleBusDetailClick = (rowData: RowData, index: number, id: any) => {
         // navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData, index, id } });
-         const url = `/Admin/Bus/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     //Hotel
     const handleHotelClick = (rowData: RowData) => {
         // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
-              const url = `/Admin/Hotel/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleHotelDetailClick = (rowData: RowData, index: number, id: any) => {
         // navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData, index, id } });
-              const url = `/Admin/Hotel/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Hotel/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const capitalizeFirstLetter = (text: string | null | undefined) => {
@@ -1804,22 +1820,46 @@ const handleFlightClick = (rowData: RowData) => {
             </Popover>
         );
     };
-    const handleSearch = () => {
-        // const { reference_no, pickup_location, date, spoc_name } = InputValues;
-        // console.log(date);
-        // Check if all fields are empty
-        // if (!reference_no && !pickup_location && !date && !spoc_name) {
-        //     Swal.fire({
-        //         title: 'Field Required',
-        //         text: 'Please fill in at least one field to proceed.',
-        //         customClass: 'sweet-alerts',
-        //         confirmButtonText: 'OK',
-        //     });
-        //     return; // Stop further execution
-        // }
 
-        // Navigate if at least one field is filled
-        navigate('/admin/taxi/SearchTaxi', { state: { InputValues } });
+    const handleSearch = async () => {
+        const { reference_no, service_type, date, status } = InputValues;
+
+        if (!reference_no && !date && !service_type && !status) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Please enter at least one search field',
+            });
+            return;
+        }
+
+        if (!service_type) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Please select the Service Type',
+            });
+            return;
+        }
+
+        switch (service_type) {
+            case 'taxi':
+                navigate('/admin/taxi/SearchTaxi', { state: { InputValues } });
+                break;
+            case 'flight':
+            navigate(`/admin/flight/SearchFlight`, { state: { InputValues } });
+                break;
+            case 'bus':
+                navigate(`/admin/bus/SearchBus`, { state: { InputValues } });
+                break;
+            case 'train':
+            navigate(`/admin/train/SearchTrain`, { state: { InputValues } });
+                break;
+            case 'hotel':
+                navigate(`/admin/hotel/SearchHotel`, { state: { InputValues } });
+                break;
+            default:
+                Swal.fire({ icon: 'error', title: 'Invalid service type' });
+                return;
+        }
     };
 
     return (
@@ -1924,9 +1964,9 @@ const handleFlightClick = (rowData: RowData) => {
                                                 </button>
                                             </div>
                                             <div className="p-5 pt-0">
-                                                <div className="mb-2 space-y-5 ml-2 item-center ">
+                                                {/* <div className="mb-2 space-y-5 ml-2 item-center ">
                                                     <h1 style={{ fontSize: '11px', color: 'blue' }}>Please search using one parameter</h1>
-                                                </div>
+                                                </div> */}
                                                 <form className="space-y-5 ml-2 item-center ">
                                                     <div className="flex sm:flex-row flex-col">
                                                         <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1937,7 +1977,7 @@ const handleFlightClick = (rowData: RowData) => {
                                                             type="text"
                                                             placeholder="Booking ID"
                                                             className="form-input text-white-dark"
-                                                            // value={InputValues.reference_no}
+                                                            value={InputValues.reference_no}
                                                             onChange={(e) => handleInputChange('reference_no', e.target.value)}
                                                         />
                                                     </div>
@@ -1954,27 +1994,26 @@ const handleFlightClick = (rowData: RowData) => {
                                                             <option value="flight">Flight</option>
                                                         </select>
                                                     </div>
-                                                    {/* <div className="flex sm:flex-row flex-col">
-                                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Pickup Date
-                                                                    </label>
-                                                                    <Flatpickr
-                                                                        data-enable-time
-                                                                        options={{
-                                                                            enableTime: false, // Disable time selection
-                                                                            dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
-                                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                                        }}
-                                                                    
-                                                                        onChange={(date: Date[]) => {
-                                                                            // Format the date as 'YYYY-MM-DD' and update the state
-                                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
-                                                                            handleInputChange('date', formattedDate); // Pass the formatted date to the handler
-                                                                        }}
-                                                                        placeholder="dd-mm-yyyy"
-                                                                        className="form-input text-white-dark"
-                                                                    />
-                                                                </div> */}
+                                                    <div className="flex sm:flex-row flex-col">
+                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Date
+                                                        </label>
+                                                        <Flatpickr
+                                                            data-enable-time
+                                                            options={{
+                                                                enableTime: false, // Disable time selection
+                                                                dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
+                                                                position: isRtl ? 'auto right' : 'auto left',
+                                                            }}
+                                                            onChange={(date: Date[]) => {
+                                                                // Format the date as 'YYYY-MM-DD' and update the state
+                                                                const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
+                                                                handleInputChange('date', formattedDate); // Pass the formatted date to the handler
+                                                            }}
+                                                            placeholder="dd-mm-yyyy"
+                                                            className="form-input text-white-dark"
+                                                        />
+                                                    </div>
 
                                                     <div className="flex sm:flex-row flex-col">
                                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -2007,12 +2046,7 @@ const handleFlightClick = (rowData: RowData) => {
                 <Tab.Group>
                     {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                            <button
-                                type="submit"
-                                className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                onClick={() => setModal2(true)}
-                                
-                            >
+                            <button type="submit" className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 " onClick={() => setModal2(true)}>
                                 Advance&nbsp;search&nbsp;
                             </button>
                         </div>

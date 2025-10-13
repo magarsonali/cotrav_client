@@ -28,13 +28,13 @@ interface Spoc {
     subgroup_name: string;
 }
 interface InputState {
-    reference_no2: string;
+    reference_no1: string;
     // pickup_location2: string;
     // pickup_datetime2: string;
-    spoc_name2: string;
+    spoc_name1: string;
     prn_no1: string;
     city1: string;
-    date2: string;
+    date1: string;
     reference_no: string;
     // pickup_location2: string;
     // pickup_datetime2: string;
@@ -67,12 +67,12 @@ const SearchTrain: React.FC = () => {
     const[modal2,setModal2]=useState(false);
     const [loading, setLoading] = useState(true); // State to track loading
     const [InputValues, setInputValues] = useState<InputState>({
-        reference_no2: '',
+        reference_no1: '',
         // pickup_datetime2: '',
-        spoc_name2: '',
+        spoc_name1: '',
         city1: '',
         prn_no1: '',
-        date2: '',
+        date1: '',
         reference_no: '',
         // pickup_datetime2: '',
         spoc_name: '',
@@ -124,7 +124,7 @@ const SearchTrain: React.FC = () => {
     };
 
     useEffect(() => {
-        if (InputValues.reference_no2 || InputValues.prn_no1 || InputValues.date2 || InputValues.spoc_name2 || InputValues.city1) {
+        if (InputValues.reference_no || InputValues.prn_no || InputValues.date || InputValues.spoc_name || InputValues.city) {
             fetchData();
         }
     }, [InputValues]);
@@ -150,11 +150,11 @@ const SearchTrain: React.FC = () => {
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
             formData.append('user', user);
-            formData.append('booking_id', InputValues.reference_no2);
-            formData.append('pickup_date', InputValues.date2);
-            formData.append('spoc_name', InputValues.spoc_name2);
-            formData.append('pnr_no', InputValues.prn_no1);
-            formData.append('city', InputValues.city1);
+            formData.append('booking_id', InputValues.reference_no);
+            formData.append('pickup_date', InputValues.date);
+            formData.append('spoc_name', InputValues.spoc_name);
+            formData.append('pnr_no', InputValues.prn_no);
+            formData.append('city', InputValues.city);
 
             // console.log(formData.toString());
             const response = await fetch(`${API_BASE_URL}/search/searchTrainBookings`, {
@@ -204,8 +204,8 @@ const SearchTrain: React.FC = () => {
 const handleSearch = async () => {
     try {
         // Check if all fields are empty before making the API request
-        const { reference_no, prn_no, date, city ,spoc_name} = InputValues;
-        if (!reference_no && !prn_no && !date &&!city &&!spoc_name ) {
+        const { reference_no1, prn_no1, date1, city1 ,spoc_name1} = InputValues;
+        if (!reference_no1 && !prn_no1 && !date1 &&!city1 &&!spoc_name1 ) {
             Swal.fire({
                 title: 'Field Required',
                 text: 'Please fill in at least one field to proceed.',
@@ -231,11 +231,11 @@ const handleSearch = async () => {
         const formData = new URLSearchParams();
         formData.append('access_token', access_token);
         formData.append('user', user);
-        formData.append('booking_id', InputValues.reference_no);
-        formData.append('pickup_date', InputValues.date);
-        formData.append('spoc_name', InputValues.spoc_name);
-        formData.append('pnr_no', InputValues.prn_no);
-        formData.append('city', InputValues.city);
+        formData.append('booking_id', InputValues.reference_no1);
+        formData.append('pickup_date', InputValues.date1);
+        formData.append('spoc_name', InputValues.spoc_name1);
+        formData.append('pnr_no', InputValues.prn_no1);
+        formData.append('city', InputValues.city1);
 
         // console.log(formData.toString());
         const response = await fetch(`${API_BASE_URL}/search/searchTrainBookings`, {
@@ -266,12 +266,12 @@ const handleSearch = async () => {
             // Reset modal and input values after successful fetch
             setModal2(false);
             setInputValues({
-                reference_no2: '',
+                reference_no1: '',
                 // pickup_datetime2: '',
-                spoc_name2: '',
+                spoc_name1: '',
                 city1: '',
                 prn_no1: '',
-                date2: '',
+                date1: '',
                 reference_no: '',
                 // pickup_datetime2: '',
                 spoc_name: '',
@@ -346,17 +346,18 @@ const handleSearch = async () => {
     };
     const handleSearchDeatils = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Admin/Train/view/${rowData.id}`, { state: { rowData } });
+        const url = `/Admin/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 const handleClear = async()=>{
 setModal2(false);
 setInputValues({
-    reference_no2: '',
+    reference_no1: '',
     // pickup_datetime2: '',
-    spoc_name2: '',
+    spoc_name1: '',
     city1: '',
     prn_no1: '',
-    date2: '',
+    date1: '',
     reference_no: '',
     // pickup_datetime2: '',
     spoc_name: '',
@@ -421,8 +422,8 @@ setInputValues({
                                             type="text"
                                             placeholder="Booking ID "
                                             className="form-input text-white-dark"
-                                            value={InputValues.reference_no}
-                                            onChange={(e) => handleInputChange('reference_no', e.target.value)}
+                                            value={InputValues.reference_no1}
+                                            onChange={(e) => handleInputChange('reference_no1', e.target.value)}
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
@@ -434,8 +435,8 @@ setInputValues({
                                             type="text"
                                             placeholder="PRN"
                                             className="form-input text-white-dark"
-                                            value={InputValues.prn_no}
-                                            onChange={(e) => handleInputChange('prn_no', e.target.value)}
+                                            value={InputValues.prn_no1}
+                                            onChange={(e) => handleInputChange('prn_no1', e.target.value)}
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
@@ -447,8 +448,8 @@ setInputValues({
                                             type="text"
                                             placeholder="City Name"
                                             className="form-input text-white-dark"
-                                            value={InputValues.city}
-                                            onChange={(e) => handleInputChange('city', e.target.value)}
+                                            value={InputValues.city1}
+                                            onChange={(e) => handleInputChange('city1', e.target.value)}
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
@@ -462,11 +463,11 @@ setInputValues({
                                                                 dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
                                                                 position: isRtl ? 'auto right' : 'auto left',
                                                             }}
-                                                            value={InputValues.date ? new Date(InputValues.date) : ''} // Ensure value is a valid Date or an empty string
+                                                            value={InputValues.date1 ? new Date(InputValues.date1) : ''} // Ensure value is a valid Date or an empty string
                                                             onChange={(date: Date[]) => {
                                                                 // Format the date as 'YYYY-MM-DD' and update the state
                                                                 const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
-                                                                handleInputChange('date', formattedDate); // Pass the formatted date to the handler
+                                                                handleInputChange('date1', formattedDate); // Pass the formatted date to the handler
                                                             }}
                                                             placeholder="dd-mm-yyyy"
                                                             className="form-input text-white-dark"
@@ -503,8 +504,8 @@ setInputValues({
                                             type="text"
                                             placeholder='Spoc Name'
                                             className="form-input text-white-dark"
-                                            value={InputValues.spoc_name}
-                                            onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                                            value={InputValues.spoc_name1}
+                                            onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
                                         />
                                         {/* <select
                                             id="ctnSelect1"
@@ -536,18 +537,47 @@ setInputValues({
                     </Dialog>
                 </Transition>
             </div>
-                {/* {loading ? ( // Display loader if loading state is true
+                {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
-            ) : (  */}
+            ) : ( 
                 <div className="datatables">
                     <DataTable
                         highlightOnHover
                         className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
                         records={recordsData}
                         columns={[
-                            { accessor: 'reference_no', title: 'ID', sortable: true },
+                        {
+                                                            accessor: 'reference_no',
+                                                            title: 'Booking ID',
+                                                            sortable: true,
+                                                            render: (rowData) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Booking ID</span>
+                                                                            <span className="data ">
+                                                                                {' '}
+                                                                                <a className=" cursor-pointer hover:underline color-text" onClick={() => handleSearchDeatils(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a>
+                                                                            </span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleSearchDeatils(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                             { accessor: 'pnr_number', title: 'PNR NO', sortable: true },
                             { accessor: 'from_city', title: 'From City', sortable: true },
                             { accessor: 'to_city', title: 'To City', sortable: true },
@@ -611,7 +641,7 @@ setInputValues({
                         paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                     />
                 </div>
-            {/* )} */}
+            )} 
             </div>
         </div>
     );

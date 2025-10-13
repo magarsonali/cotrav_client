@@ -1103,33 +1103,33 @@ const Taxi: React.FC = () => {
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
-         const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
-         const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleOnClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
-         const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleONNClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
-         const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleUnbilliedClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
-         const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handlePendingClick = (rowData: RowData, index: number, id: any) => {
         // console.log('Index:', index); // Log the index
@@ -1137,33 +1137,33 @@ const Taxi: React.FC = () => {
         //  console.log('ID:', id);
         // Navigate to home page with data and index
         // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData, index, id } });
-         const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleClearClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
-         const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleUnderClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
-         const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleUnpaidClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
-         const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handlePaidClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Admin/Taxi/view/${rowData.id}`, { state: { rowData } });
-         const url = `/Admin/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Admin/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     //Accept Bookings
     const [acceptIds, setAcceptIds] = useState<string[]>([]);
@@ -1415,7 +1415,7 @@ const Taxi: React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
-setLoading2(false);
+                    setLoading2(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Approved',
@@ -1503,7 +1503,7 @@ setLoading2(false);
                     });
 
                     const data = await response.json();
-setLoading3(false);
+                    setLoading3(false);
                     // console.log(data);
                     if (response.ok && data.success == '1') {
                         setCancelPreview(false);
@@ -2067,7 +2067,7 @@ setLoading3(false);
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                        <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"

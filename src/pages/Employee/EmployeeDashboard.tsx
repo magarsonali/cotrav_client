@@ -266,6 +266,7 @@ if (storedCardColor) {
         series: [],
     });
     const barChartColors = [themecolor, shade1, shade2, shade3, shade4, shade5];
+    // const barChartColors = [shade1, shade2, shade3, shade4, shade5];
     useEffect(() => {
         fetchData1();
     }, []);

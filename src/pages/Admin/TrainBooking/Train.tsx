@@ -45,12 +45,12 @@ interface InputState {
     Assessment_code: string;
     Data: string;
     Comment: string;
-    reference_no2: string;
+    reference_no: string;
     admin_approver_reason: string;
-    spoc_name2: string;
-    prn_no1: string;
-    city1: string;
-    date2: string;
+    spoc_name: string;
+    prn_no: string;
+    city: string;
+    date: string;
     reason_cancel: string;
     AssCode: string;
     fromdate1: string;
@@ -158,12 +158,12 @@ const Train: React.FC = () => {
         Assessment_code: '',
         Data: '',
         Comment: '',
-        reference_no2: '',
-        spoc_name2: '',
-        prn_no1: '',
+        reference_no: '',
+        spoc_name: '',
+        prn_no: '',
         admin_approver_reason: '',
-        city1: '',
-        date2: '',
+        city: '',
+        date: '',
         reason_cancel: '',
         AssCode: '',
         fromdate1: '',
@@ -272,12 +272,12 @@ const Train: React.FC = () => {
             Assessment_code: '',
             Data: '',
             Comment: '',
-            reference_no2: '',
-            spoc_name2: '',
-            prn_no1: '',
+            reference_no: '',
+            spoc_name: '',
+            prn_no: '',
             admin_approver_reason: '',
-            city1: '',
-            date2: '',
+            city: '',
+            date: '',
             reason_cancel: '',
             AssCode: '',
             fromdate1: '',
@@ -338,10 +338,10 @@ const Train: React.FC = () => {
     };
 
     const handleSearch = () => {
-        const { reference_no2, prn_no1, date2, spoc_name2, city1 } = InputValues;
+        const { reference_no, prn_no, date, spoc_name, city } = InputValues;
         // console.log(date);
         // Check if all fields are empty
-        if (!reference_no2 && !prn_no1 && !date2 && !spoc_name2 && !city1) {
+        if (!reference_no && !prn_no && !date && !spoc_name && !city) {
             Swal.fire({
                 title: 'Field Required',
                 text: 'Please fill in at least one field to proceed.',
@@ -387,12 +387,12 @@ const Train: React.FC = () => {
             Assessment_code: '',
             Data: '',
             Comment: '',
-            reference_no2: '',
-            spoc_name2: '',
-            prn_no1: '',
+            reference_no: '',
+            spoc_name: '',
+            prn_no: '',
             admin_approver_reason: '',
-            city1: '',
-            date2: '',
+            city: '',
+            date: '',
             reason_cancel: '',
             AssCode: '',
             fromdate1: '',
@@ -1545,12 +1545,12 @@ const Train: React.FC = () => {
             Assessment_code: '',
             Data: '',
             Comment: '',
-            reference_no2: '',
-            spoc_name2: '',
-            prn_no1: '',
+            reference_no: '',
+            spoc_name: '',
+            prn_no: '',
             admin_approver_reason: '',
-            city1: '',
-            date2: '',
+            city: '',
+            date: '',
             reason_cancel: '',
             AssCode: '',
             fromdate1: '',
@@ -1951,8 +1951,8 @@ const Train: React.FC = () => {
                                                         type="text"
                                                         placeholder="Booking ID "
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.reference_no2}
-                                                        onChange={(e) => handleInputChange('reference_no2', e.target.value)}
+                                                        value={InputValues.reference_no}
+                                                        onChange={(e) => handleInputChange('reference_no', e.target.value)}
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col">
@@ -1964,8 +1964,8 @@ const Train: React.FC = () => {
                                                         type="text"
                                                         placeholder="PNR"
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.prn_no1}
-                                                        onChange={(e) => handleInputChange('prn_no1', e.target.value)}
+                                                        value={InputValues.prn_no}
+                                                        onChange={(e) => handleInputChange('prn_no', e.target.value)}
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col">
@@ -1977,8 +1977,8 @@ const Train: React.FC = () => {
                                                         type="text"
                                                         placeholder="City Name"
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.city1}
-                                                        onChange={(e) => handleInputChange('city1', e.target.value)}
+                                                        value={InputValues.city}
+                                                        onChange={(e) => handleInputChange('city', e.target.value)}
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col">
@@ -1992,11 +1992,11 @@ const Train: React.FC = () => {
                                                             dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
                                                             position: isRtl ? 'auto right' : 'auto left',
                                                         }}
-                                                        value={InputValues.date2 ? new Date(InputValues.date2) : ''} // Ensure value is a valid Date or an empty string
+                                                        value={InputValues.date ? new Date(InputValues.date) : ''} // Ensure value is a valid Date or an empty string
                                                         onChange={(date: Date[]) => {
                                                             // Format the date as 'YYYY-MM-DD' and update the state
                                                             const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
-                                                            handleInputChange('date2', formattedDate); // Pass the formatted date to the handler
+                                                            handleInputChange('date', formattedDate); // Pass the formatted date to the handler
                                                         }}
                                                         placeholder="dd-mm-yyyy"
                                                         className="form-input text-white-dark"
@@ -2011,8 +2011,8 @@ const Train: React.FC = () => {
                                                         type="text"
                                                         placeholder="Spoc Name"
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.spoc_name2}
-                                                        onChange={(e) => handleInputChange('spoc_name2', e.target.value)}
+                                                        value={InputValues.spoc_name}
+                                                        onChange={(e) => handleInputChange('spoc_name', e.target.value)}
                                                     />
                                                 </div>
                                                 <div className="button-center mt-5">

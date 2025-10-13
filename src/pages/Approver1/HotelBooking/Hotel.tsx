@@ -1447,6 +1447,7 @@ const Hotel: React.FC = () => {
 
     const [modal6, setModal6] = useState(false);
     const [hotelOptions, setHotelOptions] = useState<HotelOption[]>([]);
+const [selectedBooking, setSelectedBooking] = useState<any>(null);
 
     const handleDetailsButtonClick = async (rowData: any) => {
         try {
@@ -1473,6 +1474,7 @@ const Hotel: React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.result;
                 setHotelOptions(data);
+                setSelectedBooking(rowData);
                 // setFlightOptions(data);
                 setModal6(true);
             }
@@ -1481,7 +1483,7 @@ const Hotel: React.FC = () => {
         }
     };
     const [selectedHotels, setSelectedHotels] = useState<string[]>([]);
-
+// console.log(selectedHotels);
     const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>, hotelId: string) => {
         const { checked } = e.target;
 
@@ -1502,7 +1504,7 @@ const Hotel: React.FC = () => {
         });
     };
 
-    const handleApproveHotelSBT = async (selectedHotels: any) => {
+    const handleApproveHotelSBT = async (selectedHotels: any, rowData:any) => {
         try {
             if (!selectedHotels.length) {
                 Swal.fire({
@@ -1515,12 +1517,16 @@ const Hotel: React.FC = () => {
 
             if (access_token) {
                 const id = JSON.stringify(selectedHotels);
+                const booking_id = rowData.id;
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('option_ids', id);
+                formData.append('status_auth1', '1');
+                formData.append('status_auth2', '0');
+                formData.append('booking_id', booking_id);
 
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
 
                 const confirmation = await Swal.fire({
                     title: 'Approve Options',
@@ -1791,7 +1797,7 @@ const Hotel: React.FC = () => {
                                             {/* Close Button */}
 
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button className="btn btn-success" onClick={() => handleApproveHotelSBT(selectedHotels)}>
+                                                <button className="btn btn-success" onClick={() => handleApproveHotelSBT(selectedHotels, selectedBooking)}>
                                                     Approve Hotels
                                                 </button>
                                             </div>

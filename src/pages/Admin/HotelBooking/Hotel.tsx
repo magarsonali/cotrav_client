@@ -49,12 +49,12 @@ interface InputState {
     Data: string;
     Data1: string;
     Comment: string;
-    reference_no3: string;
+    reference_no: string;
     admin_approver_reason: string;
-    spoc_name3: string;
-    prn_no2: string;
-    city2: string;
-    date3: string;
+    spoc_name: string;
+    prn_no: string;
+    city: string;
+    date: string;
     reason_cancel: string;
     AssCode: string;
     people_id1: string;
@@ -166,14 +166,14 @@ const Hotel: React.FC = () => {
         Data: '',
         Data1: '',
         Comment: '',
-        reference_no3: '',
+        reference_no: '',
         admin_approver_reason: '',
         // pickup_location2: string;
         // pickup_datetime2: string;
-        spoc_name3: '',
-        prn_no2: '',
-        city2: '',
-        date3: '',
+        spoc_name: '',
+        prn_no: '',
+        city: '',
+        date: '',
         AssCode: '',
         reason_cancel: '',
         people_id1: '',
@@ -278,12 +278,12 @@ const Hotel: React.FC = () => {
             Data: '',
             Data1: '',
             Comment: '',
-            reference_no3: '',
+            reference_no: '',
             admin_approver_reason: '',
-            spoc_name3: '',
-            prn_no2: '',
-            city2: '',
-            date3: '',
+            spoc_name: '',
+            prn_no: '',
+            city: '',
+            date: '',
             reason_cancel: '',
             AssCode: '',
             people_id1: '',
@@ -374,12 +374,12 @@ const Hotel: React.FC = () => {
             Data: '',
             Data1: '',
             Comment: '',
-            reference_no3: '',
+            reference_no: '',
             admin_approver_reason: '',
-            spoc_name3: '',
-            prn_no2: '',
-            city2: '',
-            date3: '',
+            spoc_name: '',
+            prn_no: '',
+            city: '',
+            date: '',
             reason_cancel: '',
             AssCode: '',
             people_id1: '',
@@ -1184,8 +1184,8 @@ const Hotel: React.FC = () => {
     };
 
     const handleSearch = () => {
-        const { reference_no3, prn_no2, date3, spoc_name3, city2 } = InputValues;
-        if (!reference_no3 && !date3 && !spoc_name3 && !city2 && !prn_no2) {
+        const { reference_no, prn_no, date, spoc_name, city } = InputValues;
+        if (!reference_no && !date && !spoc_name && !city && !prn_no) {
             Swal.fire({
                 title: 'Field Required',
                 text: 'Please fill in at least one field to proceed.',
@@ -1546,14 +1546,14 @@ const Hotel: React.FC = () => {
             Data: '',
             Data1: '',
             Comment: '',
-            reference_no3: '',
+            reference_no: '',
             // pickup_location2: string;
             // pickup_datetime2: string;
-            spoc_name3: '',
+            spoc_name: '',
             admin_approver_reason: '',
-            prn_no2: '',
-            city2: '',
-            date3: '',
+            prn_no: '',
+            city: '',
+            date: '',
             reason_cancel: '',
             AssCode: '',
             people_id1: '',
@@ -1943,8 +1943,8 @@ const Hotel: React.FC = () => {
                                                         type="text"
                                                         placeholder="Booking ID "
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.reference_no3}
-                                                        onChange={(e) => handleInputChange('reference_no3', e.target.value)}
+                                                        value={InputValues.reference_no}
+                                                        onChange={(e) => handleInputChange('reference_no', e.target.value)}
                                                     />
                                                 </div>
 
@@ -1957,8 +1957,8 @@ const Hotel: React.FC = () => {
                                                         type="text"
                                                         placeholder="City Name"
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.city2}
-                                                        onChange={(e) => handleInputChange('city2', e.target.value)}
+                                                        value={InputValues.city}
+                                                        onChange={(e) => handleInputChange('city', e.target.value)}
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col">
@@ -1972,11 +1972,11 @@ const Hotel: React.FC = () => {
                                                             dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
                                                             position: isRtl ? 'auto right' : 'auto left',
                                                         }}
-                                                        value={InputValues.date3 ? new Date(InputValues.date3) : ''} // Ensure value is a valid Date or an empty string
+                                                        value={InputValues.date ? new Date(InputValues.date) : ''} // Ensure value is a valid Date or an empty string
                                                         onChange={(date: Date[]) => {
                                                             // Format the date as 'YYYY-MM-DD' and update the state
                                                             const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
-                                                            handleInputChange('date3', formattedDate); // Pass the formatted date to the handler
+                                                            handleInputChange('date', formattedDate); // Pass the formatted date to the handler
                                                         }}
                                                         placeholder="dd-mm-yyyy"
                                                         className="form-input text-white-dark"
@@ -1992,8 +1992,8 @@ const Hotel: React.FC = () => {
                                                         type="text"
                                                         placeholder="Spoc Name"
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.spoc_name3}
-                                                        onChange={(e) => handleInputChange('spoc_name3', e.target.value)}
+                                                        value={InputValues.spoc_name}
+                                                        onChange={(e) => handleInputChange('spoc_name', e.target.value)}
                                                     />
                                                     {/* <select
                                             id="hotelspoc"

@@ -44,17 +44,17 @@ interface InputState {
     Assessment_code: string;
     Data: string;
     Comment: string;
-    reference_no4: string;
+    reference_no: string;
     admin_approver_reason: string;
     // pickup_location2: string;
     // pickup_datetime2: string;
-    spoc_name4: string;
-    prn_no3: string;
+    spoc_name: string;
+    prn_no: string;
     people_id1: string;
     spoc_id: string;
     spoc_id1: string;
-    city3: string;
-    date4: string;
+    city: string;
+    date: string;
     reason_cancel: string;
     AssCode: string;
     fromdate1: string;
@@ -154,14 +154,14 @@ const Flight: React.FC = () => {
         Assessment_code: '',
         Data: '',
         Comment: '',
-        reference_no4: '',
+        reference_no: '',
         admin_approver_reason: '',
         // pickup_location2: string;
         // pickup_datetime2: string;
-        spoc_name4: '',
-        prn_no3: '',
-        city3: '',
-        date4: '',
+        spoc_name: '',
+        prn_no: '',
+        city: '',
+        date: '',
         reason_cancel: '',
         AssCode: '',
         fromdate1: '',
@@ -273,14 +273,14 @@ const Flight: React.FC = () => {
             Assessment_code: '',
             Data: '',
             Comment: '',
-            reference_no4: '',
+            reference_no: '',
             admin_approver_reason: '',
             // pickup_location2: string;
             // pickup_datetime2: string;
-            spoc_name4: '',
-            prn_no3: '',
-            city3: '',
-            date4: '',
+            spoc_name: '',
+            prn_no: '',
+            city: '',
+            date: '',
             reason_cancel: '',
             AssCode: '',
             fromdate1: '',
@@ -371,14 +371,14 @@ const Flight: React.FC = () => {
             Assessment_code: '',
             Data: '',
             Comment: '',
-            reference_no4: '',
+            reference_no: '',
             admin_approver_reason: '',
             // pickup_location2: string;
             // pickup_datetime2: string;
-            spoc_name4: '',
-            prn_no3: '',
-            city3: '',
-            date4: '',
+            spoc_name: '',
+            prn_no: '',
+            city: '',
+            date: '',
             reason_cancel: '',
             AssCode: '',
             fromdate1: '',
@@ -1092,10 +1092,10 @@ const Flight: React.FC = () => {
         return String(text).replace(/,/g, '<br/>');
     };
     const handleSearch = () => {
-        const { reference_no4, prn_no3, date4, spoc_name4, city3 } = InputValues;
+        const { reference_no, prn_no, date, spoc_name, city } = InputValues;
         // console.log(date);
         // Check if all fields are empty
-        if (!reference_no4 && !date4 && !spoc_name4 && !city3 && !prn_no3) {
+        if (!reference_no && !date && !spoc_name && !city && !prn_no) {
             Swal.fire({
                 title: 'Field Required',
                 text: 'Please fill in at least one field to proceed.',
@@ -1442,14 +1442,14 @@ const Flight: React.FC = () => {
             Assessment_code: '',
             Data: '',
             Comment: '',
-            reference_no4: '',
+            reference_no: '',
             admin_approver_reason: '',
             // pickup_location2: string;
             // pickup_datetime2: string;
-            spoc_name4: '',
-            prn_no3: '',
-            city3: '',
-            date4: '',
+            spoc_name: '',
+            prn_no: '',
+            city: '',
+            date: '',
             reason_cancel: '',
             AssCode: '',
             fromdate1: '',
@@ -1841,8 +1841,8 @@ const Flight: React.FC = () => {
                                                         type="text"
                                                         placeholder="Booking ID "
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.reference_no4}
-                                                        onChange={(e) => handleInputChange('reference_no4', e.target.value)}
+                                                        value={InputValues.reference_no}
+                                                        onChange={(e) => handleInputChange('reference_no', e.target.value)}
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col">
@@ -1854,8 +1854,8 @@ const Flight: React.FC = () => {
                                                         type="text"
                                                         placeholder="PNR"
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.prn_no3}
-                                                        onChange={(e) => handleInputChange('prn_no3', e.target.value)}
+                                                        value={InputValues.prn_no}
+                                                        onChange={(e) => handleInputChange('prn_no', e.target.value)}
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col">
@@ -1867,8 +1867,8 @@ const Flight: React.FC = () => {
                                                         type="text"
                                                         placeholder="City Name"
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.city3}
-                                                        onChange={(e) => handleInputChange('city3', e.target.value)}
+                                                        value={InputValues.city}
+                                                        onChange={(e) => handleInputChange('city', e.target.value)}
                                                     />
                                                 </div>
 
@@ -1883,11 +1883,11 @@ const Flight: React.FC = () => {
                                                             dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
                                                             position: isRtl ? 'auto right' : 'auto left',
                                                         }}
-                                                        value={InputValues.date4 ? new Date(InputValues.date4) : ''} // Ensure value is a valid Date or an empty string
+                                                        value={InputValues.date ? new Date(InputValues.date) : ''} // Ensure value is a valid Date or an empty string
                                                         onChange={(date: Date[]) => {
                                                             // Format the date as 'YYYY-MM-DD' and update the state
                                                             const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
-                                                            handleInputChange('date4', formattedDate); // Pass the formatted date to the handler
+                                                            handleInputChange('date', formattedDate); // Pass the formatted date to the handler
                                                         }}
                                                         placeholder="dd-mm-yyyy"
                                                         className="form-input text-white-dark"
@@ -1902,14 +1902,14 @@ const Flight: React.FC = () => {
                                                         type="text"
                                                         placeholder="Spoc Name"
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.spoc_name4}
-                                                        onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
+                                                        value={InputValues.spoc_name}
+                                                        onChange={(e) => handleInputChange('spoc_name', e.target.value)}
                                                     />
                                                     {/* <select
                                             id="flightspoc"
                                             className="form-select text-white-dark"
-                                            value={inputValues.spoc_name4}
-                                            onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
+                                            value={inputValues.spoc_name}
+                                            onChange={(e) => handleInputChange('spoc_name', e.target.value)}
                                             required
                                         >
                                             <option value="">Select</option>

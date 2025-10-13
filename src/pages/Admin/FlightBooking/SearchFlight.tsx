@@ -37,13 +37,13 @@ interface Spoc {
     subgroup_name: string;
 }
 interface InputState {
-    reference_no4: string;
+    reference_no1: string;
     // pickup_location2: string;
     // pickup_datetime2: string;
-    spoc_name4: string;
-    prn_no3: string;
-    city3: string;
-    date4: string;
+    spoc_name1: string;
+    prn_no1: string;
+    city1: string;
+    date1: string;
     reference_no: string;
     // pickup_location2: string;
     // pickup_datetime2: string;
@@ -58,7 +58,7 @@ const serachFlight = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Saerch Flight'));
+        dispatch(setPageTitle('Search Flight'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
@@ -75,12 +75,12 @@ const serachFlight = () => {
 
     const [spoc, setSpoc] = useState<Spoc[]>([]);
     const [InputValues, setInputValues] = useState<InputState>({
-        reference_no4: '',
+        reference_no1: '',
         // pickup_datetime2: '',
-        spoc_name4: '',
-        city3: '',
-        prn_no3: '',
-        date4: '',
+        spoc_name1: '',
+        city1: '',
+        prn_no1: '',
+        date1: '',
         reference_no: '',
         // pickup_datetime2: '',
         spoc_name: '',
@@ -131,7 +131,7 @@ const serachFlight = () => {
         }
     };
     useEffect(() => {
-        if (InputValues.reference_no4 || InputValues.prn_no3 || InputValues.date4 || InputValues.spoc_name4 || InputValues.city3) {
+        if (InputValues.reference_no || InputValues.prn_no || InputValues.date || InputValues.spoc_name || InputValues.city) {
             fetchData();
         }
     }, [InputValues]);
@@ -158,11 +158,11 @@ const serachFlight = () => {
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
             formData.append('user', user);
-            formData.append('booking_id', InputValues.reference_no4);
-            formData.append('pickup_date', InputValues.date4);
-            formData.append('spoc_name', InputValues.spoc_name4);
-            formData.append('pnr_no', InputValues.prn_no3);
-            formData.append('city', InputValues.city3);
+            formData.append('booking_id', InputValues.reference_no);
+            formData.append('pickup_date', InputValues.date);
+            formData.append('spoc_name', InputValues.spoc_name);
+            formData.append('pnr_no', InputValues.prn_no);
+            formData.append('city', InputValues.city);
 
             // console.log(formData.toString());
             const response = await fetch(`${API_BASE_URL}/search/searchFlightBookings `, {
@@ -212,8 +212,8 @@ const serachFlight = () => {
 const handleSearch = async () => {
     try {
         // Check if all fields are empty before making the API request
-        const { reference_no, prn_no, date, city,spoc_name } = InputValues;
-        if (!reference_no && !prn_no && !date &&!city &&!spoc_name) {
+        const { reference_no1, prn_no1, date1, city1, spoc_name1 } = InputValues;
+        if (!reference_no1 && !prn_no1 && !date1 && !city1 && !spoc_name1) {
             Swal.fire({
                 title: 'Field Required',
                 text: 'Please fill in at least one field to proceed.',
@@ -239,11 +239,11 @@ const handleSearch = async () => {
         const formData = new URLSearchParams();
         formData.append('access_token', access_token);
         formData.append('user', user);
-        formData.append('booking_id', InputValues.reference_no);
-        formData.append('pickup_date', InputValues.date);
-        formData.append('spoc_name', InputValues.spoc_name);
-        formData.append('pnr_no', InputValues.prn_no);
-        formData.append('city', InputValues.city);
+        formData.append('booking_id', InputValues.reference_no1);
+        formData.append('pickup_date', InputValues.date1);
+        formData.append('spoc_name', InputValues.spoc_name1);
+        formData.append('pnr_no', InputValues.prn_no1);
+        formData.append('city', InputValues.city1);
 
         // console.log(formData.toString());
         const response = await fetch(`${API_BASE_URL}/search/searchFlightBookings`, {
@@ -273,12 +273,12 @@ const handleSearch = async () => {
             // Reset modal and input values after successful fetch
             setModal2(false);
             setInputValues({
-                reference_no4: '',
+                reference_no1: '',
                 // pickup_datetime2: '',
-                spoc_name4: '',
-                city3: '',
-                prn_no3: '',
-                date4: '',
+                spoc_name1: '',
+                city1: '',
+                prn_no1: '',
+                date1: '',
                 reference_no: '',
                 // pickup_datetime2: '',
                 spoc_name: '',
@@ -309,12 +309,12 @@ const handleSearch = async () => {
 const handleClear = async()=>{
     setModal2(false);
     setInputValues({
-        reference_no4: '',
+        reference_no1: '',
     // pickup_datetime2: '',
-    spoc_name4: '',
-    city3: '',
-    prn_no3: '',
-    date4: '',
+    spoc_name1: '',
+    city1: '',
+    prn_no1: '',
+    date1: '',
     reference_no: '',
     // pickup_datetime2: '',
     spoc_name: '',
@@ -369,8 +369,8 @@ const handleClear = async()=>{
     };
 
     const handleSearchDeatils = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Admin/Flight/view/${rowData.id}`, { state: { rowData } });
+     const url = `/Admin/Flight/view/${rowData.id}`;
+  window.open(url, '_blank');
     };
     return (
         <div>
@@ -427,8 +427,8 @@ const handleClear = async()=>{
                                             type="text"
                                             placeholder="Booking ID "
                                             className="form-input text-white-dark"
-                                            value={InputValues.reference_no}
-                                            onChange={(e) => handleInputChange('reference_no', e.target.value)}
+                                            value={InputValues.reference_no1}
+                                            onChange={(e) => handleInputChange('reference_no1', e.target.value)}
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
@@ -440,8 +440,8 @@ const handleClear = async()=>{
                                             type="text"
                                             placeholder="PNR"
                                             className="form-input text-white-dark"
-                                            value={InputValues.prn_no}
-                                            onChange={(e) => handleInputChange('prn_no', e.target.value)}
+                                            value={InputValues.prn_no1}
+                                            onChange={(e) => handleInputChange('prn_no1', e.target.value)}
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
@@ -453,8 +453,8 @@ const handleClear = async()=>{
                                             type="text"
                                             placeholder="City Name"
                                             className="form-input text-white-dark"
-                                            value={InputValues.city}
-                                            onChange={(e) => handleInputChange('city', e.target.value)}
+                                            value={InputValues.city1}
+                                            onChange={(e) => handleInputChange('city1', e.target.value)}
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
@@ -468,11 +468,11 @@ const handleClear = async()=>{
                                                             dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
                                                             position: isRtl ? 'auto right' : 'auto left',
                                                         }}
-                                                        value={InputValues.date ? new Date(InputValues.date) : ''} // Ensure value is a valid Date or an empty string
+                                                        value={InputValues.date1 ? new Date(InputValues.date1) : ''} // Ensure value is a valid Date or an empty string
                                                         onChange={(date: Date[]) => {
                                                             // Format the date as 'YYYY-MM-DD' and update the state
                                                             const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
-                                                            handleInputChange('date', formattedDate); // Pass the formatted date to the handler
+                                                            handleInputChange('date1', formattedDate); // Pass the formatted date to the handler
                                                         }}
                                                         placeholder="dd-mm-yyyy"
                                                         className="form-input text-white-dark"
@@ -488,8 +488,8 @@ const handleClear = async()=>{
                                             type="text"
                                             placeholder='Spoc Name'
                                             className="form-input text-white-dark"
-                                            value={InputValues.spoc_name}
-                                            onChange={(e) => handleInputChange('spoc_name', e.target.value)}
+                                            value={InputValues.spoc_name1}
+                                            onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
                                         />
                                         {/* <select
                                             id="flightspoc"
@@ -535,7 +535,36 @@ const handleClear = async()=>{
                         className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
                         records={recordsData}
                         columns={[
-                            { accessor: 'reference_no', title: 'ID', sortable: true },
+                    {
+                                                            accessor: 'reference_no',
+                                                            title: 'Booking ID',
+                                                            sortable: true,
+                                                            render: (rowData) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Booking ID</span>
+                                                                            <span className="data ">
+                                                                                {' '}
+                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleSearchDeatils(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a>
+                                                                            </span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleSearchDeatils(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                             { accessor: 'pnr_number', title: 'PNR NO', sortable: true },
                             { accessor: 'from_city', title: 'Pickup City', sortable: true },
                             { accessor: 'to_city', title: 'Drop City', sortable: true },

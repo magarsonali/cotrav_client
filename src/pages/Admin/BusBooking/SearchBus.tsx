@@ -133,13 +133,11 @@ const SearhBus: React.FC = () => {
     };
 
     useEffect(() => {
-        if (InputValues.reference_no1 || InputValues.prn_no || InputValues.date1 || InputValues.spoc_name1 || InputValues.city) {
+        if (InputValues.reference_no || InputValues.prn_no || InputValues.date || InputValues.spoc_name || InputValues.city) {
             fetchData();
         }
     }, [InputValues]);
 
-
-    
     const fetchData = async () => {
         try {
             // Ensure access_token exists before proceeding
@@ -152,38 +150,37 @@ const SearhBus: React.FC = () => {
                 });
                 return;
             }
-    
+
             setLoading(true); // Start loading state
-    
+
             const user = 'cadmin';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('user', user);
-                formData.append('booking_id', InputValues.reference_no1);
-                formData.append('pickup_date', InputValues.date1);
-                formData.append('spoc_name', InputValues.spoc_name1);
-                formData.append('pnr_no', InputValues.prn_no);
-                formData.append('city', InputValues.city);
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('user', user);
+            formData.append('booking_id', InputValues.reference_no);
+            formData.append('pickup_date', InputValues.date);
+            formData.append('spoc_name', InputValues.spoc_name);
+            formData.append('pnr_no', InputValues.prn_no);
+            formData.append('city', InputValues.city);
 
-                // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/search/searchBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+            // console.log(formData.toString());
+            const response = await fetch(`${API_BASE_URL}/search/searchBusBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-    
             if (!response.ok) {
                 throw new Error('Network response was not ok');
             }
-    
+
             const responseData = await response.json();
-  
+
             if (responseData.success === '1') {
                 const bookings = responseData.response.Bookings;
-    
+
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings); // Set all fetched records
                     setRecordsData(bookings.slice(0, pageSize)); // Set data for the current page
@@ -210,108 +207,106 @@ const SearhBus: React.FC = () => {
             setLoading(false); // Ensure loading state is reset
         }
     };
-    
-// console.log(InputValues.reference_no2);
-const handleSearch = async () => {
-    try {
-        // Check if all fields are empty before making the API request
-        const { reference_no, prn_no1, date, city1 ,spoc_name } = InputValues;
-        if (!reference_no && !prn_no1 && !date &&!city1 &&!spoc_name) {
-            Swal.fire({
-                title: 'Field Required',
-                text: 'Please fill in at least one field to proceed.',
-                customClass: 'sweet-alerts',
-                confirmButtonText: 'OK',
-            });
-            return; // Stop further execution
-        }
 
-        if (!access_token) {
-            Swal.fire({
-                title: 'Authentication Error',
-                text: 'Access token is missing or invalid.',
-                customClass: 'sweet-alerts',
-                confirmButtonText: 'OK',
-            });
-            return;
-        }
-
-        setLoading(true); // Set loading state to true while fetching data
-
-        const user = 'cadmin';
-        const formData = new URLSearchParams();
-        formData.append('access_token', access_token);
-        formData.append('user', user);
-        formData.append('booking_id', InputValues.reference_no);
-        formData.append('pickup_date', InputValues.date);
-        formData.append('spoc_name', InputValues.spoc_name);
-        formData.append('pnr_no', InputValues.prn_no1);
-        formData.append('city', InputValues.city1);
-
-        // console.log(formData.toString());
-        const response = await fetch(`${API_BASE_URL}/search/searchBusBookings`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: formData.toString(),
-        });
-
-      
-
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-
-        const responseData = await response.json();
-        // console.log(responseData);
-
-        if (response.ok && responseData.success === '1') {
-            const bookings = responseData.response.Bookings;
-
-            if (Array.isArray(bookings)) {
-                setInitialRecords(bookings);
-                setRecordsData(bookings.slice(0, pageSize)); // Adjust page size as needed
-            } else {
-                console.error('Error: Response data is not an array');
+    // console.log(InputValues.reference_no2);
+    const handleSearch = async () => {
+        try {
+            // Check if all fields are empty before making the API request
+            const { reference_no, prn_no1, date, city1, spoc_name } = InputValues;
+            if (!reference_no && !prn_no1 && !date && !city1 && !spoc_name) {
+                Swal.fire({
+                    title: 'Field Required',
+                    text: 'Please fill in at least one field to proceed.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+                return; // Stop further execution
             }
 
-            // Reset modal and input values after successful fetch
-            setModal2(false);
-            setInputValues({
-                reference_no1: '',
-                // pickup_datetime2: '',
-                spoc_name1: '',
-                city: '',
-                prn_no: '',
-                date1: '',
-                reference_no: '',
-                // pickup_datetime2: '',
-                spoc_name: '',
-                city1: '',
-                prn_no1: '',
-                date: '',
+            if (!access_token) {
+                Swal.fire({
+                    title: 'Authentication Error',
+                    text: 'Access token is missing or invalid.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+                return;
+            }
+
+            setLoading(true); // Set loading state to true while fetching data
+
+            const user = 'cadmin';
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('user', user);
+            formData.append('booking_id', InputValues.reference_no);
+            formData.append('pickup_date', InputValues.date);
+            formData.append('spoc_name', InputValues.spoc_name);
+            formData.append('pnr_no', InputValues.prn_no1);
+            formData.append('city', InputValues.city1);
+
+            // console.log(formData.toString());
+            const response = await fetch(`${API_BASE_URL}/search/searchBusBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
             });
-        } else {
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const responseData = await response.json();
+            // console.log(responseData);
+
+            if (response.ok && responseData.success === '1') {
+                const bookings = responseData.response.Bookings;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize)); // Adjust page size as needed
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+                // Reset modal and input values after successful fetch
+                setModal2(false);
+                setInputValues({
+                    reference_no1: '',
+                    // pickup_datetime2: '',
+                    spoc_name1: '',
+                    city: '',
+                    prn_no: '',
+                    date1: '',
+                    reference_no: '',
+                    // pickup_datetime2: '',
+                    spoc_name: '',
+                    city1: '',
+                    prn_no1: '',
+                    date: '',
+                });
+            } else {
+                Swal.fire({
+                    title: 'No result found',
+                    text: responseData.error || 'Something went wrong. Please try again later.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
             Swal.fire({
-                title: 'No result found',
-                text: responseData.error || 'Something went wrong. Please try again later.',
+                title: 'Error',
+                text: 'An error occurred while fetching data. Please try again later.',
                 customClass: 'sweet-alerts',
                 confirmButtonText: 'OK',
             });
+        } finally {
+            setLoading(false); // Ensure loading is stopped in both success and error cases
         }
-    } catch (error) {
-        console.error('Error fetching data:', error);
-        Swal.fire({
-            title: 'Error',
-            text: 'An error occurred while fetching data. Please try again later.',
-            customClass: 'sweet-alerts',
-            confirmButtonText: 'OK',
-        });
-    } finally {
-        setLoading(false); // Ensure loading is stopped in both success and error cases
-    }
-};
+    };
 
     useEffect(() => {
         setPage(1);
@@ -358,8 +353,8 @@ const handleSearch = async () => {
     };
 
     const handleSearchDeatils = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Admin/Bus/view/${rowData.id}`, { state: { rowData } });
+    const url = `/Admin/Bus/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleClear = async () => {
         setModal2(false);
@@ -376,7 +371,7 @@ const handleSearch = async () => {
             city1: '',
             prn_no1: '',
             date: '',
-        })
+        });
     };
 
     return (
@@ -541,7 +536,37 @@ const handleSearch = async () => {
                         className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
                         records={recordsData}
                         columns={[
-                            { accessor: 'reference_no', title: 'ID', sortable: true },
+                            // { accessor: 'reference_no', title: 'ID', sortable: true },
+                            {
+                                accessor: 'reference_no',
+                                title: 'Booking ID',
+                                sortable: true,
+                                render: (rowData) => {
+                                    const isMobileView = window.innerWidth <= 768;
+                                    if (isMobileView) {
+                                        return (
+                                            <div className="table-row">
+                                                <span className="label">Booking ID </span>
+                                                <span className="data ">
+                                                    {' '}
+                                                    <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleSearchDeatils(rowData)}>
+                                                        {rowData.reference_no}
+                                                    </a>
+                                                </span>
+                                            </div>
+                                        );
+                                    } else {
+                                        return (
+                                            <span className="data ">
+                                                {' '}
+                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleSearchDeatils(rowData)}>
+                                                    {rowData.reference_no}
+                                                </a>
+                                            </span>
+                                        ); // or return an empty string, or a different JSX element
+                                    }
+                                },
+                            },
                             { accessor: 'pnr_number', title: 'PNR NO', sortable: true },
                             { accessor: 'pickup_city', title: 'Pickup City', sortable: true },
                             { accessor: 'drop_city', title: 'Drop City', sortable: true },
@@ -560,17 +585,17 @@ const handleSearch = async () => {
                                     </span>
                                 ),
                             },
-                            {
-                                accessor: 'employee_name',
-                                title: 'Empolyee Details',
-                                sortable: true,
-                                render: (rowData: RowData) => (
-                                    <span>
-                                        {rowData.people_name}
-                                        <br />({rowData.people_contact})
-                                    </span>
-                                ),
-                            },
+                            // {
+                            //     accessor: 'employee_name',
+                            //     title: 'Empolyee Details',
+                            //     sortable: true,
+                            //     render: (rowData: RowData) => (
+                            //         <span>
+                            //             {rowData.people_name}
+                            //             <br />({rowData.people_contact})
+                            //         </span>
+                            //     ),
+                            // },
                             {
                                 accessor: 'status_auth_taxivaxi',
                                 title: ' TaxiVaxi Status',

@@ -49,12 +49,12 @@ interface InputState {
     Assessment_code: string;
     Data: string;
     Comment: string;
-    reference_no1: string;
+    reference_no: string;
     admin_approver_reason: string;
-    spoc_name1: string;
+    spoc_name: string;
     prn_no: string;
     city: string;
-    date1: string;
+    date: string;
     reason_cancel: string;
     AssCode: string;
     fromdate1: string;
@@ -159,9 +159,9 @@ const Bus: React.FC = () => {
         Data: '',
         admin_approver_reason: '',
         Comment: '',
-        reference_no1: '',
-        spoc_name1: '',
-        date1: '',
+        reference_no: '',
+        spoc_name: '',
+        date: '',
         city: '',
         prn_no: '',
         reason_cancel: '',
@@ -265,9 +265,9 @@ const Bus: React.FC = () => {
             Data: '',
             Comment: '',
             admin_approver_reason: '',
-            reference_no1: '',
-            spoc_name1: '',
-            date1: '',
+            reference_no: '',
+            spoc_name: '',
+            date: '',
             city: '',
             prn_no: '',
             reason_cancel: '',
@@ -364,9 +364,9 @@ const Bus: React.FC = () => {
             Data: '',
             Comment: '',
             admin_approver_reason: '',
-            reference_no1: '',
-            spoc_name1: '',
-            date1: '',
+            reference_no: '',
+            spoc_name: '',
+            date: '',
             city: '',
             prn_no: '',
             reason_cancel: '',
@@ -1485,9 +1485,9 @@ const Bus: React.FC = () => {
             Data: '',
             Comment: '',
             admin_approver_reason: '',
-            reference_no1: '',
-            spoc_name1: '',
-            date1: '',
+            reference_no: '',
+            spoc_name: '',
+            date: '',
             city: '',
             prn_no: '',
             reason_cancel: '',
@@ -1502,10 +1502,10 @@ const Bus: React.FC = () => {
     };
 
     const handleSearch = () => {
-        const { reference_no1, prn_no, date1, spoc_name1, city } = InputValues;
+        const { reference_no, prn_no, date, spoc_name, city } = InputValues;
         // console.log(date);
         // Check if all fields are empty
-        if (!reference_no1 && !date1 && !spoc_name1 && !city && !prn_no) {
+        if (!reference_no && !date && !spoc_name && !city && !prn_no) {
             Swal.fire({
                 title: 'Field Required',
                 text: 'Please fill in at least one field to proceed.',
@@ -1515,7 +1515,6 @@ const Bus: React.FC = () => {
             return; // Stop further execution
         }
 
-        // Navigate if at least one field is filled
         navigate(`/admin/bus/SearchBus`, { state: { InputValues } });
     };
     const handleDownload = (value: any) => {
@@ -1908,8 +1907,8 @@ const Bus: React.FC = () => {
                                                         type="text"
                                                         placeholder="Booking ID "
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.reference_no1}
-                                                        onChange={(e) => handleInputChange('reference_no1', e.target.value)}
+                                                        value={InputValues.reference_no}
+                                                        onChange={(e) => handleInputChange('reference_no', e.target.value)}
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col">
@@ -1949,11 +1948,11 @@ const Bus: React.FC = () => {
                                                             dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
                                                             position: isRtl ? 'auto right' : 'auto left',
                                                         }}
-                                                        value={InputValues.date1 ? new Date(InputValues.date1) : ''} // Ensure value is a valid Date or an empty string
+                                                        value={InputValues.date ? new Date(InputValues.date) : ''} // Ensure value is a valid Date or an empty string
                                                         onChange={(date: Date[]) => {
                                                             // Format the date as 'YYYY-MM-DD' and update the state
                                                             const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
-                                                            handleInputChange('date1', formattedDate); // Pass the formatted date to the handler
+                                                            handleInputChange('date', formattedDate); // Pass the formatted date to the handler
                                                         }}
                                                         placeholder="dd-mm-yyyy"
                                                         className="form-input text-white-dark"
@@ -1969,8 +1968,8 @@ const Bus: React.FC = () => {
                                                         type="text"
                                                         placeholder="Spoc Name"
                                                         className="form-input text-white-dark"
-                                                        value={InputValues.spoc_name1}
-                                                        onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
+                                                        value={InputValues.spoc_name}
+                                                        onChange={(e) => handleInputChange('spoc_name', e.target.value)}
                                                     />
                                                 </div>
                                                 <div className="button-center mt-5">

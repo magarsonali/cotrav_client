@@ -334,10 +334,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
 
             if (access_token) {
                 const id = JSON.stringify(selectedHotels);
-
+    const booking_id: any = ParamsId.id;
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('option_ids', id);
+                formData.append('status_auth1', '1');
+                formData.append('status_auth2', '0');
+                formData.append('booking_id', booking_id);
+
 
                 // console.log('Form Data:', formData.toString());
 
