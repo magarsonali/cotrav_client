@@ -121,18 +121,34 @@ const Invoice: React.FC = () => {
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
-    //Flight
-    const [filghtPendingSpocRecords, setfilghtPendingSpocRecords] = useState<RowData[]>([]);
-    const [filghtPendingRecords, setfilghtPendingRecords] = useState<RowData[]>([]);
-    const [flightClearedRecords, setFightClearedRecords] = useState<RowData[]>([]);
-    const [flightCorreactionRecords, setflightCorreactionRecords] = useState<RowData[]>([]);
-    const [filghtBilliedRecords, setfilghtBilliedRecords] = useState<RowData[]>([]);
 
-    const [filghtPendingSocRecordsData, setfilghtPendingSpocRecordsData] = useState<RowData[]>([]);
-    const [filghtPendingRecordsData, setfilghtPendingRecordsData] = useState<RowData[]>([]);
-    const [flightClearedRecordsData, setFightClearedRecordsData] = useState<RowData[]>([]);
+    // Filtered Flight
+    const [filteredPendingSpocRecords, setFilteredPendingSpocRecords] = useState<RowData[]>([]);
+    const [filteredPendingRecords, setFilteredPendingRecords] = useState<RowData[]>([]);
+    const [filteredClearedRecords, setFilteredClearedRecords] = useState<RowData[]>([]);
+    const [filteredCorrectionRecords, setFilteredCorrectionRecords] = useState<RowData[]>([]);
+    const [filteredBilliedRecords, setFilteredBilliedRecords] = useState<RowData[]>([]);
+
+    //Flight
+    const [flightPendingSpocRecords, setflightPendingSpocRecords] = useState<RowData[]>([]);
+    const [flightPendingRecords, setflightPendingRecords] = useState<RowData[]>([]);
+    const [flightClearedRecords, setFlightClearedRecords] = useState<RowData[]>([]);
+    const [flightCorreactionRecords, setflightCorreactionRecords] = useState<RowData[]>([]);
+    const [filghtBilliedRecords, setflightBilliedRecords] = useState<RowData[]>([]);
+
+    const [flightPendingSpocRecordsData, setflightPendingSpocRecordsData] = useState<RowData[]>([]);
+    const [flightPendingRecordsData, setflightPendingRecordsData] = useState<RowData[]>([]);
+    const [flightClearedRecordsData, setFlightClearedRecordsData] = useState<RowData[]>([]);
     const [flightCorreactionRecordsData, setflightCorreactionRecordsData] = useState<RowData[]>([]);
     const [flightBilliedRecordsData, setflightBilliedRecordsData] = useState<RowData[]>([]);
+
+    //filtered Taxi
+    const [filteredTaxiPendingSpocRecords, setFilteredTaxiPendingSpocRecords] = useState<RowData[]>([]);
+    const [filteredTaxiPendingRecordsData, setFilteredTaxiPendingRecordsData] = useState<RowData[]>([]);
+    const [filteredTaxiClearedRecordsData, setFilteredTaxiClearedRecordsData] = useState<RowData[]>([]);
+    const [filteredTaxiCorreactionRecordsData, setFilteredTaxiCorreactionRecordsData] = useState<RowData[]>([]);
+    const [filteredTaxiBilliedRecordsData, setFilteredTaxiBilliedRecordsData] = useState<RowData[]>([]);
+
     //Taxi
     const [taxiPendingSpocRecords, settaxiPendingSpocRecords] = useState<RowData[]>([]);
     const [taxiPendingRecords, settaxiPendingRecords] = useState<RowData[]>([]);
@@ -145,6 +161,13 @@ const Invoice: React.FC = () => {
     const [taxiClearedRecordsData, settaxiClearedRecordsData] = useState<RowData[]>([]);
     const [taxiCorreactionRecordsData, settaxiCorreactionRecordsData] = useState<RowData[]>([]);
     const [taxiBilliedRecordsData, settaxiBilliedRecordsData] = useState<RowData[]>([]);
+
+    //filtered Train
+    const [filteredTrainPendingSpocRecords, setFilteredTrainPendingSpocRecords] = useState<RowData[]>([]);
+    const [filteredTrainPendingRecordsData, setFilteredTrainPendingRecordsData] = useState<RowData[]>([]);
+    const [filteredTrainClearedRecordsData, setFilteredTrainClearedRecordsData] = useState<RowData[]>([]);
+    const [filteredTrainCorreactionRecordsData, setFilteredTrainCorreactionRecordsData] = useState<RowData[]>([]);
+    const [filteredTrainBilliedRecordsData, setFilteredTrainBilliedRecordsData] = useState<RowData[]>([]);
     //Train
     const [trainPendingSpocRecords, settrainPendingSpocRecords] = useState<RowData[]>([]);
     const [trainPendingRecords, setTrainPendingRecords] = useState<RowData[]>([]);
@@ -157,6 +180,13 @@ const Invoice: React.FC = () => {
     const [trainClearedRecordsData, setTrainClearedRecordsData] = useState<RowData[]>([]);
     const [trainCorreactionRecordsData, setTrainCorreactionRecordsData] = useState<RowData[]>([]);
     const [trainBilliedRecordsData, settrainBilliedRecordsData] = useState<RowData[]>([]);
+
+    //Filtered Bus
+    const [filteredBusPendingSpocRecords, setFilteredBusPendingSpocRecords] = useState<RowData[]>([]);
+    const [filteredBusPendingRecordsData, setFilteredBusPendingRecordsData] = useState<RowData[]>([]);
+    const [filteredBusClearedRecordsData, setFilteredBusClearedRecordsData] = useState<RowData[]>([]);
+    const [filteredBusCorreactionRecordsData, setFilteredBusCorreactionRecordsData] = useState<RowData[]>([]);
+    const [filteredBusBilliedRecordsData, setFilteredBusBilliedRecordsData] = useState<RowData[]>([]);
     //Bus
     const [busPendingSpocRecords, setbusPendingSpocRecords] = useState<RowData[]>([]);
     const [busPendingRecords, setbusPendingRecords] = useState<RowData[]>([]);
@@ -169,6 +199,13 @@ const Invoice: React.FC = () => {
     const [busClearedRecordsData, setbusClearedRecordsData] = useState<RowData[]>([]);
     const [busCorreactionRecordsData, setbusCorreactionRecordsData] = useState<RowData[]>([]);
     const [busBilliedRecordsData, setbusBilliedRecordsData] = useState<RowData[]>([]);
+
+    //Filtered Hotel
+    const [filteredHotelPendingSpocRecords, setFilteredHotelPendingSpocRecords] = useState<RowData[]>([]);
+    const [filteredHotelPendingRecordsData, setFilteredHotelPendingRecordsData] = useState<RowData[]>([]);
+    const [filteredHotelClearedRecordsData, setFilteredHotelClearedRecordsData] = useState<RowData[]>([]);
+    const [filteredHotelCorreactionRecordsData, setFilteredHotelCorreactionRecordsData] = useState<RowData[]>([]);
+    const [filteredHotelBilliedRecordsData, setFilteredHotelBilliedRecordsData] = useState<RowData[]>([]);
     //Hotel
     const [hotelPendingSpocRecords, sethotelPendingSpocRecords] = useState<RowData[]>([]);
     const [hotelPendingRecords, sethotelPendingRecords] = useState<RowData[]>([]);
@@ -236,29 +273,29 @@ const Invoice: React.FC = () => {
                 const data = responseData.response;
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
                     const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '1');
-                    setfilghtPendingSpocRecords(pendingBookings);
-                    setfilghtPendingSpocRecordsData(pendingBookings.slice(0, pageSize));
+                    setflightPendingSpocRecords(pendingBookings);
+                    setflightPendingSpocRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    setfilghtPendingSpocRecords([]);
-                    setfilghtPendingSpocRecordsData([]);
+                    setflightPendingSpocRecords([]);
+                    setflightPendingSpocRecordsData([]);
                 }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
                     const pendingBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '2');
-                    setfilghtPendingRecords(pendingBookings);
-                    setfilghtPendingRecordsData(pendingBookings.slice(0, pageSize));
+                    setflightPendingRecords(pendingBookings);
+                    setflightPendingRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    setfilghtPendingRecords([]);
-                    setfilghtPendingRecordsData([]);
+                    setflightPendingRecords([]);
+                    setflightPendingRecordsData([]);
                 }
 
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
                     const clearBookings = data.Bookings.filter((booking: any) => booking.invoice_status === '6');
-                    setFightClearedRecords(clearBookings);
-                    setFightClearedRecordsData(clearBookings.slice(0, pageSize));
+                    setFlightClearedRecords(clearBookings);
+                    setFlightClearedRecordsData(clearBookings.slice(0, pageSize));
                 } else {
-                    setFightClearedRecords([]);
-                    setFightClearedRecordsData([]);
+                    setFlightClearedRecords([]);
+                    setFlightClearedRecordsData([]);
                 }
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
                     const Bookings = data.Bookings.filter((booking: any) => booking.invoice_status === '3');
@@ -271,10 +308,10 @@ const Invoice: React.FC = () => {
                 if (responseData.success === '1' && Array.isArray(data.Bookings)) {
                     const allowedStatuses = ['', '4', '5', '9', '10'];
                     const pendingBookings = data.Bookings.filter((booking: any) => allowedStatuses.includes(booking.invoice_status));
-                    setfilghtBilliedRecords(pendingBookings);
+                    setflightBilliedRecords(pendingBookings);
                     setflightBilliedRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    setfilghtBilliedRecords([]);
+                    setflightBilliedRecords([]);
                     setflightBilliedRecordsData([]);
                 }
 
@@ -839,128 +876,114 @@ const Invoice: React.FC = () => {
             service_type: '',
         });
     };
-    //Flight Spoc Pending
-    useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...filghtPendingSpocRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setfilghtPendingSpocRecordsData(sortedData.slice(0, pageSize));
-    }, [filghtPendingSpocRecords]);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
+    // useEffect(() => {
+    //     const sortedData = [...filghtPendingSpocRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
+    //     setfilghtPendingSpocRecordsData(sortedData.slice(0, pageSize));
+    // }, [filghtPendingSpocRecords]);
 
-        const sortedData = [...filghtPendingSpocRecords].sort((a, b) =>
+    // useEffect(() => {
+    //     const from = (page - 1) * pageSize;
+    //     const to = from + pageSize;
+
+    //     const sortedData = [...filghtPendingSpocRecords].sort((a, b) =>
+    //         sortStatus.direction === 'asc'
+    //             ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+    //             : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    //     );
+
+    //     setfilghtPendingSpocRecordsData(sortedData.slice(from, to));
+    // }, [page, pageSize, filghtPendingSpocRecords, sortStatus]);
+
+    // useEffect(() => {
+    //     const filteredData = filghtPendingSpocRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+    //     const sortedData = [...filteredData].sort((a, b) =>
+    //         sortStatus.direction === 'asc'
+    //             ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+    //             : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    //     );
+
+    //     setfilghtPendingSpocRecordsData(sortedData.slice(0, pageSize));
+    //     setPage(1);
+    // }, [search, filghtPendingSpocRecords, sortStatus]);
+
+    // Flight
+    // pending for spoc approval
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = flightPendingSpocRecords.filter((item) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
+
+        setFilteredPendingSpocRecords(filtered);
+
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
         );
 
-        setfilghtPendingSpocRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, filghtPendingSpocRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = filghtPendingSpocRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
-        );
-
-        setfilghtPendingSpocRecordsData(sortedData.slice(0, pageSize));
+        setflightPendingSpocRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, filghtPendingSpocRecords, sortStatus]);
-    // Flight pending Admin
-    useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...filghtPendingRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setfilghtPendingRecordsData(sortedData.slice(0, pageSize));
-    }, [filghtPendingRecords]);
+    }, [search, flightPendingSpocRecords, sortStatus]);
 
+    // Pending for Admin Approval
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
+        const lowerSearch = search.toLowerCase();
+        const filtered = flightPendingRecords.filter((item) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
 
-        const sortedData = [...filghtPendingRecords].sort((a, b) =>
+        setFilteredPendingRecords(filtered);
+
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
         );
 
-        setfilghtPendingRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, filghtPendingRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = filghtPendingRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
-        );
-
-        setfilghtPendingRecordsData(sortedData.slice(0, pageSize));
+        setflightPendingRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, filghtPendingRecords, sortStatus]);
+    }, [search, flightPendingRecords, sortStatus]);
 
-    // Flight clared for billing
+    // Approved for Billing
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...flightClearedRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setFightClearedRecordsData(sortedData.slice(0, pageSize));
-    }, [flightClearedRecords]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = flightClearedRecords.filter((item) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
+        setFilteredClearedRecords(filtered);
 
-        const sortedData = [...flightClearedRecords].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
         );
 
-        setFightClearedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, flightClearedRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = flightClearedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
-        );
-
-        setFightClearedRecordsData(sortedData.slice(0, pageSize));
+        setFlightClearedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, flightClearedRecords, sortStatus]);
 
-    //Flight correaction
+    // Comments Raised (Correction)
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...flightCorreactionRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setflightCorreactionRecordsData(sortedData.slice(0, pageSize));
-    }, [flightCorreactionRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...flightCorreactionRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = flightCorreactionRecords.filter((item) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details, item.comment_client, item.rejected_by].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        setflightCorreactionRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, flightCorreactionRecords, sortStatus]);
+        setFilteredCorrectionRecords(filtered);
 
-    useEffect(() => {
-        const filteredData = flightCorreactionRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -969,31 +992,19 @@ const Invoice: React.FC = () => {
         setflightCorreactionRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, flightCorreactionRecords, sortStatus]);
-    //flight Billied / Shared for Billing
 
+    //Billed | Shared for Billing
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...filghtBilliedRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setflightBilliedRecordsData(sortedData.slice(0, pageSize));
-    }, [filghtBilliedRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...filghtBilliedRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = filghtBilliedRecords.filter((item) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        setflightBilliedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, filghtBilliedRecords, sortStatus]);
+        setFilteredBilliedRecords(filtered);
 
-    useEffect(() => {
-        const filteredData = filghtBilliedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1002,30 +1013,20 @@ const Invoice: React.FC = () => {
         setflightBilliedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, filghtBilliedRecords, sortStatus]);
-    //Taxi pending Spoc
-    useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...taxiPendingSpocRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        settaxiPendingSpocRecordsData(sortedData.slice(0, pageSize));
-    }, [taxiPendingSpocRecords]);
 
+    //Taxi
+    // Pending for SPOC Approval
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...taxiPendingSpocRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = taxiPendingSpocRecords.filter((item) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.passenger_details, item.pickup_location, item.drop_location, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        settaxiPendingSpocRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, taxiPendingSpocRecords, sortStatus]);
+        setFilteredTaxiPendingSpocRecords(filtered);
 
-    useEffect(() => {
-        const filteredData = taxiPendingSpocRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1034,30 +1035,19 @@ const Invoice: React.FC = () => {
         settaxiPendingSpocRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, taxiPendingSpocRecords, sortStatus]);
-    //Taxi pending Admin
-    useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...taxiPendingRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        settaxiPendingRecordsData(sortedData.slice(0, pageSize));
-    }, [taxiPendingRecords]);
 
+    //Pending for Admin Approval
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...taxiPendingRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = taxiPendingRecords.filter((item) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.passenger_details, item.pickup_location, item.drop_location, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        settaxiPendingRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, taxiPendingRecords, sortStatus]);
+        setFilteredTaxiPendingRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = taxiPendingRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1067,30 +1057,18 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, taxiPendingRecords, sortStatus]);
 
-    // Taxi clared for billing
+    //Approved for Billing
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...taxiClearedRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        settaxiClearedRecordsData(sortedData.slice(0, pageSize));
-    }, [taxiClearedRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...taxiClearedRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = taxiClearedRecords.filter((item) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.passenger_details, item.pickup_location, item.drop_location, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        settaxiClearedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, taxiClearedRecords, sortStatus]);
+        setFilteredTaxiClearedRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = taxiClearedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1100,30 +1078,18 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, taxiClearedRecords, sortStatus]);
 
-    // Taxi correaction
+    //Comments Raised/Correction
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...taxiCorreactionRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        settaxiCorreactionRecordsData(sortedData.slice(0, pageSize));
-    }, [taxiCorreactionRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...taxiCorreactionRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = taxiCorreactionRecords.filter((item) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.passenger_details, item.pickup_location, item.drop_location, item.sub_total, item.comment_client, item.rejected_by].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        settaxiCorreactionRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, taxiCorreactionRecords, sortStatus]);
+        setFilteredTaxiCorreactionRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = taxiCorreactionRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1133,30 +1099,18 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, taxiCorreactionRecords, sortStatus]);
 
-    //Taxi Billed | shared for billing
+    //Billed | Shared for billing
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...taxiBilliedRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        settaxiBilliedRecordsData(sortedData.slice(0, pageSize));
-    }, [taxiBilliedRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...taxiBilliedRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = taxiBilliedRecords.filter((item) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.passenger_details, item.pickup_location, item.drop_location, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        settaxiBilliedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, taxiBilliedRecords, sortStatus]);
+        setFilteredTaxiBilliedRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = taxiBilliedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1166,30 +1120,19 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, taxiBilliedRecords, sortStatus]);
 
-    //Train pending spoc
+    //Train
+    //Pending for SPOC Approval
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...trainPendingSpocRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        settrainPendingSpocRecordsData(sortedData.slice(0, pageSize));
-    }, [trainPendingSpocRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...trainPendingSpocRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = trainPendingSpocRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.from_city, item.to_city, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        settrainPendingSpocRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, trainPendingSpocRecords, sortStatus]);
+        setFilteredTrainPendingSpocRecords(filtered);
 
-    useEffect(() => {
-        const filteredData = trainPendingSpocRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1198,31 +1141,18 @@ const Invoice: React.FC = () => {
         settrainPendingSpocRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, trainPendingSpocRecords, sortStatus]);
-
-    //Train pending Admin
+    //Pending for Admin Approval
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...trainPendingRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setTrainPendingRecordsData(sortedData.slice(0, pageSize));
-    }, [trainPendingRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...trainPendingRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = trainPendingRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.from_city, item.to_city, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        setTrainPendingRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, trainPendingRecords, sortStatus]);
+        setFilteredTrainPendingRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = trainPendingRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1232,30 +1162,18 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, trainPendingRecords, sortStatus]);
 
-    //Train clared for billing
+    //Approved for Billing
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...trainClearedRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setTrainClearedRecordsData(sortedData.slice(0, pageSize));
-    }, [trainClearedRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...trainClearedRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = trainClearedRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.from_city, item.to_city, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        setTrainClearedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, trainClearedRecords, sortStatus]);
+        setFilteredTrainClearedRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = trainClearedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1264,31 +1182,18 @@ const Invoice: React.FC = () => {
         setTrainClearedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, trainClearedRecords, sortStatus]);
-
-    //Train correaction
+    //Comments Raised/Correction
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...trainCorreactionRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setTrainCorreactionRecordsData(sortedData.slice(0, pageSize));
-    }, [trainCorreactionRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...trainCorreactionRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = trainCorreactionRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.from_city, item.to_city, item.sub_total,item.comment_client, item.rejected_by].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        setTrainCorreactionRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, trainCorreactionRecords, sortStatus]);
+        setFilteredTrainCorreactionRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = trainCorreactionRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1298,30 +1203,18 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, trainCorreactionRecords, sortStatus]);
 
-    //TRain Billied | shared For Billing
+    //Billed | Shared for billing
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...trainBilliedRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        settrainBilliedRecordsData(sortedData.slice(0, pageSize));
-    }, [trainBilliedRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...trainBilliedRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = trainBilliedRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.from_city, item.to_city, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        settrainBilliedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, trainBilliedRecords, sortStatus]);
+        setFilteredTrainBilliedRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = trainBilliedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1330,31 +1223,20 @@ const Invoice: React.FC = () => {
         settrainBilliedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, trainBilliedRecords, sortStatus]);
-    //Bus Pending spoc
 
+    //Bus
+    //Pending for SPOC Approval
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...busPendingSpocRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setbusPendingSpocRecordsData(sortedData.slice(0, pageSize));
-    }, [busPendingSpocRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...busPendingSpocRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = busPendingSpocRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.pickup_city, item.drop_city, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        setbusPendingSpocRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, busPendingSpocRecords, sortStatus]);
+        setFilteredBusPendingSpocRecords(filtered);
 
-    useEffect(() => {
-        const filteredData = busPendingSpocRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1364,30 +1246,18 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, busPendingSpocRecords, sortStatus]);
 
-    //Bus Pending Admin
+    //Pending for Admin Approval
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...busPendingRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setbusPendingRecordsData(sortedData.slice(0, pageSize));
-    }, [busPendingRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...busPendingRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = busPendingRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.pickup_city, item.drop_city, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        setbusPendingRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, busPendingRecords, sortStatus]);
+        setFilteredBusPendingRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = busPendingRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1397,30 +1267,18 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, busPendingRecords, sortStatus]);
 
-    //clared for billing
+    //Approved for Billing
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...busClearedRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setbusClearedRecordsData(sortedData.slice(0, pageSize));
-    }, [busClearedRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...busClearedRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = busClearedRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.pickup_city, item.drop_city, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        setbusClearedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, busClearedRecords, sortStatus]);
+        setFilteredBusClearedRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = busClearedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1430,30 +1288,18 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, busClearedRecords, sortStatus]);
 
-    //correaction
+    //Comments Raised/Correction
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...busCorreactionRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setbusCorreactionRecordsData(sortedData.slice(0, pageSize));
-    }, [busCorreactionRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...busCorreactionRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = busCorreactionRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.pickup_city, item.drop_city, item.sub_total, item.comment_client, item.rejected_by].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        setbusCorreactionRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, busCorreactionRecords, sortStatus]);
+        setFilteredBusCorreactionRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = busCorreactionRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1462,30 +1308,19 @@ const Invoice: React.FC = () => {
         setbusCorreactionRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, busCorreactionRecords, sortStatus]);
-    //Bus Billing | shraed For Biling
-    useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...busBilliedRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        setbusBilliedRecordsData(sortedData.slice(0, pageSize));
-    }, [busBilliedRecords]);
 
+    //Billed | Shared for billing
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...busBilliedRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = busBilliedRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.pickup_city, item.drop_city, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        setbusBilliedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, busBilliedRecords, sortStatus]);
+        setFilteredBusBilliedRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = busBilliedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1494,30 +1329,20 @@ const Invoice: React.FC = () => {
         setbusBilliedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, busBilliedRecords, sortStatus]);
-    //Hotel Pending Spoc
-    useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...hotelPendingSpocRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        sethotelPendingSpocRecordsData(sortedData.slice(0, pageSize));
-    }, [hotelPendingSpocRecords]);
 
+    //Hotel
+    //Pending for SPOC Approval
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...hotelPendingSpocRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = hotelPendingSpocRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.city, item.days,item.assigned_room_type, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        sethotelPendingSpocRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, hotelPendingSpocRecords, sortStatus]);
+        setFilteredHotelPendingSpocRecords(filtered);
 
-    useEffect(() => {
-        const filteredData = hotelPendingSpocRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1526,30 +1351,19 @@ const Invoice: React.FC = () => {
         sethotelPendingSpocRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, hotelPendingSpocRecords, sortStatus]);
-    //Hotel Pending Admin
-    useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...hotelPendingRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        sethotelPendingRecordsData(sortedData.slice(0, pageSize));
-    }, [hotelPendingRecords]);
 
+    //Pending for Admin Approval
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...hotelPendingRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = hotelPendingRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.city, item.days,item.assigned_room_type, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        sethotelPendingRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, hotelPendingRecords, sortStatus]);
+        setFilteredHotelPendingRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = hotelPendingRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1559,30 +1373,18 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, hotelPendingRecords, sortStatus]);
 
-    //clared for billing
+    //Approved for Billing
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...hotelClearedRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        sethotelClearedRecordsData(sortedData.slice(0, pageSize));
-    }, [hotelClearedRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...hotelClearedRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = hotelClearedRecords.filter((item) =>
+             [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.city, item.days,item.assigned_room_type, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        sethotelClearedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, hotelClearedRecords, sortStatus]);
+        setFilteredHotelClearedRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = hotelClearedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1592,30 +1394,18 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, hotelClearedRecords, sortStatus]);
 
-    //correaction
+    //Comments Raised/Correction
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...hotelCorreactionRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        sethotelCorreactionRecordsData(sortedData.slice(0, pageSize));
-    }, [hotelCorreactionRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...hotelCorreactionRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = hotelCorreactionRecords.filter((item) =>
+             [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.city, item.days,item.assigned_room_type, item.sub_total, item.comment_client, item.rejected_by].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
         );
 
-        sethotelCorreactionRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, hotelCorreactionRecords, sortStatus]);
+        setFilteredHotelCorreactionRecordsData(filtered);
 
-    useEffect(() => {
-        const filteredData = hotelCorreactionRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
@@ -1624,39 +1414,28 @@ const Invoice: React.FC = () => {
         sethotelCorreactionRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
     }, [search, hotelCorreactionRecords, sortStatus]);
-    //Flight Billied | Shared for billing
 
+    //Billed | Shared for billing
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...hotelCorreactionRecords].sort((a, b) => new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime());
-        sethotelCorreactionRecordsData(sortedData.slice(0, pageSize));
-    }, [hotelCorreactionRecords]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = hotelBilliedRecords.filter((item) =>
+            [item.reference_no, item.created_type, item.user_name, item.passenger_details, item.city, item.days,item.assigned_room_type, item.sub_total].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
+        setFilteredHotelBilliedRecordsData(filtered);
 
-        const sortedData = [...hotelCorreactionRecords].sort((a, b) =>
+        const sortedData = [...filtered].sort((a, b) =>
             sortStatus.direction === 'asc'
                 ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
                 : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
         );
 
-        sethotelCorreactionRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, hotelCorreactionRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = hotelCorreactionRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
-        );
-
-        sethotelCorreactionRecordsData(sortedData.slice(0, pageSize));
+        sethotelBilliedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, hotelCorreactionRecords, sortStatus]);
+    }, [search, hotelBilliedRecords, sortStatus]);
+
     //Navigate to the Detail Page
     //Flight
     const handleFlightClick = (rowData: RowData) => {
@@ -1845,13 +1624,13 @@ const Invoice: React.FC = () => {
                 navigate('/admin/taxi/SearchTaxi', { state: { InputValues } });
                 break;
             case 'flight':
-            navigate(`/admin/flight/SearchFlight`, { state: { InputValues } });
+                navigate(`/admin/flight/SearchFlight`, { state: { InputValues } });
                 break;
             case 'bus':
                 navigate(`/admin/bus/SearchBus`, { state: { InputValues } });
                 break;
             case 'train':
-            navigate(`/admin/train/SearchTrain`, { state: { InputValues } });
+                navigate(`/admin/train/SearchTrain`, { state: { InputValues } });
                 break;
             case 'hotel':
                 navigate(`/admin/hotel/SearchHotel`, { state: { InputValues } });
@@ -2283,7 +2062,7 @@ const Invoice: React.FC = () => {
                                                                         highlightOnHover
                                                                         className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
-                                                                        records={filghtPendingSocRecordsData}
+                                                                        records={flightPendingSpocRecordsData}
                                                                         columns={[
                                                                             {
                                                                                 accessor: 'reference_no',
@@ -2572,7 +2351,7 @@ const Invoice: React.FC = () => {
                                                                                 },
                                                                             },
                                                                         ]}
-                                                                        totalRecords={filghtPendingSpocRecords.length}
+                                                                        totalRecords={filteredPendingSpocRecords.length}
                                                                         recordsPerPage={pageSize}
                                                                         page={page}
                                                                         onPageChange={(p) => setPage(p)}
@@ -2621,7 +2400,7 @@ const Invoice: React.FC = () => {
                                                                     highlightOnHover
                                                                     className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                                                                  border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
-                                                                    records={filghtPendingRecordsData}
+                                                                    records={flightPendingRecordsData}
                                                                     columns={[
                                                                         {
                                                                             accessor: 'reference_no',
@@ -3084,7 +2863,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={filghtPendingRecords.length}
+                                                                    totalRecords={filteredPendingRecords.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -3448,7 +3227,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={flightClearedRecords.length}
+                                                                    totalRecords={filteredClearedRecords.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -3813,7 +3592,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={flightCorreactionRecords.length}
+                                                                    totalRecords={filteredCorrectionRecords.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -4126,7 +3905,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={filghtBilliedRecords.length}
+                                                                    totalRecords={filteredBilliedRecords.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -4616,7 +4395,7 @@ const Invoice: React.FC = () => {
                                                                                 },
                                                                             },
                                                                         ]}
-                                                                        totalRecords={taxiPendingSpocRecords.length}
+                                                                        totalRecords={filteredTaxiPendingSpocRecords.length}
                                                                         recordsPerPage={pageSize}
                                                                         page={page}
                                                                         onPageChange={(p) => setPage(p)}
@@ -5113,7 +4892,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={taxiPendingRecords.length}
+                                                                    totalRecords={filteredTaxiPendingRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -5496,7 +5275,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={taxiClearedRecords.length}
+                                                                    totalRecords={filteredTaxiClearedRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -5891,7 +5670,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={taxiCorreactionRecords.length}
+                                                                    totalRecords={filteredTaxiCorreactionRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -6234,7 +6013,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={taxiBilliedRecords.length}
+                                                                    totalRecords={filteredTaxiBilliedRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -6708,7 +6487,7 @@ const Invoice: React.FC = () => {
                                                                                 },
                                                                             },
                                                                         ]}
-                                                                        totalRecords={trainPendingSpocRecords.length}
+                                                                        totalRecords={filteredTrainPendingSpocRecords.length}
                                                                         recordsPerPage={pageSize}
                                                                         page={page}
                                                                         onPageChange={(p) => setPage(p)}
@@ -7202,7 +6981,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={trainPendingRecords.length}
+                                                                    totalRecords={filteredTrainPendingRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -7573,7 +7352,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={trainClearedRecords.length}
+                                                                    totalRecords={filteredTrainClearedRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -7926,7 +7705,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={trainCorreactionRecords.length}
+                                                                    totalRecords={filteredTrainCorreactionRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -8245,7 +8024,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={trainBilliedRecords.length}
+                                                                    totalRecords={filteredTrainBilliedRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -8721,7 +8500,7 @@ const Invoice: React.FC = () => {
                                                                                 },
                                                                             },
                                                                         ]}
-                                                                        totalRecords={busPendingSpocRecords.length}
+                                                                        totalRecords={filteredBusPendingSpocRecords.length}
                                                                         recordsPerPage={pageSize}
                                                                         page={page}
                                                                         onPageChange={(p) => setPage(p)}
@@ -9179,7 +8958,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={busPendingRecords.length}
+                                                                    totalRecords={filteredBusPendingRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -9570,7 +9349,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={busClearedRecords.length}
+                                                                    totalRecords={filteredBusClearedRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -9909,7 +9688,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={busCorreactionRecords.length}
+                                                                    totalRecords={filteredBusCorreactionRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -10195,7 +9974,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={busBilliedRecords.length}
+                                                                    totalRecords={filteredBusBilliedRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -10686,7 +10465,7 @@ const Invoice: React.FC = () => {
                                                                                 },
                                                                             },
                                                                         ]}
-                                                                        totalRecords={hotelPendingSpocRecords.length}
+                                                                        totalRecords={filteredHotelPendingSpocRecords.length}
                                                                         recordsPerPage={pageSize}
                                                                         page={page}
                                                                         onPageChange={(p) => setPage(p)}
@@ -11168,7 +10947,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={hotelPendingRecords.length}
+                                                                    totalRecords={filteredHotelPendingRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -11530,7 +11309,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={hotelClearedRecords.length}
+                                                                    totalRecords={filteredHotelClearedRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -11956,7 +11735,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={hotelCorreactionRecords.length}
+                                                                    totalRecords={filteredHotelCorreactionRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
@@ -12383,7 +12162,7 @@ const Invoice: React.FC = () => {
                                                                             },
                                                                         },
                                                                     ]}
-                                                                    totalRecords={hotelBilliedRecords.length}
+                                                                    totalRecords={filteredHotelBilliedRecordsData.length}
                                                                     recordsPerPage={pageSize}
                                                                     page={page}
                                                                     onPageChange={(p) => setPage(p)}
