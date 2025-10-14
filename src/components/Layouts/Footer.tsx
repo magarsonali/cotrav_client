@@ -39,6 +39,7 @@ interface RowData {
 const Footer = () => {
     const defaultRoute = location.pathname;
     const [modal1, setModal1] = useState(false);
+        const [modal2, setModal2] = useState(false);
     const UserRole1 = localStorage.getItem('userRole') == 'admin';
     const UserRole2 = localStorage.getItem('userRole') == 'spoc';
     const UserRole3 = localStorage.getItem('userRole') == 'approver1';
@@ -186,6 +187,82 @@ const Footer = () => {
                                             </table>
                                             <div className="mt-8 flex items-center justify-end">
                                                 <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => setModal1(false)}>
+                                                    Close
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            <div className="">
+                <Transition appear show={modal2} as={Fragment}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal2(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Relationship Manger</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal2(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-2">
+                                            <table className=" w-full table-auto table-striped text-xs">
+                                                                        
+                                                                                <tbody>
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Hotel</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">Siddharth Sircar | +91-8800471679 | siddharthsarkar@taxivaxi.com</td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Bus</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">Ritika Dhamija | +91-9625257041 | ritika.dhamija@taxivaxi.com </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Train</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">Ritika Dhamija | +91-9625257041 | ritika.dhamija@taxivaxi.com </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Flight</td>
+                                                                                        <td className="mb-5 mr-5 table-cell"> Akhilesh Kumar | +91-8750940991 | akhilesh.kumar@cotrav.co </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Taxi</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">Vinod Singh | +91-9560073077 | vinod.singh@taxivaxi.com </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">FRO/Visa </td>
+                                                                                        <td className="mb-5 mr-5 table-cell">Ramesh Patel | +91-9582005503 | ramesh.patel@taxivaxi.com</td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            
+                                                                        </table>
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => setModal2(false)}>
                                                     Close
                                                 </button>
                                             </div>
@@ -358,9 +435,13 @@ const Footer = () => {
                                 <p className="p-2 pl-2 custom-hover cursor-pointer" onClick={handleOpen}>
                                     Escalation Matrix
                                 </p>
-                                <a href={`${relationalship_manager}`} target={`${relationalship_manager != '#' ? '_blank' : '_self'}`} className="p-2 pl-2 custom-hover">
+                                {/* <a href={`${relationalship_manager}`} target={`${relationalship_manager != '#' ? '_blank' : '_self'}`} className="p-2 pl-2 custom-hover">
                                     Relationship Manager
-                                </a>
+                                </a> */}
+                                <p className="p-2 pl-2 custom-hover cursor-pointer" onClick={() => setModal2(true)}>
+                                    Relationship Manager
+                                </p>
+
                                 {Host_Name == 'demo' && (
                                     <>
                                         {UserRole1 && (
