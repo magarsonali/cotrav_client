@@ -62,7 +62,7 @@ if (storedCardColor) {
   document.documentElement.style.setProperty('--variable--Card_bgColor', storedCardColor);
 }
 
-    const themecolor = getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
+    const themecolor = getComputedStyle(document.documentElement).getPropertyValue('--variable--body--hovercolor').trim();
     const shade1 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade1').trim();
     const shade2 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade2').trim();
     const shade3 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade3').trim();
@@ -266,7 +266,7 @@ if (storedCardColor) {
         series: [],
     });
     const barChartColors = [themecolor, shade1, shade2, shade3, shade4, shade5];
-    // const barChartColors = [shade1, shade2, shade3, shade4, shade5];
+    // const barChartColors = [,shade1, shade2, shade3, shade4, shade5];
     useEffect(() => {
         fetchData1();
     }, []);
