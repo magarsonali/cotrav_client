@@ -892,7 +892,7 @@ const Bus: React.FC = () => {
                         <Tab.Panels>
                             <Tab.Panel>
                                 <div>
-                                    <div className="panel mt-6">
+                                    <div className="panel ">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
                                                 <input
@@ -1221,7 +1221,7 @@ const Bus: React.FC = () => {
                             </Tab.Panel>
                             <Tab.Panel>
                                 <div>
-                                    <div className="panel mt-6">
+                                    <div className="panel">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
                                                 <input
@@ -1586,7 +1586,7 @@ const Bus: React.FC = () => {
                             </Tab.Panel>
                             <Tab.Panel>
                                 <div>
-                                    <div className="panel mt-6">
+                                    <div className="panel">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
                                                 <input
@@ -1917,7 +1917,7 @@ const Bus: React.FC = () => {
                             </Tab.Panel>
                             <Tab.Panel>
                                 <div>
-                                    <div className="panel mt-6">
+                                    <div className="panel">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
                                                 <input

@@ -515,27 +515,27 @@ const Taxi: React.FC = () => {
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
-          const url = `/Employee/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank')
+        const url = `/Employee/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
-          const url = `/Employee/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank')
+        const url = `/Employee/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
-          const url = `/Employee/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank')
+        const url = `/Employee/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Employee/Taxi/view/${rowData.booking_id}`, { state: { rowData } });
-          const url = `/Employee/Taxi/view/${rowData.id}`;
-  window.open(url, '_blank')
+        const url = `/Employee/Taxi/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
     const handleAdd = () => {
         // Navigate to home page with data
@@ -909,7 +909,8 @@ const Taxi: React.FC = () => {
                         <Tab.Panels>
                             <Tab.Panel key="current">
                                 <div>
-                                    <div className="panel mt-6">
+                                    {/* <div className="panel mt-6"> */}
+                                    <div className="panel ">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
                                                 <input
@@ -1257,7 +1258,7 @@ const Taxi: React.FC = () => {
                             </Tab.Panel>
                             <Tab.Panel key="upcoming">
                                 <div>
-                                    <div className="panel mt-6">
+                                    <div className="panel">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
                                                 <input
@@ -1661,7 +1662,7 @@ const Taxi: React.FC = () => {
                             </Tab.Panel>
                             <Tab.Panel key="archived">
                                 <div>
-                                    <div className="panel mt-6">
+                                    <div className="panel">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
                                                 <input
@@ -2029,7 +2030,7 @@ const Taxi: React.FC = () => {
                             </Tab.Panel>
                             <Tab.Panel key="cancelled">
                                 <div>
-                                    <div className="panel mt-6">
+                                    <div className="panel">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
                                                 <input

@@ -913,7 +913,7 @@ const Train: React.FC = () => {
                         </Tab.List>
                         <Tab.Panels>
                             <Tab.Panel>
-                                <div className="panel mt-6">
+                                <div className="panel ">
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                         <div className="ltr:ml-auto rtl:mr-auto">
                                             <input type="text" className="form-input w-auto shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -1209,7 +1209,7 @@ const Train: React.FC = () => {
                                 </div>
                             </Tab.Panel>
                             <Tab.Panel>
-                                <div className="panel mt-6">
+                                <div className="panel">
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                         <div className="ltr:ml-auto rtl:mr-auto">
                                             <input type="text" className="form-input w-auto shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -1557,7 +1557,7 @@ const Train: React.FC = () => {
                                 </div>
                             </Tab.Panel>
                             <Tab.Panel>
-                                <div className="panel mt-6">
+                                <div className="panel">
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                         <div className="ltr:ml-auto rtl:mr-auto">
                                             <input type="text" className="form-input w-auto shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -1883,7 +1883,7 @@ const Train: React.FC = () => {
                                 </div>
                             </Tab.Panel>
                             <Tab.Panel>
-                                <div className="panel mt-6">
+                                <div className="panel">
                                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                         <div className="ltr:ml-auto rtl:mr-auto">
                                             <input type="text" className="form-input w-auto shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
