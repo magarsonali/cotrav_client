@@ -876,6 +876,44 @@ const Invoice: React.FC = () => {
             service_type: '',
         });
     };
+    //sort data 
+    // 🧩 Universal sorting helper
+const sortRecords = (data:any, sortStatus:any) => {
+  if (!sortStatus.columnAccessor) return data;
+
+  const { columnAccessor, direction } = sortStatus;
+
+  return [...data].sort((a, b) => {
+    const aVal = a[columnAccessor];
+    const bVal = b[columnAccessor];
+
+    // Handle null/undefined values
+    if (aVal == null && bVal == null) return 0;
+    if (aVal == null) return 1;
+    if (bVal == null) return -1;
+
+    // Handle numbers
+    if (!isNaN(aVal) && !isNaN(bVal)) {
+      return direction === 'asc' ? aVal - bVal : bVal - aVal;
+    }
+
+    // Handle dates
+    const aDate = new Date(aVal);
+    const bDate = new Date(bVal);
+    if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
+      return direction === 'asc' ? aDate.getTime() - bDate.getTime() : bDate.getTime() - aDate.getTime();
+    }
+
+    // Handle strings
+    const aStr = aVal.toString().toLowerCase();
+    const bStr = bVal.toString().toLowerCase();
+
+    if (aStr < bStr) return direction === 'asc' ? -1 : 1;
+    if (aStr > bStr) return direction === 'asc' ? 1 : -1;
+    return 0;
+  });
+};
+
 
     // Flight
     // pending for spoc approval
@@ -892,20 +930,15 @@ const Invoice: React.FC = () => {
     }, [search, flightPendingSpocRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredPendingSpocRecords].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredPendingSpocRecords, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
-
-        setflightPendingSpocRecordsData(sortedData.slice(start, end));
-    }, [filteredPendingSpocRecords, sortStatus, page, pageSize]);
+  // Slice for pagination
+  setflightPendingSpocRecordsData(sortedData.slice(start, end));
+}, [filteredPendingSpocRecords, sortStatus, page, pageSize]);
 
     // Pending for Admin Approval
     useEffect(() => {
@@ -921,20 +954,16 @@ const Invoice: React.FC = () => {
     }, [search, flightPendingRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredPendingRecords].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredPendingRecords, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  setflightPendingRecordsData(sortedData.slice(start, end));
+}, [filteredPendingRecords, sortStatus, page, pageSize]);
 
-        setflightPendingRecordsData(sortedData.slice(start, end));
-    }, [filteredPendingRecords, sortStatus, page, pageSize]);
 
     // Approved for Billing
     useEffect(() => {
@@ -949,21 +978,17 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, flightClearedRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredClearedRecords].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredClearedRecords, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  setFlightClearedRecordsData(sortedData.slice(start, end));
+}, [filteredClearedRecords, sortStatus, page, pageSize]);
 
-        setFlightClearedRecordsData(sortedData.slice(start, end));
-    }, [filteredClearedRecords, sortStatus, page, pageSize]);
 
     // Comments Raised (Correction)
     useEffect(() => {
@@ -978,21 +1003,17 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, flightCorreactionRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredCorrectionRecords].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredCorrectionRecords, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  setflightCorreactionRecordsData(sortedData.slice(start, end));
+}, [filteredCorrectionRecords, sortStatus, page, pageSize]);
 
-        setflightCorreactionRecordsData(sortedData.slice(start, end));
-    }, [filteredCorrectionRecords, sortStatus, page, pageSize]);
 
     //Billed | Shared for Billing
     useEffect(() => {
@@ -1008,20 +1029,16 @@ const Invoice: React.FC = () => {
     }, [search, filghtBilliedRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredBilliedRecords].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredBilliedRecords, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  setflightBilliedRecordsData(sortedData.slice(start, end));
+}, [filteredBilliedRecords, sortStatus, page, pageSize]);
 
-        setflightBilliedRecordsData(sortedData.slice(start, end));
-    }, [filteredBilliedRecords, sortStatus, page, pageSize]);
 
     //Taxi
     // Pending for SPOC Approval
@@ -1038,20 +1055,16 @@ const Invoice: React.FC = () => {
     }, [search, taxiPendingSpocRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredTaxiPendingSpocRecords].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredTaxiPendingSpocRecords, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  settaxiPendingSpocRecordsData(sortedData.slice(start, end));
+}, [filteredTaxiPendingSpocRecords, sortStatus, page, pageSize]);
 
-        settaxiPendingSpocRecordsData(sortedData.slice(start, end));
-    }, [filteredTaxiPendingSpocRecords, sortStatus, page, pageSize]);
 
     //Pending for Admin Approval
     useEffect(() => {
@@ -1066,21 +1079,17 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, taxiPendingRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredTaxiPendingRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredTaxiPendingRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  settaxiPendingRecordsData(sortedData.slice(start, end));
+}, [filteredTaxiPendingRecordsData, sortStatus, page, pageSize]);
 
-        settaxiPendingRecordsData(sortedData.slice(start, end));
-    }, [filteredTaxiPendingRecordsData, sortStatus, page, pageSize]);
 
     //Approved for Billing
     useEffect(() => {
@@ -1095,21 +1104,17 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, taxiClearedRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredTaxiClearedRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredTaxiClearedRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  settaxiClearedRecordsData(sortedData.slice(start, end));
+}, [filteredTaxiClearedRecordsData, sortStatus, page, pageSize]);
 
-        settaxiClearedRecordsData(sortedData.slice(start, end));
-    }, [filteredTaxiClearedRecordsData, sortStatus, page, pageSize]);
 
     //Comments Raised/Correction
     useEffect(() => {
@@ -1124,21 +1129,17 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, taxiCorreactionRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredTaxiCorreactionRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredTaxiCorreactionRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  settaxiCorreactionRecordsData(sortedData.slice(start, end));
+}, [filteredTaxiCorreactionRecordsData, sortStatus, page, pageSize]);
 
-        settaxiCorreactionRecordsData(sortedData.slice(start, end));
-    }, [filteredTaxiCorreactionRecordsData, sortStatus, page, pageSize]);
 
     //Billed | Shared for billing
     useEffect(() => {
@@ -1154,20 +1155,16 @@ const Invoice: React.FC = () => {
     }, [search, taxiBilliedRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
-
-        const sortedData = [...filteredTaxiBilliedRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
-
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
-
-        settaxiBilliedRecordsData(sortedData.slice(start, end));
+      const start = (page - 1) * pageSize;
+      const end = start + pageSize;
+    
+      // Sort using helper
+      const sortedData = sortRecords(filteredTaxiBilliedRecordsData, sortStatus);
+    
+      // Slice for pagination
+      settaxiBilliedRecordsData(sortedData.slice(start, end));
     }, [filteredTaxiBilliedRecordsData, sortStatus, page, pageSize]);
+    
 
     //Train
     //Pending for SPOC Approval
@@ -1184,20 +1181,16 @@ const Invoice: React.FC = () => {
     }, [search, trainPendingSpocRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredTrainPendingSpocRecords].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredTrainPendingSpocRecords, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  settrainPendingSpocRecordsData(sortedData.slice(start, end));
+}, [filteredTrainPendingSpocRecords, sortStatus, page, pageSize]);
 
-        settrainPendingSpocRecordsData(sortedData.slice(start, end));
-    }, [filteredTrainPendingSpocRecords, sortStatus, page, pageSize]);
 
     //Pending for Admin Approval
     useEffect(() => {
@@ -1212,21 +1205,17 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, trainPendingRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredTrainPendingRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredTrainPendingRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  setTrainPendingRecordsData(sortedData.slice(start, end));
+}, [filteredTrainPendingRecordsData, sortStatus, page, pageSize]);
 
-        setTrainPendingRecordsData(sortedData.slice(start, end));
-    }, [filteredTrainPendingRecordsData, sortStatus, page, pageSize]);
 
     //Approved for Billing
     useEffect(() => {
@@ -1242,20 +1231,16 @@ const Invoice: React.FC = () => {
     }, [search, trainClearedRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredTrainClearedRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredTrainClearedRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  setTrainClearedRecordsData(sortedData.slice(start, end));
+}, [filteredTrainClearedRecordsData, sortStatus, page, pageSize]);
 
-        setTrainClearedRecordsData(sortedData.slice(start, end));
-    }, [filteredTrainClearedRecordsData, sortStatus, page, pageSize]);
 
     //Comments Raised/Correction
     useEffect(() => {
@@ -1270,21 +1255,16 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, trainCorreactionRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredTrainCorreactionRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredTrainCorreactionRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
-
-        setTrainCorreactionRecordsData(sortedData.slice(start, end));
-    }, [filteredTrainCorreactionRecordsData, sortStatus, page, pageSize]);
+  // Slice for pagination
+  setTrainCorreactionRecordsData(sortedData.slice(start, end));
+}, [filteredTrainCorreactionRecordsData, sortStatus, page, pageSize]);
 
     //Billed | Shared for billing
     useEffect(() => {
@@ -1300,20 +1280,16 @@ const Invoice: React.FC = () => {
     }, [search, trainBilliedRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredTrainBilliedRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredTrainBilliedRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  settrainBilliedRecordsData(sortedData.slice(start, end));
+}, [filteredTrainBilliedRecordsData, sortStatus, page, pageSize]);
 
-        settrainBilliedRecordsData(sortedData.slice(start, end));
-    }, [filteredTrainBilliedRecordsData, sortStatus, page, pageSize]);
 
     //Bus
     //Pending for SPOC Approval
@@ -1329,21 +1305,17 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, busPendingSpocRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredBusPendingSpocRecords].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredBusPendingSpocRecords, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  setbusPendingSpocRecordsData(sortedData.slice(start, end));
+}, [filteredBusPendingSpocRecords, sortStatus, page, pageSize]);
 
-        setbusPendingSpocRecordsData(sortedData.slice(start, end));
-    }, [filteredBusPendingSpocRecords, sortStatus, page, pageSize]);
 
     //Pending for Admin Approval
     useEffect(() => {
@@ -1358,21 +1330,16 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, busPendingRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredBusPendingRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredBusPendingRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
-
-        setbusPendingRecordsData(sortedData.slice(start, end));
-    }, [filteredBusPendingRecordsData, sortStatus, page, pageSize]);
+  // Slice for pagination
+  setbusPendingRecordsData(sortedData.slice(start, end));
+}, [filteredBusPendingRecordsData, sortStatus, page, pageSize]);
 
     //Approved for Billing
     useEffect(() => {
@@ -1387,21 +1354,17 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, busClearedRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredBusClearedRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredBusClearedRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  setbusClearedRecordsData(sortedData.slice(start, end));
+}, [filteredBusClearedRecordsData, sortStatus, page, pageSize]);
 
-        setbusClearedRecordsData(sortedData.slice(start, end));
-    }, [filteredBusClearedRecordsData, sortStatus, page, pageSize]);
 
     //Comments Raised/Correction
     useEffect(() => {
@@ -1417,20 +1380,16 @@ const Invoice: React.FC = () => {
     }, [search, busCorreactionRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredBusCorreactionRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredBusCorreactionRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  setbusCorreactionRecordsData(sortedData.slice(start, end));
+}, [filteredBusCorreactionRecordsData, sortStatus, page, pageSize]);
 
-        setbusCorreactionRecordsData(sortedData.slice(start, end));
-    }, [filteredBusCorreactionRecordsData, sortStatus, page, pageSize]);
 
     //Billed | Shared for billing
     useEffect(() => {
@@ -1446,20 +1405,16 @@ const Invoice: React.FC = () => {
     }, [search, busBilliedRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredBusBilliedRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredBusBilliedRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  setbusBilliedRecordsData(sortedData.slice(start, end));
+}, [filteredBusBilliedRecordsData, sortStatus, page, pageSize]);
 
-        setbusBilliedRecordsData(sortedData.slice(start, end));
-    }, [filteredBusBilliedRecordsData, sortStatus, page, pageSize]);
 
     //Hotel
     //Pending for SPOC Approval
@@ -1475,21 +1430,16 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, hotelPendingSpocRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredHotelPendingSpocRecords].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredHotelPendingSpocRecords, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
-
-        sethotelPendingSpocRecordsData(sortedData.slice(start, end));
-    }, [filteredHotelPendingSpocRecords, sortStatus, page, pageSize]);
+  // Slice for pagination
+  sethotelPendingSpocRecordsData(sortedData.slice(start, end));
+}, [filteredHotelPendingSpocRecords, sortStatus, page, pageSize]);
 
     //Pending for Admin Approval
     useEffect(() => {
@@ -1504,21 +1454,17 @@ const Invoice: React.FC = () => {
         setPage(1);
     }, [search, hotelPendingRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+useEffect(() => {
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredHotelPendingRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredHotelPendingRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  sethotelPendingRecordsData(sortedData.slice(start, end));
+}, [filteredHotelPendingRecordsData, sortStatus, page, pageSize]);
 
-        sethotelPendingRecordsData(sortedData.slice(start, end));
-    }, [filteredHotelPendingRecordsData, sortStatus, page, pageSize]);
 
     //Approved for Billing
     useEffect(() => {
@@ -1563,20 +1509,16 @@ const Invoice: React.FC = () => {
     }, [search, hotelCorreactionRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredHotelCorreactionRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredHotelCorreactionRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  sethotelCorreactionRecordsData(sortedData.slice(start, end));
+}, [filteredHotelCorreactionRecordsData, sortStatus, page, pageSize]);
 
-        sethotelCorreactionRecordsData(sortedData.slice(start, end));
-    }, [filteredHotelCorreactionRecordsData, sortStatus, page, pageSize]);
 
     //Billed | Shared for billing
     useEffect(() => {
@@ -1592,20 +1534,16 @@ const Invoice: React.FC = () => {
     }, [search, hotelBilliedRecords]);
 
     useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
 
-        const sortedData = [...filteredHotelBilliedRecordsData].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+  // Sort using helper
+  const sortedData = sortRecords(filteredHotelBilliedRecordsData, sortStatus);
 
-            if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
+  // Slice for pagination
+  sethotelBilliedRecordsData(sortedData.slice(start, end));
+}, [filteredHotelBilliedRecordsData, sortStatus, page, pageSize]);
 
-        sethotelBilliedRecordsData(sortedData.slice(start, end));
-    }, [filteredHotelBilliedRecordsData, sortStatus, page, pageSize]);
 
     //Navigate to the Detail Page
     //Flight
