@@ -937,33 +937,78 @@ const Invoice: React.FC = () => {
     }, [filteredPendingRecords, sortStatus, page, pageSize]);
 
     // Approved for Billing
-    useEffect(() => {
-        const lowerSearch = search.toLowerCase();
-        const filtered = flightClearedRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
-                value?.toString().toLowerCase().includes(lowerSearch)
-            )
-        );
-        setFilteredClearedRecords(filtered);
+    // useEffect(() => {
+    //     const lowerSearch = search.toLowerCase();
+    //     const filtered = flightClearedRecords.filter((item) =>
+    //         [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+    //             value?.toString().toLowerCase().includes(lowerSearch)
+    //         )
+    //     );
+    //     setFilteredClearedRecords(filtered);
 
-        setPage(1);
-    }, [search, flightClearedRecords]);
+    //     setPage(1);
+    // }, [search, flightClearedRecords]);
 
-    useEffect(() => {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
+    // useEffect(() => {
+    //     const start = (page - 1) * pageSize;
+    //     const end = start + pageSize;
 
-        const sortedData = [...filteredClearedRecords].sort((a, b) => {
-            if (!sortStatus.columnAccessor) return 0;
+    //     const sortedData = [...filteredClearedRecords].sort((a, b) => {
+    //         if (!sortStatus.columnAccessor) return 0;
+    //         const aVal = a[sortStatus.columnAccessor];
+    //         const bVal = b[sortStatus.columnAccessor];
+
+    //         if (!aVal || !bVal) return 0;
+    //         return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
+    //     });
+
+    //     setFlightClearedRecordsData(sortedData.slice(start, end));
+    // }, [filteredClearedRecords, sortStatus, page, pageSize]);
+
+    // 1️⃣ Filter + sort whenever search, flightClearedRecords, or sortStatus changes
+useEffect(() => {
+    const lowerSearch = search.toLowerCase();
+
+    // Filter
+    let filtered = flightClearedRecords.filter((item) =>
+        [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+            value?.toString().toLowerCase().includes(lowerSearch)
+        )
+    );
+
+    // Sort
+    if (sortStatus.columnAccessor) {
+        filtered.sort((a, b) => {
             const aVal = a[sortStatus.columnAccessor];
             const bVal = b[sortStatus.columnAccessor];
 
             if (!aVal || !bVal) return 0;
-            return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
-        });
 
-        setFlightClearedRecordsData(sortedData.slice(start, end));
-    }, [filteredClearedRecords, sortStatus, page, pageSize]);
+            // If value is date string
+            if (sortStatus.columnAccessor.includes('date') || sortStatus.columnAccessor.includes('datetime')) {
+                return sortStatus.direction === 'asc'
+                    ? new Date(aVal).getTime() - new Date(bVal).getTime()
+                    : new Date(bVal).getTime() - new Date(aVal).getTime();
+            }
+
+            // For strings/numbers
+            if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
+            if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
+            return 0;
+        });
+    }
+
+    setFilteredClearedRecords(filtered);
+    setPage(1); // Reset to first page
+}, [search, flightClearedRecords, sortStatus]);
+
+// 2️⃣ Pagination: slice filtered + sorted data
+useEffect(() => {
+    const start = (page - 1) * pageSize;
+    const end = start + pageSize;
+    setFlightClearedRecordsData(filteredClearedRecords.slice(start, end));
+}, [filteredClearedRecords, page, pageSize]);
+
 
     // Comments Raised (Correction)
     useEffect(() => {
@@ -1570,6 +1615,8 @@ const Invoice: React.FC = () => {
             if (!sortStatus.columnAccessor) return 0;
             const aVal = a[sortStatus.columnAccessor];
             const bVal = b[sortStatus.columnAccessor];
+
+            
 
             if (!aVal || !bVal) return 0;
             return sortStatus.direction === 'asc' ? new Date(aVal).getTime() - new Date(bVal).getTime() : new Date(bVal).getTime() - new Date(aVal).getTime();
