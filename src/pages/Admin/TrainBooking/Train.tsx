@@ -733,7 +733,7 @@ const Train: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = unassignedRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.status_taxivaxi, item.status_company, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -755,7 +755,7 @@ const Train: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = assignedRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.status_taxivaxi, item.status_company, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -777,7 +777,7 @@ const Train: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = archivedRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.status_taxivaxi, item.status_company, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -799,7 +799,7 @@ const Train: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = rejectedRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.status_taxivaxi, item.status_company, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -821,7 +821,7 @@ const Train: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = unbilledRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.status_taxivaxi, item.status_company, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -843,7 +843,7 @@ const Train: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = pendingRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.status_taxivaxi, item.status_company, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -865,7 +865,7 @@ const Train: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = clearedRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.status_taxivaxi, item.status_company, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -887,7 +887,7 @@ const Train: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = correactionRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.status_taxivaxi, item.status_company, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -909,7 +909,7 @@ const Train: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = unpaidRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.status_taxivaxi, item.status_company, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -931,7 +931,7 @@ const Train: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = paidRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
+            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.status_taxivaxi, item.status_company, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );

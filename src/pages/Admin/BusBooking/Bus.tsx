@@ -703,9 +703,18 @@ const Bus: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = unassignedRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
-                value?.toString().toLowerCase().includes(lowerSearch)
-            )
+            [
+                item.reference_no,
+                item.created_type,
+                item.user_name,
+                item.pickup_city,
+                item.drop_city,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.status_company,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
         setFilteredUnAssignedRecords(filtered);
 
@@ -725,9 +734,18 @@ const Bus: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = assignedRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
-                value?.toString().toLowerCase().includes(lowerSearch)
-            )
+            [
+                item.reference_no,
+                item.created_type,
+                item.user_name,
+                item.pickup_city,
+                item.drop_city,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.status_company,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
         setFilteredAssignedRecords(filtered);
 
@@ -747,9 +765,18 @@ const Bus: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = archivedRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
-                value?.toString().toLowerCase().includes(lowerSearch)
-            )
+            [
+                item.reference_no,
+                item.created_type,
+                item.user_name,
+                item.pickup_city,
+                item.drop_city,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.status_company,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
         setFilteredArchivedRecords(filtered);
 
@@ -769,9 +796,18 @@ const Bus: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = rejectedRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
-                value?.toString().toLowerCase().includes(lowerSearch)
-            )
+            [
+                item.reference_no,
+                item.created_type,
+                item.user_name,
+                item.pickup_city,
+                item.drop_city,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.status_company,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
         setFilteredRejectedRecords(filtered);
 
@@ -791,9 +827,18 @@ const Bus: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = unbilledRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
-                value?.toString().toLowerCase().includes(lowerSearch)
-            )
+            [
+                item.reference_no,
+                item.created_type,
+                item.user_name,
+                item.pickup_city,
+                item.drop_city,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.status_company,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
         setFilteredUnbilledRecords(filtered);
 
@@ -813,9 +858,18 @@ const Bus: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = pendingRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
-                value?.toString().toLowerCase().includes(lowerSearch)
-            )
+            [
+                item.reference_no,
+                item.created_type,
+                item.user_name,
+                item.pickup_city,
+                item.drop_city,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.status_company,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
         setFilteredPendingRecords(filtered);
 
@@ -835,9 +889,18 @@ const Bus: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = clearedRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
-                value?.toString().toLowerCase().includes(lowerSearch)
-            )
+            [
+                item.reference_no,
+                item.created_type,
+                item.user_name,
+                item.pickup_city,
+                item.drop_city,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.status_company,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
         setFilteredClearedRecords(filtered);
 
@@ -857,9 +920,18 @@ const Bus: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = correactionRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
-                value?.toString().toLowerCase().includes(lowerSearch)
-            )
+            [
+                item.reference_no,
+                item.created_type,
+                item.user_name,
+                item.pickup_city,
+                item.drop_city,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.status_company,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
         setFilteredCorreactionRecords(filtered);
 
@@ -879,9 +951,18 @@ const Bus: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = unpaidRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
-                value?.toString().toLowerCase().includes(lowerSearch)
-            )
+            [
+                item.reference_no,
+                item.created_type,
+                item.user_name,
+                item.pickup_city,
+                item.drop_city,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.status_company,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
         setFilteredUnpaidRecords(filtered);
 
@@ -901,9 +982,18 @@ const Bus: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = paidRecords.filter((item) =>
-            [item.reference_no, item.user_name, item.from_city, item.to_city, item.status, item.sub_total, item.billing_entity, item.passenger_details].some((value) =>
-                value?.toString().toLowerCase().includes(lowerSearch)
-            )
+            [
+                item.reference_no,
+                item.created_type,
+                item.user_name,
+                item.pickup_city,
+                item.drop_city,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.status_company,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
         setFilteredPaidRecords(filtered);
 
