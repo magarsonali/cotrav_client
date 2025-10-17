@@ -878,44 +878,43 @@ const Invoice: React.FC = () => {
             service_type: '',
         });
     };
-    //sort data 
+    //sort data
     // 🧩 Universal sorting helper
-const sortRecords = (data:any, sortStatus:any) => {
-  if (!sortStatus.columnAccessor) return data;
+    const sortRecords = (data: any, sortStatus: any) => {
+        if (!sortStatus.columnAccessor) return data;
 
-  const { columnAccessor, direction } = sortStatus;
+        const { columnAccessor, direction } = sortStatus;
 
-  return [...data].sort((a, b) => {
-    const aVal = a[columnAccessor];
-    const bVal = b[columnAccessor];
+        return [...data].sort((a, b) => {
+            const aVal = a[columnAccessor];
+            const bVal = b[columnAccessor];
 
-    // Handle null/undefined values
-    if (aVal == null && bVal == null) return 0;
-    if (aVal == null) return 1;
-    if (bVal == null) return -1;
+            // Handle null/undefined values
+            if (aVal == null && bVal == null) return 0;
+            if (aVal == null) return 1;
+            if (bVal == null) return -1;
 
-    // Handle numbers
-    if (!isNaN(aVal) && !isNaN(bVal)) {
-      return direction === 'asc' ? aVal - bVal : bVal - aVal;
-    }
+            // Handle numbers
+            if (!isNaN(aVal) && !isNaN(bVal)) {
+                return direction === 'asc' ? aVal - bVal : bVal - aVal;
+            }
 
-    // Handle dates
-    const aDate = new Date(aVal);
-    const bDate = new Date(bVal);
-    if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
-      return direction === 'asc' ? aDate.getTime() - bDate.getTime() : bDate.getTime() - aDate.getTime();
-    }
+            // Handle dates
+            const aDate = new Date(aVal);
+            const bDate = new Date(bVal);
+            if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
+                return direction === 'asc' ? aDate.getTime() - bDate.getTime() : bDate.getTime() - aDate.getTime();
+            }
 
-    // Handle strings
-    const aStr = aVal.toString().toLowerCase();
-    const bStr = bVal.toString().toLowerCase();
+            // Handle strings
+            const aStr = aVal.toString().toLowerCase();
+            const bStr = bVal.toString().toLowerCase();
 
-    if (aStr < bStr) return direction === 'asc' ? -1 : 1;
-    if (aStr > bStr) return direction === 'asc' ? 1 : -1;
-    return 0;
-  });
-};
-
+            if (aStr < bStr) return direction === 'asc' ? -1 : 1;
+            if (aStr > bStr) return direction === 'asc' ? 1 : -1;
+            return 0;
+        });
+    };
 
     // Flight
     // pending for spoc approval
@@ -932,15 +931,13 @@ const sortRecords = (data:any, sortStatus:any) => {
     }, [search, flightPendingSpocRecords]);
 
     useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredPendingSpocRecords, sortStatus);
+        const sortedData = sortRecords(filteredPendingSpocRecords, sortStatus);
 
-  // Slice for pagination
-  setflightPendingSpocRecordsData(sortedData.slice(start, end));
-}, [filteredPendingSpocRecords, sortStatus, page, pageSize]);
+        setflightPendingSpocRecordsData(sortedData.slice(start, end));
+    }, [filteredPendingSpocRecords, sortStatus, page, pageSize]);
 
     // Pending for Admin Approval
     useEffect(() => {
@@ -956,16 +953,15 @@ const sortRecords = (data:any, sortStatus:any) => {
     }, [search, flightPendingRecords]);
 
     useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredPendingRecords, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredPendingRecords, sortStatus);
 
-  // Slice for pagination
-  setflightPendingRecordsData(sortedData.slice(start, end));
-}, [filteredPendingRecords, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        setflightPendingRecordsData(sortedData.slice(start, end));
+    }, [filteredPendingRecords, sortStatus, page, pageSize]);
 
     // Approved for Billing
     useEffect(() => {
@@ -980,17 +976,16 @@ const sortRecords = (data:any, sortStatus:any) => {
         setPage(1);
     }, [search, flightClearedRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredClearedRecords, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredClearedRecords, sortStatus);
 
-  // Slice for pagination
-  setFlightClearedRecordsData(sortedData.slice(start, end));
-}, [filteredClearedRecords, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        setFlightClearedRecordsData(sortedData.slice(start, end));
+    }, [filteredClearedRecords, sortStatus, page, pageSize]);
 
     // Comments Raised (Correction)
     useEffect(() => {
@@ -1005,17 +1000,16 @@ useEffect(() => {
         setPage(1);
     }, [search, flightCorreactionRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredCorrectionRecords, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredCorrectionRecords, sortStatus);
 
-  // Slice for pagination
-  setflightCorreactionRecordsData(sortedData.slice(start, end));
-}, [filteredCorrectionRecords, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        setflightCorreactionRecordsData(sortedData.slice(start, end));
+    }, [filteredCorrectionRecords, sortStatus, page, pageSize]);
 
     //Billed | Shared for Billing
     useEffect(() => {
@@ -1031,16 +1025,15 @@ useEffect(() => {
     }, [search, filghtBilliedRecords]);
 
     useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredBilliedRecords, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredBilliedRecords, sortStatus);
 
-  // Slice for pagination
-  setflightBilliedRecordsData(sortedData.slice(start, end));
-}, [filteredBilliedRecords, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        setflightBilliedRecordsData(sortedData.slice(start, end));
+    }, [filteredBilliedRecords, sortStatus, page, pageSize]);
 
     //Taxi
     // Pending for SPOC Approval
@@ -1057,16 +1050,15 @@ useEffect(() => {
     }, [search, taxiPendingSpocRecords]);
 
     useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredTaxiPendingSpocRecords, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredTaxiPendingSpocRecords, sortStatus);
 
-  // Slice for pagination
-  settaxiPendingSpocRecordsData(sortedData.slice(start, end));
-}, [filteredTaxiPendingSpocRecords, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        settaxiPendingSpocRecordsData(sortedData.slice(start, end));
+    }, [filteredTaxiPendingSpocRecords, sortStatus, page, pageSize]);
 
     //Pending for Admin Approval
     useEffect(() => {
@@ -1081,17 +1073,16 @@ useEffect(() => {
         setPage(1);
     }, [search, taxiPendingRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredTaxiPendingRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredTaxiPendingRecordsData, sortStatus);
 
-  // Slice for pagination
-  settaxiPendingRecordsData(sortedData.slice(start, end));
-}, [filteredTaxiPendingRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        settaxiPendingRecordsData(sortedData.slice(start, end));
+    }, [filteredTaxiPendingRecordsData, sortStatus, page, pageSize]);
 
     //Approved for Billing
     useEffect(() => {
@@ -1106,17 +1097,16 @@ useEffect(() => {
         setPage(1);
     }, [search, taxiClearedRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredTaxiClearedRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredTaxiClearedRecordsData, sortStatus);
 
-  // Slice for pagination
-  settaxiClearedRecordsData(sortedData.slice(start, end));
-}, [filteredTaxiClearedRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        settaxiClearedRecordsData(sortedData.slice(start, end));
+    }, [filteredTaxiClearedRecordsData, sortStatus, page, pageSize]);
 
     //Comments Raised/Correction
     useEffect(() => {
@@ -1131,17 +1121,16 @@ useEffect(() => {
         setPage(1);
     }, [search, taxiCorreactionRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredTaxiCorreactionRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredTaxiCorreactionRecordsData, sortStatus);
 
-  // Slice for pagination
-  settaxiCorreactionRecordsData(sortedData.slice(start, end));
-}, [filteredTaxiCorreactionRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        settaxiCorreactionRecordsData(sortedData.slice(start, end));
+    }, [filteredTaxiCorreactionRecordsData, sortStatus, page, pageSize]);
 
     //Billed | Shared for billing
     useEffect(() => {
@@ -1157,16 +1146,15 @@ useEffect(() => {
     }, [search, taxiBilliedRecords]);
 
     useEffect(() => {
-      const start = (page - 1) * pageSize;
-      const end = start + pageSize;
-    
-      // Sort using helper
-      const sortedData = sortRecords(filteredTaxiBilliedRecordsData, sortStatus);
-    
-      // Slice for pagination
-      settaxiBilliedRecordsData(sortedData.slice(start, end));
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        // Sort using helper
+        const sortedData = sortRecords(filteredTaxiBilliedRecordsData, sortStatus);
+
+        // Slice for pagination
+        settaxiBilliedRecordsData(sortedData.slice(start, end));
     }, [filteredTaxiBilliedRecordsData, sortStatus, page, pageSize]);
-    
 
     //Train
     //Pending for SPOC Approval
@@ -1183,16 +1171,15 @@ useEffect(() => {
     }, [search, trainPendingSpocRecords]);
 
     useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredTrainPendingSpocRecords, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredTrainPendingSpocRecords, sortStatus);
 
-  // Slice for pagination
-  settrainPendingSpocRecordsData(sortedData.slice(start, end));
-}, [filteredTrainPendingSpocRecords, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        settrainPendingSpocRecordsData(sortedData.slice(start, end));
+    }, [filteredTrainPendingSpocRecords, sortStatus, page, pageSize]);
 
     //Pending for Admin Approval
     useEffect(() => {
@@ -1207,17 +1194,16 @@ useEffect(() => {
         setPage(1);
     }, [search, trainPendingRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredTrainPendingRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredTrainPendingRecordsData, sortStatus);
 
-  // Slice for pagination
-  setTrainPendingRecordsData(sortedData.slice(start, end));
-}, [filteredTrainPendingRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        setTrainPendingRecordsData(sortedData.slice(start, end));
+    }, [filteredTrainPendingRecordsData, sortStatus, page, pageSize]);
 
     //Approved for Billing
     useEffect(() => {
@@ -1233,16 +1219,15 @@ useEffect(() => {
     }, [search, trainClearedRecords]);
 
     useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredTrainClearedRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredTrainClearedRecordsData, sortStatus);
 
-  // Slice for pagination
-  setTrainClearedRecordsData(sortedData.slice(start, end));
-}, [filteredTrainClearedRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        setTrainClearedRecordsData(sortedData.slice(start, end));
+    }, [filteredTrainClearedRecordsData, sortStatus, page, pageSize]);
 
     //Comments Raised/Correction
     useEffect(() => {
@@ -1257,16 +1242,16 @@ useEffect(() => {
         setPage(1);
     }, [search, trainCorreactionRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredTrainCorreactionRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredTrainCorreactionRecordsData, sortStatus);
 
-  // Slice for pagination
-  setTrainCorreactionRecordsData(sortedData.slice(start, end));
-}, [filteredTrainCorreactionRecordsData, sortStatus, page, pageSize]);
+        // Slice for pagination
+        setTrainCorreactionRecordsData(sortedData.slice(start, end));
+    }, [filteredTrainCorreactionRecordsData, sortStatus, page, pageSize]);
 
     //Billed | Shared for billing
     useEffect(() => {
@@ -1282,16 +1267,15 @@ useEffect(() => {
     }, [search, trainBilliedRecords]);
 
     useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredTrainBilliedRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredTrainBilliedRecordsData, sortStatus);
 
-  // Slice for pagination
-  settrainBilliedRecordsData(sortedData.slice(start, end));
-}, [filteredTrainBilliedRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        settrainBilliedRecordsData(sortedData.slice(start, end));
+    }, [filteredTrainBilliedRecordsData, sortStatus, page, pageSize]);
 
     //Bus
     //Pending for SPOC Approval
@@ -1307,17 +1291,16 @@ useEffect(() => {
         setPage(1);
     }, [search, busPendingSpocRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredBusPendingSpocRecords, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredBusPendingSpocRecords, sortStatus);
 
-  // Slice for pagination
-  setbusPendingSpocRecordsData(sortedData.slice(start, end));
-}, [filteredBusPendingSpocRecords, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        setbusPendingSpocRecordsData(sortedData.slice(start, end));
+    }, [filteredBusPendingSpocRecords, sortStatus, page, pageSize]);
 
     //Pending for Admin Approval
     useEffect(() => {
@@ -1332,16 +1315,16 @@ useEffect(() => {
         setPage(1);
     }, [search, busPendingRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredBusPendingRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredBusPendingRecordsData, sortStatus);
 
-  // Slice for pagination
-  setbusPendingRecordsData(sortedData.slice(start, end));
-}, [filteredBusPendingRecordsData, sortStatus, page, pageSize]);
+        // Slice for pagination
+        setbusPendingRecordsData(sortedData.slice(start, end));
+    }, [filteredBusPendingRecordsData, sortStatus, page, pageSize]);
 
     //Approved for Billing
     useEffect(() => {
@@ -1356,17 +1339,16 @@ useEffect(() => {
         setPage(1);
     }, [search, busClearedRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredBusClearedRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredBusClearedRecordsData, sortStatus);
 
-  // Slice for pagination
-  setbusClearedRecordsData(sortedData.slice(start, end));
-}, [filteredBusClearedRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        setbusClearedRecordsData(sortedData.slice(start, end));
+    }, [filteredBusClearedRecordsData, sortStatus, page, pageSize]);
 
     //Comments Raised/Correction
     useEffect(() => {
@@ -1382,16 +1364,15 @@ useEffect(() => {
     }, [search, busCorreactionRecords]);
 
     useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredBusCorreactionRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredBusCorreactionRecordsData, sortStatus);
 
-  // Slice for pagination
-  setbusCorreactionRecordsData(sortedData.slice(start, end));
-}, [filteredBusCorreactionRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        setbusCorreactionRecordsData(sortedData.slice(start, end));
+    }, [filteredBusCorreactionRecordsData, sortStatus, page, pageSize]);
 
     //Billed | Shared for billing
     useEffect(() => {
@@ -1407,16 +1388,15 @@ useEffect(() => {
     }, [search, busBilliedRecords]);
 
     useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredBusBilliedRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredBusBilliedRecordsData, sortStatus);
 
-  // Slice for pagination
-  setbusBilliedRecordsData(sortedData.slice(start, end));
-}, [filteredBusBilliedRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        setbusBilliedRecordsData(sortedData.slice(start, end));
+    }, [filteredBusBilliedRecordsData, sortStatus, page, pageSize]);
 
     //Hotel
     //Pending for SPOC Approval
@@ -1432,16 +1412,16 @@ useEffect(() => {
         setPage(1);
     }, [search, hotelPendingSpocRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredHotelPendingSpocRecords, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredHotelPendingSpocRecords, sortStatus);
 
-  // Slice for pagination
-  sethotelPendingSpocRecordsData(sortedData.slice(start, end));
-}, [filteredHotelPendingSpocRecords, sortStatus, page, pageSize]);
+        // Slice for pagination
+        sethotelPendingSpocRecordsData(sortedData.slice(start, end));
+    }, [filteredHotelPendingSpocRecords, sortStatus, page, pageSize]);
 
     //Pending for Admin Approval
     useEffect(() => {
@@ -1456,17 +1436,16 @@ useEffect(() => {
         setPage(1);
     }, [search, hotelPendingRecords]);
 
-useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredHotelPendingRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredHotelPendingRecordsData, sortStatus);
 
-  // Slice for pagination
-  sethotelPendingRecordsData(sortedData.slice(start, end));
-}, [filteredHotelPendingRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        sethotelPendingRecordsData(sortedData.slice(start, end));
+    }, [filteredHotelPendingRecordsData, sortStatus, page, pageSize]);
 
     //Approved for Billing
     useEffect(() => {
@@ -1511,16 +1490,15 @@ useEffect(() => {
     }, [search, hotelCorreactionRecords]);
 
     useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredHotelCorreactionRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredHotelCorreactionRecordsData, sortStatus);
 
-  // Slice for pagination
-  sethotelCorreactionRecordsData(sortedData.slice(start, end));
-}, [filteredHotelCorreactionRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        sethotelCorreactionRecordsData(sortedData.slice(start, end));
+    }, [filteredHotelCorreactionRecordsData, sortStatus, page, pageSize]);
 
     //Billed | Shared for billing
     useEffect(() => {
@@ -1536,16 +1514,15 @@ useEffect(() => {
     }, [search, hotelBilliedRecords]);
 
     useEffect(() => {
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-  // Sort using helper
-  const sortedData = sortRecords(filteredHotelBilliedRecordsData, sortStatus);
+        // Sort using helper
+        const sortedData = sortRecords(filteredHotelBilliedRecordsData, sortStatus);
 
-  // Slice for pagination
-  sethotelBilliedRecordsData(sortedData.slice(start, end));
-}, [filteredHotelBilliedRecordsData, sortStatus, page, pageSize]);
-
+        // Slice for pagination
+        sethotelBilliedRecordsData(sortedData.slice(start, end));
+    }, [filteredHotelBilliedRecordsData, sortStatus, page, pageSize]);
 
     //Navigate to the Detail Page
     //Flight
@@ -1945,7 +1922,7 @@ useEffect(() => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${
                                                             selected
                                                                 ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -1960,7 +1937,7 @@ useEffect(() => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${
                                                             selected
                                                                 ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -1975,7 +1952,7 @@ useEffect(() => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${
                                                             selected
                                                                 ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -1990,7 +1967,7 @@ useEffect(() => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${
                                                             selected
                                                                 ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -2005,7 +1982,7 @@ useEffect(() => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${
                                                             selected
                                                                 ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -2036,7 +2013,7 @@ useEffect(() => {
                                         <Tab as={Fragment} key={month.index}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                     ${
                                         selected
                                             ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -2061,7 +2038,7 @@ useEffect(() => {
                                                         <Tab as={Fragment}>
                                                             {({ selected }) => (
                                                                 <button
-                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -2078,7 +2055,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -2093,7 +2070,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -2108,7 +2085,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -2123,7 +2100,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -2378,7 +2355,7 @@ useEffect(() => {
                                                                             },
                                                                             {
                                                                                 accessor: 'sub_total',
-                                                                                title: 'Invoice Amount	',
+                                                                                title: 'Invoice Amount ',
                                                                                 sortable: true,
                                                                                 render: (row) => {
                                                                                     const isMobileView = window.innerWidth <= 768;
@@ -2730,7 +2707,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -3225,7 +3202,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -3243,7 +3220,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'spoc_accept_time',
-                                                                            title: 'SPOC Clearance Date|time	',
+                                                                            title: 'SPOC Clearance Date|time ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -3261,7 +3238,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'admin_accept_time',
-                                                                            title: 'Admin Clearance Date|time	',
+                                                                            title: 'Admin Clearance Date|time ',
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
                                                                                 if (isMobileView) {
@@ -3589,7 +3566,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -3938,7 +3915,7 @@ useEffect(() => {
 
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -4053,7 +4030,7 @@ useEffect(() => {
                                         <Tab as={Fragment} key={month.index}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                     ${
                                         selected
                                             ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -4078,7 +4055,7 @@ useEffect(() => {
                                                         <Tab as={Fragment}>
                                                             {({ selected }) => (
                                                                 <button
-                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -4094,7 +4071,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -4109,7 +4086,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -4124,7 +4101,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -4139,7 +4116,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -4421,7 +4398,7 @@ useEffect(() => {
                                                                             },
                                                                             {
                                                                                 accessor: 'sub_total',
-                                                                                title: 'Invoice Amount	',
+                                                                                title: 'Invoice Amount ',
                                                                                 sortable: true,
                                                                                 render: (row) => {
                                                                                     const isMobileView = window.innerWidth <= 768;
@@ -5085,7 +5062,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'tour_type',
-                                                                            title: 'Usage Type	',
+                                                                            title: 'Usage Type ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -5265,7 +5242,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -5283,7 +5260,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'spoc_accept_time',
-                                                                            title: 'SPOC Clearance Date | Time	',
+                                                                            title: 'SPOC Clearance Date | Time ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -5302,7 +5279,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'admin_accept_time',
-                                                                            title: 'Admin Clearance Date | Time	',
+                                                                            title: 'Admin Clearance Date | Time ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -5483,7 +5460,7 @@ useEffect(() => {
                                                                         // },
                                                                         {
                                                                             accessor: 'tour_type',
-                                                                            title: 'Usage Type	',
+                                                                            title: 'Usage Type ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -5662,7 +5639,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -5879,7 +5856,7 @@ useEffect(() => {
                                                                         // },
                                                                         {
                                                                             accessor: 'tour_type',
-                                                                            title: 'Usage Type	',
+                                                                            title: 'Usage Type ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -6041,7 +6018,7 @@ useEffect(() => {
 
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -6161,7 +6138,7 @@ useEffect(() => {
                                         <Tab as={Fragment} key={month.index}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                     ${
                                         selected
                                             ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -6186,7 +6163,7 @@ useEffect(() => {
                                                         <Tab as={Fragment}>
                                                             {({ selected }) => (
                                                                 <button
-                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -6202,7 +6179,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -6217,7 +6194,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -6232,7 +6209,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -6247,7 +6224,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -6512,7 +6489,7 @@ useEffect(() => {
                                                                             },
                                                                             {
                                                                                 accessor: 'sub_total',
-                                                                                title: 'Invoice Amount	',
+                                                                                title: 'Invoice Amount ',
                                                                                 sortable: true,
                                                                                 render: (rowData) => {
                                                                                     const isMobileView = window.innerWidth <= 768;
@@ -6861,7 +6838,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (rowData) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -6879,7 +6856,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'spoc_accept_time',
-                                                                            title: 'SPOC Clearance Date|time	',
+                                                                            title: 'SPOC Clearance Date|time ',
                                                                             sortable: true,
                                                                             render: (rowData) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -7205,7 +7182,7 @@ useEffect(() => {
                                                                                 }
                                                                             },
                                                                         },
-                                                                        // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
+                                                                        // { accessor: 'tour_type', title: 'Usage Type ', sortable: true },
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name',
@@ -7342,7 +7319,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (rowData) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -7360,7 +7337,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'spoc_accept_time',
-                                                                            title: 'SPOC Clearness Date | Time	',
+                                                                            title: 'SPOC Clearness Date | Time ',
                                                                             sortable: true,
                                                                             render: (rowData) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -7379,7 +7356,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'admin_accept_time',
-                                                                            title: 'Admin Clearness Date | Time	',
+                                                                            title: 'Admin Clearness Date | Time ',
                                                                             sortable: true,
                                                                             render: (rowData) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -7577,7 +7554,7 @@ useEffect(() => {
                                                                             },
                                                                         },
                                                                         // { accessor: 'user_name', title: 'Assessment Code', sortable: true },
-                                                                        // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
+                                                                        // { accessor: 'tour_type', title: 'Usage Type ', sortable: true },
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name',
@@ -7712,7 +7689,7 @@ useEffect(() => {
                                                                                 }
                                                                             },
                                                                         },
-                                                                        // { accessor: 't', title: 'Invoice Amount	', sortable: true },
+                                                                        // { accessor: 't', title: 'Invoice Amount ', sortable: true },
                                                                         {
                                                                             accessor: 'comment_client',
                                                                             title: 'Client Comment',
@@ -7931,7 +7908,7 @@ useEffect(() => {
                                                                             },
                                                                         },
                                                                         // { accessor: 'user_name', title: 'Assessment Code', sortable: true },
-                                                                        // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
+                                                                        // { accessor: 'tour_type', title: 'Usage Type ', sortable: true },
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name',
@@ -8050,7 +8027,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (rowData) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -8067,7 +8044,7 @@ useEffect(() => {
                                                                             },
                                                                         },
 
-                                                                        // { accessor: 't', title: 'Invoice Amount	', sortable: true },
+                                                                        // { accessor: 't', title: 'Invoice Amount ', sortable: true },
 
                                                                         {
                                                                             accessor: 'actions',
@@ -8172,7 +8149,7 @@ useEffect(() => {
                                         <Tab as={Fragment} key={month.index}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                     ${
                                         selected
                                             ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -8197,7 +8174,7 @@ useEffect(() => {
                                                         <Tab as={Fragment}>
                                                             {({ selected }) => (
                                                                 <button
-                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -8213,7 +8190,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -8228,7 +8205,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -8243,7 +8220,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -8258,7 +8235,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -8528,7 +8505,7 @@ useEffect(() => {
                                                                             },
                                                                             {
                                                                                 accessor: 'sub_total',
-                                                                                title: 'Invoice Amount	',
+                                                                                title: 'Invoice Amount ',
                                                                                 sortable: true,
                                                                                 render: (row) => {
                                                                                     const isMobileView = window.innerWidth <= 768;
@@ -8879,7 +8856,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -8897,7 +8874,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'spoc_accept_time',
-                                                                            title: 'SPOC Clearance Date|time	',
+                                                                            title: 'SPOC Clearance Date|time ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -9318,7 +9295,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -9574,10 +9551,10 @@ useEffect(() => {
                                                                             },
                                                                         },
                                                                         // { accessor: 'user_name', title: 'Assessment Code', sortable: true },
-                                                                        // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
+                                                                        // { accessor: 'tour_type', title: 'Usage Type ', sortable: true },
                                                                         {
                                                                             accessor: 'user_name',
-                                                                            title: 'SPOC ID|Name	',
+                                                                            title: 'SPOC ID|Name ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -9685,7 +9662,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -9913,10 +9890,10 @@ useEffect(() => {
                                                                             },
                                                                         },
                                                                         // { accessor: 'user_name', title: 'Assessment Code', sortable: true },
-                                                                        // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
+                                                                        // { accessor: 'tour_type', title: 'Usage Type ', sortable: true },
                                                                         {
                                                                             accessor: 'user_name',
-                                                                            title: 'SPOC ID|Name	',
+                                                                            title: 'SPOC ID|Name ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -10007,7 +9984,7 @@ useEffect(() => {
 
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -10122,7 +10099,7 @@ useEffect(() => {
                                         <Tab as={Fragment} key={month.index}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                     ${
                                         selected
                                             ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -10147,7 +10124,7 @@ useEffect(() => {
                                                         <Tab as={Fragment}>
                                                             {({ selected }) => (
                                                                 <button
-                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -10163,7 +10140,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -10178,7 +10155,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -10193,7 +10170,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -10208,7 +10185,7 @@ useEffect(() => {
                                                     <Tab as={Fragment}>
                                                         {({ selected }) => (
                                                             <button
-                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                 ${
                                                     selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
@@ -10491,7 +10468,7 @@ useEffect(() => {
                                                                             },
                                                                             {
                                                                                 accessor: 'sub_total',
-                                                                                title: 'Invoice Amount	',
+                                                                                title: 'Invoice Amount ',
                                                                                 sortable: true,
                                                                                 render: (row) => {
                                                                                     const isMobileView = window.innerWidth <= 768;
@@ -11317,7 +11294,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'spoc_accept_time',
-                                                                            title: 'SPOC Clearance Date|time	',
+                                                                            title: 'SPOC Clearance Date|time ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -11552,7 +11529,7 @@ useEffect(() => {
                                                                         //     ),
                                                                         // },
 
-                                                                        // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
+                                                                        // { accessor: 'tour_type', title: 'Usage Type ', sortable: true },
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name',
@@ -11727,7 +11704,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;
@@ -11979,7 +11956,7 @@ useEffect(() => {
                                                                         //     ),
                                                                         // },
 
-                                                                        // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
+                                                                        // { accessor: 'tour_type', title: 'Usage Type ', sortable: true },
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name',
@@ -12154,7 +12131,7 @@ useEffect(() => {
                                                                         },
                                                                         {
                                                                             accessor: 'sub_total',
-                                                                            title: 'Invoice Amount	',
+                                                                            title: 'Invoice Amount ',
                                                                             sortable: true,
                                                                             render: (row) => {
                                                                                 const isMobileView = window.innerWidth <= 768;

@@ -105,7 +105,8 @@ const Taxi: React.FC = () => {
     const [modal3, setModal3] = useState(false);
     const [modal4, setModal4] = useState(false);
     const [Cancelpreview, setCancelPreview] = useState(false);
-//Filtered
+   
+    //Filtered
       const [filteredUnassignedRecords, setFilteredUnAssignedRecords] = useState<RowData[]>([]);
     const [filteredrejectedRecords, setFilteredRejectedRecords] = useState<RowData[]>([]);
     const [filteredArchivedRecords, setFilteredArchivedRecords] = useState<RowData[]>([]);
@@ -665,55 +666,61 @@ const Taxi: React.FC = () => {
     }, [pageSize]);
 
     //UnAssigned Data
-   useEffect(() => {
-    const lowerSearch = search.toLowerCase();
-    const filtered = unassignedRecords.filter((item) =>
-        Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(lowerSearch)
-        )
-    );
-    setFilteredUnAssignedRecords(filtered);
+ useEffect(() => {
+  const lowerSearch = search.toLowerCase();
 
-    const sortedData = [...filtered].sort((a, b) => {
-        const { columnAccessor, direction } = JourneysortStatus;
+  const filtered = unassignedRecords.filter((item) =>
+    Object.values(item).some((value) =>
+      value?.toString().toLowerCase().includes(lowerSearch)
+    )
+  );
 
-        const valA = a[columnAccessor];
-        const valB = b[columnAccessor];
+  const sortedData = [...filtered].sort((a, b) => {
+    const { columnAccessor, direction } = JourneysortStatus;
+    const valA = a[columnAccessor];
+    const valB = b[columnAccessor];
 
-        if (valA == null || valB == null) return 0;
+    if (valA == null || valB == null) return 0;
 
-        const dateA = new Date(valA);
-        const dateB = new Date(valB);
-        const isDate =
-            !isNaN(dateA.getTime()) && !isNaN(dateB.getTime());
+    const dateA = new Date(valA);
+    const dateB = new Date(valB);
+    const isDate = !isNaN(dateA.getTime()) && !isNaN(dateB.getTime());
+    if (isDate) {
+      return direction === "asc"
+        ? dateA.getTime() - dateB.getTime()
+        : dateB.getTime() - dateA.getTime();
+    }
 
-        if (isDate) {
-            return direction === "asc"
-                ? dateA.getTime() - dateB.getTime()
-                : dateB.getTime() - dateA.getTime();
-        }
+    const numA = Number(valA);
+    const numB = Number(valB);
+    const isNumeric = !isNaN(numA) && !isNaN(numB);
+    if (isNumeric) {
+      return direction === "asc" ? numA - numB : numB - numA;
+    }
 
-        const numA = Number(valA);
-        const numB = Number(valB);
-        const isNumeric = !isNaN(numA) && !isNaN(numB);
+    const strA = String(valA);
+    const strB = String(valB);
+    return direction === "asc"
+      ? strA.localeCompare(strB)
+      : strB.localeCompare(strA);
+  });
 
-        if (isNumeric) {
-            return direction === "asc"
-                ? numA - numB
-                : numB - numA;
-        }
+  // ✅ Store sorted filtered data separately
+  setFilteredUnAssignedRecords(sortedData);
 
-        const strA = String(valA);
-        const strB = String(valB);
-        return direction === "asc"
-            ? strA.localeCompare(strB)
-            : strB.localeCompare(strA);
-    });
+  // ✅ Reset page to 1 when search/filter changes
+  setPage(1);
+}, [unassignedRecords, search, JourneysortStatus]);
 
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-    setUnAssignedRecordsData(sortedData.slice(from, to));
-}, [unassignedRecords, search, JourneysortStatus, page, pageSize]);
+useEffect(() => {
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize;
+
+  // ✅ Slice from already filtered + sorted list
+  const paginated = filteredUnassignedRecords.slice(from, to);
+  setUnAssignedRecordsData(paginated);
+}, [filteredUnassignedRecords, page, pageSize]);
+
 
 
     //Assigned Data
@@ -768,55 +775,65 @@ const Taxi: React.FC = () => {
 }, [assignedRecords, search, JourneysortStatus, page, pageSize]);
 
     //Archived Data
-    useEffect(() => {
-    const lowerSearch = search.toLowerCase();
-    const filtered = archivedRecords.filter((item) =>
-        Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(lowerSearch)
-        )
-    );
-    setFilteredArchivedRecords(filtered);
+   useEffect(() => {
+  const lowerSearch = search.toLowerCase();
 
-    const sortedData = [...filtered].sort((a, b) => {
-        const { columnAccessor, direction } = JourneysortStatus;
+  const filtered = archivedRecords.filter((item) =>
+    Object.values(item).some((value) =>
+      value?.toString().toLowerCase().includes(lowerSearch)
+    )
+  );
 
-        const valA = a[columnAccessor];
-        const valB = b[columnAccessor];
+  // Sort filtered data
+  const sortedData = [...filtered].sort((a, b) => {
+    const { columnAccessor, direction } = JourneysortStatus;
 
-        if (valA == null || valB == null) return 0;
+    const valA = a[columnAccessor];
+    const valB = b[columnAccessor];
 
-        const dateA = new Date(valA);
-        const dateB = new Date(valB);
-        const isDate =
-            !isNaN(dateA.getTime()) && !isNaN(dateB.getTime());
+    if (valA == null || valB == null) return 0;
 
-        if (isDate) {
-            return direction === "asc"
-                ? dateA.getTime() - dateB.getTime()
-                : dateB.getTime() - dateA.getTime();
-        }
+    const dateA = new Date(valA);
+    const dateB = new Date(valB);
+    const isDate =
+      !isNaN(dateA.getTime()) && !isNaN(dateB.getTime());
 
-        const numA = Number(valA);
-        const numB = Number(valB);
-        const isNumeric = !isNaN(numA) && !isNaN(numB);
+    if (isDate) {
+      return direction === "asc"
+        ? dateA.getTime() - dateB.getTime()
+        : dateB.getTime() - dateA.getTime();
+    }
 
-        if (isNumeric) {
-            return direction === "asc"
-                ? numA - numB
-                : numB - numA;
-        }
+    const numA = Number(valA);
+    const numB = Number(valB);
+    const isNumeric = !isNaN(numA) && !isNaN(numB);
 
-        const strA = String(valA);
-        const strB = String(valB);
-        return direction === "asc"
-            ? strA.localeCompare(strB)
-            : strB.localeCompare(strA);
-    });
+    if (isNumeric) {
+      return direction === "asc" ? numA - numB : numB - numA;
+    }
 
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-    setArchivedRecordsData(sortedData.slice(from, to));
-}, [archivedRecords, search, JourneysortStatus, page, pageSize]);
+    const strA = String(valA);
+    const strB = String(valB);
+    return direction === "asc"
+      ? strA.localeCompare(strB)
+      : strB.localeCompare(strA);
+  });
+
+  // ✅ Store filtered & sorted data
+  setFilteredArchivedRecords(sortedData);
+
+  // ✅ Always reset to first page when filter/sort changes
+  setPage(1);
+}, [archivedRecords, search, JourneysortStatus]);
+
+useEffect(() => {
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize;
+
+  // ✅ Slice data for current page only
+  const paginated = filteredArchivedRecords.slice(from, to);
+  setArchivedRecordsData(paginated);
+}, [filteredArchivedRecords, page, pageSize]);
 
 
     //Reject

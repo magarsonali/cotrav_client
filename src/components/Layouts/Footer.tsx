@@ -39,7 +39,7 @@ interface RowData {
 const Footer = () => {
     const defaultRoute = location.pathname;
     const [modal1, setModal1] = useState(false);
-        const [modal2, setModal2] = useState(false);
+    const [modal2, setModal2] = useState(false);
     const UserRole1 = localStorage.getItem('userRole') == 'admin';
     const UserRole2 = localStorage.getItem('userRole') == 'spoc';
     const UserRole3 = localStorage.getItem('userRole') == 'approver1';
@@ -65,8 +65,7 @@ const Footer = () => {
         // document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header["Background-color"]);
         // document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header["hover-color"]);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
-        document.documentElement.style.setProperty('--variable--footer-maincolor', themeColor.footerContent["mainColor"]);
-
+        document.documentElement.style.setProperty('--variable--footer-maincolor', themeColor.footerContent['mainColor']);
     }
     // console.log(access_token);
     const handleOpen = () => {
@@ -232,35 +231,33 @@ const Footer = () => {
                                         </div>
                                         <div className="p-2">
                                             <table className=" w-full table-auto table-striped text-xs">
-                                                                        
-                                                                                <tbody>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Hotel</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">Siddharth Sircar | +91-8800471679 | siddharthsarkar@taxivaxi.com</td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Bus</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">Ritika Dhamija | +91-9625257041 | ritika.dhamija@taxivaxi.com </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Train</td>
-                                                                                            <td className="mb-5 mr-5 table-cell">Ritika Dhamija | +91-9625257041 | ritika.dhamija@taxivaxi.com </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Flight</td>
-                                                                                        <td className="mb-5 mr-5 table-cell"> Akhilesh Kumar | +91-8750940991 | akhilesh.kumar@cotrav.co </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Taxi</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">Vinod Singh | +91-9560073077 | vinod.singh@taxivaxi.com </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">FRO/Visa </td>
-                                                                                        <td className="mb-5 mr-5 table-cell">Ramesh Patel | +91-9582005503 | ramesh.patel@taxivaxi.com</td>
-                                                                                    </tr>
-                                                                                </tbody>
-                                                                            
-                                                                        </table>
+                                                <tbody>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell title">Hotel</td>
+                                                        <td className="mb-5 mr-5 table-cell">Siddharth Sircar | +91-8800471679 | siddharthsarkar@taxivaxi.com</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell title">Bus</td>
+                                                        <td className="mb-5 mr-5 table-cell">Jana Shinde | +91-8788490327 | jana.shinde@taxivaxi.in </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell title">Train</td>
+                                                        <td className="mb-5 mr-5 table-cell">Jana Shinde | +91-8788490327 | jana.shinde@taxivaxi.in </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell title">Flight</td>
+                                                        <td className="mb-5 mr-5 table-cell"> Akhilesh Kumar | +91-8750940991 | akhilesh.kumar@cotrav.co </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell title">Taxi</td>
+                                                        <td className="mb-5 mr-5 table-cell">Vinod Singh | +91-9560073077 | vinod.singh@taxivaxi.com </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell title">FRO/Visa </td>
+                                                        <td className="mb-5 mr-5 table-cell">Ramesh Patel | +91-9582005503 | ramesh.patel@taxivaxi.com</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
                                             <div className="mt-8 flex items-center justify-end">
                                                 <button type="button" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => setModal2(false)}>
                                                     Close
@@ -469,7 +466,6 @@ const Footer = () => {
                                                 User Manual
                                             </a>
                                         )}
-
                                     </>
                                 )}
                                 {/* <a href="#" target="blank" className="p-2 pl-2 custom-hover"> Refer & Feedback</a> */}

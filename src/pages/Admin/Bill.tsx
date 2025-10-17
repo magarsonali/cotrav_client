@@ -49,16 +49,25 @@ const Bills: React.FC = () => {
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
-    const [unassignedRecordsData, setUnAssignedRecordsData] = useState<RowData[]>([]);
+    //filtered
+    const [filteredUnassignedRecords, setFilteredUnAssignedRecords] = useState<RowData[]>([]);
+    const [filteredAssignedRecords, setFilteredAssignedRecords] = useState<RowData[]>([]);
+    const [filteredArchivedRecords, setFilteredArchivedRecords] = useState<RowData[]>([]);
+    const [filteredPartialrecords, setFilteredPartialRecords] = useState<RowData[]>([]);
+    const [filteredPaidrecords, setFilteredPaidRecords] = useState<RowData[]>([]);
+
     const [unassignedRecords, setUnAssignedRecords] = useState<RowData[]>([]);
-    const [assignedRecordsData, setAssignedRecordsData] = useState<RowData[]>([]);
     const [assignedRecords, setAssignedRecords] = useState<RowData[]>([]);
-    const [archivedData, setArchivedRecordsData] = useState<RowData[]>([]);
     const [archivedRecords, setArchivedRecords] = useState<RowData[]>([]);
-    const [partialbillsRecordsData, setPratialBillsRecordsData] = useState<RowData[]>([]);
     const [partialrecords, setPartialRecords] = useState<RowData[]>([]);
-    const [paidbillsRecordsData, setPaidBillsRecordsData] = useState<RowData[]>([]);
     const [paidrecords, setPaidRecords] = useState<RowData[]>([]);
+
+    const [unassignedRecordsData, setUnAssignedRecordsData] = useState<RowData[]>([]);
+    const [assignedRecordsData, setAssignedRecordsData] = useState<RowData[]>([]);
+    const [archivedData, setArchivedRecordsData] = useState<RowData[]>([]);
+    const [partialbillsRecordsData, setPratialBillsRecordsData] = useState<RowData[]>([]);
+    const [paidbillsRecordsData, setPaidBillsRecordsData] = useState<RowData[]>([]);
+
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = localStorage.getItem('admin_access_token');
@@ -199,63 +208,151 @@ const Bills: React.FC = () => {
         setPage(1);
     }, [pageSize]);
 
-    //Unassigned
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setUnAssignedRecordsData([...unassignedRecords.slice(from, to)]);
-    }, [page, pageSize, unassignedRecords]);
+    const sortRecords = (data: any, sortStatus: any) => {
+        if (!sortStatus.columnAccessor) return data;
 
-    useEffect(() => {
-        const filteredData = unassignedRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-        });
-        setUnAssignedRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+        const { columnAccessor, direction } = sortStatus;
 
-    useEffect(() => {
-        const sortedData = [...unassignedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
+        return [...data].sort((a, b) => {
+            const aVal = a[columnAccessor];
+            const bVal = b[columnAccessor];
+
+            // Handle null/undefined values
+            if (aVal == null && bVal == null) return 0;
+            if (aVal == null) return 1;
+            if (bVal == null) return -1;
+
+            // Handle numbers
+            if (!isNaN(aVal) && !isNaN(bVal)) {
+                return direction === 'asc' ? aVal - bVal : bVal - aVal;
             }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
+
+            // Handle dates
+            const aDate = new Date(aVal);
+            const bDate = new Date(bVal);
+            if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
+                return direction === 'asc' ? aDate.getTime() - bDate.getTime() : bDate.getTime() - aDate.getTime();
             }
+
+            // Handle strings
+            const aStr = aVal.toString().toLowerCase();
+            const bStr = bVal.toString().toLowerCase();
+
+            if (aStr < bStr) return direction === 'asc' ? -1 : 1;
+            if (aStr > bStr) return direction === 'asc' ? 1 : -1;
             return 0;
         });
-        setUnAssignedRecordsData(sortedData.slice(0, pageSize));
+    };
+
+    //Unassigned
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = unassignedRecords.filter((item) =>
+            [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount,item.status, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
+        setFilteredUnAssignedRecords(filtered);
+
         setPage(1);
-    }, [sortStatus]);
+    }, [search, unassignedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredUnassignedRecords, sortStatus);
+
+        setUnAssignedRecordsData(sortedData.slice(start, end));
+    }, [filteredUnassignedRecords, sortStatus, page, pageSize]);
 
     //assigned
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setAssignedRecordsData([...assignedRecords.slice(from, to)]);
-    }, [page, pageSize, assignedRecords]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = assignedRecords.filter((item) =>
+          [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount,item.status, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
+        setFilteredAssignedRecords(filtered);
+
+        setPage(1);
+    }, [search, assignedRecords]);
 
     useEffect(() => {
-        const filteredData2 = assignedRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-        });
-        setAssignedRecordsData(filteredData2.slice(0, pageSize));
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredAssignedRecords, sortStatus);
+
+        setAssignedRecordsData(sortedData.slice(start, end));
+    }, [filteredAssignedRecords, sortStatus, page, pageSize]);
+
+    //Archived
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = archivedRecords.filter((item) =>
+            [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount,item.status, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
+        setFilteredArchivedRecords(filtered);
+
         setPage(1);
-    }, [search]);
+    }, [search, archivedRecords]);
 
     useEffect(() => {
-        const sortedData = [...assignedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setAssignedRecordsData(sortedData.slice(0, pageSize));
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredArchivedRecords, sortStatus);
+
+        setArchivedRecordsData(sortedData.slice(start, end));
+    }, [filteredArchivedRecords, sortStatus, page, pageSize]);
+
+    //Partial Records
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = partialrecords.filter((item) =>
+             [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount,item.status, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
+        setFilteredPartialRecords(filtered);
+
         setPage(1);
-    }, [sortStatus]);
+    }, [search, partialrecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredPartialrecords, sortStatus);
+
+        setPratialBillsRecordsData(sortedData.slice(start, end));
+    }, [filteredPartialrecords, sortStatus, page, pageSize]);
+
+    //Paid Records
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = paidrecords.filter((item) =>
+           [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount,item.status, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
+        setFilteredPaidRecords(filtered);
+
+        setPage(1);
+    }, [search, paidrecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredPaidrecords, sortStatus);
+
+        setPaidBillsRecordsData(sortedData.slice(start, end));
+    }, [filteredPaidrecords, sortStatus, page, pageSize]);
 
     useEffect(() => {
         // Fetch data from API
@@ -303,34 +400,6 @@ const Bills: React.FC = () => {
     }, [pageSize]);
 
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setArchivedRecordsData([...archivedRecords.slice(from, to)]);
-    }, [page, pageSize, archivedRecords]);
-
-    useEffect(() => {
-        const filteredData = archivedRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-        });
-        setArchivedRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...archivedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setArchivedRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
-    useEffect(() => {
         // Fetch data from API
         fetchData3();
     }, []);
@@ -370,38 +439,6 @@ const Bills: React.FC = () => {
             // console.error('Error fetching data');
         }
     };
-
-    useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setPratialBillsRecordsData([...partialrecords.slice(from, to)]);
-    }, [page, pageSize, partialrecords]);
-
-    useEffect(() => {
-        const filteredData = partialrecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-        });
-        setPratialBillsRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...partialrecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setPratialBillsRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
 
     useEffect(() => {
         // Fetch data from API
@@ -447,34 +484,6 @@ const Bills: React.FC = () => {
     useEffect(() => {
         setPage(1);
     }, [pageSize]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setPaidBillsRecordsData([...paidrecords.slice(from, to)]);
-    }, [page, pageSize, paidrecords]);
-
-    useEffect(() => {
-        const filteredData = paidrecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-        });
-        setPaidBillsRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...paidrecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setPaidBillsRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -763,11 +772,11 @@ const Bills: React.FC = () => {
                                 </div>
                             </div>
                             {loading ? (
-                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                    <div className="theme loader mb-4">
+                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                    </div>
+                                </div>
                             ) : (
                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                     <DataTable
@@ -1001,7 +1010,7 @@ const Bills: React.FC = () => {
                                                 },
                                             },
                                         ]}
-                                        totalRecords={unassignedRecords.length}
+                                        totalRecords={filteredUnassignedRecords.length}
                                         recordsPerPage={pageSize}
                                         page={page}
                                         onPageChange={(p) => setPage(p)}
@@ -1022,11 +1031,11 @@ const Bills: React.FC = () => {
                                 </div>
                             </div>
                             {loading ? (
-                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                    <div className="theme loader mb-4">
+                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                    </div>
+                                </div>
                             ) : (
                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                     <DataTable
@@ -1347,7 +1356,7 @@ const Bills: React.FC = () => {
                                             //       },
                                             // },
                                         ]}
-                                        totalRecords={assignedRecords.length}
+                                        totalRecords={filteredAssignedRecords.length}
                                         recordsPerPage={pageSize}
                                         page={page}
                                         onPageChange={(p) => setPage(p)}
@@ -1370,11 +1379,11 @@ const Bills: React.FC = () => {
                                     </div>
                                 </div>
                                 {loading ? ( // Display loader if loading state is true
-                                        <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                        <div className="theme loader mb-4">
+                                            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                        </div>
+                                    </div>
                                 ) : (
                                     <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                         <DataTable
@@ -1779,7 +1788,7 @@ const Bills: React.FC = () => {
                                                 //       },
                                                 // },
                                             ]}
-                                            totalRecords={archivedRecords.length}
+                                            totalRecords={filteredArchivedRecords.length}
                                             recordsPerPage={pageSize}
                                             page={page}
                                             onPageChange={(p) => setPage(p)}
@@ -1801,11 +1810,11 @@ const Bills: React.FC = () => {
                                 </div>
                             </div>
                             {loading ? (
-                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                    <div className="theme loader mb-4">
+                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                    </div>
+                                </div>
                             ) : (
                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                     <DataTable
@@ -2210,7 +2219,7 @@ const Bills: React.FC = () => {
                                             //       },
                                             // },
                                         ]}
-                                        totalRecords={partialrecords.length}
+                                        totalRecords={filteredPartialrecords.length}
                                         recordsPerPage={pageSize}
                                         page={page}
                                         onPageChange={(p) => setPage(p)}
@@ -2232,11 +2241,11 @@ const Bills: React.FC = () => {
                                 </div>
                             </div>
                             {loading ? (
-                                    <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
-                                            </div>
+                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                    <div className="theme loader mb-4">
+                                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                    </div>
+                                </div>
                             ) : (
                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                     <DataTable
@@ -2571,7 +2580,7 @@ const Bills: React.FC = () => {
                                                 },
                                             },
                                         ]}
-                                        totalRecords={paidrecords.length}
+                                        totalRecords={filteredPaidrecords.length}
                                         recordsPerPage={pageSize}
                                         page={page}
                                         onPageChange={(p) => setPage(p)}

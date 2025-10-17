@@ -108,6 +108,7 @@ const TaxiEmployee: React.FC = () => {
 
     // const [tourType, setTourType] = useState([]);
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+                const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
@@ -662,33 +663,69 @@ const TaxiEmployee: React.FC = () => {
         setPage(1);
     }, [pageSize]);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setRecordsData([...initialRecords.slice(from, to)]);
-    }, [page, pageSize, initialRecords]);
+    // useEffect(() => {
+    //     const from = (page - 1) * pageSize;
+    //     const to = from + pageSize;
+    //     setRecordsData([...initialRecords.slice(from, to)]);
+    // }, [page, pageSize, initialRecords]);
 
-    useEffect(() => {
-        const filteredData = initialRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-        });
-        setRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+    // useEffect(() => {
+    //     const filteredData = initialRecords.filter((item) => {
+    //         return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+    //     });
+    //     setRecordsData(filteredData.slice(0, pageSize));
+    //     setPage(1);
+    // }, [search]);
 
-    useEffect(() => {
-        const sortedData = [...initialRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setRecordsData(sortedData.slice(0, pageSize));
+    // useEffect(() => {
+    //     const sortedData = [...initialRecords].sort((a, b) => {
+    //         if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+    //             return sortStatus.direction === 'asc' ? -1 : 1;
+    //         }
+    //         if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+    //             return sortStatus.direction === 'asc' ? 1 : -1;
+    //         }
+    //         return 0;
+    //     });
+    //     setRecordsData(sortedData.slice(0, pageSize));
+    //     setPage(1);
+    // }, [sortStatus]);
+            useEffect(() => {
+            const from = (page - 1) * pageSize;
+            const to = from + pageSize;
+            setRecordsData(filteredRecords.slice(from, to));
+        }, [filteredRecords, page, pageSize]);
+        
+         useEffect(() => {
+        let data = [...initialRecords];
+    
+        if (search) {
+            const lowerSearch = search.toLowerCase();
+    
+            data = data.filter((item) =>
+                Object.values(item).some((value) =>
+                    value !== null && value !== undefined && value.toString().toLowerCase().includes(lowerSearch)
+                )
+            );
+        }
+    
+        if (sortStatus.columnAccessor) {
+            data.sort((a, b) => {
+                const aVal = a[sortStatus.columnAccessor];
+                const bVal = b[sortStatus.columnAccessor];
+    
+                if (aVal === null || aVal === undefined) return 1;
+                if (bVal === null || bVal === undefined) return -1;
+    
+                if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
+                if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+    
+        setFilteredRecords(data);
         setPage(1);
-    }, [sortStatus]);
+    }, [initialRecords, search, sortStatus]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -1840,7 +1877,7 @@ const TaxiEmployee: React.FC = () => {
 
                                 // },
                             ]}
-                            totalRecords={initialRecords.length}
+                            totalRecords={filteredRecords.length}
                             recordsPerPage={pageSize}
                             page={page}
                             onPageChange={(p) => setPage(p)}

@@ -65,6 +65,7 @@ const Assessment: React.FC = () => {
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
@@ -242,164 +243,157 @@ const Assessment: React.FC = () => {
             // console.log(error);
         }
     };
-    const updateTableData = (assessmentId:any, updatedValues:any) => {
-  // Update the recordsData state
-  const updatedRecords = recordsData.map(record => {
-    if (record.assessment_id === assessmentId || record.id === assessmentId) {
-      return {
-        ...record,
-        assessment_code: updatedValues.Assessment_Code,
-        code_desc: updatedValues.Code_Desc,
-        from_date: updatedValues.From_Date,
-        to_date: updatedValues.To_Date,
-        is_active: updatedValues.status,
-        // Add other fields as needed
-      };
-    }
-    return record;
-  });
-  
-  // Update the state that holds your records
-  setRecordsData(updatedRecords);
-  
-  // Also update initialRecords if you're using it for filtering/sorting
-  const updatedInitialRecords = initialRecords.map(record => {
-    if (record.assessment_id === assessmentId || record.id === assessmentId) {
-      return {
-        ...record,
-        assessment_code: updatedValues.Assessment_Code,
-        code_desc: updatedValues.Code_Desc,
-        from_date: updatedValues.From_Date,
-        to_date: updatedValues.To_Date,
-        is_active: updatedValues.status,
-      };
-    }
-    return record;
-  });
-  
-  setInitialRecords(updatedInitialRecords);
-};
-useEffect(() => {
-  // Load any saved updates from localStorage when component mounts
-  const loadSavedUpdates = () => {
-    const savedUpdates = [];
-    
-    // Loop through all localStorage keys
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key && key.startsWith('updatedAssessment_')) {
-        const savedData = localStorage.getItem(key);
-        if (savedData) {
-          savedUpdates.push(JSON.parse(savedData));
-        }
-      }
-    }
-    
-    // Apply the saved updates to your data
-    if (savedUpdates.length > 0) {
-      let updatedRecords = [...recordsData];
-      let updatedInitialRecords = [...initialRecords];
-      
-      savedUpdates.forEach(update => {
-        updatedRecords = updatedRecords.map(record => 
-          (record.assessment_id === update.assessment_id || record.id === update.assessment_id) 
-            ? { ...record, ...update } 
-            : record
-        );
-        
-        updatedInitialRecords = updatedInitialRecords.map(record => 
-          (record.assessment_id === update.assessment_id || record.id === update.assessment_id) 
-            ? { ...record, ...update } 
-            : record
-        );
-      });
-      
-      setRecordsData(updatedRecords);
-      setInitialRecords(updatedInitialRecords);
-    }
-  };
-  
-  loadSavedUpdates();
-}, []); // Empty dependency array means this runs once on mount
-const handleEditAssessment = async (e: any) => {
-  e.preventDefault();
-  try {
-    if (access_token) {
-      const formData = new URLSearchParams();
-      formData.append('access_token', access_token);
-      formData.append('assessment_id', inputValues.assessment_id);
-      formData.append('assessment_code', inputValues.Assessment_Code);
-      formData.append('code_desc', inputValues.Code_Desc);
-      formData.append('from_date', inputValues.From_Date);
-      formData.append('to_date', inputValues.To_Date);
-      formData.append('service_from_date', inputValues.Service_From);
-      formData.append('service_to_date', inputValues.Service_To);
-      formData.append('is_active', inputValues.status);
-
-      const confirmation = await Swal.fire({
-        title: 'Edit Project Code',
-        html: '<span style="color: green;">Are you sure you want to edit this Project Code?</span>',
-        showCancelButton: true,
-        confirmButtonColor: '#008000',
-        cancelButtonColor: '#fe2712',
-        confirmButtonText: 'Edit',
-        customClass: 'sweet-alerts',
-      });
-
-      if (confirmation.isConfirmed) {
-        const response = await fetch(`${API_BASE_URL}/editAssessmentCode`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-          },
-          body: formData,
+    const updateTableData = (assessmentId: any, updatedValues: any) => {
+        // Update the recordsData state
+        const updatedRecords = recordsData.map((record) => {
+            if (record.assessment_id === assessmentId || record.id === assessmentId) {
+                return {
+                    ...record,
+                    assessment_code: updatedValues.Assessment_Code,
+                    code_desc: updatedValues.Code_Desc,
+                    from_date: updatedValues.From_Date,
+                    to_date: updatedValues.To_Date,
+                    is_active: updatedValues.status,
+                    // Add other fields as needed
+                };
+            }
+            return record;
         });
 
-        const data = await response.json();
+        // Update the state that holds your records
+        setRecordsData(updatedRecords);
 
-        if (response.ok && data.success === '1') {
-          const message = data.response.message;
-          
-          // Save to localStorage
-          const updatedData = {
-            ...inputValues,
-            updatedAt: new Date().toISOString()
-          };
-          localStorage.setItem(`updatedAssessment_${inputValues.assessment_id}`, JSON.stringify(updatedData));
-          
-          // Update the records data without reloading
-          updateTableData(inputValues.assessment_id, inputValues);
-          
-          setModal1(false);
-          
-          Swal.fire({
-            title: 'Success!',
-            text: 'Project code updated successfully!',
-            icon: 'success',
-            customClass: 'sweet-alerts',
-          });
-          
-        } else {
-          const message2 = data.error;
-          setModal1(false);
-          Swal.fire({
-            title: 'Something Went Wrong',
-            customClass: 'sweet-alerts',
-            text: message2,
-          });
+        // Also update initialRecords if you're using it for filtering/sorting
+        const updatedInitialRecords = initialRecords.map((record) => {
+            if (record.assessment_id === assessmentId || record.id === assessmentId) {
+                return {
+                    ...record,
+                    assessment_code: updatedValues.Assessment_Code,
+                    code_desc: updatedValues.Code_Desc,
+                    from_date: updatedValues.From_Date,
+                    to_date: updatedValues.To_Date,
+                    is_active: updatedValues.status,
+                };
+            }
+            return record;
+        });
+
+        setInitialRecords(updatedInitialRecords);
+    };
+    useEffect(() => {
+        // Load any saved updates from localStorage when component mounts
+        const loadSavedUpdates = () => {
+            const savedUpdates = [];
+
+            // Loop through all localStorage keys
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith('updatedAssessment_')) {
+                    const savedData = localStorage.getItem(key);
+                    if (savedData) {
+                        savedUpdates.push(JSON.parse(savedData));
+                    }
+                }
+            }
+
+            // Apply the saved updates to your data
+            if (savedUpdates.length > 0) {
+                let updatedRecords = [...recordsData];
+                let updatedInitialRecords = [...initialRecords];
+
+                savedUpdates.forEach((update) => {
+                    updatedRecords = updatedRecords.map((record) => (record.assessment_id === update.assessment_id || record.id === update.assessment_id ? { ...record, ...update } : record));
+
+                    updatedInitialRecords = updatedInitialRecords.map((record) =>
+                        record.assessment_id === update.assessment_id || record.id === update.assessment_id ? { ...record, ...update } : record
+                    );
+                });
+
+                setRecordsData(updatedRecords);
+                setInitialRecords(updatedInitialRecords);
+            }
+        };
+
+        loadSavedUpdates();
+    }, []); // Empty dependency array means this runs once on mount
+    const handleEditAssessment = async (e: any) => {
+        e.preventDefault();
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('assessment_id', inputValues.assessment_id);
+                formData.append('assessment_code', inputValues.Assessment_Code);
+                formData.append('code_desc', inputValues.Code_Desc);
+                formData.append('from_date', inputValues.From_Date);
+                formData.append('to_date', inputValues.To_Date);
+                formData.append('service_from_date', inputValues.Service_From);
+                formData.append('service_to_date', inputValues.Service_To);
+                formData.append('is_active', inputValues.status);
+
+                const confirmation = await Swal.fire({
+                    title: 'Edit Project Code',
+                    html: '<span style="color: green;">Are you sure you want to edit this Project Code?</span>',
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#fe2712',
+                    confirmButtonText: 'Edit',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/editAssessmentCode`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData,
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.success === '1') {
+                        const message = data.response.message;
+
+                        // Save to localStorage
+                        const updatedData = {
+                            ...inputValues,
+                            updatedAt: new Date().toISOString(),
+                        };
+                        localStorage.setItem(`updatedAssessment_${inputValues.assessment_id}`, JSON.stringify(updatedData));
+
+                        // Update the records data without reloading
+                        updateTableData(inputValues.assessment_id, inputValues);
+
+                        setModal1(false);
+
+                        Swal.fire({
+                            title: 'Success!',
+                            text: 'Project code updated successfully!',
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        });
+                    } else {
+                        const message2 = data.error;
+                        setModal1(false);
+                        Swal.fire({
+                            title: 'Something Went Wrong',
+                            customClass: 'sweet-alerts',
+                            text: message2,
+                        });
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error updating assessment:', error);
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while updating the project code.',
+                icon: 'error',
+                customClass: 'sweet-alerts',
+            });
         }
-      }
-    }
-  } catch (error) {
-    console.error('Error updating assessment:', error);
-    Swal.fire({
-      title: 'Error',
-      text: 'An error occurred while updating the project code.',
-      icon: 'error',
-      customClass: 'sweet-alerts',
-    });
-  }
-};
+    };
     const fetchData = async () => {
         try {
             if (access_token && admin_id) {
@@ -449,32 +443,65 @@ const handleEditAssessment = async (e: any) => {
         setPage(1);
     }, [pageSize]);
 
+    // useEffect(() => {
+    //     const from = (page - 1) * pageSize;
+    //     const to = from + pageSize;
+    //     setRecordsData([...initialRecords.slice(from, to)]);
+    // }, [page, pageSize, initialRecords]);
+
+    // useEffect(() => {
+    //     const filteredData = initialRecords.filter((item) => {
+    //         return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+    //     });
+    //     setRecordsData(filteredData.slice(0, pageSize));
+    //     setPage(1);
+    // }, [search]);
+    // useEffect(() => {
+    //     const sortedData = [...initialRecords].sort((a, b) => {
+    //         if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+    //             return sortStatus.direction === 'asc' ? -1 : 1;
+    //         }
+    //         if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+    //             return sortStatus.direction === 'asc' ? 1 : -1;
+    //         }
+    //         return 0;
+    //     });
+    //     setRecordsData(sortedData.slice(0, pageSize));
+    //     setPage(1);
+    // }, [sortStatus]);
+
     useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
-        setRecordsData([...initialRecords.slice(from, to)]);
-    }, [page, pageSize, initialRecords]);
+        setRecordsData(filteredRecords.slice(from, to));
+    }, [filteredRecords, page, pageSize]);
 
     useEffect(() => {
-        const filteredData = initialRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-        });
-        setRecordsData(filteredData.slice(0, pageSize));
+        let data = [...initialRecords];
+
+        if (search) {
+            const lowerSearch = search.toLowerCase();
+
+            data = data.filter((item) => Object.values(item).some((value) => value !== null && value !== undefined && value.toString().toLowerCase().includes(lowerSearch)));
+        }
+
+        if (sortStatus.columnAccessor) {
+            data.sort((a, b) => {
+                const aVal = a[sortStatus.columnAccessor];
+                const bVal = b[sortStatus.columnAccessor];
+
+                if (aVal === null || aVal === undefined) return 1;
+                if (bVal === null || bVal === undefined) return -1;
+
+                if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
+                if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+
+        setFilteredRecords(data);
         setPage(1);
-    }, [search]);
-    useEffect(() => {
-        const sortedData = [...initialRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+    }, [initialRecords, search, sortStatus]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -1450,7 +1477,7 @@ const handleEditAssessment = async (e: any) => {
                                     },
                                 },
                             ]}
-                            totalRecords={initialRecords.length}
+                            totalRecords={filteredRecords.length}
                             recordsPerPage={pageSize}
                             page={page}
                             onPageChange={(p) => setPage(p)}
