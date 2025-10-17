@@ -693,6 +693,8 @@ const TCSlogin = () => {
                 localStorage.setItem('employee_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('employee_fontfamily', selectedFont);
                 localStorage.setItem('employee_ticket_price', roleData.show_ticket_price);
+                localStorage.setItem('billing_date_basis', roleData.billing_date_basis);
+                localStorage.setItem('hotel_service_date_basis', roleData.hotel_service_date_basis);
                 document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
@@ -762,6 +764,8 @@ const TCSlogin = () => {
                 localStorage.setItem('spoc_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('spoc_fontfamily', selectedFont);
                 localStorage.setItem('spoc_ticket_price', roleData.show_ticket_price);
+                localStorage.setItem('billing_date_basis', roleData.billing_date_basis);
+                localStorage.setItem('hotel_service_date_basis', roleData.hotel_service_date_basis);
                 document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
@@ -809,6 +813,8 @@ const TCSlogin = () => {
                 localStorage.setItem('approver1_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('approver1_fontfamily', selectedFont);
                 localStorage.setItem('approver1_ticket_price', roleData.show_ticket_price);
+                localStorage.setItem('billing_date_basis', roleData.billing_date_basis);
+                localStorage.setItem('hotel_service_date_basis', roleData.hotel_service_date_basis);
                 document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
@@ -855,6 +861,8 @@ const TCSlogin = () => {
                 localStorage.setItem('approver2_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('approver2_fontfamily', selectedFont);
                 localStorage.setItem('approver2_ticket_price', roleData.show_ticket_price);
+                localStorage.setItem('billing_date_basis', roleData.billing_date_basis);
+                localStorage.setItem('hotel_service_date_basis', roleData.hotel_service_date_basis);
                 document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
@@ -907,6 +915,8 @@ const TCSlogin = () => {
                 localStorage.setItem('admin_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('admin_fontfamily', selectedFont);
                 localStorage.setItem('admin_ticket_price', roleData.show_ticket_price);
+                localStorage.setItem('billing_date_basis', roleData.billing_date_basis);
+                localStorage.setItem('hotel_service_date_basis', roleData.hotel_service_date_basis);
                 document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));

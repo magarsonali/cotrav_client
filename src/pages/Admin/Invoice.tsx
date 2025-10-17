@@ -231,6 +231,8 @@ const Invoice: React.FC = () => {
     const has_admin_approve = localStorage.getItem(`${currentRole}_has_admin_approve`) || '';
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
+    const billing_date_basis = localStorage.getItem('billing_date_basis');
+    const hotel_service_date_basis = localStorage.getItem('hotel_service_date_basis');
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
@@ -251,12 +253,12 @@ const Invoice: React.FC = () => {
         const formattedYear = year.toString();
         // console.log(formattedMonth);
 
-        if (access_token) {
+        if (access_token && billing_date_basis) {
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
             formData.append('month', formattedMonth);
             formData.append('year', formattedYear);
-            formData.append('billing_date_basis', 'booking_date');
+            formData.append('billing_date_basis', billing_date_basis);
 
             try {
                 setLoading(true);
@@ -336,12 +338,12 @@ const Invoice: React.FC = () => {
             const formattedYear = year.toString();
             // console.log(formattedMonth);
 
-            if (access_token) {
+            if (access_token && billing_date_basis) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('month', formattedMonth);
                 formData.append('year', formattedYear);
-                formData.append('billing_date_basis', 'booking_date');
+                formData.append('billing_date_basis', billing_date_basis);
 
                 const response = await fetch(`${API_BASE_URL}/taxis/getAllAdminInvoiceTaxiBookings`, {
                     method: 'POST',
@@ -420,12 +422,12 @@ const Invoice: React.FC = () => {
             const formattedMonth = String(month + 1).padStart(2, '0');
             const formattedYear = year.toString();
 
-            if (access_token) {
+            if (access_token && billing_date_basis) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('month', formattedMonth);
                 formData.append('year', formattedYear);
-                formData.append('billing_date_basis', 'booking_date');
+                formData.append('billing_date_basis', billing_date_basis);
 
                 const response = await fetch(`${API_BASE_URL}/trains/getAllAdminInvoiceTrainBookings`, {
                     method: 'POST',
@@ -500,12 +502,12 @@ const Invoice: React.FC = () => {
             const formattedMonth = String(month + 1).padStart(2, '0');
             const formattedYear = year.toString();
 
-            if (access_token) {
+            if (access_token && billing_date_basis) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('month', formattedMonth);
                 formData.append('year', formattedYear);
-                formData.append('billing_date_basis', 'booking_date');
+                formData.append('billing_date_basis', billing_date_basis);
 
                 const response = await fetch(`${API_BASE_URL}/bus/getAllAdminInvoiceBusBookings`, {
                     method: 'POST',
@@ -580,13 +582,13 @@ const Invoice: React.FC = () => {
             const formattedMonth = String(month + 1).padStart(2, '0');
             const formattedYear = year.toString();
 
-            if (access_token) {
+            if (access_token && hotel_service_date_basis && billing_date_basis) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('month', formattedMonth);
                 formData.append('year', formattedYear);
-                formData.append('hotel_service_date_basis', 'checkin');
-                formData.append('billing_date_basis', 'booking_date');
+                formData.append('hotel_service_date_basis', hotel_service_date_basis);
+                formData.append('billing_date_basis', billing_date_basis);
 
                 const response = await fetch(`${API_BASE_URL}/hotels/getAllAdminInvoiceHotelBookings`, {
                     method: 'POST',

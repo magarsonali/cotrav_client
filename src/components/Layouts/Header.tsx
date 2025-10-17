@@ -237,6 +237,9 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_client_name`]: roleData.data.client_name,
                     [`${lowerCaseRole}_card_bg_color`]: roleData.data.card_bg_color,
                     [`${lowerCaseRole}_ticket_price`]: roleData.data.show_ticket_price,
+                    [`${lowerCaseRole}_ticket_price`]: roleData.data.show_ticket_price,
+                    [`billing_date_basis`]: roleData.data.billing_date_basis,
+                    [`hotel_service_date_basis`]: roleData.data.hotel_service_date_basis,
                 };
 
                 // Set localStorage values and log them
