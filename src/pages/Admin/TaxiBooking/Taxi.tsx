@@ -105,10 +105,10 @@ const Taxi: React.FC = () => {
     const [modal3, setModal3] = useState(false);
     const [modal4, setModal4] = useState(false);
     const [Cancelpreview, setCancelPreview] = useState(false);
-   
+
     //Filtered
-      const [filteredUnassignedRecords, setFilteredUnAssignedRecords] = useState<RowData[]>([]);
-    const [filteredrejectedRecords, setFilteredRejectedRecords] = useState<RowData[]>([]);
+    const [filteredUnassignedRecords, setFilteredUnAssignedRecords] = useState<RowData[]>([]);
+    const [filteredRejectedRecords, setFilteredRejectedRecords] = useState<RowData[]>([]);
     const [filteredArchivedRecords, setFilteredArchivedRecords] = useState<RowData[]>([]);
     const [filteredAssignedRecords, setFilteredAssignedRecords] = useState<RowData[]>([]);
     const [filteredUnbilledRecords, setFilteredUnbilledRecords] = useState<RowData[]>([]);
@@ -665,406 +665,390 @@ const Taxi: React.FC = () => {
         setPage(1);
     }, [pageSize]);
 
-    //UnAssigned Data
- useEffect(() => {
-  const lowerSearch = search.toLowerCase();
+    const sortRecords = (data: any, sortStatus: any) => {
+        if (!sortStatus.columnAccessor) return data;
 
-  const filtered = unassignedRecords.filter((item) =>
-    Object.values(item).some((value) =>
-      value?.toString().toLowerCase().includes(lowerSearch)
-    )
-  );
+        const { columnAccessor, direction } = sortStatus;
 
-  const sortedData = [...filtered].sort((a, b) => {
-    const { columnAccessor, direction } = JourneysortStatus;
-    const valA = a[columnAccessor];
-    const valB = b[columnAccessor];
+        return [...data].sort((a, b) => {
+            const aVal = a[columnAccessor];
+            const bVal = b[columnAccessor];
 
-    if (valA == null || valB == null) return 0;
+            // Handle null/undefined values
+            if (aVal == null && bVal == null) return 0;
+            if (aVal == null) return 1;
+            if (bVal == null) return -1;
 
-    const dateA = new Date(valA);
-    const dateB = new Date(valB);
-    const isDate = !isNaN(dateA.getTime()) && !isNaN(dateB.getTime());
-    if (isDate) {
-      return direction === "asc"
-        ? dateA.getTime() - dateB.getTime()
-        : dateB.getTime() - dateA.getTime();
-    }
+            // Handle numbers
+            if (!isNaN(aVal) && !isNaN(bVal)) {
+                return direction === 'asc' ? aVal - bVal : bVal - aVal;
+            }
 
-    const numA = Number(valA);
-    const numB = Number(valB);
-    const isNumeric = !isNaN(numA) && !isNaN(numB);
-    if (isNumeric) {
-      return direction === "asc" ? numA - numB : numB - numA;
-    }
+            // Handle dates
+            const aDate = new Date(aVal);
+            const bDate = new Date(bVal);
+            if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
+                return direction === 'asc' ? aDate.getTime() - bDate.getTime() : bDate.getTime() - aDate.getTime();
+            }
 
-    const strA = String(valA);
-    const strB = String(valB);
-    return direction === "asc"
-      ? strA.localeCompare(strB)
-      : strB.localeCompare(strA);
-  });
+            // Handle strings
+            const aStr = aVal.toString().toLowerCase();
+            const bStr = bVal.toString().toLowerCase();
 
-  // ✅ Store sorted filtered data separately
-  setFilteredUnAssignedRecords(sortedData);
-
-  // ✅ Reset page to 1 when search/filter changes
-  setPage(1);
-}, [unassignedRecords, search, JourneysortStatus]);
-
-useEffect(() => {
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize;
-
-  // ✅ Slice from already filtered + sorted list
-  const paginated = filteredUnassignedRecords.slice(from, to);
-  setUnAssignedRecordsData(paginated);
-}, [filteredUnassignedRecords, page, pageSize]);
-
-
-
-    //Assigned Data
+            if (aStr < bStr) return direction === 'asc' ? -1 : 1;
+            if (aStr > bStr) return direction === 'asc' ? 1 : -1;
+            return 0;
+        });
+    };
+    //Unassigned
     useEffect(() => {
-    const lowerSearch = search.toLowerCase();
-    const filtered = assignedRecords.filter((item) =>
-        Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(lowerSearch)
-        )
-    );
-    setFilteredAssignedRecords(filtered);
+        const lowerSearch = search.toLowerCase();
+        const filtered = unassignedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredUnAssignedRecords(filtered);
 
-    const sortedData = [...filtered].sort((a, b) => {
-        const { columnAccessor, direction } = JourneysortStatus;
+        setPage(1);
+    }, [search, unassignedRecords]);
 
-        const valA = a[columnAccessor];
-        const valB = b[columnAccessor];
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-        if (valA == null || valB == null) return 0;
+        const sortedData = sortRecords(filteredUnassignedRecords, sortStatus);
 
-        const dateA = new Date(valA);
-        const dateB = new Date(valB);
-        const isDate =
-            !isNaN(dateA.getTime()) && !isNaN(dateB.getTime());
+        setUnAssignedRecordsData(sortedData.slice(start, end));
+    }, [filteredUnassignedRecords, sortStatus, page, pageSize]);
 
-        if (isDate) {
-            return direction === "asc"
-                ? dateA.getTime() - dateB.getTime()
-                : dateB.getTime() - dateA.getTime();
-        }
+    //assigned
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = assignedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredAssignedRecords(filtered);
 
-        const numA = Number(valA);
-        const numB = Number(valB);
-        const isNumeric = !isNaN(numA) && !isNaN(numB);
+        setPage(1);
+    }, [search, assignedRecords]);
 
-        if (isNumeric) {
-            return direction === "asc"
-                ? numA - numB
-                : numB - numA;
-        }
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-        const strA = String(valA);
-        const strB = String(valB);
-        return direction === "asc"
-            ? strA.localeCompare(strB)
-            : strB.localeCompare(strA);
-    });
+        const sortedData = sortRecords(filteredAssignedRecords, sortStatus);
 
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-    setAssignedRecordsData(sortedData.slice(from, to));
-}, [assignedRecords, search, JourneysortStatus, page, pageSize]);
+        setAssignedRecordsData(sortedData.slice(start, end));
+    }, [filteredAssignedRecords, sortStatus, page, pageSize]);
 
-    //Archived Data
-   useEffect(() => {
-  const lowerSearch = search.toLowerCase();
+    //Archived
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = archivedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredArchivedRecords(filtered);
 
-  const filtered = archivedRecords.filter((item) =>
-    Object.values(item).some((value) =>
-      value?.toString().toLowerCase().includes(lowerSearch)
-    )
-  );
+        setPage(1);
+    }, [search, archivedRecords]);
 
-  // Sort filtered data
-  const sortedData = [...filtered].sort((a, b) => {
-    const { columnAccessor, direction } = JourneysortStatus;
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
 
-    const valA = a[columnAccessor];
-    const valB = b[columnAccessor];
+        const sortedData = sortRecords(filteredArchivedRecords, sortStatus);
 
-    if (valA == null || valB == null) return 0;
-
-    const dateA = new Date(valA);
-    const dateB = new Date(valB);
-    const isDate =
-      !isNaN(dateA.getTime()) && !isNaN(dateB.getTime());
-
-    if (isDate) {
-      return direction === "asc"
-        ? dateA.getTime() - dateB.getTime()
-        : dateB.getTime() - dateA.getTime();
-    }
-
-    const numA = Number(valA);
-    const numB = Number(valB);
-    const isNumeric = !isNaN(numA) && !isNaN(numB);
-
-    if (isNumeric) {
-      return direction === "asc" ? numA - numB : numB - numA;
-    }
-
-    const strA = String(valA);
-    const strB = String(valB);
-    return direction === "asc"
-      ? strA.localeCompare(strB)
-      : strB.localeCompare(strA);
-  });
-
-  // ✅ Store filtered & sorted data
-  setFilteredArchivedRecords(sortedData);
-
-  // ✅ Always reset to first page when filter/sort changes
-  setPage(1);
-}, [archivedRecords, search, JourneysortStatus]);
-
-useEffect(() => {
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize;
-
-  // ✅ Slice data for current page only
-  const paginated = filteredArchivedRecords.slice(from, to);
-  setArchivedRecordsData(paginated);
-}, [filteredArchivedRecords, page, pageSize]);
-
+        setArchivedRecordsData(sortedData.slice(start, end));
+    }, [filteredArchivedRecords, sortStatus, page, pageSize]);
 
     //Reject
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...rejectedRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        setRejectedRecordsData(sortedData.slice(0, pageSize));
-    }, [rejectedRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...rejectedRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = rejectedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
+        setFilteredRejectedRecords(filtered);
 
-        setRejectedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, rejectedRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = rejectedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
-        );
-
-        setRejectedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, rejectedRecords, sortStatus]);
+    }, [search, rejectedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredRejectedRecords, sortStatus);
+
+        setRejectedRecordsData(sortedData.slice(start, end));
+    }, [filteredRejectedRecords, sortStatus, page, pageSize]);
 
     //unbilled
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...unbilledRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        setUnbilledRecordsData(sortedData.slice(0, pageSize));
-    }, [unbilledRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...unbilledRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = unbilledRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
+        setFilteredUnbilledRecords(filtered);
 
-        setUnbilledRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, unbilledRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = unbilledRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
-        );
-
-        setUnbilledRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, unbilledRecords, sortStatus]);
+    }, [search, unbilledRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredUnbilledRecords, sortStatus);
+
+        setUnbilledRecordsData(sortedData.slice(start, end));
+    }, [filteredUnbilledRecords, sortStatus, page, pageSize]);
+
     //pending
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...pendingRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        setPendingRecordsData(sortedData.slice(0, pageSize));
-    }, [pendingRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...pendingRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = pendingRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
+        setFilteredPendingRecords(filtered);
 
-        setPendingRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, pendingRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = pendingRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
-        );
-
-        setPendingRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, pendingRecords, sortStatus]);
+    }, [search, pendingRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredPendingRecords, sortStatus);
+
+        setPendingRecordsData(sortedData.slice(start, end));
+    }, [filteredPendingRecords, sortStatus, page, pageSize]);
 
     //clared for billing
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...clearedRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        setClearedRecordsData(sortedData.slice(0, pageSize));
-    }, [clearedRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...clearedRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = clearedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
+        setFilteredClearedRecords(filtered);
 
-        setClearedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, clearedRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = clearedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
-        );
-
-        setClearedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, clearedRecords, sortStatus]);
+    }, [search, clearedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredClearedRecords, sortStatus);
+
+        setClearedRecordsData(sortedData.slice(start, end));
+    }, [filteredClearedRecords, sortStatus, page, pageSize]);
 
     //correaction
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...correactionRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        setCorreactionRecordsData(sortedData.slice(0, pageSize));
-    }, [correactionRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...correactionRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = correactionRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
+        setFilteredCorreactionRecords(filtered);
 
-        setCorreactionRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, correactionRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = correactionRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
-        );
-
-        setCorreactionRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, correactionRecords, sortStatus]);
+    }, [search, correactionRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredCorreactionRecords, sortStatus);
+
+        setCorreactionRecordsData(sortedData.slice(start, end));
+    }, [filteredCorreactionRecords, sortStatus, page, pageSize]);
 
     //Unpaid
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...unpaidRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        setUnpaidRecords(sortedData.slice(0, pageSize));
-    }, [unpaidRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...unpaidRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = unpaidRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
+        setFilteredUnpaidRecords(filtered);
 
-        setUnpaidRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, unpaidRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = unpaidRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
-        );
-
-        setUnpaidRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, unpaidRecords, sortStatus]);
+    }, [search, unpaidRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredUnpaidRecords, sortStatus);
+
+        setUnpaidRecordsData(sortedData.slice(start, end));
+    }, [filteredUnpaidRecords, sortStatus, page, pageSize]);
 
     //paid
     useEffect(() => {
-        // Ensure the data is sorted initially and when data updates
-        const sortedData = [...paidRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
-        setPaidRecordsData(sortedData.slice(0, pageSize));
-    }, [paidRecords]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortedData = [...paidRecords].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+        const lowerSearch = search.toLowerCase();
+        const filtered = paidRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
+        setFilteredPaidRecords(filtered);
 
-        setPaidRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, paidRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = paidRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortedData = [...filteredData].sort((a, b) =>
-            sortStatus.direction === 'asc'
-                ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
-                : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
-        );
-
-        setPaidRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, paidRecords, sortStatus]);
+    }, [search, paidRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredPaidRecords, sortStatus);
+
+        setPaidRecordsData(sortedData.slice(start, end));
+    }, [filteredPaidRecords, sortStatus, page, pageSize]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -4055,7 +4039,7 @@ useEffect(() => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={rejectedRecords.length}
+                                                    totalRecords={filteredRejectedRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -4517,7 +4501,7 @@ useEffect(() => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={unbilledRecords.length}
+                                                    totalRecords={filteredUnbilledRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -5008,7 +4992,7 @@ useEffect(() => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={pendingRecords.length}
+                                                    totalRecords={filteredPendingRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -5386,7 +5370,7 @@ useEffect(() => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={clearedRecords.length}
+                                                    totalRecords={filteredClearedRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -5776,7 +5760,7 @@ useEffect(() => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={correactionRecords.length}
+                                                    totalRecords={filteredCorreactionRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -6127,7 +6111,7 @@ useEffect(() => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={unpaidRecords.length}
+                                                    totalRecords={filteredUnpaidRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -6496,7 +6480,7 @@ useEffect(() => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={paidRecords.length}
+                                                    totalRecords={filteredPaidRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}

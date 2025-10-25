@@ -57,6 +57,19 @@ const Taxi: React.FC = () => {
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+
+    //filtered
+    const [filteredAssignedRecords, setFilteredAssignedRecords] = useState<RowData[]>([]);
+    const [filteredUnassignedRecords, setFilteredUnassignedRecords] = useState<RowData[]>([]);
+    const [filteredArchivedRecords, setFilteredArchivedRecords] = useState<RowData[]>([]);
+    const [filteredCancelledRecords, setFilteredCancelledRecords] = useState<RowData[]>([]);
+    const [filteredSpocapproRecords, setFilteredSpocapproRecords] = useState<RowData[]>([]);
+    const [filteredAdminapproRecords, setFilteredAdminapproRecords] = useState<RowData[]>([]);
+    const [filteredUnbilledRecords, setFilteredUnbilledRecords] = useState<RowData[]>([]);
+    const [filteredPendingRecords, setFilteredPendingRecords] = useState<RowData[]>([]);
+    const [filteredBillunpaidRecords, setFilteredBillunpaidRecords] = useState<RowData[]>([]);
+    const [filteredBillpaidRecords, setFilteredBillpaidRecords] = useState<RowData[]>([]);
+
     const [assignedRecords, setAssignedRecords] = useState<RowData[]>([]);
     const [unassignedRecords, setUnassignedRecords] = useState<RowData[]>([]);
     const [archivedRecords, setArchivedRecords] = useState<RowData[]>([]);
@@ -423,32 +436,76 @@ const Taxi: React.FC = () => {
         });
     };
 
+    const sortRecords = (data: any, sortStatus: any) => {
+        if (!sortStatus.columnAccessor) return data;
+
+        const { columnAccessor, direction } = sortStatus;
+
+        return [...data].sort((a, b) => {
+            const aVal = a[columnAccessor];
+            const bVal = b[columnAccessor];
+
+            // Handle null/undefined values
+            if (aVal == null && bVal == null) return 0;
+            if (aVal == null) return 1;
+            if (bVal == null) return -1;
+
+            // Handle numbers
+            if (!isNaN(aVal) && !isNaN(bVal)) {
+                return direction === 'asc' ? aVal - bVal : bVal - aVal;
+            }
+
+            // Handle dates
+            const aDate = new Date(aVal);
+            const bDate = new Date(bVal);
+            if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
+                return direction === 'asc' ? aDate.getTime() - bDate.getTime() : bDate.getTime() - aDate.getTime();
+            }
+
+            // Handle strings
+            const aStr = aVal.toString().toLowerCase();
+            const bStr = bVal.toString().toLowerCase();
+
+            if (aStr < bStr) return direction === 'asc' ? -1 : 1;
+            if (aStr > bStr) return direction === 'asc' ? 1 : -1;
+            return 0;
+        });
+    };
+
     //Unassigned
     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || 'pickup_datetime';
-        const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
-        setUnassignedRecordsData(sortedData.slice(0, pageSize));
-    }, [unassignedRecords, JourneysortStatus, pageSize]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = unassignedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredUnassignedRecords(filtered);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortColumn = JourneysortStatus.columnAccessor || 'pickup_datetime';
-        const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
-
-        setUnassignedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, unassignedRecords, JourneysortStatus]);
-
-    useEffect(() => {
-        const filteredData = unassignedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortColumn = JourneysortStatus.columnAccessor || 'pickup_datetime';
-        const sortedData = sortData(filteredData, sortColumn, JourneysortStatus.direction);
-
-        setUnassignedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, unassignedRecords, JourneysortStatus]);
+    }, [search, unassignedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredUnassignedRecords, sortStatus);
+
+        setUnassignedRecordsData(sortedData.slice(start, end));
+    }, [filteredUnassignedRecords, sortStatus, page, pageSize]);
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -459,30 +516,38 @@ const Taxi: React.FC = () => {
 
     //Assigned
     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || 'pickup_datetime';
-        const sortedData = sortData(assignedRecords, sortColumn, JourneysortStatus.direction);
-        setAssignedRecordsData(sortedData.slice(0, pageSize));
-    }, [assignedRecords, JourneysortStatus, pageSize]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = assignedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredAssignedRecords(filtered);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortColumn = JourneysortStatus.columnAccessor || 'pickup_datetime';
-        const sortedData = sortData(assignedRecords, sortColumn, JourneysortStatus.direction);
-
-        setAssignedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, assignedRecords, JourneysortStatus]);
-
-    useEffect(() => {
-        const filteredData = assignedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortColumn = JourneysortStatus.columnAccessor || 'pickup_datetime';
-        const sortedData = sortData(filteredData, sortColumn, JourneysortStatus.direction);
-
-        setAssignedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, assignedRecords, JourneysortStatus]);
+    }, [search, assignedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredAssignedRecords, sortStatus);
+
+        setAssignedRecordsData(sortedData.slice(start, end));
+    }, [filteredAssignedRecords, sortStatus, page, pageSize]);
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -493,30 +558,38 @@ const Taxi: React.FC = () => {
 
     //Archived
     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
-        setArchivedRecordsData(sortedData.slice(0, pageSize));
-    }, [archivedRecords, sortStatus, pageSize]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = archivedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredArchivedRecords(filtered);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
-
-        setArchivedRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, archivedRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = archivedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-
-        setArchivedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, archivedRecords, sortStatus]);
+    }, [search, archivedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredArchivedRecords, sortStatus);
+
+        setArchivedRecordsData(sortedData.slice(start, end));
+    }, [filteredArchivedRecords, sortStatus, page, pageSize]);
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -614,30 +687,38 @@ const Taxi: React.FC = () => {
 
     //Cancelled
     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
-        setCancelledRecordsData(sortedData.slice(0, pageSize));
-    }, [cancelledRecords, sortStatus, pageSize]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = cancelledRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredCancelledRecords(filtered);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
-
-        setCancelledRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, cancelledRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-
-        setCancelledRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, cancelledRecords, sortStatus]);
+    }, [search, cancelledRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredCancelledRecords, sortStatus);
+
+        setCancelledRecordsData(sortedData.slice(start, end));
+    }, [filteredCancelledRecords, sortStatus, page, pageSize]);
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -648,30 +729,38 @@ const Taxi: React.FC = () => {
 
     //Spocapproval
     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
-        setSpocapproRecordsData(sortedData.slice(0, pageSize));
-    }, [spocapproRecords, sortStatus, pageSize]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = spocapproRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredSpocapproRecords(filtered);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
-
-        setSpocapproRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, spocapproRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = spocapproRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-
-        setSpocapproRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, spocapproRecords, sortStatus]);
+    }, [search, spocapproRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredSpocapproRecords, sortStatus);
+
+        setSpocapproRecordsData(sortedData.slice(start, end));
+    }, [filteredSpocapproRecords, sortStatus, page, pageSize]);
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -682,30 +771,38 @@ const Taxi: React.FC = () => {
 
     //admin
     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
-        setAdminapproRecordsData(sortedData.slice(0, pageSize));
-    }, [adminapproRecords, sortStatus, pageSize]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = adminapproRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredAdminapproRecords(filtered);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
-
-        setAdminapproRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, adminapproRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = adminapproRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-
-        setAdminapproRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, adminapproRecords, sortStatus]);
+    }, [search, adminapproRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredAdminapproRecords, sortStatus);
+
+        setAdminapproRecordsData(sortedData.slice(start, end));
+    }, [filteredAdminapproRecords, sortStatus, page, pageSize]);
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -716,30 +813,39 @@ const Taxi: React.FC = () => {
 
     //Unbilled
     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
-        setUnbilledRecordsData(sortedData.slice(0, pageSize));
-    }, [unbilledRecords, sortStatus, pageSize]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = unbilledRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredUnbilledRecords(filtered);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
-
-        setUnbilledRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, unbilledRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = unbilledRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-
-        setUnbilledRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, unbilledRecords, sortStatus]);
+    }, [search, unbilledRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredUnbilledRecords, sortStatus);
+
+        setUnbilledRecordsData(sortedData.slice(start, end));
+    }, [filteredUnbilledRecords, sortStatus, page, pageSize]);
+
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Approver_1/Taxi/view/${rowData.id}`, { state: { rowData } });
@@ -749,30 +855,38 @@ const Taxi: React.FC = () => {
 
     //pending
     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
-        setPendingRecordsData(sortedData.slice(0, pageSize));
-    }, [pendingRecords, sortStatus, pageSize]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = pendingRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredPendingRecords(filtered);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
-
-        setPendingRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, pendingRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = pendingRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-
-        setPendingRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, pendingRecords, sortStatus]);
+    }, [search, pendingRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredPendingRecords, sortStatus);
+
+        setPendingRecordsData(sortedData.slice(start, end));
+    }, [filteredPendingRecords, sortStatus, page, pageSize]);
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -782,30 +896,38 @@ const Taxi: React.FC = () => {
     };
     //billunpiad
     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
-        setBillunpaidRecordsData(sortedData.slice(0, pageSize));
-    }, [billunpaidRecords, sortStatus, pageSize]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = billunpaidRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredBillunpaidRecords(filtered);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
-
-        setBillunpaidRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, billunpaidRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = billunpaidRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-
-        setBillunpaidRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, billunpaidRecords, sortStatus]);
+    }, [search, billunpaidRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredBillunpaidRecords, sortStatus);
+
+        setBillunpaidRecordsData(sortedData.slice(start, end));
+    }, [filteredBillunpaidRecords, sortStatus, page, pageSize]);
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -816,30 +938,39 @@ const Taxi: React.FC = () => {
 
     //Billpaid
     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
-        setBillpaidRecordsData(sortedData.slice(0, pageSize));
-    }, [billpaidRecords, sortStatus, pageSize]);
+        const lowerSearch = search.toLowerCase();
+        const filtered = billpaidRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.tour_type,
+                item.user_name,
+                item.created_type,
+                item.pickup_location,
+                item.drop_location,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.billing_entity,
+                item.bill_reference_no,
+                item.Approve,
+                item.Reject_booking,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredBillpaidRecords(filtered);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
-
-        setBillpaidRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, billpaidRecords, sortStatus]);
-
-    useEffect(() => {
-        const filteredData = billpaidRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        const sortColumn = sortStatus.columnAccessor || 'booking_date';
-        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-
-        setBillpaidRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [search, billpaidRecords, sortStatus]);
+    }, [search, billpaidRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredBillpaidRecords, sortStatus);
+
+        setBillpaidRecordsData(sortedData.slice(start, end));
+    }, [filteredBillpaidRecords, sortStatus, page, pageSize]);
+
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Approver_1/Taxi/view/${rowData.id}`, { state: { rowData } });
@@ -1829,7 +1960,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={unassignedRecords.length}
+                                                    totalRecords={filteredUnassignedRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -2113,7 +2244,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={assignedRecords.length}
+                                                    totalRecords={filteredAssignedRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -2503,7 +2634,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={archivedRecords.length}
+                                                    totalRecords={filteredArchivedRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -2887,7 +3018,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={cancelledRecords.length}
+                                                    totalRecords={filteredCancelledRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -3292,7 +3423,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={spocapproRecords.length}
+                                                    totalRecords={filteredSpocapproRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -3611,7 +3742,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={adminapproRecords.length}
+                                                    totalRecords={filteredAdminapproRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -3950,7 +4081,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={unbilledRecords.length}
+                                                    totalRecords={filteredUnbilledRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -4269,7 +4400,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={pendingRecords.length}
+                                                    totalRecords={filteredPendingRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -4573,7 +4704,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={billunpaidRecords.length}
+                                                    totalRecords={filteredBillunpaidRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -4876,7 +5007,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={billpaidRecords.length}
+                                                    totalRecords={filteredBillpaidRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}

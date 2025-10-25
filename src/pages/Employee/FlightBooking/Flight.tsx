@@ -38,6 +38,11 @@ const Flight: React.FC = () => {
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const [filteredCurrentRecords, setFilteredCurrentRecords] = useState<RowData[]>([]);
+    const [filteredUpcomingRecords, setFilteredUpcomingRecords] = useState<RowData[]>([]);
+    const [filteredArchivedRecords, setFilteredArchivedRecords] = useState<RowData[]>([]);
+    const [filteredCancelledRecords, setFilteredCancelledRecords] = useState<RowData[]>([]);
+
     const [currentRecords, setCurrentRecords] = useState<RowData[]>([]);
     const [upcomingRecords, setUpcomingRecords] = useState<RowData[]>([]);
     const [archivedRecords, setArchivedRecords] = useState<RowData[]>([]);
@@ -199,25 +204,129 @@ const Flight: React.FC = () => {
         }
     };
 
-    useEffect(() => {
-        // Step 1: Sort the Current records by booking date
-        const sortedData = [...currentRecords].sort((a, b) => {
-            const dateA = new Date(a.booking_date).getTime();
-            const dateB = new Date(b.booking_date).getTime();
+    const sortRecords = (data: any, sortStatus: any) => {
+        if (!sortStatus.columnAccessor) return data;
 
-            if (isNaN(dateA) || isNaN(dateB)) return 0; // Handle invalid dates
+        const { columnAccessor, direction } = sortStatus;
 
-            return JourneysortStatus.direction === 'asc' ? dateA - dateB : dateB - dateA;
+        return [...data].sort((a, b) => {
+            const aVal = a[columnAccessor];
+            const bVal = b[columnAccessor];
+
+            // Handle null/undefined values
+            if (aVal == null && bVal == null) return 0;
+            if (aVal == null) return 1;
+            if (bVal == null) return -1;
+
+            // Handle numbers
+            if (!isNaN(aVal) && !isNaN(bVal)) {
+                return direction === 'asc' ? aVal - bVal : bVal - aVal;
+            }
+
+            // Handle dates
+            const aDate = new Date(aVal);
+            const bDate = new Date(bVal);
+            if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
+                return direction === 'asc' ? aDate.getTime() - bDate.getTime() : bDate.getTime() - aDate.getTime();
+            }
+
+            // Handle strings
+            const aStr = aVal.toString().toLowerCase();
+            const bStr = bVal.toString().toLowerCase();
+
+            if (aStr < bStr) return direction === 'asc' ? -1 : 1;
+            if (aStr > bStr) return direction === 'asc' ? 1 : -1;
+            return 0;
         });
+    };
 
-        // Step 2: Apply search filter on the sorted data
-        const filteredData = sortedData.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+    //Current
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = currentRecords.filter((item) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.from_city, item.to_city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
+        setFilteredCurrentRecords(filtered);
 
-        // Step 3: Apply pagination on the filtered data
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setCurrentData(filteredData.slice(from, to));
-    }, [JourneysortStatus, search, page, pageSize, currentRecords]);
+        setPage(1);
+    }, [search, currentRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredCurrentRecords, sortStatus);
+
+        setCurrentData(sortedData.slice(start, end));
+    }, [filteredCurrentRecords, sortStatus, page, pageSize]);
+
+    //Upcoming
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = upcomingRecords.filter((item) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.from_city, item.to_city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
+        setFilteredUpcomingRecords(filtered);
+
+        setPage(1);
+    }, [search, upcomingRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredUpcomingRecords, sortStatus);
+
+        setUpcomingData(sortedData.slice(start, end));
+    }, [filteredUpcomingRecords, sortStatus, page, pageSize]);
+
+    //Achived
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = archivedRecords.filter((item) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.from_city, item.to_city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
+        setFilteredArchivedRecords(filtered);
+
+        setPage(1);
+    }, [search, archivedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredArchivedRecords, sortStatus);
+
+        setArchivedData(sortedData.slice(start, end));
+    }, [filteredArchivedRecords, sortStatus, page, pageSize]);
+
+    //Cancelled
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = cancelledRecords.filter((item) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.from_city, item.to_city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
+                value?.toString().toLowerCase().includes(lowerSearch)
+            )
+        );
+        setFilteredCancelledRecords(filtered);
+
+        setPage(1);
+    }, [search, cancelledRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredCancelledRecords, sortStatus);
+
+        setCancelledData(sortedData.slice(start, end));
+    }, [filteredCancelledRecords, sortStatus, page, pageSize]);
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -273,26 +382,6 @@ const Flight: React.FC = () => {
         }
     };
 
-    useEffect(() => {
-        // Step 1: Sort the archived records by booking date
-        const sortedData = [...upcomingRecords].sort((a, b) => {
-            const dateA = new Date(a.departure_date).getTime();
-            const dateB = new Date(b.departure_date).getTime();
-
-            if (isNaN(dateA) || isNaN(dateB)) return 0; // Handle invalid dates
-
-            return JourneysortStatus.direction === 'asc' ? dateA - dateB : dateB - dateA;
-        });
-
-        // Step 2: Apply search filter on the sorted data
-        const filteredData = sortedData.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        // Step 3: Apply pagination on the filtered data
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setUpcomingData(filteredData.slice(from, to));
-    }, [JourneysortStatus, search, page, pageSize, upcomingRecords]);
-
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Employee/Flight/view/${rowData.id}`, { state: { rowData } });
@@ -347,26 +436,6 @@ const Flight: React.FC = () => {
         }
     };
 
-    useEffect(() => {
-        // Step 1: Sort the archived records by booking date
-        const sortedData = [...archivedRecords].sort((a, b) => {
-            const dateA = new Date(a.booking_datetime).getTime();
-            const dateB = new Date(b.booking_datetime).getTime();
-
-            if (isNaN(dateA) || isNaN(dateB)) return 0; // Handle invalid dates
-
-            return sortStatus.direction === 'asc' ? dateA - dateB : dateB - dateA;
-        });
-
-        // Step 2: Apply search filter on the sorted data
-        const filteredData = sortedData.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        // Step 3: Apply pagination on the filtered data
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setArchivedData(filteredData.slice(from, to));
-    }, [sortStatus, search, page, pageSize, archivedRecords]);
-
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Employee/Flight/view/${rowData.id}`, { state: { rowData } });
@@ -420,26 +489,6 @@ const Flight: React.FC = () => {
             // console.error('Error fetching data');
         }
     };
-
-    useEffect(() => {
-        // Step 1: Sort the archived records by booking date
-        const sortedData = [...cancelledRecords].sort((a, b) => {
-            const dateA = new Date(a.booking_datetime).getTime();
-            const dateB = new Date(b.booking_datetime).getTime();
-
-            if (isNaN(dateA) || isNaN(dateB)) return 0; // Handle invalid dates
-
-            return sortStatus.direction === 'asc' ? dateA - dateB : dateB - dateA;
-        });
-
-        // Step 2: Apply search filter on the sorted data
-        const filteredData = sortedData.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
-
-        // Step 3: Apply pagination on the filtered data
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setCancelledData(filteredData.slice(from, to));
-    }, [sortStatus, search, page, pageSize, cancelledRecords]);
 
     //Datatable Sorting
 
@@ -1098,7 +1147,7 @@ const Flight: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={currentRecords.length}
+                                                    totalRecords={filteredCurrentRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -1448,7 +1497,7 @@ const Flight: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={upcomingRecords.length}
+                                                    totalRecords={filteredUpcomingRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -1763,7 +1812,7 @@ const Flight: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={archivedRecords.length}
+                                                    totalRecords={filteredArchivedRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
@@ -2118,7 +2167,7 @@ const Flight: React.FC = () => {
                                                             },
                                                         },
                                                     ]}
-                                                    totalRecords={cancelledRecords.length}
+                                                    totalRecords={filteredCancelledRecords.length}
                                                     recordsPerPage={pageSize}
                                                     page={page}
                                                     onPageChange={(p) => setPage(p)}
