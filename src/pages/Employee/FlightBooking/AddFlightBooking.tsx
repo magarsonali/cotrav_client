@@ -17,6 +17,12 @@ import IconLoader from '../../../components/Icon/IconLoader';
 import IconX from '../../../components/Icon/IconX';
 
 // import { Form, Input, useFormState } from 'informed';
+interface FlyerDetail {
+    airline_name: string;
+    loyalty_number: string;
+    frequent_flyer_no: string;
+    people_name: string;
+}
 
 interface InputState {
     [key: string]: string | undefined;
@@ -383,10 +389,44 @@ const AddTaxiBookings: React.FC = () => {
     };
 
     const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
+    const [flyerDetails, setFlyerDetails] = useState<FlyerDetail[]>([]);
+    const [modal6, setModal6] = useState(false);
+    useEffect(() => {
+        FetchFlightFrequency();
+    }, []);
+    const FetchFlightFrequency = async () => {
+        try {
+            if (employee_id) {
+                // const people_ids = [employee_id];
 
+                const formData = new URLSearchParams();
+                formData.append('people_ids[]', employee_id.toString());
+
+                const response = await fetch(`${API_BASE_URL}/flights/isFrequentFlyerAvailable`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+                const data = await response.json();
+                console.log('Flight frequency settings:', data);
+                if (data.success === '1') {
+                    setFlyerDetails(data.response.frequent_flyer_details);
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching flight frequency:', error);
+        }
+    };
+const handleConfirm = async () => {
+    setModal1(false);
+    setModal6(true);
+};
     const OnSubmit = async () => {
         // if(!validateForm(employeeDetails)) return false;
         try {
+            // setModal6(false);
             setButtonDisabled(true); // Disable the button
             // console.log(admin_id);
 
@@ -790,6 +830,7 @@ const AddTaxiBookings: React.FC = () => {
     const handleClear = () => {
         setModal1(false);
         setModal2(false);
+        setModal6(false);
     };
     const requiredFields = ['Trip_Type', 'class', 'from_city', 'to_city', 'departure_date', 'Preferred', 'bookingReason'];
 
@@ -837,21 +878,22 @@ const AddTaxiBookings: React.FC = () => {
     };
     return (
         <>
-                {loading3 && (
-                            <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                                <div className=" theme loader mb-4">
-                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                                </div>
-                                <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
-                            </div>
-                        )}
-                        {loading2 && (
-                            <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                                <div className=" theme loader mb-4">
-                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                                </div>
-                            </div>
-                        )}
+            {loading3 && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
+                </div>
+            )}
+            {loading2 && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                </div>
+            )}
+
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
                     <Dialog as="div" open={modal2} onClose={() => {}}>
@@ -1043,6 +1085,92 @@ const AddTaxiBookings: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            {/* <div className="mb-5">
+                <Transition appear show={modal6} as={Fragment}>
+                    <Dialog as="div" open={modal6} onClose={() => {}}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Flight Frequency</div>
+
+                                            <button
+                                                type="button"
+                                                className="text-white-dark hover:text-dark"
+                                                style={{ color: 'red' }}
+                                                onClick={() => {
+                                                    handleClear();
+                                                }}
+                                            >
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-2">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th className="mb-5 mr-5 text-xs">Airline Name</th>
+                                                        <th className="mb-5 mr-5 text-xs">Loyalty Number</th>
+                                                        <th className="mb-5 mr-5 text-xs">Frequent Flyer No</th>
+                                                        <th className="mb-5 mr-5 text-xs">People Name</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="table_border">
+                                                    {flyerDetails && flyerDetails.length > 0 ? (
+                                                        flyerDetails.map((item, index) => (
+                                                            <tr key={index}>
+                                                                <td className="text-xs">{item.airline_name}</td>
+                                                                <td className="text-xs">{item.loyalty_number}</td>
+                                                                <td className="text-xs">{item.frequent_flyer_no}</td>
+                                                                <td className="text-xs">{item.people_name}</td>
+                                                            </tr>
+                                                        ))
+                                                    ) : (
+                                                        <tr>
+                                                            <td colSpan={4} className="text-center text-xs text-gray-400">
+                                                                No frequent flyer details found
+                                                            </td>
+                                                        </tr>
+                                                    )}
+                                                </tbody>
+                                            </table>
+                                            <div className="mt-8 flex items-center justify-end gap-2">
+                                                <button type="button" className="btn btn-success" onClick={OnSubmit}>
+                                                    Proceed
+                                                </button>
+                                                <button type="button" className="btn btn-danger" onClick={() => setModal6(false)}>
+                                                    Close
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div> */}
             <div>
                 <div className="mb-5">
                     <Transition appear show={modal1} as={Fragment}>
@@ -1177,7 +1305,10 @@ const AddTaxiBookings: React.FC = () => {
                                                     >
                                                         Back
                                                     </button>
-                                                    <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
+                                                    {/* <button type="button" className="btn btn-success success test2" onClick={handleConfirm} disabled={buttonDisabled}>
+                                                        Confirm
+                                                    </button> */}
+                                                        <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
                                                         Confirm
                                                     </button>
                                                 </div>
@@ -1192,10 +1323,10 @@ const AddTaxiBookings: React.FC = () => {
                 {employee_is_flight ? (
                     <div className="panel" id="justify_pills">
                         {loading ? ( // Display loader if loading state is true
-                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                                                <div className="theme loader mb-4">
-                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                                                </div>
+                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                <div className="theme loader mb-4">
+                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                </div>
                             </div>
                         ) : (
                             <>

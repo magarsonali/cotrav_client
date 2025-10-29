@@ -1460,7 +1460,9 @@ const Flight: React.FC = () => {
                                                     <thead>
                                                         <tr className="theme_color-200" style={{ fontSize: '12px' }}>
                                                             <th className="border border-gray-300 theme_color text-white px-1 py-1">Select</th>
+
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2">Flight Name</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2">Flight Type</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2">Departure</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2">Arrival</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2">Via</th>
@@ -1557,6 +1559,14 @@ const Flight: React.FC = () => {
                                                                                     </div>
                                                                                 </div>
                                                                             </td>
+                                                                            <td className="border border-gray-300 text-xs px-2 py-2 text-center font-semibold">
+                                                                                {firstFlight.onward_flight_req_id ? (
+                                                                                    <span className="text-blue-600">Return</span>
+                                                                                ) : (
+                                                                                    <span className="text-green-600">Onward</span>
+                                                                                )}
+                                                                            </td>
+
                                                                             <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
                                                                                 {formatDate(firstFlight.departure_time)}
                                                                                 <br />
