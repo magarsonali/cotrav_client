@@ -421,12 +421,20 @@ const AddTaxiBookings: React.FC = () => {
     };
 const handleConfirm = async () => {
     setModal1(false);
+    if(flyerDetails.length>0){
+        console.log('hello');
+
     setModal6(true);
+    }
+    else{
+        OnSubmit();
+    }
+
 };
     const OnSubmit = async () => {
         // if(!validateForm(employeeDetails)) return false;
         try {
-            // setModal6(false);
+            setModal6(false);
             setButtonDisabled(true); // Disable the button
             // console.log(admin_id);
 
@@ -1085,7 +1093,7 @@ const handleConfirm = async () => {
                     </Dialog>
                 </Transition>
             </div>
-            {/* <div className="mb-5">
+            <div className="mb-5">
                 <Transition appear show={modal6} as={Fragment}>
                     <Dialog as="div" open={modal6} onClose={() => {}}>
                         <Transition.Child
@@ -1170,7 +1178,7 @@ const handleConfirm = async () => {
                         </div>
                     </Dialog>
                 </Transition>
-            </div> */}
+            </div>
             <div>
                 <div className="mb-5">
                     <Transition appear show={modal1} as={Fragment}>
@@ -1305,12 +1313,12 @@ const handleConfirm = async () => {
                                                     >
                                                         Back
                                                     </button>
-                                                    {/* <button type="button" className="btn btn-success success test2" onClick={handleConfirm} disabled={buttonDisabled}>
-                                                        Confirm
-                                                    </button> */}
-                                                        <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
+                                                    <button type="button" className="btn btn-success success test2" onClick={handleConfirm} disabled={buttonDisabled}>
                                                         Confirm
                                                     </button>
+                                                        {/* <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
+                                                        Confirm
+                                                    </button> */}
                                                 </div>
                                             </div>
                                         </Dialog.Panel>

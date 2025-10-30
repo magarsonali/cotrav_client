@@ -133,42 +133,42 @@ const [flyerDetails, setFlyerDetails] = useState<FlyerDetail[]>([]);
   const [loading, setLoading] = useState(false);
 
   // Fetch frequent flyer details only if employee
-//   useEffect(() => {
-//     const fetchFrequentFlyerDetails = async () => {
-//       try {
-//         if(access_token){
+  useEffect(() => {
+    const fetchFrequentFlyerDetails = async () => {
+      try {
+        if(access_token){
     
         
-//         setLoading(true);
-//         const formData = new URLSearchParams();
-//         formData.append('access_token', access_token);
-//         const response = await fetch(
-//           "https://demo.taxivaxi.com/api/employee/getPeopleFrequentFlyerDetails",
-//           {
-//             method: 'POST',
-//                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-//                     body: formData.toString(),
-//           }
-//         );
-//         const data = await response.json();
+        setLoading(true);
+        const formData = new URLSearchParams();
+        formData.append('access_token', access_token);
+        const response = await fetch(
+          "https://demo.taxivaxi.com/api/employee/getPeopleFrequentFlyerDetails",
+          {
+            method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString(),
+          }
+        );
+        const data = await response.json();
 
-//         if (data.success === "1" && data.response?.frequent_flyer_details) {
-//           setFlyerDetails(data.response.frequent_flyer_details);
-//         } else {
-//           setFlyerDetails([]);
-//         }
-//     }
-//       } catch (error) {
-//         console.error("Error fetching frequent flyer details:", error);
-//       } finally {
-//         setLoading(false);
-//       }
-//     };
+        if (data.success === "1" && data.response?.frequent_flyer_details) {
+          setFlyerDetails(data.response.frequent_flyer_details);
+        } else {
+          setFlyerDetails([]);
+        }
+    }
+      } catch (error) {
+        console.error("Error fetching frequent flyer details:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-//     if (userRole === "employee") {
-//       fetchFrequentFlyerDetails();
-//     }
-//   }, [userRole]);
+    if (userRole === "employee") {
+      fetchFrequentFlyerDetails();
+    }
+  }, [userRole]);
     const handleSubmit = async (event: any) => {
         event.preventDefault();
         if (!access_token) {
@@ -818,49 +818,52 @@ const [flyerDetails, setFlyerDetails] = useState<FlyerDetail[]>([]);
                         </div>
                     </div>
                 </div>
-                {/* {userRole == 'employee' &&(
-     <div className="px-5">
-        <div className="panel lg:col-span-2 xl:col-span-3 bg-white shadow-md rounded-lg p-6 dark:bg-gray-800 mt-5 mb-5">
-        <div className="mb-5">
-          <h5 className="font-semibold text-lg dark:text-white-light">
-            Frequent Flyer 
-          </h5>
-        </div>
+                {userRole === 'employee' && flyerDetails?.length > 0 && (
+  <div className="px-5">
+    <div className="panel lg:col-span-2 xl:col-span-3 bg-white shadow-md rounded-lg p-6 dark:bg-gray-800 mt-5 mb-5">
+      <div className="mb-5">
+        <h5 className="font-semibold text-lg dark:text-white-light">
+          Frequent Flyer
+        </h5>
+      </div>
 
-        {loading ? (
-          <p className="text-center text-gray-500">Loading details...</p>
-        ) : flyerDetails.length > 0 ? (
-          <div className="space-y-4">
-            {flyerDetails.map((item, index) => (
-              <div
-                key={index}
-                className="border border-[#ebedf2] rounded dark:bg-[#1b2e4b] dark:border-0"
-              >
-                <div className="flex items-center justify-between p-4 py-2">
-                  <div className="grid place-content-center w-9 h-9 rounded-md bg-secondary-light dark:bg-secondary text-secondary dark:text-secondary-light">
-                    <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '30px' }} className='profile-icon' />
-                  </div>
-                  <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
-                    <h6 className="text-white-dark text-[13px] dark:text-white-dark">
-                      {item.airline_name}
-                      <span className="block text-base text-[#515365] dark:text-white-light">
-                        Loyalty No: {item.loyalty_number}
-                      </span>
-                    </h6>
-                    <p className="ltr:ml-auto rtl:mr-auto text-secondary">
-                      {item.frequent_flyer_no}
-                    </p>
-                  </div>
+      {loading ? (
+        <p className="text-center text-gray-500">Loading details...</p>
+      ) : (
+        <div className="space-y-4">
+          {flyerDetails.map((item, index) => (
+            <div
+              key={index}
+              className="border border-[#ebedf2] rounded dark:bg-[#1b2e4b] dark:border-0"
+            >
+              <div className="flex items-center justify-between p-4 py-2">
+                <div className="grid place-content-center w-9 h-9 rounded-md bg-secondary-light dark:bg-secondary text-secondary dark:text-secondary-light">
+                  <FontAwesomeIcon
+                    icon={faPlaneDeparture}
+                    style={{ width: '30px' }}
+                    className="profile-icon"
+                  />
+                </div>
+                <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
+                  <h6 className="text-white-dark text-[13px] dark:text-white-dark">
+                    {item.airline_name}
+                    <span className="block text-base text-[#515365] dark:text-white-light">
+                      Loyalty No: {item.loyalty_number}
+                    </span>
+                  </h6>
+                  <p className="ltr:ml-auto rtl:mr-auto text-secondary">
+                     Frequent Flyer No <br></br>{item.frequent_flyer_no}
+                  </p>
                 </div>
               </div>
-            ))}
-          </div>
-        ) : (
-          <p className="text-gray-500">No frequent flyer details found.</p>
-        )}
-      </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
-                )} */}
+  </div>
+)}
+
                     
                 {(userRole == 'spoc' || userRole == 'employee') ? (
                 <div className=" grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 px-8 md:px-4 gap-8 mb-2">
