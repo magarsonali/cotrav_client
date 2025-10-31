@@ -22,6 +22,8 @@ import * as XLSX from 'xlsx';
 import IconUser from '../../components/Icon/IconUser';
 import useAuth from '../UseAuth';
 import CreatableSelect from 'react-select/creatable';
+// import { IconEye } from './@tabler/icons-react';
+
 
 interface RowData {
     [key: string]: string;
@@ -156,6 +158,13 @@ const Employee: React.FC = () => {
         // Fetch data from API
         fetchData();
     }, []);
+
+    const handleViewClick = (rowData: any) => {
+   
+
+    console.log("Viewing details of:", rowData);
+
+};
 
     const handleInputChange = (field: keyof InputState, value: string) => {
         if (field === 'aadhar_card_number') {
@@ -2017,6 +2026,34 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                         }
                                     },
                                 },
+                                {
+    accessor: 'details',
+    title: 'Details',
+    sortable: false,
+    render: (rowData: any) => {
+        const isMobileView = window.innerWidth <= 768;
+        if (isMobileView) {
+            return (
+                <div className="table-row">
+                    <span className="label">Details </span>
+                    <span
+                        className="data"
+                        onClick={() => handleViewClick(rowData)}
+                    >
+                    
+                    </span>
+                </div>
+            );
+        } else {
+            return (
+                <div onClick={() => handleViewClick(rowData)}>
+                
+                </div>
+            );
+        }
+    },
+},
+
                             ]}
                             totalRecords={filteredRecords.length}
                             recordsPerPage={pageSize}

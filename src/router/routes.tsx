@@ -9,6 +9,7 @@ const Esclation = lazy(() => import('../pages/EscalationMatrix'));
 const Innovativelogin = lazy(() => import('../pages/Innovativelogin'));
 const GetitRentLogin = lazy (() => import('../pages/GetitRentLogin'));
 const Tcslogin = lazy(() => import('../pages/TCSlogin'));
+
 //ADMIN
 const Admindashboard = lazy(() => import('../pages/Admin/AdminDashboard'));
 const AdminTaxi = lazy(() => import('../pages/Admin/TaxiBooking/Taxi'));
@@ -38,9 +39,12 @@ const AdminFlightDetail = lazy(() => import('../pages/Admin/FlightBooking/Flight
 const AdminFlightInvoiceDetail = lazy(() => import('../pages/Admin/FlightBooking/FlightInvoiceDetail'));
 const AdminSearchFlight = lazy(() => import('../pages/Admin/FlightBooking/SearchFlight'));
 
+const AdminEmployeee = lazy(()=> import ('../pages/Admin/Employee/Employee'));
+const AdminDetails = lazy(() => import ('../pages/Admin/Employee/Details'));
+
 const AdminAssessmentCode = lazy(() => import('../pages/Admin/AssessmentCode'));
 const AdminBill = lazy(() => import('../pages/Admin/Bill'));
-const AdminEmployee = lazy(() => import('../pages/Admin/Employee'));
+// const AdminEmployee = lazy(() => import('../pages/Admin/Employee'));
 const AdminGroup = lazy(() => import('../pages/Admin/Group'));
 const AdminMeal = lazy(() => import('../pages/Admin/Meal'));
 const AdminRates = lazy(() => import('../pages/Admin/Rates'));
@@ -607,10 +611,10 @@ const routes = [
         path: '/Admin/Bills',
         element: <AdminBill />
     },
-    {
-        path: '/Admin/Employee',
-        element: <AdminEmployee />
-    },
+    // {
+    //     path: '/Admin/Employee',
+    //     element: <AdminEmployee />
+    // },
     {
         path: '/Admin/Group',
         element: <AdminGroup />
@@ -651,6 +655,16 @@ const routes = [
     {
         path: '/Admin/WaterBottle/view/:id',
         element: <Admin_WaterBottleDetails />,
+    },
+    //Employeee
+    {
+        path:'/Admin/Employee',
+        element: <AdminEmployeee/>,
+
+    },
+    {
+        path: '/Employee/Details',
+        element: <AdminDetails/>,
     },
     //Approver1
     //Taxi

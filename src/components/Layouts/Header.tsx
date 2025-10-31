@@ -754,15 +754,15 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${selected === '/Admin/Employee' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Employee')}>
+                                <li className={`menu nav-item relative ${selected === '/Admin/Employee' || selected === '/Employee/Details' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Employee')}>
                                     <NavLink to="/Admin/Employee" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
                                                 icon={faUser}
                                                 style={{ width: '13px' }}
-                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Employee' ? 'active-icon-color' : ''}`}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Employee' || selected === '/Employee/Details' ? 'active-icon-color' : ''}`}
                                             />
-                                            <span className={`px-1 test nav-color ${selected === '/Admin/Employee' ? 'active-text-color' : ''}`}>{t('Employee')}</span>
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Employee' || selected === '/Employee/Details' ? 'active-text-color' : ''}`}>{t('Employee')}</span>
                                         </div>
                                     </NavLink>
                                 </li>
