@@ -211,6 +211,7 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_has_assessment_codes`]: roleData.data.has_assessment_codes,
                     [`${lowerCaseRole}_has_project_code`]: roleData.data.has_project_code,
                     [`${lowerCaseRole}_has_auth_level`]: roleData.data.has_auth_level,
+                    
                     [`${lowerCaseRole}_has_single_employee`]: roleData.data.has_single_employee,
                     [`${lowerCaseRole}_is_outstation`]: roleData.data.is_outstation,
                     [`${lowerCaseRole}_is_radio`]: roleData.data.is_radio,
@@ -240,6 +241,7 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_ticket_price`]: roleData.data.show_ticket_price,
                     [`billing_date_basis`]: roleData.data.billing_date_basis,
                     [`hotel_service_date_basis`]: roleData.data.hotel_service_date_basis,
+                    [`has_auth_level_after_options`]: roleData.data.has_auth_level_after_options,
                 };
 
                 // Set localStorage values and log them
