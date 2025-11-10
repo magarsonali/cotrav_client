@@ -1,105 +1,68 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import { IRootState } from '../../../store';
-import Dropdown from '../../../components/Dropdown';
-import { setPageTitle } from '../../../store/themeConfigSlice';
+import React from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import IconPencilPaper from '../../../components/Icon/IconPencilPaper';
-import IconCoffee from '../../../components/Icon/IconCoffee';
-import IconCalendar from '../../../components/Icon/IconCalendar';
-import IconMapPin from '../../../components/Icon/IconMapPin';
 import IconMail from '../../../components/Icon/IconMail';
 import IconPhone from '../../../components/Icon/IconPhone';
 import IconTwitter from '../../../components/Icon/IconTwitter';
-import IconDribbble from '../../../components/Icon/IconDribbble';
-import IconGithub from '../../../components/Icon/IconGithub';
+import IconCalendar from '../../../components/Icon/IconCalendar';
+import IconPencilPaper from '../../../components/Icon/IconPencilPaper';
+import IconPaperclip from '../../../components/Icon/IconPaperclip';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBusSimple, faCab, faEye, faEyeSlash, faHotel, faPlaneDeparture, faTrainSubway } from '@fortawesome/free-solid-svg-icons';
 import IconShoppingBag from '../../../components/Icon/IconShoppingBag';
 import IconTag from '../../../components/Icon/IconTag';
 import IconCreditCard from '../../../components/Icon/IconCreditCard';
-import IconClock from '../../../components/Icon/IconClock';
-import IconHorizontalDots from '../../../components/Icon/IconHorizontalDots';
-import IconLaptop from '../../../components/Icon/IconLaptop';
-import IconBookmark from '../../../components/Icon/IconBookmark';
 import IconBook from '../../../components/Icon/IconBook';
-import IconUser from '../../../components/Icon/IconUser';
+import Swal from "sweetalert2";
 import { API_BASE_URL } from '../../API';
-import IconOpenBook from '../../../components/Icon/IconOpenBook';
-import useAuth from '../../UseAuth';
-import IconEye from '../../../components/Icon/IconEye';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBusSimple, faCab, faEye, faEyeSlash, faHotel, faPlaneDeparture, faTrainSubway } from '@fortawesome/free-solid-svg-icons';
-import IconPaperclip from '../../../components/Icon/IconPaperclip';
-interface InputState {
-    Current: string;
-    New: string;
-    Confirm: string;
+import IconX from '../../../components/Icon/IconX';
+
+
+
+interface FlyerDetail {
+    airline_name: string;
+    loyalty_number: string;
+    frequent_flyer_no: string;
 }
 
-const Details: React.FC = () => {
-    useAuth();
-    const dispatch = useDispatch();
-    useEffect(() => {
-        dispatch(setPageTitle('Profile'));
+const Details = () => {
+    const location = useLocation();
+const [employeeData, setEmployeeData] = useState<any>(null);
+
+    const ID = localStorage.getItem("people_id");
+    // console.log ("PEople ID", ID);
+    const [airlines, setAirlines] = useState<any[]>([]);
+    const [inputErrors, setInputErrors] = useState<any>({});
+    const access_token = localStorage.getItem("access_token");
+    const [showModal, setShowModal] = useState(false);
+    const [formData, setFormData] = useState({
+        airline_id: "",
+        airline_name: "",
+        loyalty_number: "",
+        frequent_flyer_no: "",
     });
-    const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
-    const access_token = localStorage.getItem('access_token');
-
-    const userEmail = localStorage.getItem('userEmail');
-
-    const contact = localStorage.getItem('contact');
-
-    const DefaultUser = localStorage.getItem('user');
-
     const navigate = useNavigate();
+    const [employee, setEmployee] = useState<any>(null);
+
+
     const [Taxi, setTaxi] = useState(0);
     const [Train, setTrain] = useState(0);
     const [Bus, setBus] = useState(0);
     const [Hotel, setHotel] = useState(0);
     const [Flight, setFlight] = useState(0);
-    const [total_uc, setTotal_uc] = useState(0);
-    const [total_tom, setTotal_tom] = useState(0);
-    const [total_pa, setTotal_pa] = useState(0);
-    const [total_user, setTotal_user] = useState(0);
-    const [total_booking, setTotal_booking] = useState(0);
-    const [currentPasswordVisible, setCurrentPasswordVisible] = useState(false);
-    const [newPasswordVisible, setNewPasswordVisible] = useState(false);
-    const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
-
-    const togglePasswordVisibility = (field: any, isVisible: any) => {
-        if (field === 'Current') {
-            setCurrentPasswordVisible(isVisible);
-        } else if (field === 'New') {
-            setNewPasswordVisible(isVisible);
-        } else if (field === 'Confirm') {
-            setConfirmPasswordVisible(isVisible);
-        }
-    };
-    const [InputValues, setInputValues] = useState<InputState>({
-        Current: '',
-        New: '',
-        Confirm: '',
-    });
-
-    const handleInputChange = (field: string, value: any) => {
-        setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
-    };
+    const currentRole = localStorage.getItem('currentRole');
+    const userName = localStorage.getItem(`${currentRole}_userName`) || '';
     const userRole = localStorage.getItem('userRole');
 
-    const UserRole2 = localStorage.getItem('spoc_access_token');
-    const UserRole3 = localStorage.getItem('approver1_access_token');
-    const UserRole4 = localStorage.getItem('approver2_access_token');
-    const UserRole1 = localStorage.getItem('admin_access_token');
-    const approver1_name = localStorage.getItem('approver1_name');
-    const approver1_contact = localStorage.getItem('approver1_contact');
-    const approver1_email = localStorage.getItem('approver1_email');
-    const approver2_name = localStorage.getItem('approver2_name');
-    const approver2_contact = localStorage.getItem('approver2_contact');
-    const approver2_email = localStorage.getItem('approver2_email');
-    const currentRole = localStorage.getItem('currentRole');
-    const spoc_name = localStorage.getItem(`${currentRole}_spoc_name`)||"";
-    const spoc_contact = localStorage.getItem(`${currentRole}_spoc_contact`)||"";
-    const spoc_email = localStorage.getItem(`${currentRole}_spoc_email`)||"";
-    const userName = localStorage.getItem(`${currentRole}_userName`) || '';
+    const [message, setMessage] = useState('');
+    const [message2, setMessage2] = useState('');
+    const [fadeOut, setFadeOut] = useState(false);
+    const userEmail = localStorage.getItem('userEmail');
+
+    const contact = localStorage.getItem('contact');
+
+    const [bookingData, setBookingData] = useState<any>(null);
+    const DefaultUser = localStorage.getItem('user');
     const is_bus = localStorage.getItem(`${currentRole}_is_bus`) == '1';
     const is_flight = localStorage.getItem(`${currentRole}_is_flight`) == '1';
     const is_hotel = localStorage.getItem(`${currentRole}_is_hotel`) == '1';
@@ -107,887 +70,835 @@ const Details: React.FC = () => {
     const is_outstation = localStorage.getItem(`${currentRole}_is_outstation`) == '1';
     const is_radio = localStorage.getItem(`${currentRole}_is_radio`) == '1';
     const is_train = localStorage.getItem(`${currentRole}_is_train`) == '1';
+
     const company_name = localStorage.getItem(`${currentRole}_company_name`);
-    const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) || '';
-    const UserRole5 = localStorage.getItem('access_token'); // employee token
     const Designation = localStorage.getItem('designation');
     const Band = localStorage.getItem('band');
-    ;
-  const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
-    const defaultFont = 'Nunito, sans-serif';
-    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
-  if (storedThemeColor) {
-    const themeColor = JSON.parse(storedThemeColor);
-    document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-    document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-    document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
-  }
 
-    const handleSubmit = async (event: any) => {
-        event.preventDefault();
-        if (!access_token) {
-            alert('Access token is missing.');
-            return;
+
+    const [flyerDetails, setFlyerDetails] = useState<FlyerDetail[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string>("");
+
+
+    useEffect(() => {
+        const fetchAirlines = async () => {
+            try {
+                setLoading(true);
+                const access_token = localStorage.getItem("access_token");
+
+                if (!access_token) {
+                    console.error("Access token missing");
+                    return;
+                }
+
+                const formData = new URLSearchParams();
+                formData.append("access_token", access_token);
+
+                const response = await fetch(
+                    "https://demo.taxivaxi.com/api/flights/getAllAirlines",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                        body: formData.toString(),
+                    }
+                );
+
+                const data = await response.json();
+
+                if (data.success === "1" && Array.isArray(data.response?.Airlines)) {
+                    setAirlines(data.response.Airlines);
+                } else {
+                    setAirlines([]);
+                }
+
+            } catch (error) {
+                console.error("Error fetching airlines:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        if (showModal) fetchAirlines();
+    }, [showModal]);
+
+
+
+    const handleAirlineSelect = (e: any) => {
+        const selectedId = e.target.value;
+        const selectedAirline = airlines.find((a) => a.id === selectedId);
+
+        setFormData((prev) => ({
+            ...prev,
+            airline_id: selectedId,
+            airline_name: selectedAirline ? selectedAirline.airline_name : "",
+        }));
+    };
+
+    useEffect(() => {
+        const fetchFrequentFlyerDetails = async () => {
+            try {
+                setLoading(true);
+                const ID = localStorage.getItem("people_id");
+
+                if (!ID) {
+                    console.warn("No people_id found in localStorage");
+                    return;
+                }
+
+                const formData = new URLSearchParams();
+                formData.append("people_id", ID);
+
+                const response = await fetch(
+                    "https://demo.taxivaxi.com/api/employee/getPeopleFrequentFlyerDetails",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                        body: formData.toString(),
+                    }
+                );
+
+                const data = await response.json();
+
+                if (data.success === "1" && data.response?.frequent_flyer_details) {
+                    setFlyerDetails(data.response.frequent_flyer_details);
+                } else {
+                    setFlyerDetails([]);
+                }
+            } catch (error) {
+                console.error("Error fetching frequent flyer details:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchFrequentFlyerDetails();
+    }, []);
+
+
+
+    // const handleChange = (
+    //     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    // ) => {
+    //     const { name, value } = e.target;
+    //     setFormData((prev) => ({ ...prev, [name]: value }));
+    // };
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = e.target;
+
+        setFormData((prev: any) => ({
+            ...prev,
+            [name]: value,
+        }));
+
+        if (inputErrors[name]) {
+            setInputErrors((prev: any) => ({ ...prev, [name]: "" }));
         }
+    };
 
-        const formData = new URLSearchParams();
-        formData.append('access_token', access_token);
-        formData.append('current_password', InputValues.Current);
-        formData.append('new_password', InputValues.New);
-        formData.append('confirm_new_password', InputValues.Confirm);
 
+    const handleSave = async (formData: any) => {
         try {
-            let response;
-            let data;
+            setLoading(true);
 
-            if (UserRole1) {
-                response = await fetch(`${API_BASE_URL}/adminChangePassword`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: formData.toString(),
-                });
-            } else if (UserRole2) {
-                response = await fetch(`${API_BASE_URL}/spocChangePassword`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: formData.toString(),
-                });
-            } else if (UserRole3) {
-                response = await fetch(`${API_BASE_URL}/authoneChangePassword`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: formData.toString(),
-                });
-            } else if (UserRole4) {
-                response = await fetch(`${API_BASE_URL}/authtwoChangePassword`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: formData.toString(),
-                });
-            } else {
-                alert('Invalid user role or access token.');
+            const errors: any = {};
+
+            if (!formData.airline_id?.trim()) errors.airline_id = "Airline is required";
+            if (!formData.frequent_flyer_no?.trim()) errors.frequent_flyer_no = "Frequent Flyer Number is required";
+
+            if (Object.keys(errors).length > 0) {
+                setInputErrors(errors);
+                setLoading(false);
                 return;
             }
 
-            data = await response.json();
+            setInputErrors({});
 
-            if (response.ok && data.success === '1') {
-                const profile = data.response.user;
-                const message = profile.message;
-                window.location.reload();
-                navigate('/users/profile', { state: { message } });
+            const access_token = localStorage.getItem("access_token");
+            const ID = localStorage.getItem("people_id");
+
+            if (!access_token) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "Access Token Missing",
+                    text: "Please log in again.",
+                    confirmButtonColor: "#785EFF",
+                });
+                return;
+            }
+
+            if (!ID) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "Employee ID Missing",
+                    text: "Please select an employee.",
+                    confirmButtonColor: "#785EFF",
+                });
+                return;
+            }
+
+            const bodyData = new URLSearchParams();
+            bodyData.append("access_token", access_token);
+            bodyData.append("people_id", ID);
+            bodyData.append("airline_id", formData.airline_id);
+            bodyData.append("loyalty_number", formData.loyalty_number || "");
+            bodyData.append("frequent_flyer_no", formData.frequent_flyer_no);
+
+            const response = await fetch(
+                "https://demo.taxivaxi.com/api/flights/addEmployeeFrequentFlyer",
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: bodyData.toString(),
+                }
+            );
+
+            const data = await response.json();
+
+            if (data.success === "1") {
+                Swal.fire({
+
+                    icon: 'success',
+                    title: 'Added Successfully!',
+                    html: '<p style="color: green; font-weight: 500;">Frequent flyer added successfully.</p>',
+                    confirmButtonColor: '#785EFF',
+                    customClass: 'sweet-alerts',
+                }).then(() => {
+                    setShowModal(false);
+                });
             } else {
-                const errorMessage = data.error || 'Error changing password.';
-                alert(errorMessage);
+                Swal.fire({
+                    icon: "error",
+                    title: "Failed!",
+
+                    text: data.error || "Failed to add frequent flyer!",
+                    confirmButtonColor: "#d33",
+                    customClass: 'sweet-alerts',
+                });
             }
         } catch (error) {
-            console.error('Error changing password:', error);
-            alert('An error occurred. Please try again later.');
-        }
-    };
-    const [selectedRole, setSelectedRole] = useState<string>('');
-    const [availableRoles, setAvailableRoles] = useState<{ name: string }[]>([]);
+            console.error("Error adding frequent flyer:", error);
+            Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: "Something went wrong. Please try again later.",
+                confirmButtonColor: "#d33",
+                customClass: 'sweet-alerts,'
 
-    useEffect(() => {
-        // Get the current role from session storage
-        const currentRole = localStorage.getItem('userRole') || '';
-        setSelectedRole(currentRole);
-
-        // Get available roles from session storage
-        const storedRoles = localStorage.getItem('availableRoles');
-        // console.log(storedRoles);
-        if (storedRoles) {
-            setAvailableRoles(JSON.parse(storedRoles));
-        }
-    }, []);
-
-    const roleTokenMap: Record<string, string | null> = {
-        admin: 'admin_access_token',
-        employee: 'access_token',
-        spoc: 'spoc_access_token',
-        approver1: 'approver1_access_token',
-        approver2: 'approver2_access_token',
-    };
-    const handleRoleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-        const newRole = event.target.value;
-
-        // Retrieve the available roles from session storage
-        const rolesData = JSON.parse(localStorage.getItem('availableRoles') || '[]');
-
-        // Find the selected role's data
-        const roleData = rolesData.find((role: { name: string }) => role.name.toLowerCase() === newRole);
-
-        // Check if the role has a valid access token
-        if (roleData && roleData.data && roleData.data.access_token) {
-            // Set current role in localStorage and update state
-            localStorage.setItem('currentRole', newRole);
-            localStorage.setItem('userRole', newRole);
-            localStorage.setItem(`${newRole}_access_token`, roleData.data.access_token);
-            setSelectedRole(newRole);
-
-            // Navigate to the respective role dashboard
-            navigate(`/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`);
-
-            // Refresh to apply the new role settings
-            window.location.reload();
-        } else {
-            alert(`You Do Not Have Access For ${newRole.charAt(0).toUpperCase() + newRole.slice(1)} Portal.`);
+            });
+        } finally {
+            setLoading(false);
         }
     };
 
-    // Function to get all role options available in localStorage
-    const getRoleOptions = () => {
-        const roles = JSON.parse(localStorage.getItem('availableRoles') || '[]');
-        return roles.map((role: { name: string }) => (
-            <option key={role.name} value={role.name.toLowerCase()}>
-                {role.name.charAt(0).toUpperCase() + role.name.slice(1)}
-            </option>
-        ));
+
+    const handleClose = () => {
+        setShowModal(false);
+
+        setFormData({
+            airline_id: "",
+            airline_name: "",
+            loyalty_number: "",
+            frequent_flyer_no: "",
+        });
+
+        setInputErrors({});
     };
 
-    useEffect(() => {
-        if (DefaultUser === 'user' && selectedRole) {
-            fetchData();
-        
-        }
-    }, [selectedRole, DefaultUser]);
-
-    const fetchData = async () => {
-        
+  useEffect(() => {
+    const fetchEmployeeData = async () => {
         try {
-            const accessToken = localStorage.getItem(`${selectedRole}_access_token`);
-            const apiUrlMap: Record<string, string> = {
-                admin: `${API_BASE_URL}/adminDashboard`,
-                employee: `${API_BASE_URL}/employee/employeehome`,
-                spoc: `${API_BASE_URL}/spocDashboard`,
-                approver1: `${API_BASE_URL}/authoneHome`,
-                approver2: `${API_BASE_URL}/approver2/Home`,
-            };
+            const ID = localStorage.getItem("people_id");
 
-            if (accessToken) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', accessToken);
+            const formData = new URLSearchParams();
+            formData.append("people_id", ID || "");
 
-                if (selectedRole === 'admin') {
-                    formData.append('year', '2025');
-                }
-
-                const response = await fetch(apiUrlMap[selectedRole], {
-                    method: 'POST',
+            const response = await fetch(
+                "https://demo.taxivaxi.com/api/employee/getPeopleDetails",
+                {
+                    method: "POST",
                     headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                    body: formData.toString(),
+                }
+            );
+
+            const data = await response.json();
+
+            // ✅ Check for correct structure
+             if (data?.success === "1" && Array.isArray(data.response?.People)) {
+                setEmployee(data.response.People[0]);
+            } else {
+                console.error("Unexpected response structure:", data);
+            }
+        } catch (error) {
+            console.error("Error fetching employee data:", error);
+        }
+    };
+
+    fetchEmployeeData();
+}, []);
+
+
+    useEffect(() => {
+        const fetchDashboardData = async () => {
+            try {
+                const ID = localStorage.getItem("people_id");
+
+                const formData = new URLSearchParams();
+                formData.append("request", "employeehome");
+                formData.append("people_id", ID || "");
+
+                const response = await fetch(`${API_BASE_URL}/employee/employeehome`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
                     },
                     body: formData.toString(),
                 });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
+                const data = await response.json();
 
-                const responseData = await response.json();
-                const data = responseData.response.TotalBookings;
-                const data2 = responseData.response.UpcomingBookings;
-                const data3 = responseData.response.TomorrowBookings;
-                const data4 = responseData.response.PendingInvoice;
-
-                // console.log(data2);
-                if (userRole === 'employee') {
-                    setBus(data2.bus_bookings_count || 0);
-                    setTaxi(data2.taxi_bookings_count || 0);
-                    setTrain(data2.train_bookings_count || 0);
-                    setFlight(data2.flight_bookings_count || 0);
-                    setHotel(data2.hotel_bookings_count || 0);
-                    setTotal_uc(data2.total_bookings_count || 0);
-                    setTotal_booking(data.total_bookings_count || 0);
-                    setTotal_user(data3.total_bookings_count || 0);
-                    setTotal_pa(data4.total_bookings_count || 0);
-                    setTotal_tom(data3.total_bookings_count || 0);
-                    // (data.total_active_users || 0);
+                // ✅ Check for correct structure
+                if (data?.success === "1") {
+                    setBookingData(data.response);
                 } else {
-                    setBus(data.uc_bus_bookings_count || 0);
-                    setTaxi(data.uc_taxi_bookings_count || 0);
-                    setTrain(data.uc_train_bookings_count || 0);
-                    setFlight(data.uc_flight_bookings_count || 0);
-                    setHotel(data.uc_hotel_bookings_count || 0);
-                    setTotal_uc(data.uc_total_bookings_count || 0);
-                    setTotal_booking(data.total_bookings_count || 0);
-                    setTotal_pa(data.pa_total_bookings_count || 0);
-                    setTotal_tom(data.tom_total_bookings_count || 0);
-                    setTotal_user(data.total_active_users || 0);
+                    console.error("Unexpected response structure:", data);
                 }
+            } catch (error) {
+                console.error("Error fetching dashboard data:", error);
             }
-        } catch (error) {
-            console.error('Error fetching data:', error);
-        }
-    };
+        };
 
-    useEffect(() => {
-        fetchdata2();
+
+        fetchDashboardData();
     }, []);
-    const fetchdata2 = async () => {
-        
-        try {
-            if (userRole == 'spoc') {
-                    console.log('hi');
-                if (access_token) {
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
 
-                    const response = await fetch(`${API_BASE_URL}/spocDashboard`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
-                    const responseData = await response.json();
-                    const data = responseData.response.TotalBookings;
-                    setBus(data.uc_bus_bookings_count || 0);
-                    setTaxi(data.uc_taxi_bookings_count || 0);
-                    setTrain(data.uc_train_bookings_count || 0);
-                    setFlight(data.uc_flight_bookings_count || 0);
-                    setHotel(data.uc_hotel_bookings_count || 0);
-                    setTotal_uc(data.uc_total_bookings_count || 0);
-                    setTotal_booking(data.total_bookings_count || 0);
-                    setTotal_pa(data.pa_total_bookings_count || 0);
-                    setTotal_tom(data.tom_total_bookings_count || 0);
-                    setTotal_user(data.total_active_users || 0);
+const upcoming = bookingData?.UpcomingBookings || {};
+const tomorrow = bookingData?.TomorrowBookings || {};
+const pending = bookingData?.PendingInvoice || {};
+const total = bookingData?.TotalBookings || {};
 
-                    // console.log(Bus);
-                }
-            } else if (userRole ==='admin') {
-                if (access_token) {
-                    const year = '2025';
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
 
-                    formData.append('year', year);
+    // Destructure individual counts
+    const { taxi_bookings_count, bus_bookings_count, train_bookings_count, hotel_bookings_count, flight_bookings_count } = upcoming;
 
-                    console.log(formData.toString());
-                    const response = await fetch(`${API_BASE_URL}/adminDashboard`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
-                    const responseData = await response.json();
-                    const data = responseData.response.TotalBookings;
-                    setBus(data.uc_bus_bookings_count || 0);
-                    setTaxi(data.uc_taxi_bookings_count || 0);
-                    setTrain(data.uc_train_bookings_count || 0);
-                    setFlight(data.uc_flight_bookings_count || 0);
-                    setHotel(data.uc_hotel_bookings_count || 0);
-                    setTotal_uc(data.uc_total_bookings_count || 0);
-                    setTotal_booking(data.total_bookings_count || 0);
-                    setTotal_pa(data.pa_total_bookings_count || 0);
-                    setTotal_tom(data.tom_total_bookings_count || 0);
-                    setTotal_user(data.total_active_users || 0);
-                }
-            } else if (userRole === 'approver1') {
-            
-                if (access_token) {
-                    // If access_token exists, proceed with making the API call
-                    //  const access_token ='946ab99acc42861779a74fa59d4f89ee';
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
-                    // console.log(access_token);
-
-                    const response = await fetch(`${API_BASE_URL}/authoneHome`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
-
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-
-                    const responseData = await response.json();
-                    const data = responseData.response.TotalBookings;
-                    setBus(data.uc_bus_bookings_count || 0);
-                    setTaxi(data.uc_taxi_bookings_count || 0);
-                    setTrain(data.uc_train_bookings_count || 0);
-                    setFlight(data.uc_flight_bookings_count || 0);
-                    setHotel(data.uc_hotel_bookings_count || 0);
-                    setTotal_uc(data.uc_total_bookings_count || 0);
-                    setTotal_booking(data.total_bookings_count || 0);
-                    setTotal_pa(data.pa_total_bookings_count || 0);
-                    setTotal_tom(data.tom_total_bookings_count || 0);
-                    setTotal_user(data.total_active_users || 0);
-                }
-            } else if (userRole === 'approver2') {
-                if (access_token) {
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
-
-                    const response = await fetch(`${API_BASE_URL}/approver2/Home`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
-                    const responseData = await response.json();
-                    const data = responseData.response.TotalBookings;
-                    setBus(data.uc_bus_bookings_count || 0);
-                    setTaxi(data.uc_taxi_bookings_count || 0);
-                    setTrain(data.uc_train_bookings_count || 0);
-                    setFlight(data.uc_flight_bookings_count || 0);
-                    setHotel(data.uc_hotel_bookings_count || 0);
-                    setTotal_uc(data.uc_total_bookings_count || 0);
-                    setTotal_booking(data.total_bookings_count || 0);
-                    setTotal_pa(data.pa_total_bookings_count || 0);
-                    setTotal_tom(data.tom_total_bookings_count || 0);
-                    setTotal_user(data.total_active_users || 0);
-                }
-            
-                } else if (userRole === 'employee') {
-                if (access_token) {
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
-
-                    const response = await fetch(`${API_BASE_URL}/employee/employeehome`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
-                    const responseData = await response.json();
-                    const data = responseData.response.UpcomingBookings;
-                    setBus(data.bus_bookings_count || 0);
-                    setTaxi(data.taxi_bookings_count || 0);
-                    setTrain(data.train_bookings_count || 0);
-                    setFlight(data.flight_bookings_count || 0);
-                    setHotel(data.hotel_bookings_count || 0);
-                    setTotal_uc(data.total_bookings_count || 0);
-
-                    const TotalBookings= responseData.response.TotalBookings;
-                    setTotal_booking(TotalBookings.total_bookings_count || 0);
-                    const TomorrowBookings = responseData.response.TomorrowBookings
-                
-                    setTotal_tom(TomorrowBookings.total_bookings_count || 0);
-                    const PendingApprovalBookings = responseData.response.PendingApprovalBookings;
-                    setTotal_pa(PendingApprovalBookings.total_bookings_count || 0);
-
-                    // setTotal_user(data.total_active_users || 0);
-                }
-            }
-        } catch (error) { }
-    };
-
-    const location = useLocation();
-    const [message, setMessage] = useState('');
-    const [message2, setMessage2] = useState('');
-    const [fadeOut, setFadeOut] = useState(false);
-
-    useEffect(() => {
-        if (location.state?.message) {
-            setMessage(location.state.message);
-            const fadeTimer = setTimeout(() => {
-                setFadeOut(true);
-                const removeMessageTimer = setTimeout(() => {
-                    setMessage('');
-                    setFadeOut(false);
-                    navigate(location.pathname, { replace: true, state: {} });
-                }, 1000);
-                return () => clearTimeout(removeMessageTimer);
-            }, 5000);
-            return () => clearTimeout(fadeTimer);
-        }
-    }, [location.state, navigate]);
-
-    useEffect(() => {
-        if (location.state?.message2) {
-            setMessage2(location.state.message2);
-            const fadeTimer = setTimeout(() => {
-                setFadeOut(true);
-                const removeMessageTimer = setTimeout(() => {
-                    setMessage2('');
-                    setFadeOut(false);
-                    navigate(location.pathname, { replace: true, state: {} });
-                }, 1000);
-                return () => clearTimeout(removeMessageTimer);
-            }, 5000);
-            return () => clearTimeout(fadeTimer);
-        }
-    }, [location.state, navigate]);
     return (
         <div>
-            <div className="pt-5">
-                {message && (
-                    <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
-                        {message}
-                    </div>
-                )}
-                {message2 && (
-                    <div className={`flex items-center p-3.5 rounded text-danger bg-danger-light dark:bg-danger-dark-light ${fadeOut ? 'fade-out' : ''}`} role="alert">
-                        {message2}
-                    </div>
-                )}
-                <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 px-8 md:px-4 gap-8 mb-2">
-                    {/* Profile Section */}
-                    <div className="panel bg-white shadow-md rounded-lg p-6 dark:bg-gray-800">
-                        <div className="flex items-center justify-between mb-6">
-                            <h5 className="font-semibold text-xl text-gray-800 dark:text-white">Profile</h5>
+            <div className="pt-1">
+ <div className="mt-1 flex justify-end pb-2   md:px-4">
+                            <button
+                                className="btn btn-success test2 button_color"
+                                onClick={() => setShowModal(true)}
+                            >
+                                Add&nbsp;Frequent&nbsp;Flyer
+                            </button>
                         </div>
-                        <div className="flex gap-5 space-y-3">
-                            <img src="/assets/images/user-profile.jpeg" alt="User Profile" className=" rounded-full object-cover mb-4 shadow-md profile-photo" />
-
-                            <div>
-                                <p className="font-semibold text-lg theme-text"> {userName ? userName.charAt(0).toUpperCase() + userName.slice(1) : 'Guest'}</p>
-                                <h2 className="text-xs ltr:ml-2 userRole rtl:mr-3  sm:mt-0">
-                                    Role : <span style={{ color: 'green', fontWeight: 'bold' }}>{userRole}</span>
-                                </h2>
-                                {/* {DefaultUser && (
-                           <select
-                                            id="roleSelect"
-                                            className="w-full form-select px-3 mt-2 py-2 border border-gray-300 rounded-lg text-gray-800 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
-                                            value={selectedRole}
-                                            onChange={(e) => handleRoleChange(e)}
-                                        >
-                                            {availableRoles.map((role) => (
-                                                <option key={role.name} value={role.name.toLowerCase()}>
-                                                    {role.name.charAt(0).toUpperCase() + role.name.slice(1)}
-                                                </option>
-                                            ))}
-                                        </select>
-                           )} */}
-
-                            </div>
-
-
-
-                        </div>
-                        <ul className=" space-y-3">
-
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconMail className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{userEmail}</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconPhone className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{contact || 'NA'}</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconCalendar className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{company_name}</span>
-                                </button>
-                            </li>
-                            {userRole === 'employee' && (
-                                <>
-                                    <li>
-                                        <div className='flex flex-row gap-3 text-gray-700 dark:text-gray-300 cursor-pointer'>
-                                            <IconPencilPaper className="w-3 h-3" />
-                                            <span className="truncate font-semibold text-xs">{Designation}</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div className='flex flex-row gap-3 text-gray-700 dark:text-gray-300 cursor-pointer'>
-                                            <IconPaperclip className="w-3 h-3" />
-                                            <span className="truncate font-semibold text-xs">{Band}</span>
-                                        </div>
-                                    </li>
-                                </>
-                            )}
-                        </ul>
-
-
-                        {(userRole === 'spoc' || userRole === 'employee') && (
-
-                            <div className="max-w-lg mx-auto pt-2 bg-white mt-2 ">
-                                <h6 className="font-medium theme-text text-center">
-                                    {userRole ? userRole.charAt(0).toUpperCase() + userRole.slice(1) : 'Guest'} Access
-                                </h6>
-                                <div className="grid grid-cols-3 sm:grid-cols-4  mt-4">
-                                    {is_bus && (
-                                        <div className="flex flex-col items-center text-center">
-                                            <div className="flex items-center justify-center w-10 h-10 bg-blue-100 text-blue-500 rounded-full shadow-sm">
-                                                <i className="fas fa-bus text-xl"></i>
-                                            </div>
-                                            <span className="mt-2 text-xs text-black-500 font-semibold ">Bus</span>
-                                        </div>
-                                    )}
-                                    {is_flight && (
-                                        <div className="flex flex-col items-center text-center">
-                                            <div className="flex items-center justify-center w-10 h-10 bg-green-100 text-green-500 rounded-full shadow-sm">
-                                                <i className="fas fa-plane text-xl"></i>
-                                            </div>
-                                            <span className="mt-2 text-xs text-black-500 font-semibold ">Flight</span>
-                                        </div>
-                                    )}
-                                    {is_hotel && (
-                                        <div className="flex flex-col items-center text-center">
-                                            <div className="flex items-center justify-center w-10 h-10 bg-purple-100 text-purple-500 rounded-full shadow-sm">
-                                                <i className="fas fa-hotel text-xl"></i>
-                                            </div>
-                                            <span className="mt-2 text-xs text-black-500 font-semibold ">Hotel</span>
-                                        </div>
-                                    )}
-                                    {is_train && (
-                                        <div className="flex flex-col items-center text-center">
-                                            <div className="flex items-center justify-center w-10 h-10 bg-indigo-100 text-indigo-500 rounded-full shadow-sm">
-                                                <i className="fas fa-train text-xl"></i>
-                                            </div>
-                                            <span className="mt-2 text-xs text-black-500 font-semibold ">Train</span>
-                                        </div>
-                                    )}
-                                    {is_outstation && (
-                                        <div className="flex flex-col items-center text-center ">
-                                            <div className="flex items-center justify-center w-10 h-10 bg-red-100 text-red-500 rounded-full shadow-sm">
-                                                <i className="fas fa-car text-xl"></i>
-                                            </div>
-                                            <span className="mt-2 text-xs text-black-500 font-semibold ">Outstation</span>
-                                        </div>
-                                    )}
-                                    {is_local && (
-                                        <div className="flex flex-col items-center text-center ">
-                                            <div className="flex items-center justify-center w-10 h-10 bg-yellow-100 text-yellow-500 rounded-full shadow-sm">
-                                                <i className="fas fa-car text-xl"></i>
-                                            </div>
-                                            <span className="mt-2 text-xs text-black-500 font-semibold ">Local</span>
-                                        </div>
-                                    )}
-                                    {is_radio && (
-                                        <div className="flex flex-col items-center text-center ">
-                                            <div className="flex items-center justify-center w-10 h-10 bg-pink-100 text-pink-500 rounded-full shadow-sm">
-                                                <i className="fas fa-car text-xl"></i>
-                                            </div>
-                                            <span className="mt-2 text-xs text-black-500 font-semibold ">Radio</span>
-                                        </div>
-                                    )}
-
-                                </div>
-                            </div>
-
-                        )}
-
-                        {/* Admin, Approver 1, Approver 2 */}
-                        {(userRole === 'admin' || userRole === 'approver1' || userRole === 'approver2') && (
-                            <div className="max-w-lg mx-auto pt-2 bg-white mt-2 ">
-                                <h6 className="font-medium theme-text text-center">
-                                    {userRole ? userRole.charAt(0).toUpperCase() + userRole.slice(1) : 'Guest'} Access
-                                </h6>
-                                <div className="grid grid-cols-3 sm:grid-cols-4  mt-4">
-
-                                    <div className="flex flex-col items-center text-center">
-                                        <div className="flex items-center justify-center w-10 h-10 bg-blue-100 text-blue-500 rounded-full shadow-sm">
-                                            <i className="fas fa-bus text-xl"></i>
-                                        </div>
-                                        <span className="mt-2 text-xs text-black-500 font-semibold ">Bus</span>
-                                    </div>
-
-                                    <div className="flex flex-col items-center text-center">
-                                        <div className="flex items-center justify-center w-10 h-10 bg-green-100 text-green-500 rounded-full shadow-sm">
-                                            <i className="fas fa-plane text-xl"></i>
-                                        </div>
-                                        <span className="mt-2 text-xs text-black-500 font-semibold ">Flight</span>
-                                    </div>
-
-                                    <div className="flex flex-col items-center text-center">
-                                        <div className="flex items-center justify-center w-10 h-10 bg-purple-100 text-purple-500 rounded-full shadow-sm">
-                                            <i className="fas fa-hotel text-xl"></i>
-                                        </div>
-                                        <span className="mt-2 text-xs text-black-500 font-semibold ">Hotel</span>
-                                    </div>
-
-                                    <div className="flex flex-col items-center text-center">
-                                        <div className="flex items-center justify-center w-10 h-10 bg-indigo-100 text-indigo-500 rounded-full shadow-sm">
-                                            <i className="fas fa-train text-xl"></i>
-                                        </div>
-                                        <span className="mt-2 text-xs text-black-500 font-semibold ">Train</span>
-                                    </div>
-
-                                    <div className="flex flex-col items-center text-center ">
-                                        <div className="flex items-center justify-center w-10 h-10 bg-red-100 text-red-500 rounded-full shadow-sm">
-                                            <i className="fas fa-car text-xl"></i>
-                                        </div>
-                                        <span className="mt-2 text-xs text-black-500 font-semibold ">Outstation</span>
-                                    </div>
-
-
-                                    <div className="flex flex-col items-center text-center ">
-                                        <div className="flex items-center justify-center w-10 h-10 bg-yellow-100 text-yellow-500 rounded-full shadow-sm">
-                                            <i className="fas fa-car text-xl"></i>
-                                        </div>
-                                        <span className="mt-2 text-xs text-black-500 font-semibold ">Local</span>
-                                    </div>
-
-                                    {/* <div className="flex flex-col items-center text-center ">
-                                        <div className="flex items-center justify-center w-10 h-10 bg-pink-100 text-pink-500 rounded-full shadow-sm">
-                                            <i className="fas fa-car text-xl"></i>
-                                        </div>
-                                        <span className="mt-2 text-xs text-black-500 font-semibold ">Radio</span>
-                                    </div> */}
-
-
-                                </div>
-                            </div>
-                        )}
-                    </div>
-
-
-
-                    {/* Bookings Section */}
-                    <div className="panel lg:col-span-2 xl:col-span-3 bg-white shadow-md rounded-lg p-6 dark:bg-gray-800">
-                        <div className="mb-6">
-                            <h5 className="font-semibold text-xl text-gray-800 dark:text-white mb-4">Upcoming Bookings</h5>
+                {/* <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 px-8 md:px-4 gap-8 mb-2 ">
+                    <div className="panel bg-white shadow-md rounded-lg p-6 dark:bg-gray-800 h-[500px] overflow-y-auto">
+                        <h2 className="text-xl font-semibold text-gray-800 mb-4">
+                            Frequent Flyer Details
+                        </h2>
+                       
+                        {loading ? (
+                            <p className="text-gray-500">Loading...</p>
+                        ) : error ? (
+                            <p className="text-red-500">{error}</p>
+                        ) : flyerDetails.length > 0 ? (
                             <div className="space-y-4">
-                                {[
-                                    { type: 'Taxi', progress: Taxi, color: 'bg-red-500', icon: <FontAwesomeIcon icon={faCab} style={{ width: '30px' }} className='profile-icon' /> },
-                                    { type: 'Bus ', progress: Bus, color: 'bg-blue-500', icon: <FontAwesomeIcon icon={faBusSimple} style={{ width: '30px' }} className='profile-icon' /> },
-                                    { type: 'Train', progress: Train, color: 'bg-yellow-500', icon: <FontAwesomeIcon icon={faTrainSubway} style={{ width: '30px' }} className='profile-icon' /> },
-                                    { type: 'Hotel', progress: Hotel, color: 'bg-green-500', icon: <FontAwesomeIcon icon={faHotel} style={{ width: '30px' }} className='profile-icon' /> },
-                                    { type: 'Flight', progress: Flight, color: 'bg-purple-500', icon: <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '30px' }} className='profile-icon' /> },
-                                ].map(({ type, progress, color, icon }) => (
-                                    <div key={type} className="flex items-center justify-between p-1 bg-white dark:bg-gray-900 rounded-lg shadow-md">
-                                        <div className="flex items-center gap-4">
-                                            <div className={`w-12 h-12 flex items-center justify-center text-xl text-white rounded-lg`}>{icon}</div>
-                                            <div>
-                                                <h3 className="text-sm title font-medium text-gray-800 dark:text-white">{type}</h3>
-                                                {/* <p className="text-sm text-gray-600 dark:text-gray-400">
-                            {progress}% of upcoming bookings
-                        </p> */}
+                                {flyerDetails.map((item, index) => (
+                                    <div
+                                        key={index}
+                                        className="p-4 border rounded-lg shadow-sm hover:shadow-md transition-all bg-gray-50"
+                                    >
+                                        <div className="space-y-3 text-sm">
+                                            <div className="flex justify-between">
+                                                <p className="text-gray-900 font-semibold">Airline Name</p>
+                                                <p className="text-gray-700">{item.airline_name || "NA"}</p>
+                                            </div>
+
+                                            <div className="flex justify-between">
+                                                <p className="text-gray-900 font-semibold">Loyalty Number</p>
+                                                <p className="text-gray-700">{item.loyalty_number || "NA"}</p>
+                                            </div>
+
+                                            <div className="flex justify-between">
+                                                <p className="text-gray-900 font-semibold">Frequent Flyer No</p>
+                                                <p className="text-gray-700">{item.frequent_flyer_no || "NA"}</p>
                                             </div>
                                         </div>
-                                        <div className="w-2/5">
-                                            <div className="h-2 bg-gray-200 dark:bg-gray-600 rounded-full">
-                                                <div className={`h-full ${color} rounded-full`} style={{ width: `${progress}%` }}></div>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <p className="text-sm title font-semibold text-gray-800 dark:text-white">{progress}</p>
-                                        </div>
+
                                     </div>
+
                                 ))}
                             </div>
-                        </div>
+                        ) : (
+                            <div className="flex justify-center items-center h-40">
+                                <p className="text-gray-600 text-sm">No Data Found.</p>
+                            </div>
+
+                        )}
+
+
+
                     </div>
-                </div>
-                {(userRole == 'spoc' || userRole == 'employee') ? (
-                <div className=" grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 px-8 md:px-4 gap-8 mb-2">
+
                     <div className="panel bg-white shadow-md rounded-lg p-6 dark:bg-gray-800">
-                        {(has_auth_level == '1') && (userRole =='spoc' || userRole=='employee')&&(
-                        <>
-                        {approver1_email == approver2_email ?(
-                        <ul className=" space-y-3">
-                                <h6 className='font-medium theme-text text-center'>Approver Details</h6>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconUser className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{approver1_name}</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconPhone className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{approver1_contact || 'NA'}</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconMail className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{approver1_email || 'NA'}</span>
-                                </button>
-                            </li>
-                        </ul>
-                        ):(
-                            <>
-                            <ul className=" space-y-3">
-                                <h6 className='font-medium theme-text text-center'>Approver 1 Details</h6>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconUser className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{approver1_name}</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconPhone className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{approver1_contact || 'NA'}</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconMail className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{approver1_email || 'NA'}</span>
-                                </button>
-                            </li>
-                        </ul>
-                        <ul className=" space-y-3">
-                                <h6 className='font-medium theme-text text-center'>Approver 2 Details</h6>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconUser className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{approver2_name}</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconPhone className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{approver2_contact || 'NA'}</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconMail className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{approver2_email || 'NA'}</span>
-                                </button>
-                            </li>
-                        </ul>
-                        </>
-                        )}
-                        </>
-                        )}
-                        {userRole == 'employee'&&(
-                         <ul className=" space-y-3">
-                                <h6 className='font-medium theme-text text-center'>Spoc Details</h6>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconUser className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{spoc_name}</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconPhone className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{spoc_contact || 'NA'}</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                                    <IconMail className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{spoc_email || 'NA'}</span>
-                                </button>
-                            </li>
-                        </ul>
-                        )}
-                    </div>
-                    <div className="panel lg:col-span-2 xl:col-span-3 bg-white shadow-md rounded-lg p-6 dark:bg-gray-800">
-                        <div className="mb-6">
-                            <h5 className="font-semibold text-lg dark:text-white-light">Summary</h5>
-                        </div>
-                        <div className="grid gap-6 grid-cols-2 lg:grid-cols-4">
-                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
-                                <div className="flex items-center space-x-4">
-                                    <div className="p-4 rounded-lg bg-white text-secondary ">
-                                        <IconShoppingBag />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h6 className="text-white title ">Total Upcoming Bookings</h6>
-                                        <p className="text-white font-semibold">{total_uc}</p>
-                                    </div>
-                                </div>
-                            </div>
+                        <h2 className="text-xl font-semibold text-gray-800 mb-8">
+                            Employee Details
+                        </h2>
 
-                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
-                                <div className="flex items-center space-x-4">
-                                    <div className="p-4 rounded-lg bg-white text-info ">
-                                        <IconBook />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h6 className="text-white title ">{userRole === 'employee' ? 'Total Tomorrow Bookings' : 'Total Active Users'}</h6>
-                                        <p className="text-white font-semibold">{total_user}</p>
-                                    </div>
-                                </div>
+                        <div className="grid grid-cols-1 md:grid-cols-1 gap-4 text-sm">
+                            <div>
+                                <span className="font-semibold text-gray-900">Employee Name:</span>{' '}
+                                <span className="text-gray-700">{employee?.people_name || 'NA'}</span>
                             </div>
-
-                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
-                                <div className="flex items-center space-x-4">
-                                    <div className="p-4 rounded-lg bg-white text-info ">
-                                        <IconTag />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h6 className="text-white title ">Total Pending Bookings</h6>
-                                        <p className="text-white font-semibold">{total_pa}</p>
-                                    </div>
-                                </div>
+                            <div>
+                                <span className="font-semibold text-gray-900">Employee ID:</span>{' '}
+                                <span className="text-gray-700">{employee?.id || 'NA'}</span>
                             </div>
-
-                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
-                                <div className="flex items-center space-x-4">
-                                    <div className="p-4 rounded-lg bg-white text-warning ">
-                                        <IconCreditCard />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h6 className="text-white title ">Total Bookings</h6>
-                                        <p className="text-white font-semibold">{total_booking}</p>
-                                    </div>
-                                </div>
+                            <div>
+                                <span className="font-semibold text-gray-900">Email Address:</span>{' '}
+                                <span className="text-gray-700">{employee?.people_email || 'NA'}</span>
+                            </div>
+                            <div>
+                                <span className="font-semibold text-gray-900">Contact No:</span>{' '}
+                                <span className="text-gray-700">{employee?.people_contact || 'NA'}</span>
+                            </div>
+                            <div>
+                                <span className="font-semibold text-gray-900">Gender:</span>{' '}
+                                <span className="text-gray-700">{employee?.gender || 'NA'}</span>
+                            </div>
+                            <div>
+                                <span className="font-semibold text-gray-900">Age:</span>{' '}
+                                <span className="text-gray-700">{employee?.age || 'NA'}</span>
+                            </div>
+                            <div>
+                                <span className="font-semibold text-gray-900">Date of Birth:</span>{' '}
+                                <span className="text-gray-700">{employee?.date_of_birth || 'NA'}</span>
+                            </div>
+                            <div>
+                                <span className="font-semibold text-gray-900">Designation:</span>{' '}
+                                <span className="text-gray-700">{employee?.designation_name || 'NA'}</span>
+                            </div>
+                            <div>
+                                <span className="font-semibold text-gray-900">City:</span>{' '}
+                                <span className="text-gray-700">{employee?.city || 'NA'}</span>
                             </div>
                         </div>
+
                     </div>
+
+                  
+                      <div className="panel lg:col-span-2 xl:col-span-2 bg-white shadow-md rounded-lg p-6 dark:bg-gray-800">
+        <div className="mb-6">
+          <h5 className="font-semibold text-xl text-gray-800 dark:text-white mb-4">
+            Upcoming Bookings
+          </h5>
+
+          <div className="space-y-4">
+            {[
+              { type: "Taxi", count: taxi_bookings_count, color: "bg-red-500", icon: <FontAwesomeIcon icon={faCab} className="w-[30px]" /> },
+              { type: "Bus", count: bus_bookings_count, color: "bg-blue-500", icon: <FontAwesomeIcon icon={faBusSimple} className="w-[30px]" /> },
+              { type: "Train", count: train_bookings_count, color: "bg-yellow-500", icon: <FontAwesomeIcon icon={faTrainSubway} className="w-[30px]" /> },
+              { type: "Hotel", count: hotel_bookings_count, color: "bg-green-500", icon: <FontAwesomeIcon icon={faHotel} className="w-[30px]" /> },
+              { type: "Flight", count: flight_bookings_count, color: "bg-purple-500", icon: <FontAwesomeIcon icon={faPlaneDeparture} className="w-[30px]" /> },
+            ].map(({ type, count, color, icon }) => (
+              <div
+                key={type}
+                className="flex items-center justify-between p-2 bg-white dark:bg-gray-900 rounded-lg shadow-md"
+              >
+                <div className="flex items-center gap-4">
+                
+                  <div className="w-12 h-12 flex items-center justify-center text-xl rounded-lg bg-[#f4f0ff]">
+  <div className="text-[#785EFF]">{icon}</div>
+</div>
+
+                  <div>
+                    <h3 className="text-sm font-medium text-gray-800 dark:text-white">
+                      {type}
+                    </h3>
+                  </div>
                 </div>
-                ):(
+                <div className="w-2/5">
+                  <div className="h-2 bg-gray-200 dark:bg-gray-600 rounded-full">
+                    <div
+                      className={`h-full ${color} rounded-full`}
+                      style={{ width: `${count > 0 ? (Number(count) / upcoming.total_bookings_count) * 100 : 0}%` }}
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-gray-800 dark:text-white">
+                    {count}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+                </div> */}
+
+                <div
+  className={`grid px-8 md:px-4 gap-8 mb-2 ${
+    flyerDetails.length > 0
+      ? "grid-cols-1 lg:grid-cols-3 xl:grid-cols-4"
+      : "grid-cols-1 lg:grid-cols-2 xl:grid-cols-2"
+  }`}
+>
+  {flyerDetails.length > 0 && (
+    <div className="panel bg-white shadow-md rounded-lg p-6 dark:bg-gray-800 h-[500px] overflow-y-auto">
+      <h2 className="text-xl font-semibold text-gray-800 mb-4">
+        Frequent Flyer Details
+      </h2>
+
+      {loading ? (
+        <p className="text-gray-500">Loading...</p>
+      ) : error ? (
+        <p className="text-red-500">{error}</p>
+      ) : (
+        <div className="space-y-4">
+          {flyerDetails.map((item, index) => (
+            <div
+              key={index}
+              className="p-4 border rounded-lg shadow-sm hover:shadow-md transition-all bg-gray-50"
+            >
+              <div className="space-y-3 text-sm">
+                <div className="flex justify-between">
+                  <p className="text-gray-900 font-semibold">Airline Name</p>
+                  <p className="text-gray-700">{item.airline_name || "NA"}</p>
+                </div>
+
+                <div className="flex justify-between">
+                  <p className="text-gray-900 font-semibold">Loyalty Number</p>
+                  <p className="text-gray-700">{item.loyalty_number || "NA"}</p>
+                </div>
+
+                <div className="flex justify-between">
+                  <p className="text-gray-900 font-semibold">
+                    Frequent Flyer No
+                  </p>
+                  <p className="text-gray-700">
+                    {item.frequent_flyer_no || "NA"}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )}
+
+  <div className="panel bg-white shadow-md rounded-lg p-6 dark:bg-gray-800">
+    <h2 className="text-xl font-semibold text-gray-800 mb-8">
+      Employee Details
+    </h2>
+
+    <div className="grid grid-cols-1 md:grid-cols-1 gap-4 text-sm">
+      <div>
+        <span className="font-semibold text-gray-900">Employee Name:</span>{" "}
+        <span className="text-gray-700">{employee?.people_name || "NA"}</span>
+      </div>
+      <div>
+        <span className="font-semibold text-gray-900">Employee ID:</span>{" "}
+        <span className="text-gray-700">{employee?.id || "NA"}</span>
+      </div>
+      <div>
+        <span className="font-semibold text-gray-900">Email Address:</span>{" "}
+        <span className="text-gray-700">
+          {employee?.people_email || "NA"}
+        </span>
+      </div>
+      <div>
+        <span className="font-semibold text-gray-900">Contact No:</span>{" "}
+        <span className="text-gray-700">
+          {employee?.people_contact || "NA"}
+        </span>
+      </div>
+      <div>
+        <span className="font-semibold text-gray-900">Gender:</span>{" "}
+        <span className="text-gray-700">{employee?.gender || "NA"}</span>
+      </div>
+      <div>
+        <span className="font-semibold text-gray-900">Age:</span>{" "}
+        <span className="text-gray-700">{employee?.age || "NA"}</span>
+      </div>
+      <div>
+        <span className="font-semibold text-gray-900">Date of Birth:</span>{" "}
+        <span className="text-gray-700">
+          {employee?.date_of_birth || "NA"}
+        </span>
+      </div>
+      <div>
+        <span className="font-semibold text-gray-900">Designation:</span>{" "}
+        <span className="text-gray-700">
+          {employee?.designation_name || "NA"}
+        </span>
+      </div>
+      <div>
+        <span className="font-semibold text-gray-900">City:</span>{" "}
+        <span className="text-gray-700">{employee?.city || "NA"}</span>
+      </div>
+    </div>
+  </div>
+
+  <div
+    className={`panel bg-white shadow-md rounded-lg p-6 dark:bg-gray-800 ${
+      flyerDetails.length > 0
+        ? "lg:col-span-2 xl:col-span-2"
+        : "lg:col-span-1 xl:col-span-1"
+    }`}
+  >
+    <div className="mb-6">
+      <h5 className="font-semibold text-xl text-gray-800 dark:text-white mb-4">
+        Upcoming Bookings
+      </h5>
+
+      <div className="space-y-4">
+        {[
+          {
+            type: "Taxi",
+            count: taxi_bookings_count,
+            color: "bg-red-500",
+            icon: <FontAwesomeIcon icon={faCab} className="w-[30px]" />,
+          },
+          {
+            type: "Bus",
+            count: bus_bookings_count,
+            color: "bg-blue-500",
+            icon: <FontAwesomeIcon icon={faBusSimple} className="w-[30px]" />,
+          },
+          {
+            type: "Train",
+            count: train_bookings_count,
+            color: "bg-yellow-500",
+            icon: <FontAwesomeIcon icon={faTrainSubway} className="w-[30px]" />,
+          },
+          {
+            type: "Hotel",
+            count: hotel_bookings_count,
+            color: "bg-green-500",
+            icon: <FontAwesomeIcon icon={faHotel} className="w-[30px]" />,
+          },
+          {
+            type: "Flight",
+            count: flight_bookings_count,
+            color: "bg-purple-500",
+            icon: (
+              <FontAwesomeIcon icon={faPlaneDeparture} className="w-[30px]" />
+            ),
+          },
+        ].map(({ type, count, color, icon }) => (
+          <div
+            key={type}
+            className="flex items-center justify-between p-2 bg-white dark:bg-gray-900 rounded-lg shadow-md"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 flex items-center justify-center text-xl rounded-lg bg-[#f4f0ff]">
+                <div className="text-[#785EFF]">{icon}</div>
+              </div>
+              <div>
+                <h3 className="text-sm font-medium text-gray-800 dark:text-white">
+                  {type}
+                </h3>
+              </div>
+            </div>
+            <div className="w-2/5">
+              <div className="h-2 bg-gray-200 dark:bg-gray-600 rounded-full">
+                <div
+                  className={`h-full ${color} rounded-full`}
+                  style={{
+                    width: `${
+                      count > 0
+                        ? (Number(count) / upcoming.total_bookings_count) * 100
+                        : 0
+                    }%`,
+                  }}
+                ></div>
+              </div>
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-gray-800 dark:text-white">
+                {count}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+                {(
                     <div className='px-5'>
-                    <div className="panel">
-                        <div className="mb-6">
-                            <h5 className="font-semibold text-lg dark:text-white-light">Summary</h5>
+                        <div className="panel">
+                            <div className="mb-6">
+                                <h5 className="font-semibold text-lg dark:text-white-light">Summary</h5>
+                            </div>
+                            <div className="grid gap-6 grid-cols-2 lg:grid-cols-4">
+                                <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
+                                    <div className="flex items-center space-x-4">
+                                        <div className="p-4 rounded-lg bg-white text-secondary ">
+                                            <IconShoppingBag />
+                                        </div>
+                                        <div className="flex-1">
+                                            <h6 className="text-white title">Total Upcoming Bookings</h6>
+                                            <p className="text-white font-semibold">{upcoming.total_bookings_count || 0}</p>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
+                                    <div className="flex items-center space-x-4">
+                                        <div className="p-4 rounded-lg bg-white text-info ">
+                                            <IconBook />
+                                        </div>
+                                        <div className="flex-1">
+                                            <h6 className="text-white title">
+                                                {userRole === 'employee' ? 'Total Tomorrow Bookings' : 'Total Active Users'}
+                                            </h6>
+                                            <p className="text-white font-semibold">{tomorrow.total_bookings_count || 0}</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
+                                    <div className="flex items-center space-x-4">
+                                        <div className="p-4 rounded-lg bg-white text-info ">
+                                            <IconTag />
+                                        </div>
+                                        <div className="flex-1">
+                                            <h6 className="text-white title">Total Pending Bookings</h6>
+                                            <p className="text-white font-semibold">{pending.total_bookings_count || 0}</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
+                                    <div className="flex items-center space-x-4">
+                                        <div className="p-4 rounded-lg bg-white text-warning ">
+                                            <IconCreditCard />
+                                        </div>
+                                        <div className="flex-1">
+                                            <h6 className="text-white title">Total Bookings</h6>
+                                            <p className="text-white font-semibold">{total.total_bookings_count || 0}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div className="grid gap-6 grid-cols-2 lg:grid-cols-4">
-                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
-                                <div className="flex items-center space-x-4">
-                                    <div className="p-4 rounded-lg bg-white text-secondary ">
-                                        <IconShoppingBag />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h6 className="text-white title ">Total Upcoming Bookings</h6>
-                                        <p className="text-white font-semibold">{total_uc}</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
-                                <div className="flex items-center space-x-4">
-                                    <div className="p-4 rounded-lg bg-white text-info ">
-                                        <IconBook />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h6 className="text-white title ">{userRole === 'employee' ? 'Total Tomorrow Bookings' : 'Total Active Users'}</h6>
-                                        <p className="text-white font-semibold">{total_user}</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
-                                <div className="flex items-center space-x-4">
-                                    <div className="p-4 rounded-lg bg-white text-info ">
-                                        <IconTag />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h6 className="text-white title ">Total Pending Bookings</h6>
-                                        <p className="text-white font-semibold">{total_pa}</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
-                                <div className="flex items-center space-x-4">
-                                    <div className="p-4 rounded-lg bg-white text-warning ">
-                                        <IconCreditCard />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h6 className="text-white title ">Total Bookings</h6>
-                                        <p className="text-white font-semibold">{total_booking}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> 
                     </div>
                 )}
             </div>
+
+            {showModal && (
+                <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-40 z-50">
+                    <div className="bg-white rounded-lg shadow-lg w-[90%] max-w-md p-6 relative">
+                                                <div className="flex items-center justify-between mb-4">
+  <h4 className="text-sm font-bold text-gray-800">
+    Add Frequent Flyer
+  </h4>
+  <button
+    type="button"
+    className="text-red-500 hover:text-red-700"
+    onClick={handleClose}
+  >
+    <IconX className="w-5 h-5" />
+  </button>
+</div>
+
+
+                        <div className="space-y-4">
+                            <div>
+
+                                <label htmlFor="horizontalCode_desc" className="w-1/3 sm:ltr:mr-2 rtl:ml-2">
+                                    Airline Name<span className="text-red-500">*</span>
+                                </label>
+                                <select
+                                    name="airline_id"
+                                    value={formData.airline_id}
+                                    onChange={(e) => {
+                                        setFormData({
+                                            ...formData,
+                                            airline_id: e.target.value,
+                                        });
+
+                                        if (inputErrors.airline_id) {
+                                            setInputErrors((prev: any) => ({ ...prev, airline_id: "" }));
+                                        }
+                                    }}
+                                    className="Select input text-white-dark w-full border border-gray-300 bg-white px-3 py-2 text-sm focus:border-[#785EFF] focus:outline-none focus:ring-1 focus:ring-[#785EFF] placeholder:text-gray-400 rounded-none"
+                                >
+
+                                    <option value="">Select Airline</option>
+
+                                    {airlines.map((airline: any) => (
+                                        <option key={airline.id} value={airline.id}>
+                                            {airline.airline_short_name}
+                                        </option>
+                                    ))}
+                                </select>{inputErrors.airline_id && (
+                                    <p className="text-red-500 text-xs mt-1">{inputErrors.airline_id}</p>
+                                )}
+
+                            </div>
+
+
+
+                            <div>
+                                <label htmlFor="horizontalCode_desc" className="w-1/3 sm:ltr:mr-2 rtl:ml-2">
+                                    Frequent Flyer No<span className="text-red-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    name="frequent_flyer_no"
+                                    value={formData.frequent_flyer_no}
+                                    onChange={handleChange}
+                                    placeholder="Enter frequent flyer number"
+                                    className="Select input text-white-dark w-full border border-gray-300 bg-white px-3 py-2 text-sm focus:border-[#785EFF] focus:outline-none focus:ring-1 focus:ring-[#785EFF] placeholder:text-gray-400 rounded-none"
+                                />{inputErrors.frequent_flyer_no && (
+                                    <p className="text-red-500 text-xs mt-1">
+                                        {inputErrors.frequent_flyer_no}
+                                    </p>
+                                )}
+
+
+                            </div>
+                            <div>
+                                <label htmlFor="horizontalCode_desc" className="w-1/3 sm:ltr:mr-2 rtl:ml-2">
+                                    Loyalty Number
+                                </label>
+                                <input
+                                    type="text"
+                                    name="loyalty_number"
+                                    value={formData.loyalty_number}
+                                    onChange={handleChange}
+                                    placeholder="Enter loyalty number"
+                                    className="Select input text-white-dark w-full border border-gray-300 bg-white px-3 py-2 text-sm focus:border-[#785EFF] focus:outline-none focus:ring-1 focus:ring-[#785EFF] placeholder:text-gray-400 rounded-none"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="mt-6 flex justify-end space-x-3">
+                            <button type="button" className="btn btn-danger danger test2" onClick={handleClose}>
+                                Close
+                            </button>
+                            <button type="submit" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4" onClick={() => handleSave(formData)}>
+                                Add Frequent Flyer
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };
+
 
 export default Details;

@@ -159,9 +159,13 @@ const Employee: React.FC = () => {
         fetchData();
     }, []);
 
-  const handleViewClick = (rowData: any) => {
-    navigate('/Employee/Details', { state: rowData });
+const handleViewClick = (rowData: any) => {
+  localStorage.setItem("people_id", rowData.id);
+  console.log("people_id");
+
+  navigate("/Employee/Details", { state: rowData });
 };
+
 
     const handleInputChange = (field: keyof InputState, value: string) => {
         if (field === 'aadhar_card_number') {

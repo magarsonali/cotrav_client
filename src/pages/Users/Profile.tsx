@@ -169,6 +169,7 @@ const [flyerDetails, setFlyerDetails] = useState<FlyerDetail[]>([]);
       fetchFrequentFlyerDetails();
     }
   }, [userRole]);
+  
     const handleSubmit = async (event: any) => {
         event.preventDefault();
         if (!access_token) {
