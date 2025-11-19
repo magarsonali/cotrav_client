@@ -251,6 +251,12 @@ const TCSlogin = () => {
 
                 const responseData = await response.json();
                 // console.log('API response received:', responseData);
+                localStorage.setItem(
+                    "has_sbt_access",
+                    responseData.response.Employee?.has_sbt_access === "1" ? "1" : "0"
+                );
+
+
 
                 if (responseData.success === '1') {
                     setValidationCode(responseData.response.validation_code);
@@ -1236,7 +1242,7 @@ const TCSlogin = () => {
 
                                 <div className="mb-5">
                                     <Transition appear show={modal1} as={Fragment}>
-                                        <Dialog as="div" open={modal1} onClose={() => {}}>
+                                        <Dialog as="div" open={modal1} onClose={() => { }}>
                                             <Transition.Child
                                                 as={Fragment}
                                                 enter="ease-out duration-300"

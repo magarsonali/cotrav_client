@@ -116,6 +116,7 @@ const AddHotelBookings: React.FC = () => {
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [cities, setCities] = useState<City[]>([]);
     const [modal1, setModal1] = useState(false);
+    const hasSbtAccess = localStorage.getItem("has_sbt_access") == '1';
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     const has_project_code = localStorage.getItem('employee_has_project_code') || '';
     const [budget, setbudget] = useState<budget>();
@@ -1307,14 +1308,16 @@ const AddHotelBookings: React.FC = () => {
                                                             <td className="mb-2 mr-2 preview text-xs title">No. of Nights</td>
                                                             <td className="mb-2 mr-2 preview text-xs">{inputValues.number_of_days}</td>
                                                         </tr>
-                                                        <tr>
-                                                            <td className="mb-2 mr-2 preview text-xs title">Meal Type</td>
-                                                            <td className="mb-2 mr-2 preview text-xs">
-                                                                {Array.isArray(inputValues.meal_type)
-                                                                    ? inputValues.meal_type.join(", ")
-                                                                    : ""}
-                                                            </td>
-                                                        </tr>
+                                                        {hasSbtAccess && (
+                                                            <tr>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Meal Type</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">
+                                                                    {Array.isArray(inputValues.meal_type)
+                                                                        ? inputValues.meal_type.join(", ")
+                                                                        : ""}
+                                                                </td>
+                                                            </tr>
+                                                        )}
 
                                                         {Employee_admin_id && (
                                                             <tr>
@@ -1528,102 +1531,103 @@ const AddHotelBookings: React.FC = () => {
                                         {errors.number_of_days && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.number_of_days.message)}</p>}
                                     </div>
                                 </div>
-                                <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                    <label htmlFor="meal_type" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Meal Type <span className="text-red-500">*</span>
-                                    </label>
+                                {hasSbtAccess && (
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                        <label htmlFor="meal_type" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Meal Type <span className="text-red-500">*</span>
+                                        </label>
 
-                                    <div className="w-full">
-                                        <Controller
-                                            name="meal_type"
-                                            control={control}
-                                            rules={{ required: 'Select the Meal Type' }}
-                                            render={({ field }) => (
-                                                <div className="relative w-full">
+                                        <div className="w-full">
+                                            <Controller
+                                                name="meal_type"
+                                                control={control}
+                                                rules={{ required: 'Select the Meal Type' }}
+                                                render={({ field }) => (
+                                                    <div className="relative w-full">
 
-                                                    {/* Dropdown */}
-                                                    <select
-                                                        id="meal_type"
-                                                        className="form-select text-white-dark pr-10"
-                                                        value=""
-                                                        onChange={(e) => {
-                                                            if (e.target.value && !selectedMeals.includes(e.target.value)) {
+                                                        {/* Dropdown */}
+                                                        <select
+                                                            id="meal_type"
+                                                            className="form-select text-white-dark pr-10"
+                                                            value=""
+                                                            onChange={(e) => {
+                                                                if (e.target.value && !selectedMeals.includes(e.target.value)) {
 
-                                                                const updated = [...selectedMeals, e.target.value];
+                                                                    const updated = [...selectedMeals, e.target.value];
 
-                                                                setSelectedMeals(updated);
-                                                                field.onChange(updated);
+                                                                    setSelectedMeals(updated);
+                                                                    field.onChange(updated);
 
-                                                                setInputValues((prev) => ({
-                                                                    ...prev,
-                                                                    meal_type: updated,
-                                                                }));
-                                                            }
-                                                            e.target.value = "";
-                                                        }}
+                                                                    setInputValues((prev) => ({
+                                                                        ...prev,
+                                                                        meal_type: updated,
+                                                                    }));
+                                                                }
+                                                                e.target.value = "";
+                                                            }}
 
-                                                    >
-                                                        <option value="">Select Meal Type</option>
-                                                        {mealOptions.map((option, index) => (
-                                                            <option
-                                                                key={index}
-                                                                value={option}
-                                                                disabled={selectedMeals.includes(option)}
-                                                            >
-                                                                {option}
-                                                            </option>
-                                                        ))}
-                                                    </select>
-
-                                                    {/* Chips inside input */}
-                                                    {selectedMeals.length > 0 && (
-                                                        <div className="absolute inset-y-0 left-2 flex items-center gap-1 max-w-[calc(100%-2rem)] overflow-x-auto">
-                                                            {selectedMeals.map((meal, index) => (
-                                                                <div
+                                                        >
+                                                            <option value="">Select Meal Type</option>
+                                                            {mealOptions.map((option, index) => (
+                                                                <option
                                                                     key={index}
-                                                                    className="flex items-center bg-gray-200 text-gray-700 px-2 py-0 rounded-full text-[10px] whitespace-nowrap flex-shrink-0"
+                                                                    value={option}
+                                                                    disabled={selectedMeals.includes(option)}
                                                                 >
-                                                                    <span>{meal}</span>
-
-                                                                    <button
-                                                                        type="button"
-                                                                        className="ml-0.5 text-red-500 hover:text-red-700 focus:outline-none text-xs"
-                                                                        onClick={(e) => {
-                                                                            e.preventDefault();
-                                                                            e.stopPropagation();
-
-                                                                            const updatedMeals = selectedMeals.filter((_, i) => i !== index);
-
-                                                                            setSelectedMeals(updatedMeals);
-                                                                            field.onChange(updatedMeals);
-
-                                                                            // ⭐ IMPORTANT ⭐
-                                                                            setInputValues((prev) => ({
-                                                                                ...prev,
-                                                                                meal_type: updatedMeals,
-                                                                            }));
-                                                                        }}
-                                                                    >
-                                                                        ×
-                                                                    </button>
-
-                                                                </div>
+                                                                    {option}
+                                                                </option>
                                                             ))}
-                                                        </div>
-                                                    )}
-                                                </div>
+                                                        </select>
+
+                                                        {/* Chips inside input */}
+                                                        {selectedMeals.length > 0 && (
+                                                            <div className="absolute inset-y-0 left-2 flex items-center gap-1 max-w-[calc(100%-2rem)] overflow-x-auto">
+                                                                {selectedMeals.map((meal, index) => (
+                                                                    <div
+                                                                        key={index}
+                                                                        className="flex items-center bg-gray-200 text-gray-700 px-2 py-0 rounded-full text-[10px] whitespace-nowrap flex-shrink-0"
+                                                                    >
+                                                                        <span>{meal}</span>
+
+                                                                        <button
+                                                                            type="button"
+                                                                            className="ml-0.5 text-red-500 hover:text-red-700 focus:outline-none text-xs"
+                                                                            onClick={(e) => {
+                                                                                e.preventDefault();
+                                                                                e.stopPropagation();
+
+                                                                                const updatedMeals = selectedMeals.filter((_, i) => i !== index);
+
+                                                                                setSelectedMeals(updatedMeals);
+                                                                                field.onChange(updatedMeals);
+
+                                                                                // ⭐ IMPORTANT ⭐
+                                                                                setInputValues((prev) => ({
+                                                                                    ...prev,
+                                                                                    meal_type: updatedMeals,
+                                                                                }));
+                                                                            }}
+                                                                        >
+                                                                            ×
+                                                                        </button>
+
+                                                                    </div>
+                                                                ))}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                )}
+                                            />
+
+                                            {/* Single Error Message (No duplication) */}
+                                            {errors.meal_type && (
+                                                <p style={{ color: 'red', fontSize: '10px' }}>
+                                                    {String(errors.meal_type.message)}
+                                                </p>
                                             )}
-                                        />
-
-                                        {/* Single Error Message (No duplication) */}
-                                        {errors.meal_type && (
-                                            <p style={{ color: 'red', fontSize: '10px' }}>
-                                                {String(errors.meal_type.message)}
-                                            </p>
-                                        )}
+                                        </div>
                                     </div>
-                                </div>
-
+                                )}
 
                                 {has_assessment_codes && (
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
