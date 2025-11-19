@@ -434,7 +434,7 @@ const handleConfirm = async () => {
     const OnSubmit = async () => {
         // if(!validateForm(employeeDetails)) return false;
         try {
-            setModal6(false);
+            // setModal6(false);
             setButtonDisabled(true); // Disable the button
             // console.log(admin_id);
 
@@ -838,7 +838,7 @@ const handleConfirm = async () => {
     const handleClear = () => {
         setModal1(false);
         setModal2(false);
-        setModal6(false);
+        // setModal6(false);
     };
     const requiredFields = ['Trip_Type', 'class', 'from_city', 'to_city', 'departure_date', 'Preferred', 'bookingReason'];
 
@@ -1093,7 +1093,7 @@ const handleConfirm = async () => {
                     </Dialog>
                 </Transition>
             </div>
-            <div className="mb-5">
+            {/* <div className="mb-5">
                 <Transition appear show={modal6} as={Fragment}>
                     <Dialog as="div" open={modal6} onClose={() => {}}>
                         <Transition.Child
@@ -1178,7 +1178,7 @@ const handleConfirm = async () => {
                         </div>
                     </Dialog>
                 </Transition>
-            </div>
+            </div> */}
             <div>
                 <div className="mb-5">
                     <Transition appear show={modal1} as={Fragment}>
@@ -1313,7 +1313,9 @@ const handleConfirm = async () => {
                                                     >
                                                         Back
                                                     </button>
-                                                    <button type="button" className="btn btn-success success test2" onClick={handleConfirm} disabled={buttonDisabled}>
+                                                    {/* <button type="button" className="btn btn-success success test2" onClick={handleConfirm} disabled={buttonDisabled}> */}
+                                                                                                        <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
+
                                                         Confirm
                                                     </button>
                                                         {/* <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>

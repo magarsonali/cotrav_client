@@ -32,6 +32,7 @@ interface InputState {
     check_in: string;
     check_out: string;
     pickupTo: string;
+    meal_type: string[];
     Preferred: string;
     room_occupancy: string;
     boarding: string;
@@ -155,6 +156,18 @@ const AddHotelBookings: React.FC = () => {
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
     }
 
+    const mealOptionsStatic: string[] = [
+        "Room Only",
+        "Breakfast",
+        "Half Board",
+        "Extra Bed",
+        "Self Parking",
+    ];
+
+    const [mealOptions, setMealOptions] = useState<string[]>(mealOptionsStatic);
+    const [selectedMeals, setSelectedMeals] = useState<string[]>([]);
+
+
     const {
         register,
         handleSubmit,
@@ -185,6 +198,7 @@ const AddHotelBookings: React.FC = () => {
         check_in: '',
         check_out: '',
         pickupTo: '',
+        meal_type: [],
         Preferred: '',
         room_occupancy: 'single',
         boarding: '',
@@ -216,6 +230,7 @@ const AddHotelBookings: React.FC = () => {
         numberOfDays: '',
         check_in: '',
         check_out: '',
+        meal_type: [],
         pickupTo: '',
         Preferred: '',
         room_occupancy: 'single',
@@ -672,6 +687,8 @@ const AddHotelBookings: React.FC = () => {
                 formData.append('no_of_seats', numberOfEmployees.toString());
                 formData.append('city_id', selectedCityId || '');
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
+                formData.append('meal_type', selectedMeals.join(', '));
+
 
                 // console.log('Form Data:', formData.toString());
                 // console.log(inputValues.pickupDateTime);
@@ -707,7 +724,7 @@ const AddHotelBookings: React.FC = () => {
                     } else {
                         setLoading(false);
                         const message2 = data.error;
-                            const confirmation = await Swal.fire({
+                        const confirmation = await Swal.fire({
                             title: 'Something Went Wrong',
                             text: message2,
                             icon: 'error',
@@ -755,6 +772,7 @@ const AddHotelBookings: React.FC = () => {
                 formData.append('no_of_seats', numberOfEmployees.toString());
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                 formData.append('city_id', selectedCityId || '');
+                formData.append('meal_type', selectedMeals.join(', '));
 
                 // console.log('Form Data:', formData.toString());
                 // console.log('Form Data:', formData.toString());
@@ -839,6 +857,8 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
+                    formData.append('meal_type', selectedMeals.join(', '));
+
                     // formData.forEach((key,val)=>{
                     //     console.log(key+''+val)
                     // })
@@ -1021,7 +1041,7 @@ const AddHotelBookings: React.FC = () => {
     };
     return (
         <div>
-        {loading && (
+            {loading && (
                 <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
                     <div className=" theme loader mb-4">
                         <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
@@ -1038,7 +1058,7 @@ const AddHotelBookings: React.FC = () => {
             )}
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => {}}>
+                    <Dialog as="div" open={modal2} onClose={() => { }}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1226,7 +1246,7 @@ const AddHotelBookings: React.FC = () => {
             </div>
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => {}}>
+                    <Dialog as="div" open={modal1} onClose={() => { }}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1287,6 +1307,15 @@ const AddHotelBookings: React.FC = () => {
                                                             <td className="mb-2 mr-2 preview text-xs title">No. of Nights</td>
                                                             <td className="mb-2 mr-2 preview text-xs">{inputValues.number_of_days}</td>
                                                         </tr>
+                                                        <tr>
+                                                            <td className="mb-2 mr-2 preview text-xs title">Meal Type</td>
+                                                            <td className="mb-2 mr-2 preview text-xs">
+                                                                {Array.isArray(inputValues.meal_type)
+                                                                    ? inputValues.meal_type.join(", ")
+                                                                    : ""}
+                                                            </td>
+                                                        </tr>
+
                                                         {Employee_admin_id && (
                                                             <tr>
                                                                 <td className="mb-2 mr-2 preview text-xs title">From City</td>
@@ -1499,6 +1528,102 @@ const AddHotelBookings: React.FC = () => {
                                         {errors.number_of_days && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.number_of_days.message)}</p>}
                                     </div>
                                 </div>
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="meal_type" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        Meal Type <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <div className="w-full">
+                                        <Controller
+                                            name="meal_type"
+                                            control={control}
+                                            rules={{ required: 'Select the Meal Type' }}
+                                            render={({ field }) => (
+                                                <div className="relative w-full">
+
+                                                    {/* Dropdown */}
+                                                    <select
+                                                        id="meal_type"
+                                                        className="form-select text-white-dark pr-10"
+                                                        value=""
+                                                        onChange={(e) => {
+                                                            if (e.target.value && !selectedMeals.includes(e.target.value)) {
+
+                                                                const updated = [...selectedMeals, e.target.value];
+
+                                                                setSelectedMeals(updated);
+                                                                field.onChange(updated);
+
+                                                                setInputValues((prev) => ({
+                                                                    ...prev,
+                                                                    meal_type: updated,
+                                                                }));
+                                                            }
+                                                            e.target.value = "";
+                                                        }}
+
+                                                    >
+                                                        <option value="">Select Meal Type</option>
+                                                        {mealOptions.map((option, index) => (
+                                                            <option
+                                                                key={index}
+                                                                value={option}
+                                                                disabled={selectedMeals.includes(option)}
+                                                            >
+                                                                {option}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+
+                                                    {/* Chips inside input */}
+                                                    {selectedMeals.length > 0 && (
+                                                        <div className="absolute inset-y-0 left-2 flex items-center gap-1 max-w-[calc(100%-2rem)] overflow-x-auto">
+                                                            {selectedMeals.map((meal, index) => (
+                                                                <div
+                                                                    key={index}
+                                                                    className="flex items-center bg-gray-200 text-gray-700 px-2 py-0 rounded-full text-[10px] whitespace-nowrap flex-shrink-0"
+                                                                >
+                                                                    <span>{meal}</span>
+
+                                                                    <button
+                                                                        type="button"
+                                                                        className="ml-0.5 text-red-500 hover:text-red-700 focus:outline-none text-xs"
+                                                                        onClick={(e) => {
+                                                                            e.preventDefault();
+                                                                            e.stopPropagation();
+
+                                                                            const updatedMeals = selectedMeals.filter((_, i) => i !== index);
+
+                                                                            setSelectedMeals(updatedMeals);
+                                                                            field.onChange(updatedMeals);
+
+                                                                            // ⭐ IMPORTANT ⭐
+                                                                            setInputValues((prev) => ({
+                                                                                ...prev,
+                                                                                meal_type: updatedMeals,
+                                                                            }));
+                                                                        }}
+                                                                    >
+                                                                        ×
+                                                                    </button>
+
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            )}
+                                        />
+
+                                        {/* Single Error Message (No duplication) */}
+                                        {errors.meal_type && (
+                                            <p style={{ color: 'red', fontSize: '10px' }}>
+                                                {String(errors.meal_type.message)}
+                                            </p>
+                                        )}
+                                    </div>
+                                </div>
+
 
                                 {has_assessment_codes && (
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
@@ -1598,7 +1723,7 @@ const AddHotelBookings: React.FC = () => {
                                                     handleInputChange('Room_type2', e.target.value);
                                                     clearErrors('Room_type2');
                                                 }}
-                                                // onBlur={() => handleInputBlur('Room_type2')}
+                                            // onBlur={() => handleInputBlur('Room_type2')}
                                             >
                                                 <option value="">--select--</option>
                                                 <option value="Bucket 0">Bucket 0</option>
@@ -1624,7 +1749,7 @@ const AddHotelBookings: React.FC = () => {
                                                 handleInputChange('room_occupancy', e.target.value);
                                                 clearErrors('room_occupancy');
                                             }}
-                                            // onBlur={() => handleBlur('room_occupancy')}
+                                        // onBlur={() => handleBlur('room_occupancy')}
                                         >
                                             <option value="Single">Single</option>
                                             <option value="Double">Double</option>
@@ -1687,7 +1812,7 @@ const AddHotelBookings: React.FC = () => {
                                                 // handleInputChange('Preferred', e.target.value);
                                                 clearErrors('Preferred');
                                             }}
-                                            // onBlur={() => handleInputBlur('bookingReason')}
+                                        // onBlur={() => handleInputBlur('bookingReason')}
                                         />
                                         {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
                                     </div>
@@ -1719,7 +1844,7 @@ const AddHotelBookings: React.FC = () => {
                                                         placeholder="--Select--"
                                                         classNamePrefix="select"
                                                         styles={selectStyles}
-                                                        // styles={customStyles}
+                                                    // styles={customStyles}
                                                     />
                                                 )}
                                             />
@@ -1753,7 +1878,7 @@ const AddHotelBookings: React.FC = () => {
                                                         placeholder="--Select--"
                                                         classNamePrefix="select"
                                                         styles={selectStyles}
-                                                        // styles={customStyles}
+                                                    // styles={customStyles}
                                                     />
                                                 )}
                                             />
@@ -1802,7 +1927,7 @@ const AddHotelBookings: React.FC = () => {
                                                     handleInputChange('Room_type1', e.target.value);
                                                     clearErrors('Room_type1');
                                                 }}
-                                                // onBlur={() => handleInputBlur('Room_type1')}
+                                            // onBlur={() => handleInputBlur('Room_type1')}
                                             >
                                                 <option value="">--select--</option>
                                                 <option value="1">Bucket 0</option>
@@ -1832,7 +1957,7 @@ const AddHotelBookings: React.FC = () => {
                                                     // handleInputChange('bookingReason', e.target.value);
                                                     clearErrors('bookingReason');
                                                 }}
-                                                // onBlur={() => handleInputBlur('bookingReason')}
+                                            // onBlur={() => handleInputBlur('bookingReason')}
                                             />
                                             {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                         </div>
@@ -1857,7 +1982,7 @@ const AddHotelBookings: React.FC = () => {
                                                     // handleInputChange('bookingReason', e.target.value);
                                                     clearErrors('bookingReason');
                                                 }}
-                                                // onBlur={() => handleInputBlur('bookingReason')}
+                                            // onBlur={() => handleInputBlur('bookingReason')}
                                             />
                                             {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                         </div>

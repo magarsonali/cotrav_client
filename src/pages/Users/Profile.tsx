@@ -634,13 +634,13 @@ const [flyerDetails, setFlyerDetails] = useState<FlyerDetail[]>([]);
                                     <li>
                                         <div className='flex flex-row gap-3 text-gray-700 dark:text-gray-300 cursor-pointer'>
                                             <IconPencilPaper className="w-3 h-3" />
-                                            <span className="truncate font-semibold text-xs">{Designation}</span>
+                                            <span className="truncate font-semibold text-xs">{Designation ? Designation : 'NA'}</span>
                                         </div>
                                     </li>
                                     <li>
                                         <div className='flex flex-row gap-3 text-gray-700 dark:text-gray-300 cursor-pointer'>
                                             <IconPaperclip className="w-3 h-3" />
-                                            <span className="truncate font-semibold text-xs">{Band}</span>
+                                            <span className="truncate font-semibold text-xs">  {Band ? Band : 'NA'}</span>
                                         </div>
                                     </li>
                                 </>
