@@ -50,6 +50,8 @@ interface HotelOption {
     hotel_code: string;
     total_fare: string;
     id: any;
+    Rooms: any;
+    room_type: any;
     base_fares: string;
     checkout_date: string;
     checkin_date: string;
@@ -116,6 +118,11 @@ const Hotel: React.FC = () => {
     const has_auth_level_after_options = localStorage.getItem('has_auth_level_after_options') ?? 0;
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
+
+    const [selectedHotels, setSelectedHotels] = useState<string[]>([]);
+    const [enabledRoomTypes, setEnabledRoomTypes] = useState<Record<string, boolean>>({});
+    const [selectedRooms, setSelectedRooms] = useState<Record<string, string>>({});
+
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         // Parse the string into an object
@@ -1508,7 +1515,7 @@ const Hotel: React.FC = () => {
             // console.error('Error fetching data:', error);
         }
     };
-    const [selectedHotels, setSelectedHotels] = useState<string[]>([]);
+    // const [selectedHotels, setSelectedHotels] = useState<string[]>([]);
     // console.log(selectedHotels);
     const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>, hotelId: string) => {
         const { checked } = e.target;
@@ -1529,6 +1536,12 @@ const Hotel: React.FC = () => {
             }
         });
     };
+    const handleRoomSelect = (hotelId: string, room: any) => {
+        setSelectedRooms((prev) => ({
+            ...prev,
+            [hotelId]: room.option_room_id,
+        }));
+    };
 
     const handleApproveHotelSBT = async (selectedHotels: any, rowData: any) => {
         try {
@@ -1540,6 +1553,19 @@ const Hotel: React.FC = () => {
                 });
                 return;
             }
+            const optionIds = selectedHotels
+                .map((hotelId: string) => selectedRooms[hotelId])
+                .filter(Boolean); // Remove undefined
+            // -------------------------------------
+
+            if (optionIds.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'No Room Selected',
+                    text: 'Please select room type for selected hotel(s).',
+                });
+                return;
+            }
 
             if (access_token) {
                 const id = JSON.stringify(selectedHotels);
@@ -1547,7 +1573,7 @@ const Hotel: React.FC = () => {
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('option_ids', id);
+                formData.append('option_room_ids', JSON.stringify(optionIds));
                 formData.append('status_auth1', '1');
                 formData.append('status_auth2', '0');
                 formData.append('booking_id', booking_id);
@@ -1694,6 +1720,14 @@ const Hotel: React.FC = () => {
         if (!text) return ''; // Return empty string if text is null or undefined
         return String(text).replace(/,/g, '<br/>');
     };
+    const isRoomApproved = (room: { option_room_id?: string | number | readonly string[] | undefined; room_type?: React.ReactNode; meal_plan?: React.ReactNode; base_fare?: React.ReactNode; tax?: React.ReactNode; total_fare?: React.ReactNode; is_approved?: any; }) => {
+        return room?.is_approved === "1";
+    };
+
+    const isHotelFullyApproved = (hotel: HotelOption) => {
+        return hotel?.Rooms?.every((r: { is_approved: string; }) => r.is_approved === "1");
+    };
+
     return (
         <div>
             {(loading2 || loading3) && (
@@ -1753,70 +1787,116 @@ const Hotel: React.FC = () => {
                                                             <th className="border border-gray-300  theme_color text-white px-1 py-1 ">Select</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Hotel Name</th>
                                                             <th className="border border-gray-300  theme_color text-white px-2 py-2 ">Address</th>
-                                                            {/* <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Check Out Date | Time</th> */}
+                                                            {/* <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Base Fare</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Tax</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Total Fare</th> */}
+                                                            <th className="border border-gray-300  theme_color text-white px-2 py-2 ">Room Type</th>
+                                                            <th className="border border-gray-300  theme_color text-white px-2 py-2">Meal Plan</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Base Fare</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Tax</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Total Fare</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">
+                                                                Status
+                                                            </th>
                                                         </tr>
                                                     </thead>
                                                     {/* Table Body */}
                                                     <tbody>
                                                         {hotelOptions.map((Hotels, index) => (
-                                                            <>
-                                                                <tr key={index} className="hover:bg-gray-50">
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-center">
-                                                                        <input
-                                                                            type="checkbox"
-                                                                            value={Hotels.id}
-                                                                            checked={selectedHotels.includes(Hotels.id)}
-                                                                            onChange={(e) => handleCheckboxChange(e, Hotels.id)}
-                                                                            disabled={Hotels.is_approved === '1' || (selectedHotels.length >= 2 && !selectedHotels.includes(Hotels.id))}
-                                                                            className="form-checkbox h-4 w-4 text-blue-600"
-                                                                        />
-                                                                    </td>
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                        <div className="flex items-center">
-                                                                            <div className="flex flex-col items-start mr-2">
-                                                                                {/* {Array.from(new Set(Hotels.carrier.split(',').map((carrier: string) => carrier.trim()))) // Get unique values
-                                                                                    .map((carrier, index) => (
-                                                                                        <img
-                                                                                            key={index}
-                                                                                            src={`https://devapi.taxivaxi.com/airline_logo_images/${carrier}.png`}
-                                                                                            alt={Hotels.hotel_name}
-                                                                                            className="w-8 h-6 mb-1" // Adds spacing between images
-                                                                                        />
-                                                                                    ))
-                                                                                } */}
+
+                                                            <React.Fragment key={index}>
+                                                                {Hotels.Rooms?.map((room: {
+                                                                    option_room_id: string | number | readonly string[] | undefined;
+                                                                    room_type: React.ReactNode;
+                                                                    meal_plan: React.ReactNode;
+                                                                    base_fare: React.ReactNode;
+                                                                    tax: React.ReactNode;
+                                                                    total_fare: React.ReactNode;
+                                                                    is_approved?: string;
+
+                                                                }, i: React.Key | null | undefined) => (
+                                                                    <tr key={i} className="hover:bg-gray-50">
+
+                                                                        {i === 0 ? (
+                                                                            <td rowSpan={Hotels.Rooms.length} className="border border-gray-300 text-xs px-2 py-2">
+                                                                                <input
+                                                                                    type="checkbox"
+                                                                                    value={Hotels.id}
+                                                                                    checked={selectedHotels.includes(Hotels.id)}
+                                                                                    onChange={(e) => handleCheckboxChange(e, Hotels.id)}
+                                                                                    disabled={isHotelFullyApproved(Hotels)}   // Correct condition
+                                                                                    className="form-checkbox h-4 w-4 text-blue-600"
+                                                                                />
+
+                                                                            </td>
+                                                                        ) : null}
+
+                                                                        {i === 0 ? (
+                                                                            <td rowSpan={Hotels.Rooms.length} className="border border-gray-300 text-xs px-2 py-2">
+                                                                                {Hotels.hotel_name}
+                                                                            </td>
+                                                                        ) : null}
+
+                                                                        {i === 0 ? (
+                                                                            <td rowSpan={Hotels.Rooms.length} className="border border-gray-300 text-xs px-2 py-2">
+                                                                                {Hotels.hotel_address}
+                                                                            </td>
+                                                                        ) : null}
+
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2">
+                                                                            <div className="flex items-center gap-2">
+                                                                                <input
+                                                                                    type="radio"
+                                                                                    name={`selectedRoom_${Hotels.id}`}
+                                                                                    value={room.option_room_id}
+                                                                                    onChange={() => handleRoomSelect(Hotels.id, room)}
+                                                                                    className={`form-radio h-4 w-4
+                                                           ${isRoomApproved(room) ||
+                                                                                            isHotelFullyApproved(Hotels) ||
+                                                                                            !selectedHotels.includes(Hotels.id)
+                                                                                            ? "pointer-events-none opacity-100" // disable but no visual change
+                                                                                            : ""
+                                                                                        }
+                                                       `}
+                                                                                />
+
+                                                                                {room.room_type}
                                                                             </div>
+                                                                        </td>
 
-                                                                            <div className="ml-2">{Hotels.hotel_name}</div>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Hotels.hotel_address}</td>
-                                                                    {/* <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{formatDate(Hotels.checkout_date)}</td> */}
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                        {(() => {
-                                                                            try {
-                                                                                // Remove extra escape characters and parse as JSON
-                                                                                let parsedBaseFares = JSON.parse(Hotels.base_fares.replace(/^"|"$/g, ''));
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2">
+                                                                            {room.meal_plan}
+                                                                        </td>
 
-                                                                                // If it's an array, return it as a string with commas
-                                                                                return Array.isArray(parsedBaseFares) ? parsedBaseFares.join(', ') : parsedBaseFares;
-                                                                            } catch (error) {
-                                                                                console.error('Error parsing base_fares:', error);
-                                                                                return Hotels.base_fares; // Show raw data if parsing fails
-                                                                            }
-                                                                        })()}
-                                                                    </td>
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2">
+                                                                            {String(room.base_fare).replace(/[\[\]]/g, "")}
+                                                                        </td>
 
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Hotels.tax}</td>
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Hotels.total_fare}</td>
-                                                                </tr>
+
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2">
+                                                                            {room.tax}
+                                                                        </td>
+
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2">
+                                                                            {room.total_fare}
+                                                                        </td>
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2">
+                                                                            {room.is_approved === "1" ? (
+                                                                                <span className="text-green-600 font-semibold">Approved</span>
+                                                                            ) : (
+                                                                                <span className="text-orange-500 font-semibold">UnApproved</span>
+                                                                            )}
+                                                                        </td>
+
+                                                                    </tr>
+                                                                ))}
+
                                                                 <tr>
-                                                                    <td colSpan={9} className="p-1 bg-gray-100"></td>
+                                                                    <td colSpan={9} className="p-1 bg-gray-200"></td>
                                                                 </tr>
-                                                            </>
+                                                            </React.Fragment>
                                                         ))}
+
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -2026,11 +2106,10 @@ const Hotel: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Hotel Bookings
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2041,11 +2120,10 @@ const Hotel: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Hotel Invoices
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2061,11 +2139,10 @@ const Hotel: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Active Bookings: Unassigned
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2076,11 +2153,10 @@ const Hotel: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Active Bookings: Assigned
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2091,11 +2167,10 @@ const Hotel: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Archived Bookings
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2106,11 +2181,10 @@ const Hotel: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Cancelled / Rejected Bookings
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -3613,11 +3687,10 @@ const Hotel: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
@@ -3629,11 +3702,10 @@ const Hotel: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
@@ -3645,11 +3717,10 @@ const Hotel: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
@@ -3661,11 +3732,10 @@ const Hotel: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
@@ -3677,11 +3747,10 @@ const Hotel: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('4')}
                                             >
                                                 Billed | Unpaid
@@ -3693,11 +3762,10 @@ const Hotel: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('5')}
                                             >
                                                 Billed | Paid
