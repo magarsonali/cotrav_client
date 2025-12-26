@@ -108,7 +108,7 @@ const Employee: React.FC = () => {
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     // const [tourType, setTourType] = useState([]);
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
-                const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
+    const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
@@ -125,46 +125,84 @@ const Employee: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
-    const [inputValues, setInputValues] = useState<InputState>({
-        people_name: '',
-        people_email: '',
-        people_cid: '',
-        people_contact: '',
-        gender: '',
-        date_of_birth: '',
-        aadhar_card_number: '',
-        is_active: '',
-        spoc_name: '',
-        Location: '',
-        Age: '',
-        band: '',
-        department: '',
-        designation_id: '',
-        id: '',
-        spoc_id: '',
-        subgroup_name: '',
-        has_booking_access: [],
-        designation: '',
-        reporting_manager_id: '',
-        reporting_manager_name: '',
-        designation_name: '',
+    const generateEmployeeId = () => {
+        return Math.floor(1000000000 + Math.random() * 9000000000).toString();
+    };
+    const generateDefaultEmail = () => {
+        const now = new Date();
+
+        const timestamp =
+            now.getFullYear().toString() +
+            String(now.getMonth() + 1).padStart(2, "0") +
+            String(now.getDate()).padStart(2, "0") +
+            String(now.getHours()).padStart(2, "0") +
+            String(now.getMinutes()).padStart(2, "0") +
+            String(now.getSeconds()).padStart(2, "0");
+
+        return `${timestamp}@cotrav.co`;
+    };
+
+    const [inputValues, setInputValues] = useState<InputState>(() => {
+        const baseState: InputState = {
+            people_name: '',
+            people_email: '',
+            people_cid: '',
+            people_contact: '',
+            gender: '',
+            date_of_birth: '',
+            aadhar_card_number: '',
+            is_active: '',
+            spoc_name: '',
+            Location: '',
+            Age: '',
+            band: '',
+            department: '',
+            designation_id: '',
+            id: '',
+            spoc_id: '',
+            subgroup_name: '',
+            has_booking_access: [],
+            designation: '',
+            reporting_manager_id: '',
+            reporting_manager_name: '',
+            designation_name: '',
+        };
+
+        if (String(admin_id) === "13") {
+            return {
+                ...baseState,
+                // override only what you need
+                people_email: generateDefaultEmail(),
+                people_cid: generateEmployeeId(),
+                // gender: "Male",
+                // date_of_birth: '1992-02-13',
+            };
+        } else {
+            return baseState;
+        }
     });
+
 
     useEffect(() => {
         // Fetch data from API
         fetchData();
     }, []);
 
-const handleViewClick = (rowData: any) => {
-  localStorage.setItem("people_id", rowData.id);
-  console.log("people_id");
+    const handleViewClick = (rowData: any) => {
+        localStorage.setItem("people_id", rowData.id);
+        console.log("people_id");
 
-  navigate("/Employee/Details", { state: rowData });
-};
+        navigate("/Employee/Details", { state: rowData });
+    };
+
+
 
 
     const handleInputChange = (field: keyof InputState, value: string) => {
@@ -314,6 +352,10 @@ const handleViewClick = (rowData: any) => {
     };
     const handledesignation = (selectedOption: any | null) => {
         setSelectedDesignationId(selectedOption); // Update the selected designation ID
+            setErrors((prev: any) => ({
+        ...prev,
+        designation: selectedOption ? "" : "Designation is required"
+    }));
         // console.log(selectedOption ? selectedOption.value : selectedOption); // Log the selected ID
     };
     const handleCreateDesignation = (inputValue: string) => {
@@ -433,147 +475,147 @@ const handleViewClick = (rowData: any) => {
             },
         }),
     };
-const updateTableData = (peopleCid: any, updatedValues: any) => {
-    // Get the current record to preserve calculated fields
-    const currentRecord = recordsData.find(record => 
-        record.people_cid === peopleCid || record.id === peopleCid
-    );
-    
-    // Calculate age from date_of_birth
-    const calculateAge = (dob: string) => {
-        if (!dob) return 'NA';
-        const birthDate = new Date(dob);
-        const today = new Date();
-        let age = today.getFullYear() - birthDate.getFullYear();
-        const monthDiff = today.getMonth() - birthDate.getMonth();
-        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-            age--;
-        }
-        return age.toString();
+    const updateTableData = (peopleCid: any, updatedValues: any) => {
+        // Get the current record to preserve calculated fields
+        const currentRecord = recordsData.find(record =>
+            record.people_cid === peopleCid || record.id === peopleCid
+        );
+
+        // Calculate age from date_of_birth
+        const calculateAge = (dob: string) => {
+            if (!dob) return 'NA';
+            const birthDate = new Date(dob);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age.toString();
+        };
+
+        // Update the recordsData state
+        const updatedRecords = recordsData.map((record) => {
+            if (record.people_cid === peopleCid || record.id === peopleCid) {
+                return {
+                    ...record,
+                    people_cid: updatedValues.people_cid,
+                    people_contact: updatedValues.people_contact,
+                    people_email: updatedValues.people_email,
+                    is_active: updatedValues.is_active, // Changed from 'status' to 'is_active'
+                    people_name: updatedValues.people_name,
+                    spoc_id: updatedValues.spoc_id,
+                    spoc_name: updatedValues.spoc_name || record.spoc_name, // Preserve spoc_name
+                    designation_name: selectedDesignationId?.label || updatedValues.designation_name || record.designation_name,
+                    age: calculateAge(updatedValues.date_of_birth) || record.age,
+                    date_of_birth: updatedValues.date_of_birth,
+                    gender: updatedValues.gender,
+                    Location: updatedValues.Location,
+                    aadhar_card_number: updatedValues.aadhar_card_number,
+                    // Add other fields as needed
+                };
+            }
+            return record;
+        });
+
+        // Update the state that holds your records
+        setRecordsData(updatedRecords);
+
+        // Also update initialRecords if you're using it for filtering/sorting
+        const updatedInitialRecords = initialRecords.map((record) => {
+            if (record.people_cid === peopleCid || record.id === peopleCid) {
+                return {
+                    ...record,
+                    people_cid: updatedValues.people_cid,
+                    people_contact: updatedValues.people_contact,
+                    people_email: updatedValues.people_email,
+                    is_active: updatedValues.is_active, // Changed from 'status' to 'is_active'
+                    people_name: updatedValues.people_name,
+                    spoc_id: updatedValues.spoc_id,
+                    spoc_name: updatedValues.spoc_name || record.spoc_name,
+                    designation_name: selectedDesignationId?.label || updatedValues.designation_name || record.designation_name,
+                    age: calculateAge(updatedValues.date_of_birth) || record.age,
+                    date_of_birth: updatedValues.date_of_birth,
+                    gender: updatedValues.gender,
+                    Location: updatedValues.Location,
+                    aadhar_card_number: updatedValues.aadhar_card_number,
+                };
+            }
+            return record;
+        });
+
+        setInitialRecords(updatedInitialRecords);
     };
-
-    // Update the recordsData state
-    const updatedRecords = recordsData.map((record) => {
-        if (record.people_cid === peopleCid || record.id === peopleCid) {
-            return {
-                ...record,
-                people_cid: updatedValues.people_cid,
-                people_contact: updatedValues.people_contact,
-                people_email: updatedValues.people_email,
-                is_active: updatedValues.is_active, // Changed from 'status' to 'is_active'
-                people_name: updatedValues.people_name,
-                spoc_id: updatedValues.spoc_id,
-                spoc_name: updatedValues.spoc_name || record.spoc_name, // Preserve spoc_name
-                designation_name: selectedDesignationId?.label || updatedValues.designation_name || record.designation_name,
-                age: calculateAge(updatedValues.date_of_birth) || record.age,
-                date_of_birth: updatedValues.date_of_birth,
-                gender: updatedValues.gender,
-                Location: updatedValues.Location,
-                aadhar_card_number: updatedValues.aadhar_card_number,
-                // Add other fields as needed
-            };
-        }
-        return record;
-    });
-
-    // Update the state that holds your records
-    setRecordsData(updatedRecords);
-
-    // Also update initialRecords if you're using it for filtering/sorting
-    const updatedInitialRecords = initialRecords.map((record) => {
-        if (record.people_cid === peopleCid || record.id === peopleCid) {
-            return {
-                ...record,
-                people_cid: updatedValues.people_cid,
-                people_contact: updatedValues.people_contact,
-                people_email: updatedValues.people_email,
-                is_active: updatedValues.is_active, // Changed from 'status' to 'is_active'
-                people_name: updatedValues.people_name,
-                spoc_id: updatedValues.spoc_id,
-                spoc_name: updatedValues.spoc_name || record.spoc_name,
-                designation_name: selectedDesignationId?.label || updatedValues.designation_name || record.designation_name,
-                age: calculateAge(updatedValues.date_of_birth) || record.age,
-                date_of_birth: updatedValues.date_of_birth,
-                gender: updatedValues.gender,
-                Location: updatedValues.Location,
-                aadhar_card_number: updatedValues.aadhar_card_number,
-            };
-        }
-        return record;
-    });
-
-    setInitialRecords(updatedInitialRecords);
-};
     useEffect(() => {
-    // Load any saved updates from localStorage when component mounts
-    const loadSavedUpdates = () => {
-        const savedUpdates = [];
+        // Load any saved updates from localStorage when component mounts
+        const loadSavedUpdates = () => {
+            const savedUpdates = [];
 
-        // Loop through all localStorage keys - changed to employee-specific keys
-        for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            if (key && key.startsWith('updatedEmployee_')) {
-                const savedData = localStorage.getItem(key);
-                if (savedData) {
-                    savedUpdates.push(JSON.parse(savedData));
+            // Loop through all localStorage keys - changed to employee-specific keys
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith('updatedEmployee_')) {
+                    const savedData = localStorage.getItem(key);
+                    if (savedData) {
+                        savedUpdates.push(JSON.parse(savedData));
+                    }
                 }
             }
-        }
 
-        // Apply the saved updates to your data
-        if (savedUpdates.length > 0) {
-            let updatedRecords = [...recordsData];
-            let updatedInitialRecords = [...initialRecords];
+            // Apply the saved updates to your data
+            if (savedUpdates.length > 0) {
+                let updatedRecords = [...recordsData];
+                let updatedInitialRecords = [...initialRecords];
 
-            savedUpdates.forEach((update) => {
-                // Calculate age for saved updates
-                const calculateAge = (dob: string) => {
-                    if (!dob) return 'NA';
-                    const birthDate = new Date(dob);
-                    const today = new Date();
-                    let age = today.getFullYear() - birthDate.getFullYear();
-                    const monthDiff = today.getMonth() - birthDate.getMonth();
-                    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-                        age--;
-                    }
-                    return age.toString();
-                };
+                savedUpdates.forEach((update) => {
+                    // Calculate age for saved updates
+                    const calculateAge = (dob: string) => {
+                        if (!dob) return 'NA';
+                        const birthDate = new Date(dob);
+                        const today = new Date();
+                        let age = today.getFullYear() - birthDate.getFullYear();
+                        const monthDiff = today.getMonth() - birthDate.getMonth();
+                        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                            age--;
+                        }
+                        return age.toString();
+                    };
 
-                updatedRecords = updatedRecords.map((record) => 
-                    (record.people_cid === update.people_cid || record.id === update.people_cid) 
-                        ? { 
-                            ...record, 
-                            ...update,
-                            age: calculateAge(update.date_of_birth) || record.age
-                        } 
-                        : record
-                );
+                    updatedRecords = updatedRecords.map((record) =>
+                        (record.people_cid === update.people_cid || record.id === update.people_cid)
+                            ? {
+                                ...record,
+                                ...update,
+                                age: calculateAge(update.date_of_birth) || record.age
+                            }
+                            : record
+                    );
 
-                updatedInitialRecords = updatedInitialRecords.map((record) => 
-                    (record.people_cid === update.people_cid || record.id === update.people_cid) 
-                        ? { 
-                            ...record, 
-                            ...update,
-                            age: calculateAge(update.date_of_birth) || record.age
-                        } 
-                        : record
-                );
-            });
+                    updatedInitialRecords = updatedInitialRecords.map((record) =>
+                        (record.people_cid === update.people_cid || record.id === update.people_cid)
+                            ? {
+                                ...record,
+                                ...update,
+                                age: calculateAge(update.date_of_birth) || record.age
+                            }
+                            : record
+                    );
+                });
 
-            setRecordsData(updatedRecords);
-            setInitialRecords(updatedInitialRecords);
-        }
-    };
+                setRecordsData(updatedRecords);
+                setInitialRecords(updatedInitialRecords);
+            }
+        };
 
-    loadSavedUpdates();
-}, []); // Empty dependency array means this runs once on mount
+        loadSavedUpdates();
+    }, []); // Empty dependency array means this runs once on mount
 
     useEffect(() => {
         fetchCities();
     }, []);
     const handleSumbit = async () => {
         try {
-            
+
             if (!validateForm2()) return;
 
             const confirmation = await Swal.fire({
@@ -632,80 +674,105 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
                         // console.log('Success Message:', message);
-                     const updatedData = {
-                    ...inputValues,
-                    // Include calculated fields
-                    spoc_name: inputValues.spoc_name, // Make sure this is set in your form
-                    designation_name: selectedDesignationId?.label || inputValues.designation_name,
-                    age: calculateAge(inputValues.date_of_birth), // Add calculateAge function
-                    updatedAt: new Date().toISOString(),
-                };
-                
-                localStorage.setItem(`updatedEmployee_${inputValues.people_cid}`, JSON.stringify(updatedData));
-                
-                // Update the records data without reloading
-                updateTableData(inputValues.people_cid, updatedData);
+                        const updatedData = {
+                            ...inputValues,
+                            // Include calculated fields
+                            spoc_name: inputValues.spoc_name, // Make sure this is set in your form
+                            designation_name: selectedDesignationId?.label || inputValues.designation_name,
+                            age: calculateAge(inputValues.date_of_birth), // Add calculateAge function
+                            updatedAt: new Date().toISOString(),
+                        };
 
-                setModal1(false);
+                        localStorage.setItem(`updatedEmployee_${inputValues.people_cid}`, JSON.stringify(updatedData));
 
-                Swal.fire({
-                    title: 'Success!',
-                    text: 'Employee details updated successfully!',
-                    icon: 'success',
-                    customClass: 'sweet-alerts',
-                });
-            } else {
-                const message2 = data.error;
-                setModal1(false);
-                Swal.fire({
-                    title: 'Something Went Wrong',
-                    customClass: 'sweet-alerts',
-                    text: message2,
-                });
-            }}
+                        // Update the records data without reloading
+                        updateTableData(inputValues.people_cid, updatedData);
+
+                        setModal1(false);
+
+                        Swal.fire({
+                            title: 'Success!',
+                            text: 'Employee details updated successfully!',
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        });
+                    } else {
+                        const message2 = data.error;
+                        setModal1(false);
+                        Swal.fire({
+                            title: 'Something Went Wrong',
+                            customClass: 'sweet-alerts',
+                            text: message2,
+                        });
+                    }
+                }
             }
-        }  catch (error) {
-        console.error('Error updating employee:', error);
-        Swal.fire({
-            title: 'Error',
-            text: 'An error occurred while updating employee details.',
-            icon: 'error',
-            customClass: 'sweet-alerts',
-        });
-    }
+        } catch (error) {
+            console.error('Error updating employee:', error);
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while updating employee details.',
+                icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+        }
     };
     const calculateAge = (dob: string) => {
-    if (!dob) return 'NA';
-    const birthDate = new Date(dob);
-    const today = new Date();
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDiff = today.getMonth() - birthDate.getMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-        age--;
-    }
-    return age.toString();
-};
+        if (!dob) return 'NA';
+        const birthDate = new Date(dob);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        return age.toString();
+    };
     const validateForm = () => {
         const newErrors: Partial<InputState> = {};
 
         // Check required fields
-        if (!inputValues.people_cid) newErrors.people_cid = 'Employee ID is required';
+        // if (!inputValues.people_cid) newErrors.people_cid = 'Employee ID is required';
+        if (admin_id !== '13' && !inputValues.people_cid) {
+            newErrors.people_cid = 'Employee ID is required';
+        }
+
         if (!inputValues.people_name) newErrors.people_name = 'Employee Name is required';
         if (!inputValues.people_contact) {
             newErrors.people_contact = 'Contact Number is required';
         } else if (inputValues.people_contact.length !== 10) {
             newErrors.people_contact = 'Contact number must be 10 digits long';
         }
+if (!selectedDesignationId) {
+    newErrors.designation = "Designation is required";
+}
 
-        if (!inputValues.people_email) {
-            newErrors.people_email = 'Email is required';
-        } else if (!/\S+@\S+\.\S+/.test(inputValues.people_email)) {
-            newErrors.people_email = 'Email is invalid';
+
+        // if (!inputValues.people_email) {
+        //     newErrors.people_email = 'Email is required';
+        // } else if (!/\S+@\S+\.\S+/.test(inputValues.people_email)) {
+        //     newErrors.people_email = 'Email is invalid';
+        // }
+        if (admin_id !== '13') {
+            if (!inputValues.people_email) {
+                newErrors.people_email = 'Email is required';
+            } else if (!/\S+@\S+\.\S+/.test(inputValues.people_email)) {
+                newErrors.people_email = 'Email is invalid';
+            }
         }
+
         if (!inputValues.spoc_id) newErrors.spoc_id = 'Spoc is required';
         // if (!inputValues.Location) newErrors.Location = 'Location is required';
-        if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
+        // if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
+        // if (admin_id !== '13' && !inputValues.date_of_birth) {
+        //     newErrors.date_of_birth = 'Date Of Birth is required';
+        // }
+
         if (!inputValues.gender) newErrors.gender = 'Gender is required';
+        // if (admin_id !== '13' && !inputValues.gender) {
+        //     newErrors.gender = 'Gender is required';
+        // }
+
         // if (!inputValues.aadhar_card_number) {
         //     newErrors.aadhar_card_number = 'Aadhar Card Number is required';
         // } else if (inputValues.aadhar_card_number.length !== 12) {
@@ -746,17 +813,17 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
     };
     const handleAddEmployee = async () => {
         if (!validateForm()) return;
-        if (!selectedDesignationId && !inputValues.designation) {
-            await Swal.fire({
-                title: 'Missing Designation',
-                text: 'Please select or enter a designation before submitting.',
-                icon: 'warning',
-                confirmButtonColor: '#3085d6',
-                confirmButtonText: 'OK',
-                customClass: 'sweet-alerts',
-            });
-            return; // Prevent form submission
-        }
+        // if (!selectedDesignationId && !inputValues.designation) {
+        //     await Swal.fire({
+        //         title: 'Missing Designation',
+        //         text: 'Please select or enter a designation before submitting.',
+        //         icon: 'warning',
+        //         confirmButtonColor: '#3085d6',
+        //         confirmButtonText: 'OK',
+        //         customClass: 'sweet-alerts',
+        //     });
+        //     return;
+        // }
 
         try {
             const confirmation = await Swal.fire({
@@ -785,18 +852,14 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
 
-                // if(admin_id == '13'){
                 if (!selectedDesignationId?.__isNew__) formData.append('designation_id', selectedDesignationId.value || '');
                 else formData.append('designation_name', selectedDesignationId.value || '');
-                // }
+               
 
                 formData.append('has_booking_access', JSON.stringify(selectedIds));
                 formData.append('reporting_manager_id', inputValues.reporting_manager_id);
 
-                // formData.forEach( (val, key)=>{
-                //     console.log(key+":"+val)
-                // })
-                //  console.log(formData.toString());
+            
                 const response = await fetch(`${API_BASE_URL}/addPeople`, {
                     method: 'POST',
                     headers: {
@@ -808,13 +871,7 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
 
                 if (confirmation.isConfirmed) {
                     if (response.ok && data.success === '1') {
-                        // Swal.fire({
-                        //     title: 'Success!',
-                        //     text: 'New employee has been added successfully!',
-                        //     icon: 'success',
-                        //     confirmButtonColor: '#008000',
-                        //     customClass: 'sweet-alerts',
-                        // });
+                     
 
                         setModal2(false);
                         window.location.reload();
@@ -846,20 +903,18 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                     } else {
                         const message2 = data.error;
                         Swal.fire({
-                            // icon: 'error',
                             title: 'Something Went Wrong',
                             customClass: 'sweet-alerts',
-                            text: message2, // Your error message
+                            text: message2, 
                         });
                     }
-                    // console.log(data);
                 }
             }
         } catch (error) {
-            // console.error('Error fetching data');
         }
     };
-    // console.log(rowData.has_booking_access);
+   
+
     const handleEditClick = (rowData: any) => {
         // console.log(rowData);
         const updatedValues = {
@@ -973,42 +1028,42 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
     //     setPage(1);
     // }, [sortStatus]);
 
-         useEffect(() => {
-                    const from = (page - 1) * pageSize;
-                    const to = from + pageSize;
-                    setRecordsData(filteredRecords.slice(from, to));
-                }, [filteredRecords, page, pageSize]);
-                
-                 useEffect(() => {
-                let data = [...initialRecords];
-            
-                if (search) {
-                    const lowerSearch = search.toLowerCase();
-            
-                    data = data.filter((item) =>
-                        Object.values(item).some((value) =>
-                            value !== null && value !== undefined && value.toString().toLowerCase().includes(lowerSearch)
-                        )
-                    );
-                }
-            
-                if (sortStatus.columnAccessor) {
-                    data.sort((a, b) => {
-                        const aVal = a[sortStatus.columnAccessor];
-                        const bVal = b[sortStatus.columnAccessor];
-            
-                        if (aVal === null || aVal === undefined) return 1;
-                        if (bVal === null || bVal === undefined) return -1;
-            
-                        if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
-                        if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
-                        return 0;
-                    });
-                }
-            
-                setFilteredRecords(data);
-                setPage(1);
-            }, [initialRecords, search, sortStatus]);
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setRecordsData(filteredRecords.slice(from, to));
+    }, [filteredRecords, page, pageSize]);
+
+    useEffect(() => {
+        let data = [...initialRecords];
+
+        if (search) {
+            const lowerSearch = search.toLowerCase();
+
+            data = data.filter((item) =>
+                Object.values(item).some((value) =>
+                    value !== null && value !== undefined && value.toString().toLowerCase().includes(lowerSearch)
+                )
+            );
+        }
+
+        if (sortStatus.columnAccessor) {
+            data.sort((a, b) => {
+                const aVal = a[sortStatus.columnAccessor];
+                const bVal = b[sortStatus.columnAccessor];
+
+                if (aVal === null || aVal === undefined) return 1;
+                if (bVal === null || bVal === undefined) return -1;
+
+                if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
+                if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+
+        setFilteredRecords(data);
+        setPage(1);
+    }, [initialRecords, search, sortStatus]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -1129,7 +1184,9 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
     const handleModal = async () => {
         setModal1(false);
         setModal2(false);
-        setInputValues({
+
+        // Base state (same for both admin and non-admin)
+        const baseState: InputState = {
             people_name: '',
             people_email: '',
             people_cid: '',
@@ -1150,10 +1207,26 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
             has_booking_access: [],
             designation: '',
             reporting_manager_id: '',
-            designation_name: '',
             reporting_manager_name: '',
-        });
+            designation_name: '',
+        };
+
+        // FINAL STATE based on admin_id
+        const finalState =
+            String(admin_id) === "13"
+                ? {
+                    ...baseState,
+                    // Only override if needed
+                    people_email: generateDefaultEmail(),
+                    people_cid: generateEmployeeId(),
+                    // gender: "Male",
+                    // date_of_birth: '1992-02-13',
+                }
+                : baseState;
+
+        setInputValues(finalState);
     };
+
     const customStyles: StylesConfig = {
         menu: (provided: any) => ({
             ...provided,
@@ -1284,6 +1357,19 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                                         onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
                                                     />
                                                 </div>
+                                                {  /* <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Date Of Birth
+                                                    </label>
+                                                    <input
+                                                        id="horizontalvalidtill"
+                                                        type="date"
+                                                        className="form-input"
+                                                        value={inputValues.date_of_birth}
+                                                        onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
+                                                    />
+                                                </div>*/}
+
                                                 {/* <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Band
@@ -1499,7 +1585,7 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                                 </div>
                                                 {errors.people_name && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_name}</div>}
 
-                                                <div className="flex flex-row items-center w-full gap-4">
+                                                {/* <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee ID<span className="text-red-500">*</span>
                                                     </label>
@@ -1512,7 +1598,26 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                                         onChange={(e) => handleInputChange('people_cid', e.target.value)}
                                                         className="form-input"
                                                     />
+                                                </div> */}
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Employee ID<span className="text-red-500">*</span>
+                                                    </label>
+
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="text"
+                                                        placeholder="Employee ID"
+                                                        // maxLength={10}
+                                                        value={inputValues.people_cid}
+                                                        onChange={(e) => {
+                                                            handleInputChange("people_cid", e.target.value);
+                                                        }}
+                                                        className="form-input"
+                                                    />
+
                                                 </div>
+
                                                 {errors.people_cid && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_cid}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="people_contact" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1534,7 +1639,7 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                                     />
                                                 </div>
                                                 {errors.people_contact && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_contact}</div>}
-                                                <div className="flex flex-row items-center w-full gap-4">
+                                                {/* <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee Email<span className="text-red-500">*</span>
                                                     </label>
@@ -1548,10 +1653,27 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                                         onChange={(e) => handleInputChange('people_email', e.target.value)}
                                                     />
                                                 </div>
-                                                {errors.people_email && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_email}</div>}
+                                                {errors.people_email && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_email}</div>} */}
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Employee Email<span className="text-red-500">*</span>
+                                                    </label>
+
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="email"
+                                                        className="form-input"
+                                                        placeholder="Employee Email"
+                                                        value={inputValues.people_email}
+                                                        onChange={(e) => handleInputChange('people_email', e.target.value)}
+                                                    />
+                                                </div>                                       
+                                                         {errors.people_email && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_email}</div>}
+
+
                                                 <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Designation
+                                                        Designation<span className="text-red-500">*</span>
                                                     </label>
                                                     <CreatableSelect
                                                         id="horizontaldesihnation"
@@ -1561,7 +1683,9 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                                         placeholder="Select or Type"
                                                         isClearable
                                                     />
-                                                </div>
+                                                </div>                                                  
+                                                       {errors.designation && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.designation}</div>}
+
 
                                                 <div className="flex flex-row items-center w-full gap-4 ">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1619,7 +1743,7 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
 
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Date Of Birth<span className="text-red-500">*</span>
+                                                        Date Of Birth
                                                     </label>
 
                                                     <input
@@ -1630,10 +1754,10 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                                         onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
                                                     />
                                                 </div>
-                                                {errors.date_of_birth && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.date_of_birth}</div>}
+                                                {/* {errors.date_of_birth && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.date_of_birth}</div>} */}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Gender <span className="text-red-500">*</span>
+                                                        Gender<span className="text-red-500">*</span>
                                                     </label>
 
                                                     <select id="ctnSelect1" className="form-select  " value={inputValues.gender} onChange={(e) => handleInputChange('gender', e.target.value)} required>
@@ -1642,6 +1766,19 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                                         <option value="Female">Female</option>
                                                         <option value="Others">Others</option>
                                                     </select>
+                                                    {/* <select
+                                                        id="ctnSelect1"
+                                                        className="form-select"
+                                                        value={inputValues.gender}
+                                                        onChange={(e) => handleInputChange('gender', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">select</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Others">Others</option>
+                                                    </select> */}
+
                                                 </div>
                                                 {errors.gender && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.gender}</div>}
                                                 {/* <div className="flex flex-row items-center w-full gap-4">
@@ -1863,25 +2000,25 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                 },
                                 ...(has_reporting_manager == '1'
                                     ? [
-                                          {
-                                              accessor: 'reporting_manager_name',
-                                              title: 'Reporting Manager',
-                                              sortable: true,
-                                              render: (row: any) => {
-                                                  const isMobileView = window.innerWidth <= 768;
-                                                  if (isMobileView) {
-                                                      return (
-                                                          <div className="table-row">
-                                                              <span className="label">Reporting Manager </span>
-                                                              <span className="data">{row.reporting_manager_name ? row.reporting_manager_name : 'NA'}</span>
-                                                          </div>
-                                                      );
-                                                  } else {
-                                                      return row.reporting_manager_name ? row.reporting_manager_name : 'NA'; // or return an empty string, or a different JSX element
-                                                  }
-                                              },
-                                          },
-                                      ]
+                                        {
+                                            accessor: 'reporting_manager_name',
+                                            title: 'Reporting Manager',
+                                            sortable: true,
+                                            render: (row: any) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                    return (
+                                                        <div className="table-row">
+                                                            <span className="label">Reporting Manager </span>
+                                                            <span className="data">{row.reporting_manager_name ? row.reporting_manager_name : 'NA'}</span>
+                                                        </div>
+                                                    );
+                                                } else {
+                                                    return row.reporting_manager_name ? row.reporting_manager_name : 'NA'; // or return an empty string, or a different JSX element
+                                                }
+                                            },
+                                        },
+                                    ]
                                     : []),
                                 {
                                     accessor: 'band',
@@ -1903,43 +2040,43 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                 },
                                 ...(has_reporting_manager !== '1'
                                     ? [
-                                          {
-                                              accessor: 'group_name',
-                                              title: 'Group Name',
-                                              sortable: true,
-                                              render: (row: any) => {
-                                                  const isMobileView = window.innerWidth <= 768;
-                                                  if (isMobileView) {
-                                                      return (
-                                                          <div className="table-row">
-                                                              <span className="label">Group Name </span>
-                                                              <span className="data">{row.group_name ? row.group_name : 'NA'}</span>
-                                                          </div>
-                                                      );
-                                                  } else {
-                                                      return row.group_name ? row.group_name : 'NA'; // or return an empty string, or a different JSX element
-                                                  }
-                                              },
-                                          },
-                                          {
-                                              accessor: 'subgroup_name',
-                                              title: 'Sub Group Name',
-                                              sortable: true,
-                                              render: (row: any) => {
-                                                  const isMobileView = window.innerWidth <= 768;
-                                                  if (isMobileView) {
-                                                      return (
-                                                          <div className="table-row">
-                                                              <span className="label">Sub Group Name </span>
-                                                              <span className="data">{row.subgroup_name ? row.subgroup_name : 'NA'}</span>
-                                                          </div>
-                                                      );
-                                                  } else {
-                                                      return row.subgroup_name ? row.subgroup_name : 'NA'; // or return an empty string, or a different JSX element
-                                                  }
-                                              },
-                                          },
-                                      ]
+                                        {
+                                            accessor: 'group_name',
+                                            title: 'Group Name',
+                                            sortable: true,
+                                            render: (row: any) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                    return (
+                                                        <div className="table-row">
+                                                            <span className="label">Group Name </span>
+                                                            <span className="data">{row.group_name ? row.group_name : 'NA'}</span>
+                                                        </div>
+                                                    );
+                                                } else {
+                                                    return row.group_name ? row.group_name : 'NA'; // or return an empty string, or a different JSX element
+                                                }
+                                            },
+                                        },
+                                        {
+                                            accessor: 'subgroup_name',
+                                            title: 'Sub Group Name',
+                                            sortable: true,
+                                            render: (row: any) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                    return (
+                                                        <div className="table-row">
+                                                            <span className="label">Sub Group Name </span>
+                                                            <span className="data">{row.subgroup_name ? row.subgroup_name : 'NA'}</span>
+                                                        </div>
+                                                    );
+                                                } else {
+                                                    return row.subgroup_name ? row.subgroup_name : 'NA'; // or return an empty string, or a different JSX element
+                                                }
+                                            },
+                                        },
+                                    ]
                                     : []),
                                 {
                                     accessor: 'spoc_name',
@@ -2027,32 +2164,32 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                         }
                                     },
                                 },
-                             {
-    accessor: 'details',
-    title: 'Details',
-    sortable: false,
-    render: (rowData: any) => {
-        const isMobileView = window.innerWidth <= 768;
-        const button = (
-        <button className="btn btn-primary datatable-icon details-button" onClick={() => handleViewClick(rowData)}>
-                                                                                    Details
-                                                                                </button>
+                                // {
+                                //     accessor: 'details',
+                                //     title: 'Details',
+                                //     sortable: false,
+                                //     render: (rowData: any) => {
+                                //         const isMobileView = window.innerWidth <= 768;
+                                //         const button = (
+                                //             <button className="btn btn-primary datatable-icon details-button" onClick={() => handleViewClick(rowData)}>
+                                //                 Details
+                                //             </button>
 
 
-        );
+                                //         );
 
-        if (isMobileView) {
-            return (
-                <div className="table-row">
-                    <span className="label">Details </span>
-                    <span className="data">{button}</span>
-                </div>
-            );
-        } else {
-            return <div>{button}</div>;
-        }
-    },
-},
+                                //         if (isMobileView) {
+                                //             return (
+                                //                 <div className="table-row">
+                                //                     <span className="label">Details </span>
+                                //                     <span className="data">{button}</span>
+                                //                 </div>
+                                //             );
+                                //         } else {
+                                //             return <div>{button}</div>;
+                                //         }
+                                //     },
+                                // },
 
                             ]}
                             totalRecords={filteredRecords.length}

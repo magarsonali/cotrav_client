@@ -35,6 +35,7 @@ interface InputState {
     departure_date: string;
     Preferred: string;
     class: string;
+    po_number_id: string;
     assessment_city: string;
     assessment_code: string;
     Trip_Type: string;
@@ -51,6 +52,11 @@ interface InputState {
 interface StationOption {
     value: string;
     label: string;
+}
+interface PONumber {
+    id?: number;
+    po_number_id: string;
+    po_number?: string;
 }
 interface Assessment {
     id: number;
@@ -160,12 +166,16 @@ const AddTaxiBookings: React.FC = () => {
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const [poNumbers, setPoNumbers] = useState<PONumber[]>([]);
+    const [loadingPoNumbers, setLoadingPoNumbers] = useState<boolean>(false);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const {
         register,
@@ -193,6 +203,7 @@ const AddTaxiBookings: React.FC = () => {
         from_city: '',
         to_city: '',
         numberOfDays: '',
+        po_number_id: '',
         departure_date: '',
         Preferred: '',
         class: '',
@@ -419,18 +430,18 @@ const AddTaxiBookings: React.FC = () => {
             console.error('Error fetching flight frequency:', error);
         }
     };
-const handleConfirm = async () => {
-    setModal1(false);
-    if(flyerDetails.length>0){
-        console.log('hello');
+    const handleConfirm = async () => {
+        setModal1(false);
+        if (flyerDetails.length > 0) {
+            console.log('hello');
 
-    setModal6(true);
-    }
-    else{
-        OnSubmit();
-    }
+            setModal6(true);
+        }
+        else {
+            OnSubmit();
+        }
 
-};
+    };
     const OnSubmit = async () => {
         // if(!validateForm(employeeDetails)) return false;
         try {
@@ -469,6 +480,8 @@ const handleConfirm = async () => {
                 formData.append('send_email', send_email);
                 formData.append('no_of_seats', numberOfEmployees.toString());
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
+                formData.append('po_number_id', inputValues.po_number_id);
+
                 // console.log(formData.toString());
                 // formData.forEach((key,val)=>{
                 //     console.log(key+''+val)
@@ -884,6 +897,66 @@ const handleConfirm = async () => {
     const Apierrorpage = () => {
         navigate('/Employee/Flight');
     };
+    const fetchPoNumbers = async () => {
+        try {
+            setLoadingPoNumbers(true);
+
+            if (access_token && admin_id && user_type) {
+                const user_type = 'employee';
+
+                const formData = new URLSearchParams();
+
+                formData.append('access_token', access_token);
+                formData.append('admin_id', admin_id);
+                formData.append('user_type', user_type);
+
+                const response = await fetch(`${API_BASE_URL}/getPoNumbers`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData?.response?.po_details || [];
+                setPoNumbers(data);
+
+                const transformedData: PONumber[] = (data as any[]).map((item: any) => ({
+                    ...item,
+                    po_number_id: item.po_number_id || item.po_number || item.id?.toString() || ''
+                }));
+
+                setPoNumbers(transformedData);
+            }
+        } catch (error) {
+            console.error('Error fetching PO numbers:', error);
+        } finally {
+            setLoadingPoNumbers(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchPoNumbers();
+    }, [access_token, admin_id]);
+
+    const handlePoChange = (name: string, value: string) => {
+        setInputValues((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+
+        setReqErrors((prev) => ({
+            ...prev,
+            [name]: '',
+        }));
+    };
+
+
     return (
         <>
             {loading3 && (
@@ -904,7 +977,7 @@ const handleConfirm = async () => {
 
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => {}}>
+                    <Dialog as="div" open={modal2} onClose={() => { }}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1182,7 +1255,7 @@ const handleConfirm = async () => {
             <div>
                 <div className="mb-5">
                     <Transition appear show={modal1} as={Fragment}>
-                        <Dialog as="div" open={modal1} onClose={() => {}}>
+                        <Dialog as="div" open={modal1} onClose={() => { }}>
                             <Transition.Child
                                 as={Fragment}
                                 enter="ease-out duration-300"
@@ -1274,6 +1347,14 @@ const handleConfirm = async () => {
                                                                     <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code}</td>
                                                                 </tr>
                                                             )}
+                                                            {admin_id === '89' && inputValues.po_number_id && (
+                                                                <tr>
+                                                                    <td className="mb-2 mr-2 preview text-xs title">PO Number</td>
+                                                                    <td className="mb-2 mr-2 preview text-xs">
+                                                                        {inputValues.po_number_id}
+                                                                    </td>
+                                                                </tr>
+                                                            )}
                                                             <tr>
                                                                 <td className="mb-2 mr-2 preview text-xs title">Preferred Flight / Time</td>
                                                                 <td className="mb-2 mr-2 preview text-xs">{inputValues.Preferred}</td>
@@ -1314,11 +1395,11 @@ const handleConfirm = async () => {
                                                         Back
                                                     </button>
                                                     {/* <button type="button" className="btn btn-success success test2" onClick={handleConfirm} disabled={buttonDisabled}> */}
-                                                                                                        <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
+                                                    <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
 
                                                         Confirm
                                                     </button>
-                                                        {/* <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
+                                                    {/* <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
                                                         Confirm
                                                     </button> */}
                                                 </div>
@@ -1731,6 +1812,56 @@ const handleConfirm = async () => {
                                                         />
 
                                                         {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {admin_id === '89' && (
+                                                <div className="flex flex-row w-full gap-4 mt-5 items-start">
+                                                    <label htmlFor="po_number_id" className="w-1/4 pt-2 sm:ltr:mr-2 rtl:ml-2">
+                                                        PO Number <span className="text-red-500">*</span>
+                                                    </label>
+
+                                                    <div className="w-full">
+                                                        <Controller
+                                                            name="po_number_id"
+                                                            control={control}
+                                                            rules={{ required: 'Select the PO Number' }}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    {...field}
+                                                                    id="po_number_id"
+                                                                    className="Select input text-white-dark"
+                                                                    classNamePrefix="select"
+                                                                    placeholder="--Select PO Number--"
+                                                                    isClearable
+                                                                    isSearchable
+                                                                    options={poNumbers.map((po: any) => ({
+                                                                        label: po.po_numbers,
+                                                                        value: po.po_numbers,
+                                                                    }))}
+                                                                    value={
+                                                                        poNumbers
+                                                                            .map((po: any) => ({
+                                                                                label: po.po_numbers,
+                                                                                value: po.po_numbers,
+                                                                            }))
+                                                                            .find((option) => option.value === field.value) || null
+                                                                    }
+                                                                    onChange={(selectedOption: any) => {
+                                                                        field.onChange(selectedOption?.value || '');
+                                                                        setInputValues((prev) => ({
+                                                                            ...prev,
+                                                                            po_number_id: selectedOption?.value || '',
+                                                                        }));
+                                                                        clearErrors('po_number_id');
+                                                                    }}
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
+                                                        />
+
+                                                        {errors.po_number_id && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.po_number_id.message)}</p>}
+
                                                     </div>
                                                 </div>
                                             )}

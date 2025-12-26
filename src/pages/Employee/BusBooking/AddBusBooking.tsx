@@ -30,6 +30,7 @@ interface InputState {
     numberOfEmployees: string;
     pickupCity: string;
     dropLocation: string;
+    po_number_id: string;
     employee: string;
     numberOfDays: string;
     pickup_time_from: string;
@@ -41,6 +42,11 @@ interface InputState {
     boarding: string;
     assessment_city: string;
     assessment_code: string;
+}
+interface PONumber {
+    id?: number;
+    po_number_id: string;
+    po_number?: string;
 }
 interface Assessment {
     id: number;
@@ -123,10 +129,10 @@ const AddBusBookings: React.FC = () => {
     const currentRole = localStorage.getItem('currentRole');
     const [is_bus, setIsBus] = useState<boolean | null>(null);
     const [is_bus_0, setIsBus_0] = useState<boolean | null>(null);
-        const [loading, setLoading] = useState(false);
-        const [loading2, setLoading2] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [loading2, setLoading2] = useState(false);
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
-    const has_project_code = localStorage.getItem('employee_has_project_code')||'';
+    const has_project_code = localStorage.getItem('employee_has_project_code') || '';
     // console.log(has_project_code)
     const [pickup, setpickup] = useState('');
     const has_auth_level = localStorage.getItem('employee_has_auth_level');
@@ -144,23 +150,28 @@ const AddBusBookings: React.FC = () => {
     const employee_is_radio = localStorage.getItem('employee_is_radio') == '1';
     const employee_is_train = localStorage.getItem('employee_is_train') == '1';
     const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
-    const Gender = localStorage.getItem(`${currentRole}_gender`)||'';
+    const Gender = localStorage.getItem(`${currentRole}_gender`) || '';
     const Employee_Band = localStorage.getItem('band') || '';
     const Employee_designation = localStorage.getItem(`${currentRole}_designation`) || '';
-    const employee_department = localStorage.getItem(`${currentRole}_department`)||'';
+    const employee_department = localStorage.getItem(`${currentRole}_department`) || '';
+    const [poNumbers, setPoNumbers] = useState<PONumber[]>([]);
+    const [loadingPoNumbers, setLoadingPoNumbers] = useState<boolean>(false);
+
     // console.log(Employee_designation)
     const [modal2, setModal2] = useState(false);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
-        const defaultFont = 'Nunito, sans-serif';
+    const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     useEffect(() => {
         const value = localStorage.getItem('has_single_employee');
@@ -204,6 +215,7 @@ const AddBusBookings: React.FC = () => {
         pickup_time_from: '',
         pickup_time_to: '',
         Preferred: '',
+        po_number_id: '',
         busPriority_1: '',
         busPriority_2: '',
         busPriority_3: '',
@@ -459,6 +471,8 @@ const AddBusBookings: React.FC = () => {
                 formData.append('no_of_seats', numberOfEmployees.toString());
                 const pickupTimeFrom = new Date(inputValues.pickup_time_from);
                 const pickupTimeTo = new Date(inputValues.pickup_time_to);
+                formData.append('po_number_id', inputValues.po_number_id);
+
                 // console.log("pickupTimeFrom",pickupTimeFrom);
                 // console.log("pickupTimeTo",pickupTimeTo);
 
@@ -495,8 +509,8 @@ const AddBusBookings: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-                
-                  if (confirmation.isConfirmed) {
+
+                if (confirmation.isConfirmed) {
                     setLoading(true);
                     const response = await fetch(`${API_BASE_URL}/employee/addBusBooking`, {
                         method: 'POST',
@@ -515,7 +529,7 @@ const AddBusBookings: React.FC = () => {
 
                         navigate('/Employee/Bus', { state: { message, selectedIndex: 1 } });
                     } else {
-                            setLoading(false);
+                        setLoading(false);
                         const message2 = data.error;
                         const confirmation = await Swal.fire({
                             title: 'Something Went Wrong',
@@ -739,23 +753,82 @@ const AddBusBookings: React.FC = () => {
     const Apierrorpage = () => {
         navigate('/Employee/Bus')
     }
+    const fetchPoNumbers = async () => {
+        try {
+            setLoadingPoNumbers(true);
+
+            if (access_token && admin_id && user_type) {
+                const user_type = 'employee';
+
+                const formData = new URLSearchParams();
+
+                formData.append('access_token', access_token);
+                formData.append('admin_id', admin_id);
+                formData.append('user_type', user_type);
+
+                const response = await fetch(`${API_BASE_URL}/getPoNumbers`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData?.response?.po_details || [];
+                setPoNumbers(data);
+
+                const transformedData: PONumber[] = (data as any[]).map((item: any) => ({
+                    ...item,
+                    po_number_id: item.po_number_id || item.po_number || item.id?.toString() || ''
+                }));
+
+                setPoNumbers(transformedData);
+            }
+        } catch (error) {
+            console.error('Error fetching PO numbers:', error);
+        } finally {
+            setLoadingPoNumbers(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchPoNumbers();
+    }, [access_token, admin_id]);
+
+    const handlePoChange = (name: string, value: string) => {
+        setInputValues((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+
+        setReqErrors((prev) => ({
+            ...prev,
+            [name]: '',
+        }));
+    };
+
     return (
         <>
             {loading && (
-                        <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                            <div className=" theme loader mb-4">
-                                <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                            </div>
-                            <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
-                        </div>
-                    )}
-                    {loading2 && (
-                        <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                            <div className=" theme loader mb-4">
-                                <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                            </div>
-                        </div>
-                    )}
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
+                </div>
+            )}
+            {loading2 && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
                     <Dialog as="div" open={modal2} onClose={() => { }}>
@@ -1038,6 +1111,14 @@ const AddBusBookings: React.FC = () => {
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
                                                             </tr>
                                                         )}
+                                                        {admin_id === '89' && inputValues.po_number_id && (
+                                                            <tr>
+                                                                <td className="mb-2 mr-2 preview text-xs title">PO Number</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">
+                                                                    {inputValues.po_number_id}
+                                                                </td>
+                                                            </tr>
+                                                        )}
                                                         <tr>
                                                             <td className="mb-2 mr-2 preview text-xs title">Preferred Bus</td>
                                                             <td className="mb-2 mr-2 preview text-xs">{inputValues.Preferred}</td>
@@ -1272,63 +1353,63 @@ const AddBusBookings: React.FC = () => {
                                             {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                         </div>
                                     </div>
-                                ) : has_project_code ==='1' ?(
+                                ) : has_project_code === '1' ? (
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Project Code <span className='text-red-500'>*</span>
-                                    </label>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <Controller
-                                            name="assessment_code"
-                                            control={control}
-                                            rules={{ required: 'Select the Project Code' }}
-                                            render={({ field }) => (
-                                                <Select
-                                                    id="assessment_code"
-                                                    className="Select "
-                                                    value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                    onChange={(selectedOption: any) => {
-                                                        handleCodeChange(selectedOption, 'assessment_code'), field.onChange(selectedOption);
-                                                        clearErrors('assessment_code');
-                                                    }}
-                                                    options={codeoptions}
-                                                    isClearable
-                                                    isSearchable
-                                                    placeholder="--Select--"
-                                                    classNamePrefix="select"
-                                                    styles={selectStyles}
-                                                />
-                                            )}
-                                        />
-                                        {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Project Code <span className='text-red-500'>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <Controller
+                                                name="assessment_code"
+                                                control={control}
+                                                rules={{ required: 'Select the Project Code' }}
+                                                render={({ field }) => (
+                                                    <Select
+                                                        id="assessment_code"
+                                                        className="Select "
+                                                        value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
+                                                        onChange={(selectedOption: any) => {
+                                                            handleCodeChange(selectedOption, 'assessment_code'), field.onChange(selectedOption);
+                                                            clearErrors('assessment_code');
+                                                        }}
+                                                        options={codeoptions}
+                                                        isClearable
+                                                        isSearchable
+                                                        placeholder="--Select--"
+                                                        classNamePrefix="select"
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
+                                            />
+                                            {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                        </div>
                                     </div>
-                                </div>
-                                ):(
+                                ) : (
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Project Code<span className='text-red-500'>*</span>
-                                    </label>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <input
-                                            id="assessment_code"
-                                            type='text'
-                                            placeholder='Enter the project code'
-                                            className=" form-input text-white-dark"
-                                            value={inputValues.assessment_code}
-                                            {...register('assessment_code', { required: 'Enter the Project Code' })}
-                                            onChange={(e) => {
-                                                // const value = e.target.value;
-                                                // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                handleInputChange('assessment_code', e.target.value);
-                                                // handleInputChange('bookingReason', e.target.value);
-                                                clearErrors('assessment_code');
-                                            }}
-                                            autoComplete='off'
-                                        />
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Project Code<span className='text-red-500'>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <input
+                                                id="assessment_code"
+                                                type='text'
+                                                placeholder='Enter the project code'
+                                                className=" form-input text-white-dark"
+                                                value={inputValues.assessment_code}
+                                                {...register('assessment_code', { required: 'Enter the Project Code' })}
+                                                onChange={(e) => {
+                                                    // const value = e.target.value;
+                                                    // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                    handleInputChange('assessment_code', e.target.value);
+                                                    // handleInputChange('bookingReason', e.target.value);
+                                                    clearErrors('assessment_code');
+                                                }}
+                                                autoComplete='off'
+                                            />
 
-                                        {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                            {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                        </div>
                                     </div>
-                                </div>
                                 )}
                                 <div className="flex flex-row items-center w-full gap-4 mt-3">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1500,56 +1581,106 @@ const AddBusBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {admin_id == '13'?(
-                                <div className="flex flex-row items-center w-full gap-4 mt-3">
-                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Remark<span className='text-red-500'>*</span>
-                                    </label>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <textarea
-                                            id="bookingReason"
-                                            // type="text"
-                                            placeholder="Remark"
-                                            className="textarea text-white-dark "
-                                            value={inputValues.bookingReason}
-                                            {...register('bookingReason', { required: 'Enter the Remark' })}
-                                            onChange={(e) => {
-                                                const value = e.target.value;
-                                                const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                handleInputChange('bookingReason', alphanumericValue);
-                                                // handleInputChange('bookingReason', e.target.value);
-                                                clearErrors('bookingReason');
-                                            }}
-                                        />
-                                        {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
-                                        {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
-                                    </div>
-                                </div>
-                                ):(
+                                {admin_id == '13' ? (
                                     <div className="flex flex-row items-center w-full gap-4 mt-3">
-                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Booking Reason/ Comment<span className='text-red-500'>*</span>
-                                    </label>
-                                    <div className="sm:flex-row flex-col center w-full">
-                                        <textarea
-                                            id="bookingReason"
-                                            // type="text"
-                                            placeholder="Reason/Comment For Booking"
-                                            className="textarea text-white-dark "
-                                            value={inputValues.bookingReason}
-                                            {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                            onChange={(e) => {
-                                                const value = e.target.value;
-                                                const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                handleInputChange('bookingReason', alphanumericValue);
-                                                // handleInputChange('bookingReason', e.target.value);
-                                                clearErrors('bookingReason');
-                                            }}
-                                        />
-                                        {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
-                                        {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Remark<span className='text-red-500'>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <textarea
+                                                id="bookingReason"
+                                                // type="text"
+                                                placeholder="Remark"
+                                                className="textarea text-white-dark "
+                                                value={inputValues.bookingReason}
+                                                {...register('bookingReason', { required: 'Enter the Remark' })}
+                                                onChange={(e) => {
+                                                    const value = e.target.value;
+                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                    handleInputChange('bookingReason', alphanumericValue);
+                                                    // handleInputChange('bookingReason', e.target.value);
+                                                    clearErrors('bookingReason');
+                                                }}
+                                            />
+                                            {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
+                                            {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
+                                        </div>
                                     </div>
-                                </div>
+                                ) : (
+                                    <div className="flex flex-row items-center w-full gap-4 mt-3">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Booking Reason/ Comment<span className='text-red-500'>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <textarea
+                                                id="bookingReason"
+                                                // type="text"
+                                                placeholder="Reason/Comment For Booking"
+                                                className="textarea text-white-dark "
+                                                value={inputValues.bookingReason}
+                                                {...register('bookingReason', { required: 'Enter the Booking Reason' })}
+                                                onChange={(e) => {
+                                                    const value = e.target.value;
+                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                    handleInputChange('bookingReason', alphanumericValue);
+                                                    // handleInputChange('bookingReason', e.target.value);
+                                                    clearErrors('bookingReason');
+                                                }}
+                                            />
+                                            {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
+                                            {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
+                                        </div>
+                                    </div>
+                                )}
+                                {admin_id === '89' && (
+                                    <div className="flex flex-row w-full gap-4 mt-5 items-start">
+                                        <label htmlFor="po_number_id" className="w-1/4 pt-2 sm:ltr:mr-2 rtl:ml-2">
+                                            PO Number <span className="text-red-500">*</span>
+                                        </label>
+
+                                        <div className="w-full">
+                                            <Controller
+                                                name="po_number_id"
+                                                control={control}
+                                                rules={{ required: 'Select the PO Number' }}
+                                                render={({ field }) => (
+                                                    <Select
+                                                        {...field}
+                                                        id="po_number_id"
+                                                        className="Select input text-white-dark"
+                                                        classNamePrefix="select"
+                                                        placeholder="--Select PO Number--"
+                                                        isClearable
+                                                        isSearchable
+                                                        options={poNumbers.map((po: any) => ({
+                                                            label: po.po_numbers,
+                                                            value: po.po_numbers,
+                                                        }))}
+                                                        value={
+                                                            poNumbers
+                                                                .map((po: any) => ({
+                                                                    label: po.po_numbers,
+                                                                    value: po.po_numbers,
+                                                                }))
+                                                                .find((option) => option.value === field.value) || null
+                                                        }
+                                                        onChange={(selectedOption: any) => {
+                                                            field.onChange(selectedOption?.value || '');
+                                                            setInputValues((prev) => ({
+                                                                ...prev,
+                                                                po_number_id: selectedOption?.value || '',
+                                                            }));
+                                                            clearErrors('po_number_id');
+                                                        }}
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
+                                            />
+
+                                            {errors.po_number_id && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.po_number_id.message)}</p>}
+
+                                        </div>
+                                    </div>
                                 )}
                             </div>
                         </div>
@@ -1558,27 +1689,27 @@ const AddBusBookings: React.FC = () => {
                         <div>
                             <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
                         </div>
-                       
+
                         <div className="grid lg:grid-cols-1 px-6 py-2 mr-6  space-y-2 ">
-                        <div className="flex flex-row w-full gap-4">
+                            <div className="flex flex-row w-full gap-4">
                                 <div className="grid lg:grid-cols-6 mt-3 w-full">
                                     <div className=" mb-3 center w-full">
                                         <label>Name</label>
-                                        <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName||'NA'} style={{ color: 'grey' }} readOnly />
+                                        <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName || 'NA'} style={{ color: 'grey' }} readOnly />
                                     </div>
                                     <div className="mb-3">
                                         <div className=" mb-3 center w-full">
                                             <label>Employee ID</label>
-                                            <input type="text" placeholder="Employee ID" className="form-input text-white-dark " value={employee_id||'NA'} style={{ color: 'grey' }} readOnly />
+                                            <input type="text" placeholder="Employee ID" className="form-input text-white-dark " value={employee_id || 'NA'} style={{ color: 'grey' }} readOnly />
                                         </div>
                                     </div>
                                     <div className=" mb-3 center w-full">
                                         <label>Contact No</label>
-                                        <input type="text" placeholder="Contact Number" className="form-input text-white-dark " value={employee_contact||'NA'} style={{ color: 'grey' }} readOnly />
+                                        <input type="text" placeholder="Contact Number" className="form-input text-white-dark " value={employee_contact || 'NA'} style={{ color: 'grey' }} readOnly />
                                     </div>
                                     <div className=" mb-3 center w-full">
                                         <label>Email</label>
-                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_mail||'NA'} style={{ color: 'grey' }} readOnly />
+                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_mail || 'NA'} style={{ color: 'grey' }} readOnly />
                                     </div>
                                     <div className=" mb-3 center w-full">
                                         <label>Gender</label>
@@ -1586,15 +1717,15 @@ const AddBusBookings: React.FC = () => {
                                     </div>
                                     <div className=" mb-3 center w-full">
                                         <label>Department</label>
-                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_department||'NA'} style={{ color: 'grey' }} readOnly />
+                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_department || 'NA'} style={{ color: 'grey' }} readOnly />
                                     </div>
 
                                 </div>
                             </div>
 
                         </div>
-                       
-                       
+
+
                         <div className="text-center">
                             <a className='blue-text underline hover:text-sm cursor-pointer' onClick={handleTrvaelPolicy} >
                                 Travel Policy

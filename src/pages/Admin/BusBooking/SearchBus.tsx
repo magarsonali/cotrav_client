@@ -43,7 +43,7 @@ interface InputState {
     prn_no: string;
     city: string;
     date1: string;
-
+    invoice_status: any;
     reference_no: string;
     // pickup_location2: string;
     // pickup_datetime2: string;
@@ -82,6 +82,7 @@ const SearhBus: React.FC = () => {
         city: '',
         prn_no: '',
         date1: '',
+        invoice_status: '',
         reference_no: '',
         // pickup_datetime2: '',
         spoc_name: '',
@@ -133,7 +134,8 @@ const SearhBus: React.FC = () => {
     };
 
     useEffect(() => {
-        if (InputValues.reference_no || InputValues.prn_no || InputValues.date || InputValues.spoc_name || InputValues.city) {
+        if (InputValues.reference_no || InputValues.prn_no || InputValues.invoice_status ||
+            InputValues.date || InputValues.spoc_name || InputValues.city) {
             fetchData();
         }
     }, [InputValues]);
@@ -162,6 +164,8 @@ const SearhBus: React.FC = () => {
             formData.append('spoc_name', InputValues.spoc_name);
             formData.append('pnr_no', InputValues.prn_no);
             formData.append('city', InputValues.city);
+            formData.append('invoice_status', InputValues.invoice_status);
+
 
             // console.log(formData.toString());
             const response = await fetch(`${API_BASE_URL}/search/searchBusBookings`, {
@@ -244,6 +248,8 @@ const SearhBus: React.FC = () => {
             formData.append('spoc_name', InputValues.spoc_name);
             formData.append('pnr_no', InputValues.prn_no1);
             formData.append('city', InputValues.city1);
+            formData.append('invoice_status', InputValues.invoice_status);
+
 
             // console.log(formData.toString());
             const response = await fetch(`${API_BASE_URL}/search/searchBusBookings`, {
@@ -280,6 +286,7 @@ const SearhBus: React.FC = () => {
                     city: '',
                     prn_no: '',
                     date1: '',
+                    invoice_status: '',
                     reference_no: '',
                     // pickup_datetime2: '',
                     spoc_name: '',
@@ -353,7 +360,7 @@ const SearhBus: React.FC = () => {
     };
 
     const handleSearchDeatils = (rowData: RowData) => {
-    const url = `/Admin/Bus/view/${rowData.id}`;
+        const url = `/Admin/Bus/view/${rowData.id}`;
         window.open(url, '_blank');
     };
     const handleClear = async () => {
@@ -363,6 +370,7 @@ const SearhBus: React.FC = () => {
             // pickup_datetime2: '',
             spoc_name1: '',
             city: '',
+            invoice_status: '',
             prn_no: '',
             date1: '',
             reference_no: '',

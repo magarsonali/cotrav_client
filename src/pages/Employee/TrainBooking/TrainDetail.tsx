@@ -159,6 +159,9 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const issues = (e: any) => {
         setIssueType(e);
@@ -774,7 +777,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             } else {
                 setPolicyData([]);
             }
-        } catch {}
+        } catch { }
     };
     const formatRaisedBy = (type: any): string => {
         if (typeof type !== 'string' || !type || type === 'NA') return 'NA';
@@ -1100,7 +1103,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         size={15}
                                                                         color={
                                                                             starValue <=
-                                                                            Number(userFeedback.filter((feedback: any) => feedback.user_id === employee_id).map((feedback: any) => feedback.rating)[0])
+                                                                                Number(userFeedback.filter((feedback: any) => feedback.user_id === employee_id).map((feedback: any) => feedback.rating)[0])
                                                                                 ? '#FFD700'
                                                                                 : '#C0C0C0'
                                                                         }
@@ -2292,7 +2295,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                         <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                     </tr>
-                                                                    
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Cancellation Reason</td>
                                                                         <td className="mb-5 mr-5 table-cell title text-red-500">{Data.employee_cancel_reason || 'NA'}</td>
@@ -2531,12 +2534,12 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Ticket</td>
-                                                                                {companyData.map((Company, index) => (
-                                                                                    <td className="mb-5 mr-5 table-cell title" key={index}>
-                                                                                        {Company.ticket ? (
-                                                                                            <a href={Company.ticket} target="blank" style={{ color: 'blue' }}>
-                                                                                                {' '}
-                                                                                                Click To Open
+                                                                            {companyData.map((Company, index) => (
+                                                                                <td className="mb-5 mr-5 table-cell title" key={index}>
+                                                                                    {Company.ticket ? (
+                                                                                        <a href={Company.ticket} target="blank" style={{ color: 'blue' }}>
+                                                                                            {' '}
+                                                                                            Click To Open
                                                                                         </a>
                                                                                     ) : (
                                                                                         <span style={{ color: 'red' }}>Ticket Not Available</span>

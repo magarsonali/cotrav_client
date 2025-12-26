@@ -23,6 +23,7 @@ interface InputState {
     pickup_time_from: string;
     pickup_time_to: string;
     Preferred: string;
+    po_number_id: string;
     boarding: string;
     assessment_city: string;
     assessment_code: string;
@@ -30,6 +31,11 @@ interface InputState {
     coach_priority_2: string;
     coach_priority_3: string;
     numberOfEmployees: string;
+}
+interface PONumber {
+    id?: number;
+    po_number_id: string;
+    po_number?: string;
 }
 interface Assessment {
     id: number;
@@ -141,12 +147,17 @@ const AddTrainBookings: React.FC = () => {
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const [poNumbers, setPoNumbers] = useState<PONumber[]>([]);
+    const [loadingPoNumbers, setLoadingPoNumbers] = useState<boolean>(false);
+
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     // console.log(group_id);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
@@ -159,7 +170,7 @@ const AddTrainBookings: React.FC = () => {
         watch,
         control,
     } = useForm();
-    const handleSelect = (place: any) => {};
+    const handleSelect = (place: any) => { };
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
     useEffect(() => {
@@ -179,6 +190,7 @@ const AddTrainBookings: React.FC = () => {
         pickup_time_to: '',
         coach_priority_1: '',
         coach_priority_2: '',
+        po_number_id: '',
         coach_priority_3: '',
         Preferred: '',
         boarding: '',
@@ -490,6 +502,7 @@ const AddTrainBookings: React.FC = () => {
                 formData.append('ass_code', inputValues.assessment_code);
                 formData.append('assessment_city', inputValues.assessment_city);
                 formData.append('no_of_seats', numberOfEmployees.toString());
+                formData.append('po_number_id', inputValues.po_number_id);
 
                 const pickupTimeFrom = new Date(inputValues.pickup_time_from);
                 const pickupTimeTo = new Date(inputValues.pickup_time_to);
@@ -796,27 +809,88 @@ const AddTrainBookings: React.FC = () => {
     const Apierrorpage = () => {
         navigate('/Employee/Train');
     };
+
+    const fetchPoNumbers = async () => {
+        try {
+            setLoadingPoNumbers(true);
+
+            if (access_token && admin_id && user_type) {
+                const user_type = 'employee';
+
+                const formData = new URLSearchParams();
+
+                formData.append('access_token', access_token);
+                formData.append('admin_id', admin_id);
+                formData.append('user_type', user_type);
+
+                const response = await fetch(`${API_BASE_URL}/getPoNumbers`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData?.response?.po_details || [];
+                setPoNumbers(data);
+
+                const transformedData: PONumber[] = (data as any[]).map((item: any) => ({
+                    ...item,
+                    po_number_id: item.po_number_id || item.po_number || item.id?.toString() || ''
+                }));
+
+                setPoNumbers(transformedData);
+            }
+        } catch (error) {
+            console.error('Error fetching PO numbers:', error);
+        } finally {
+            setLoadingPoNumbers(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchPoNumbers();
+    }, [access_token, admin_id]);
+
+    const handlePoChange = (name: string, value: string) => {
+        setInputValues((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+
+        setReqErrors((prev) => ({
+            ...prev,
+            [name]: '',
+        }));
+    };
+
+
     return (
         <div>
-                {loading && (
-                            <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                                <div className=" theme loader mb-4">
-                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                                </div>
-                                <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
-                            </div>
-                        )}
-                        {loading2 && (
-                            <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                                <div className=" theme loader mb-4">
-                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                                </div>
-                            </div>
-                        )}
+            {loading && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
+                </div>
+            )}
+            {loading2 && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                </div>
+            )}
 
             <div className="mb-5">
                 <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => {}}>
+                    <Dialog as="div" open={modal2} onClose={() => { }}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1005,7 +1079,7 @@ const AddTrainBookings: React.FC = () => {
 
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
-                    <Dialog as="div" open={modal1} onClose={() => {}}>
+                    <Dialog as="div" open={modal1} onClose={() => { }}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1085,6 +1159,14 @@ const AddTrainBookings: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-2 mr-2 preview text-xs title">Project Code</td>
                                                                 <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code}</td>
+                                                            </tr>
+                                                        )}
+                                                        {admin_id === '89' && inputValues.po_number_id && (
+                                                            <tr>
+                                                                <td className="mb-2 mr-2 preview text-xs title">PO Number</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">
+                                                                    {inputValues.po_number_id}
+                                                                </td>
                                                             </tr>
                                                         )}
                                                         <tr>
@@ -1203,7 +1285,7 @@ const AddTrainBookings: React.FC = () => {
                                                 }}
                                                 autoComplete="off"
                                                 onKeyUp={(e) => SortStation2((e.target as HTMLInputElement).value, setToCity)}
-                                                // onBlur={handleCity()}
+                                            // onBlur={handleCity()}
                                             />
 
                                             <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
@@ -1400,6 +1482,56 @@ const AddTrainBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
+                                {admin_id === '89' && (
+                                    <div className="flex flex-row w-full gap-4 mt-5 items-start">
+                                        <label htmlFor="po_number_id" className="w-1/4 pt-2 sm:ltr:mr-2 rtl:ml-2">
+                                            PO Number <span className="text-red-500">*</span>
+                                        </label>
+
+                                        <div className="w-full">
+                                            <Controller
+                                                name="po_number_id"
+                                                control={control}
+                                                rules={{ required: 'Select the PO Number' }}
+                                                render={({ field }) => (
+                                                    <Select
+                                                        {...field}
+                                                        id="po_number_id"
+                                                        className="Select input text-white-dark"
+                                                        classNamePrefix="select"
+                                                        placeholder="--Select PO Number--"
+                                                        isClearable
+                                                        isSearchable
+                                                        options={poNumbers.map((po: any) => ({
+                                                            label: po.po_numbers,
+                                                            value: po.po_numbers,
+                                                        }))}
+                                                        value={
+                                                            poNumbers
+                                                                .map((po: any) => ({
+                                                                    label: po.po_numbers,
+                                                                    value: po.po_numbers,
+                                                                }))
+                                                                .find((option) => option.value === field.value) || null
+                                                        }
+                                                        onChange={(selectedOption: any) => {
+                                                            field.onChange(selectedOption?.value || '');
+                                                            setInputValues((prev) => ({
+                                                                ...prev,
+                                                                po_number_id: selectedOption?.value || '',
+                                                            }));
+                                                            clearErrors('po_number_id');
+                                                        }}
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
+                                            />
+
+                                            {errors.po_number_id && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.po_number_id.message)}</p>}
+
+                                        </div>
+                                    </div>
+                                )}
                                 {has_assessment_codes && (
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1448,7 +1580,7 @@ const AddTrainBookings: React.FC = () => {
                                                 handleInputChange('coach_priority_1', e.target.value);
                                                 clearErrors('coach_priority_1');
                                             }}
-                                            // onBlur={() => handleInputBlur('coach_priority_1')}
+                                        // onBlur={() => handleInputBlur('coach_priority_1')}
                                         >
                                             <option value="">--Select--</option>
                                             <option value="First AC (1A)">First AC (1A)</option>
@@ -1478,7 +1610,7 @@ const AddTrainBookings: React.FC = () => {
                                                 handleInputChange('coach_priority_2', e.target.value);
                                                 clearErrors('coach_priority_2');
                                             }}
-                                            // onBlur={() => handleInputBlur('coach_priority_2')}
+                                        // onBlur={() => handleInputBlur('coach_priority_2')}
                                         >
                                             <option value="">--Select--</option>
                                             <option value="First AC (1A)">First AC (1A)</option>
@@ -1508,7 +1640,7 @@ const AddTrainBookings: React.FC = () => {
                                                 handleInputChange('coach_priority_3', e.target.value);
                                                 clearErrors('coach_priority_3');
                                             }}
-                                            // onBlur={() => handleInputBlur('coach_priority_3')}
+                                        // onBlur={() => handleInputBlur('coach_priority_3')}
                                         >
                                             <option value="">--Select--</option>
                                             <option value="First AC (1A)">First AC (1A)</option>
@@ -1567,7 +1699,7 @@ const AddTrainBookings: React.FC = () => {
                                                     handleInputChange('bookingReason', alphanumericValue);
                                                     clearErrors('bookingReason');
                                                 }}
-                                                // onBlur={() => handleInputBlur('bookingReason')}
+                                            // onBlur={() => handleInputBlur('bookingReason')}
                                             />
                                             {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                             {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
@@ -1593,7 +1725,7 @@ const AddTrainBookings: React.FC = () => {
                                                     handleInputChange('bookingReason', alphanumericValue);
                                                     clearErrors('bookingReason');
                                                 }}
-                                                // onBlur={() => handleInputBlur('bookingReason')}
+                                            // onBlur={() => handleInputBlur('bookingReason')}
                                             />
                                             {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                             {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}

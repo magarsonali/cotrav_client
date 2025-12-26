@@ -24,15 +24,20 @@ interface InputState {
     pickupDateTime: string;
     taxiType: string;
     bookingReason: string;
+    is_self_parking: number;
+    is_extra_bed: number;
+    // country_id: any;
     numberOfEmployees: string;
     Location: string;
+    Country: string;
     nearby_location: string;
     employee: string;
+    po_number_id: string;
     numberOfDays: string;
     check_in: string;
     check_out: string;
     pickupTo: string;
-    meal_type: string[];
+    meal_plan: string[];
     Preferred: string;
     room_occupancy: string;
     boarding: string;
@@ -41,6 +46,12 @@ interface InputState {
     card: string;
     number_of_days: string | number;
 }
+interface PONumber {
+    id?: number;
+    po_number_id: string;
+    po_number?: string;
+}
+
 interface Assessment {
     id: number;
     assessment_code: string;
@@ -100,7 +111,20 @@ interface budget {
     flight_support_email: string;
     hotel_support_email: string;
     band_remark: string;
+
+
 }
+// interface CountryItem {
+//     id: string;
+//     country_name: string;
+//     isd_code: string;
+//     country_code: string;
+// }
+
+// interface Props {
+//     Countries: CountryItem[];
+// }
+
 const AddHotelBookings: React.FC = () => {
     useAuth();
     const navigate = useNavigate();
@@ -146,23 +170,29 @@ const AddHotelBookings: React.FC = () => {
     const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
-    // console.log(currentRole);
     const [modal2, setModal2] = useState(false);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const [poNumbers, setPoNumbers] = useState<PONumber[]>([]);
+    const [loadingPoNumbers, setLoadingPoNumbers] = useState<boolean>(false);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
+
+    const [countryOptions, setCountryOptions] = useState<any[]>([]);
+    const [selectedCountryId, setSelectedCountryId] = useState<number | null>(null);
 
     const mealOptionsStatic: string[] = [
         "Room Only",
-        "Breakfast",
-        "Half Board",
-        "Extra Bed",
-        "Self Parking",
+        "CP (Breakfast)",
+        "MAP (Breakfast & Lunch or Dinner)",
+        "AP (Breakfast, Lunch & Dinner)",
+
     ];
 
     const [mealOptions, setMealOptions] = useState<string[]>(mealOptionsStatic);
@@ -189,17 +219,22 @@ const AddHotelBookings: React.FC = () => {
         Room_type1: '',
         Room_type2: '',
         pickupLocation: '',
+        is_self_parking: 0,
+        is_extra_bed: 0,
         pickupDateTime: '',
+        // country_id: '',
         taxiType: '',
+        po_number_id: '',
         bookingReason: '',
         numberOfEmployees: '1',
         employee: '',
+        Country: '',
         nearby_location: '',
         numberOfDays: '',
         check_in: '',
         check_out: '',
         pickupTo: '',
-        meal_type: [],
+        meal_plan: [],
         Preferred: '',
         room_occupancy: 'single',
         boarding: '',
@@ -226,12 +261,17 @@ const AddHotelBookings: React.FC = () => {
         taxiType: '',
         bookingReason: '',
         numberOfEmployees: '1',
+        is_extra_bed: 0,
         employee: '',
+        is_self_parking: 0,
+        Country: '',
+        // country_id: '',
         nearby_location: '',
         numberOfDays: '',
         check_in: '',
         check_out: '',
-        meal_type: [],
+        po_number_id: '',
+        meal_plan: [],
         pickupTo: '',
         Preferred: '',
         room_occupancy: 'single',
@@ -295,6 +335,38 @@ const AddHotelBookings: React.FC = () => {
 
     // Update minDateForCheckOut whenever check_in changes
     const minDateForCheckOut = inputValues.check_in ? new Date(moment(inputValues.check_in, 'DD-MM-YYYY hh:mm A').add(1, 'hour').toDate()) : undefined;
+
+
+    // useEffect(() => {
+    //     const fetchCountries = async () => {
+    //         try {
+    //             const response = await fetch("https://demo.taxivaxi.com/api/getAllCountries", {
+    //                 method: "POST",
+    //                 headers: {
+    //                     "Content-Type": "application/x-www-form-urlencoded",
+    //                 },
+    //             });
+
+    //             const data = await response.json();
+
+    //             if (data?.response?.Countries) {
+    //                 const formatted = data.response.Countries.map((item: any) => ({
+    //                     id: item.id,
+    //                     value: item.id,
+    //                     label: item.country_name,
+    //                 }));
+
+    //                 setCountryOptions(formatted);
+    //             }
+    //         } catch (err) {
+    //             console.log("Country Error:", err);
+    //         }
+    //     };
+
+    //     fetchCountries();
+    // }, []);
+
+
 
     // Handle check-in and check-out changes
     const handleInputChange = (fieldName: string, value: string | Date) => {
@@ -523,12 +595,18 @@ const AddHotelBookings: React.FC = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
+                // const formatted: CityOption[] = data.response.Cities.map((city: any) => ({
+                //     key: city.id,
+                //     value: city.name,
+                //     label: city.name,
+                // }));
                 const formatted: CityOption[] = data.response.Cities.map((city: any) => ({
                     key: city.id,
                     value: city.name,
-                    label: city.name,
+                    label: `${city.name},  ${city.state_name},  ${city.country_name}`,
                 }));
                 setcityOptions(formatted);
+
             }
         } catch (error) {
             console.error('Error fetching cities:', error);
@@ -599,11 +677,11 @@ const AddHotelBookings: React.FC = () => {
         }
     };
 
+
     //Employee Details
 
     const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
     //validationfor employee details
     const validateForm = (Details: any) => {
         let valid = true;
@@ -678,7 +756,13 @@ const AddHotelBookings: React.FC = () => {
                 formData.append('ass_code', inputValues.assessment_code);
                 formData.append('assessment_city', inputValues.assessment_city);
                 formData.append('nearby_location', Nearby);
-                formData.append('to_city', inputValues.Location);
+                // formData.append('to_city', inputValues.Location);
+                const cityName = inputValues.Location
+                    ? inputValues.Location.split(",")[0].trim()
+                    : "";
+
+                formData.append("to_city", cityName);
+
                 formData.append('from_city', inputValues.From_city);
                 formData.append('room_type', inputValues.Room_type1);
                 formData.append('room_type_2', inputValues.Room_type2);
@@ -688,7 +772,13 @@ const AddHotelBookings: React.FC = () => {
                 formData.append('no_of_seats', numberOfEmployees.toString());
                 formData.append('city_id', selectedCityId || '');
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
-                formData.append('meal_type', selectedMeals.join(', '));
+                formData.append('meal_plan', selectedMeals.join(', '));
+                formData.append("is_self_parking", inputValues.is_self_parking.toString());
+                formData.append("is_extra_bed", inputValues.is_extra_bed.toString());
+                formData.append('po_number_id', inputValues.po_number_id);
+
+                // formData.append("country_id", inputValues.country_id);
+
 
 
                 // console.log('Form Data:', formData.toString());
@@ -763,7 +853,12 @@ const AddHotelBookings: React.FC = () => {
                 formData.append('ass_code', inputValues.assessment_code);
                 formData.append('assessment_city', inputValues.assessment_city);
                 formData.append('nearby_location', Nearby);
-                formData.append('to_city', inputValues.Location);
+                // formData.append('to_city', inputValues.Location);
+                const cityName = inputValues.Location
+                    ? inputValues.Location.split(",")[0].trim()
+                    : "";
+
+                formData.append("to_city", cityName);
                 formData.append('from_city', inputValues.From_city);
                 formData.append('room_type', inputValues.Room_type1);
                 formData.append('room_type_2', inputValues.Room_type2);
@@ -773,7 +868,13 @@ const AddHotelBookings: React.FC = () => {
                 formData.append('no_of_seats', numberOfEmployees.toString());
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                 formData.append('city_id', selectedCityId || '');
-                formData.append('meal_type', selectedMeals.join(', '));
+                formData.append('meal_plan', selectedMeals.join(', '));
+                formData.append("is_self_parking", inputValues.is_self_parking.toString());
+                formData.append("is_extra_bed", inputValues.is_extra_bed.toString());
+                formData.append('po_number_id', inputValues.po_number_id);
+
+                // formData.append("country_id", inputValues.country_id);
+
 
                 // console.log('Form Data:', formData.toString());
                 // console.log('Form Data:', formData.toString());
@@ -858,7 +959,11 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
-                    formData.append('meal_type', selectedMeals.join(', '));
+                    formData.append('meal_plan', selectedMeals.join(', '));
+                    formData.append('po_number_id', inputValues.po_number_id);
+
+                    // formData.append("country_id", inputValues.country_id);
+
 
                     // formData.forEach((key,val)=>{
                     //     console.log(key+''+val)
@@ -1040,6 +1145,83 @@ const AddHotelBookings: React.FC = () => {
     const Apierrorpage = () => {
         navigate('/Employee/Hotel');
     };
+
+    const handleCountryChange = (selectedOption: any) => {
+        if (selectedOption) {
+            setInputValues(prev => ({
+                ...prev,
+                country_id: selectedOption.id,
+            }));
+            setSelectedCountryId(selectedOption.id);
+        } else {
+            setInputValues(prev => ({
+                ...prev,
+                country_id: "",
+            }));
+            setSelectedCountryId(null);
+        }
+    };
+
+    const fetchPoNumbers = async () => {
+        try {
+            setLoadingPoNumbers(true);
+
+            if (access_token && admin_id && user_type) {
+                const user_type = 'employee';
+
+                const formData = new URLSearchParams();
+
+                formData.append('access_token', access_token);
+                formData.append('admin_id', admin_id);
+                formData.append('user_type', user_type);
+
+                const response = await fetch(`${API_BASE_URL}/getPoNumbers`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData?.response?.po_details || [];
+                setPoNumbers(data);
+
+                const transformedData: PONumber[] = (data as any[]).map((item: any) => ({
+                    ...item,
+                    po_number_id: item.po_number_id || item.po_number || item.id?.toString() || ''
+                }));
+
+                setPoNumbers(transformedData);
+            }
+        } catch (error) {
+            console.error('Error fetching PO numbers:', error);
+        } finally {
+            setLoadingPoNumbers(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchPoNumbers();
+    }, [access_token, admin_id]);
+
+    const handlePoChange = (name: string, value: string) => {
+        setInputValues((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+
+        setReqErrors((prev) => ({
+            ...prev,
+            [name]: '',
+        }));
+    };
+
+
     return (
         <div>
             {loading && (
@@ -1310,15 +1492,33 @@ const AddHotelBookings: React.FC = () => {
                                                         </tr>
                                                         {hasSbtAccess && (
                                                             <tr>
-                                                                <td className="mb-2 mr-2 preview text-xs title">Meal Type</td>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Meal Plan</td>
                                                                 <td className="mb-2 mr-2 preview text-xs">
-                                                                    {Array.isArray(inputValues.meal_type)
-                                                                        ? inputValues.meal_type.join(", ")
+                                                                    {Array.isArray(inputValues.meal_plan)
+                                                                        ? inputValues.meal_plan.join(", ")
                                                                         : ""}
                                                                 </td>
                                                             </tr>
                                                         )}
 
+                                                        {hasSbtAccess && (
+                                                            <tr>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Self Parking</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">
+                                                                    {inputValues.is_self_parking === 1 ? "YES" : "NO"}
+
+                                                                </td>
+                                                            </tr>
+                                                        )}
+                                                        {hasSbtAccess && (
+                                                            <tr>
+                                                                <td className="mb-2 mr-2 preview text-xs title">Extra Bed</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">
+                                                                    {inputValues.is_extra_bed === 1 ? "YES" : "NO"}
+
+                                                                </td>
+                                                            </tr>
+                                                        )}
                                                         {Employee_admin_id && (
                                                             <tr>
                                                                 <td className="mb-2 mr-2 preview text-xs title">From City</td>
@@ -1361,6 +1561,14 @@ const AddHotelBookings: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-2 mr-2 preview text-xs title">Project Code</td>
                                                                 <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code}</td>
+                                                            </tr>
+                                                        )}
+                                                        {admin_id === '89' && inputValues.po_number_id && (
+                                                            <tr>
+                                                                <td className="mb-2 mr-2 preview text-xs title">PO Number</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">
+                                                                    {inputValues.po_number_id}
+                                                                </td>
                                                             </tr>
                                                         )}
                                                         <tr>
@@ -1434,7 +1642,13 @@ const AddHotelBookings: React.FC = () => {
                                                     onChange={(selectedOption: any) => {
                                                         handleCityChange(selectedOption, 'Location');
                                                         clearErrors('Location');
+                                                        // field.onChange(selectedOption);
                                                         field.onChange(selectedOption);
+                                                        setInputValues({
+                                                            ...inputValues,
+                                                            Location: selectedOption.label
+                                                        });
+
                                                     }}
                                                     options={cityoptions}
                                                     isClearable
@@ -1447,6 +1661,51 @@ const AddHotelBookings: React.FC = () => {
                                         {errors.Location && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Location.message)}</p>}
                                     </div>
                                 </div>
+                                {/* <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label
+                                        htmlFor="country"
+                                        className="w-1/4 sm:ltr:mr-2 rtl:ml-2"
+                                    >
+                                        Country <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <Controller
+                                            name="country_id"
+                                            control={control}
+                                            rules={{ required: "Select the Country" }}
+                                            render={({ field }) => (
+                                                <Select
+                                                    id="country"
+                                                    className="Select input text-white-dark"
+                                                    value={countryOptions.find(opt => opt.id === selectedCountryId) || null}
+                                                    onChange={(selected: any) => {
+                                                        field.onChange(selected ? selected.id : "");
+                                                        handleCountryChange(selected);
+                                                        clearErrors("country_id");
+                                                    }}
+                                                    options={countryOptions.map(item => ({
+                                                        id: item.id,
+                                                        value: item.id,
+                                                        label: item.label, // country_name
+                                                    }))}
+                                                    isClearable
+                                                    placeholder="--Select--"
+                                                    classNamePrefix="select"
+                                                    styles={selectStyles}
+                                                />
+                                            )}
+                                        />
+
+
+                                        {errors.country_id && (
+                                            <p style={{ color: 'red', fontSize: '10px' }}>
+                                                {String(errors.country_id.message)}
+                                            </p>
+                                        )}
+                                    </div>
+                                </div> */}
+
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="check_in" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                         Check-in Date|Time<span className="text-red-500">*</span>
@@ -1531,23 +1790,73 @@ const AddHotelBookings: React.FC = () => {
                                         {errors.number_of_days && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.number_of_days.message)}</p>}
                                     </div>
                                 </div>
-                                {hasSbtAccess && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="meal_type" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Meal Type <span className="text-red-500">*</span>
+                                {admin_id === '89' && (
+                                    <div className="flex flex-row w-full gap-4 mt-5 items-start">
+                                        <label htmlFor="po_number_id" className="w-1/4 pt-2 sm:ltr:mr-2 rtl:ml-2">
+                                            PO Number <span className="text-red-500">*</span>
                                         </label>
 
                                         <div className="w-full">
                                             <Controller
-                                                name="meal_type"
+                                                name="po_number_id"
                                                 control={control}
-                                                rules={{ required: 'Select the Meal Type' }}
+                                                rules={{ required: 'Select the PO Number' }}
+                                                render={({ field }) => (
+                                                    <Select
+                                                        {...field}
+                                                        id="po_number_id"
+                                                        className="Select input text-white-dark"
+                                                        classNamePrefix="select"
+                                                        placeholder="--Select PO Number--"
+                                                        isClearable
+                                                        isSearchable
+                                                        options={poNumbers.map((po: any) => ({
+                                                            label: po.po_numbers,
+                                                            value: po.po_numbers,
+                                                        }))}
+                                                        value={
+                                                            poNumbers
+                                                                .map((po: any) => ({
+                                                                    label: po.po_numbers,
+                                                                    value: po.po_numbers,
+                                                                }))
+                                                                .find((option) => option.value === field.value) || null
+                                                        }
+                                                        onChange={(selectedOption: any) => {
+                                                            field.onChange(selectedOption?.value || '');
+                                                            setInputValues((prev) => ({
+                                                                ...prev,
+                                                                po_number_id: selectedOption?.value || '',
+                                                            }));
+                                                            clearErrors('po_number_id');
+                                                        }}
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
+                                            />
+
+                                            {errors.po_number_id && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.po_number_id.message)}</p>}
+
+                                        </div>
+                                    </div>
+                                )}
+                                {hasSbtAccess && (
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                        <label htmlFor="meal_plan" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Meal Plan <span className="text-red-500">*</span>
+                                        </label>
+
+                                        <div className="w-full">
+                                            <Controller
+                                                name="meal_plan"
+                                                control={control}
+                                                rules={{ required: 'Select the Meal Plan' }}
                                                 render={({ field }) => (
                                                     <div className="relative w-full">
 
                                                         {/* Dropdown */}
                                                         <select
-                                                            id="meal_type"
+                                                            id="meal_plan"
                                                             className="form-select text-white-dark pr-10"
                                                             value=""
                                                             onChange={(e) => {
@@ -1560,14 +1869,14 @@ const AddHotelBookings: React.FC = () => {
 
                                                                     setInputValues((prev) => ({
                                                                         ...prev,
-                                                                        meal_type: updated,
+                                                                        meal_plan: updated,
                                                                     }));
                                                                 }
                                                                 e.target.value = "";
                                                             }}
 
                                                         >
-                                                            <option value="">Select Meal Type</option>
+                                                            <option value="">Select Meal Plan</option>
                                                             {mealOptions.map((option, index) => (
                                                                 <option
                                                                     key={index}
@@ -1604,7 +1913,7 @@ const AddHotelBookings: React.FC = () => {
                                                                                 // ⭐ IMPORTANT ⭐
                                                                                 setInputValues((prev) => ({
                                                                                     ...prev,
-                                                                                    meal_type: updatedMeals,
+                                                                                    meal_plan: updatedMeals,
                                                                                 }));
                                                                             }}
                                                                         >
@@ -1620,14 +1929,65 @@ const AddHotelBookings: React.FC = () => {
                                             />
 
                                             {/* Single Error Message (No duplication) */}
-                                            {errors.meal_type && (
+                                            {errors.meal_plan && (
                                                 <p style={{ color: 'red', fontSize: '10px' }}>
-                                                    {String(errors.meal_type.message)}
+                                                    {String(errors.meal_plan.message)}
                                                 </p>
                                             )}
                                         </div>
                                     </div>
                                 )}
+                                {hasSbtAccess && (
+
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                        <label className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Self Parking <span className="text-red-500">*</span>
+                                        </label>
+
+                                        <div className="flex w-full items-center">
+                                            <div className="flex rounded-none overflow-hidden border border-gray-300">
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setInputValues({
+                                                            ...inputValues,
+                                                            is_self_parking: 1,
+                                                        })
+                                                    }
+                                                    className={`px-1.5 py-0.5 text-[10px]
+
+          ${inputValues.is_self_parking === 1
+                                                            ? "bg-[#785EFF] text-white"
+                                                            : "bg-gray-200 text-gray-700"}`}
+                                                >
+                                                    YES
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setInputValues({
+                                                            ...inputValues,
+                                                            is_self_parking: 0,
+                                                        })
+                                                    }
+                                                    className={`px-1.5 py-0.5 text-[10px]
+
+          ${inputValues.is_self_parking === 0
+                                                            ? "bg-[#785EFF] text-white"
+                                                            : "bg-gray-200 text-gray-700"}`}
+                                                >
+                                                    NO
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                )}
+
+
 
                                 {has_assessment_codes && (
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
@@ -1992,6 +2352,54 @@ const AddHotelBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
+                                {hasSbtAccess && (
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                        <label htmlFor="extra_bed" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Extra Bed <span className="text-red-500">*</span>
+                                        </label>
+
+                                        <div className="flex w-full items-center">
+                                            <div className="flex rounded-none overflow-hidden border border-gray-300">
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setInputValues({
+                                                            ...inputValues,
+                                                            is_extra_bed: 1,
+                                                        })
+                                                    }
+                                                    className={`px-1.5 py-0.5 text-[10px]
+
+          ${inputValues.is_extra_bed === 1
+                                                            ? "bg-[#785EFF] text-white"
+                                                            : "bg-gray-200 text-gray-700"}`}
+                                                >
+                                                    YES
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setInputValues({
+                                                            ...inputValues,
+                                                            is_extra_bed: 0,
+                                                        })
+                                                    }
+                                                    className={`px-1.5 py-0.5 text-[10px]
+
+          ${inputValues.is_extra_bed === 0
+                                                            ? "bg-[#785EFF] text-white"
+                                                            : "bg-gray-200 text-gray-700"}`}
+                                                >
+                                                    NO
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
                             </div>
                         </div>
                         <hr />

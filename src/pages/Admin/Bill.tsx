@@ -17,7 +17,7 @@ import { API_BASE_URL } from '../API';
 import useAuth from '../UseAuth';
 import IconX from '../../components/Icon/IconX';
 import Swal from 'sweetalert2';
-import SweetAlert from '../Components/SweetAlert';
+// import SweetAlert from '../Components/SweetAlert';
 
 interface RowData {
     verified_by: string;
@@ -78,9 +78,12 @@ const Bills: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
@@ -248,7 +251,7 @@ const Bills: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = unassignedRecords.filter((item) =>
-            [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount,item.status, item.passenger_details].some((value) =>
+            [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount, item.status, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -270,7 +273,7 @@ const Bills: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = assignedRecords.filter((item) =>
-          [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount,item.status, item.passenger_details].some((value) =>
+            [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount, item.status, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -292,7 +295,7 @@ const Bills: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = archivedRecords.filter((item) =>
-            [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount,item.status, item.passenger_details].some((value) =>
+            [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount, item.status, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -314,7 +317,7 @@ const Bills: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = partialrecords.filter((item) =>
-             [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount,item.status, item.passenger_details].some((value) =>
+            [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount, item.status, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -336,7 +339,7 @@ const Bills: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = paidrecords.filter((item) =>
-           [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount,item.status, item.passenger_details].some((value) =>
+            [item.bill_reference_no, item.tax_invoice_id, item.services_billed, item.reimbursement_amount, item.basic_value, item.gst, item.bill_amount, item.status, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -691,11 +694,10 @@ const Bills: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Bill Data For Verfication
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -706,11 +708,10 @@ const Bills: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Verified Billing Data
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -722,11 +723,10 @@ const Bills: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Unpaid Bills
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -737,11 +737,10 @@ const Bills: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Partially Paid Bills
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -752,11 +751,10 @@ const Bills: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Paid Bills
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}

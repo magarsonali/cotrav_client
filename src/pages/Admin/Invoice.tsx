@@ -10,6 +10,7 @@ import { Tab } from '@headlessui/react';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
 import { Dialog, Transition } from '@headlessui/react';
+import { useForm, SubmitHandler, Controller } from 'react-hook-form';
 import * as XLSX from 'xlsx';
 import IconX from '../../components/Icon/IconX';
 import useAuth from '../UseAuth';
@@ -19,6 +20,10 @@ import { format } from 'date-fns'; // Import date-fns to handle date formatting
 import 'flatpickr/dist/flatpickr.css';
 import { Popover, Rating, Text } from '@mantine/core';
 import { FaStar } from 'react-icons/fa';
+import Select from 'react-select';
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+
 
 interface RowData {
     [key: string]: string;
@@ -43,6 +48,7 @@ interface InputState {
     people_id: string;
     Assessment_code: string;
     Data: string;
+    invoice_status: any;
     Comment: string;
     reference_no4: string;
     admin_approver_reason: string;
@@ -86,13 +92,54 @@ const Invoice: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const { control, reset } = useForm();
 
     useEffect(() => {
         dispatch(setPageTitle('Invoice'));
     }, [dispatch]);
+    const admin_id = localStorage.getItem('admin_admin_id');
 
+    const billingDateBasis = localStorage.getItem("billing_date_basis");
+
+    const [employee, setEmployee] = useState<any[]>([]);
+    const [spoc, setSpoc] = useState<any[]>([]);
+    // const bookingTabs = ["Flight Bookings", "Taxi Bookings", "Train Bookings", "Bus Bookings", "Hotel Bookings"];
+    // const [activeBookingTab, setActiveBookingTab] = useState("Flight Bookings");
+
+
+    const EmployeeOptions = employee.map((Employee) => ({
+        value: Employee.id,
+        label: `${Employee.people_name} (${Employee.people_cid})`,
+    }));
+    const spocOptions = spoc.map((spoc) => ({
+        value: spoc.id,
+        label: `${spoc.user_name} (${spoc.user_cid})`,
+    }));
     const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const monthDays = {
+        January: 31,
+        February: 28,
+        March: 31,
+        April: 30,
+        May: 31,
+        June: 30,
+        July: 31,
+        August: 31,
+        September: 30,
+        October: 31,
+        November: 30,
+        December: 31,
+    } as const;
 
+    const months2 = monthNames.map((name, index) => ({
+        name,
+        index,
+        days: monthDays[name as keyof typeof monthDays]
+    }));
+
+
+
+    const [modal3, setModal3] = useState(false);
     const currentDate = new Date();
     const currentMonth = currentDate.getMonth();
     // console.log(currentMonth);
@@ -121,6 +168,158 @@ const Invoice: React.FC = () => {
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+
+    const [selectedMonth, setSelectedMonth] = useState<number>(currentMonth + 1);
+    // console.log(selectedMonth);
+    const [selectedYear, setSelectedYear] = useState<number>(currentDate.getFullYear());
+
+    useEffect(() => {
+        const monthIndex = selectedMonth - 1;
+        const monthName = monthNames[monthIndex] as keyof typeof monthDays;
+        const daysInMonth = monthDays[monthName];
+
+        const from = `${selectedYear}-${String(selectedMonth).padStart(2, '0')}-01`;
+        const to = `${selectedYear}-${String(selectedMonth).padStart(2, '0')}-${daysInMonth}`;
+
+        setInputValues(prev => ({
+            ...prev,
+            fromdate: from,
+            todate: to,
+        }));
+    }, [selectedMonth, selectedYear]);
+
+
+    const bookingTabs = ["Flight Bookings", "Taxi Bookings", "Train Bookings", "Bus Bookings", "Hotel Bookings"];
+    // const storedTab = localStorage.getItem("activeBookingTab") ?? "Flight Bookings";
+    // const initialTab = bookingTabs.includes(storedTab) ? storedTab : "Flight Bookings";
+
+    const [activeBookingTab, setActiveBookingTab] = useState<string>("Flight Bookings");
+
+
+    const ALL_TABS = [
+        "Pending For Spoc Approval",
+        "Pending For Admin Approval",
+        "Approved For Billing",
+        "Comments raised/Correction",
+        "Billed | Shared For Billing",
+    ] as const;
+
+    type InvoiceTab = typeof ALL_TABS[number];
+
+    const invoiceTabs: InvoiceTab[] = ALL_TABS.filter(tab =>
+        admin_id !== "13" ? true : tab !== "Pending For Spoc Approval"
+    );
+
+    const getDefaultInvoiceTab = (): InvoiceTab => {
+        const saved = localStorage.getItem("active_invoice_tab") as InvoiceTab | null;
+        return saved && invoiceTabs.includes(saved) ? saved : invoiceTabs[0];
+    };
+
+    const [activeInvoiceTab, setActiveInvoiceTab] = useState<InvoiceTab>(getDefaultInvoiceTab);
+    // console.log(activeInvoiceTab);
+
+    const invoiceStatusMap: Record<InvoiceTab, number | number[]> = {
+        "Pending For Spoc Approval": 1,
+        "Pending For Admin Approval": 2,
+        "Approved For Billing": 6,
+        "Comments raised/Correction": 3,
+        "Billed | Shared For Billing": [4, 5, 9, 10],
+    };
+
+
+    const getDefaultInvoiceStatus = () => invoiceStatusMap[activeInvoiceTab];
+
+    useEffect(() => {
+        if (invoiceTabs.includes("Pending For Spoc Approval")) {
+            setActiveInvoiceTab("Pending For Spoc Approval");
+            localStorage.setItem("active_invoice_tab", "Pending For Spoc Approval");
+        }
+    }, [activeBookingTab]);
+
+    const [invoiceStatus, setInvoiceStatus] = useState<string | number | number[]>(getDefaultInvoiceStatus());
+    useEffect(() => {
+        setInvoiceStatus(getDefaultInvoiceStatus());
+    }, [activeInvoiceTab]);
+
+    useEffect(() => {
+        localStorage.setItem("active_invoice_tab", activeInvoiceTab);
+    }, [activeInvoiceTab]);
+
+    useEffect(() => {
+        const storedBilling = localStorage.getItem("billing_date_basis") || "";
+        setInputValues(prev => ({
+            ...prev,
+            Data: storedBilling,
+        }));
+    }, []);
+
+
+
+
+    useEffect(() => {
+        EmployeeData();
+    }, []);
+    const EmployeeData = async () => {
+        try {
+            if (access_token) {
+                const user = 'cadmin';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user', user);
+                // Fetch data from API
+
+                const response = await fetch(`${API_BASE_URL}/getAllPeople`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.People;
+                // console.log(data);
+                setEmployee(data);
+                // console.log(data);
+            }
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    };
+    useEffect(() => {
+        fetchspocData();
+    }, []);
+
+    const fetchspocData = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.Employees;
+                setSpoc(data);
+            }
+        } catch (error) {
+            console.error('Error fetching Spocs:', error);
+        }
+    };
 
     // Filtered Flight
     const [filteredPendingSpocRecords, setFilteredPendingSpocRecords] = useState<RowData[]>([]);
@@ -225,7 +424,6 @@ const Invoice: React.FC = () => {
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'departure_date', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
     const [assessment, setAssessment] = useState<Assessment_code[]>([]);
-    const admin_id = localStorage.getItem('admin_admin_id');
     const [modal2, setModal2] = useState(false);
     const currentRole = localStorage.getItem('currentRole');
     const has_admin_approve = localStorage.getItem(`${currentRole}_has_admin_approve`) || '';
@@ -237,9 +435,12 @@ const Invoice: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     useEffect(() => {
         if (months.length > 0) {
@@ -324,6 +525,382 @@ const Invoice: React.FC = () => {
         }
     };
 
+
+    const handleDownloadClick1 = async (
+        event: React.FormEvent,
+        invoiceStatus: number | number[],
+        month: number,
+        year: number
+    ) => {
+        event.preventDefault();
+
+        const formattedMonth = String(month).padStart(2, '0');
+        const formattedYear = String(year);
+
+        if (!access_token || !billing_date_basis) return;
+
+        setLoading(true);
+
+        try {
+            // 1️⃣ Prepare form data
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('month', formattedMonth);
+            formData.append('year', formattedYear);
+            formData.append('billing_date_basis', billing_date_basis);
+            formData.append('is_filter', '1');
+
+            if (Array.isArray(invoiceStatus)) {
+                formData.append("invoice_status", invoiceStatus.join(","));
+            } else {
+                formData.append("invoice_status", String(invoiceStatus));
+            }
+
+
+
+
+            const response = await fetch(
+                `${API_BASE_URL}/flights/getAllAdminInvoiceFlightBookings`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString(),
+                }
+            );
+
+            const data = await response.json();
+
+            if (data.success === '1' && data.response?.InvoicesReport) {
+                const reportUrl = data.response.InvoicesReport;
+
+                // 3️⃣ Create anchor element to download
+                const fileName = `Flight_Invoice_${formattedMonth}_${formattedYear}.csv`;
+
+                const link = document.createElement('a');
+                link.href = reportUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+            } else if (data.success === '0') {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'No Data Found',
+                    text: 'Data not found for the selected status',
+                    confirmButtonColor: '#785eff',
+                    customClass: "sweet-alerts",
+                });
+            } else {
+                console.error("No report URL found in response:", data);
+            }
+
+        } catch (error) {
+            console.error("Invoice download error", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleDownloadClick2 = async (
+        event: React.FormEvent,
+        invoiceStatus: number | number[],
+        month: number,
+        year: number
+    ) => {
+        event.preventDefault();
+
+        const formattedMonth = String(month).padStart(2, '0');
+        const formattedYear = String(year);
+
+        if (!access_token || !billing_date_basis) return;
+
+        setLoading(true);
+
+        try {
+            // 1️⃣ Prepare form data
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('month', formattedMonth);
+            formData.append('year', formattedYear);
+            formData.append('billing_date_basis', billing_date_basis);
+            formData.append('is_filter', '1');
+
+            if (Array.isArray(invoiceStatus)) {
+                formData.append("invoice_status", JSON.stringify(invoiceStatus));
+            } else {
+                formData.append("invoice_status", String(invoiceStatus));
+            }
+
+            // console.log("Taxi Download - month:", month, "year:", year, "invoiceStatus:", invoiceStatus);
+
+            // 2️⃣ Fetch the API → get report URL
+            const response = await fetch(
+                `${API_BASE_URL}/taxis/getAllAdminInvoiceTaxiBookings`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString(),
+                }
+            );
+
+            const data = await response.json();
+
+            if (data.success === '1' && data.response?.InvoicesReport) {
+                const reportUrl = data.response.InvoicesReport;
+
+                // 3️⃣ Create anchor element to download
+                const fileName = `Flight_Invoice_${formattedMonth}_${formattedYear}.csv`;
+
+                const link = document.createElement('a');
+                link.href = reportUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } else if (data.success === '0') {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'No Data Found',
+                    text: 'Data not found for the selected status',
+                    confirmButtonColor: '#785eff',
+                    customClass: "sweet-alerts",
+                });
+            } else {
+                console.error("No report URL found in response:", data);
+            }
+
+        } catch (error) {
+            console.error("Invoice download error", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleDownloadClick3 = async (
+        event: React.FormEvent,
+        invoiceStatus: number | number[],
+        month: number,
+        year: number
+    ) => {
+        event.preventDefault();
+
+        const formattedMonth = String(month).padStart(2, '0');
+        const formattedYear = String(year);
+
+        if (!access_token || !billing_date_basis) return;
+
+        setLoading(true);
+
+        try {
+            // 1️⃣ Prepare form data
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('month', formattedMonth);
+            formData.append('year', formattedYear);
+            formData.append('billing_date_basis', billing_date_basis);
+            formData.append('is_filter', '1');
+
+            if (Array.isArray(invoiceStatus)) {
+                formData.append("invoice_status", JSON.stringify(invoiceStatus));
+            } else {
+                formData.append("invoice_status", String(invoiceStatus));
+            }
+
+            // console.log("Taxi Download - month:", month, "year:", year, "invoiceStatus:", invoiceStatus);
+
+            // 2️⃣ Fetch the API → get report URL
+            const response = await fetch(
+                `${API_BASE_URL}/trains/getAllAdminInvoiceTrainBookings`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString(),
+                }
+            );
+
+            const data = await response.json();
+
+            if (data.success === '1' && data.response?.InvoicesReport) {
+                const reportUrl = data.response.InvoicesReport;
+
+                // 3️⃣ Create anchor element to download
+                const fileName = `Flight_Invoice_${formattedMonth}_${formattedYear}.csv`;
+
+                const link = document.createElement('a');
+                link.href = reportUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } else if (data.success === '0') {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'No Data Found',
+                    text: 'Data not found for the selected status',
+                    confirmButtonColor: '#785eff',
+                    customClass: "sweet-alerts",
+                });
+            } else {
+                console.error("No report URL found in response:", data);
+            }
+
+        } catch (error) {
+            console.error("Invoice download error", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleDownloadClick4 = async (
+        event: React.FormEvent,
+        invoiceStatus: number | number[],
+        month: number,
+        year: number
+    ) => {
+        event.preventDefault();
+
+        const formattedMonth = String(month).padStart(2, '0');
+        const formattedYear = String(year);
+
+        if (!access_token || !billing_date_basis) return;
+
+        setLoading(true);
+
+        try {
+            // 1️⃣ Prepare form data
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('month', formattedMonth);
+            formData.append('year', formattedYear);
+            formData.append('billing_date_basis', billing_date_basis);
+            formData.append('is_filter', '1');
+
+            if (Array.isArray(invoiceStatus)) {
+                formData.append("invoice_status", JSON.stringify(invoiceStatus));
+            } else {
+                formData.append("invoice_status", String(invoiceStatus));
+            }
+
+            // console.log("Taxi Download - month:", month, "year:", year, "invoiceStatus:", invoiceStatus);
+
+            // 2️⃣ Fetch the API → get report URL
+            const response = await fetch(
+                `${API_BASE_URL}/bus/getAllAdminInvoiceBusBookings`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString(),
+                }
+            );
+
+            const data = await response.json();
+
+            if (data.success === '1' && data.response?.InvoicesReport) {
+                const reportUrl = data.response.InvoicesReport;
+
+                // 3️⃣ Create anchor element to download
+                const fileName = `Flight_Invoice_${formattedMonth}_${formattedYear}.csv`;
+
+                const link = document.createElement('a');
+                link.href = reportUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } else if (data.success === '0') {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'No Data Found',
+                    text: 'Data not found for the selected status',
+                    confirmButtonColor: '#785eff',
+                    customClass: "sweet-alerts",
+                });
+            } else {
+                console.error("No report URL found in response:", data);
+            }
+
+        } catch (error) {
+            console.error("Invoice download error", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleDownloadClick5 = async (
+        event: React.FormEvent,
+        invoiceStatus: number | number[],
+        month: number,
+        year: number
+    ) => {
+        event.preventDefault();
+
+        const formattedMonth = String(month).padStart(2, '0');
+        const formattedYear = String(year);
+
+        if (!access_token || !billing_date_basis) return;
+
+        setLoading(true);
+
+        try {
+            // 1️⃣ Prepare form data
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('month', formattedMonth);
+            formData.append('year', formattedYear);
+            formData.append('billing_date_basis', billing_date_basis);
+            formData.append('is_filter', '1');
+
+            if (Array.isArray(invoiceStatus)) {
+                formData.append("invoice_status", JSON.stringify(invoiceStatus));
+            } else {
+                formData.append("invoice_status", String(invoiceStatus));
+            }
+
+            // console.log("Taxi Download - month:", month, "year:", year, "invoiceStatus:", invoiceStatus);
+
+            // 2️⃣ Fetch the API → get report URL
+            const response = await fetch(
+                `${API_BASE_URL}/hotels/getAllAdminInvoiceHotelBookings`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString(),
+                }
+            );
+
+            const data = await response.json();
+
+            if (data.success === '1' && data.response?.InvoicesReport) {
+                const reportUrl = data.response.InvoicesReport;
+
+                // 3️⃣ Create anchor element to download
+                const fileName = `Flight_Invoice_${formattedMonth}_${formattedYear}.csv`;
+
+                const link = document.createElement('a');
+                link.href = reportUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } else if (data.success === '0') {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'No Data Found',
+                    text: 'Data not found for the selected status',
+                    confirmButtonColor: '#785eff',
+                    customClass: "sweet-alerts",
+                });
+            } else {
+                console.error("No report URL found in response:", data);
+            }
+
+        } catch (error) {
+            console.error("Invoice download error", error);
+        } finally {
+            setLoading(false);
+        }
+    };
     useEffect(() => {
         if (months.length > 0) {
             const selectedMonth = months[defaultMonthIndex];
@@ -658,6 +1235,7 @@ const Invoice: React.FC = () => {
         people_id: '',
         Assessment_code: '',
         Data: '',
+        invoice_status: '',
         Comment: '',
         reference_no4: '',
         admin_approver_reason: '',
@@ -752,7 +1330,7 @@ const Invoice: React.FC = () => {
             // console.error('Error fetching additional data:', error);
         }
     };
-    const handleInputChange = (field: string, value: any) => {
+  const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
     const [modal5, setModal5] = useState(false);
@@ -868,6 +1446,7 @@ const Invoice: React.FC = () => {
             AssCode: '',
             fromdate1: '',
             todate1: '',
+            invoice_status: '',
             Data1: '',
             people_id1: '',
             spoc_id: '',
@@ -1662,6 +2241,9 @@ const Invoice: React.FC = () => {
     const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedbacks }) => {
         const [opened, setOpened] = useState(false);
 
+
+
+
         return (
             <Popover opened={opened} onClose={() => setOpened(false)} position="left" withArrow shadow="md">
                 <Popover.Target>
@@ -1687,11 +2269,23 @@ const Invoice: React.FC = () => {
             </Popover>
         );
     };
+    const handleStatusChange = (field: any, value: any) => {
+        // If comma separated => convert to array of numbers
+        let finalValue = value.includes(',')
+            ? value.split(',').map(Number)
+            : Number(value);
+
+        setInputValues(prev => ({
+            ...prev,
+            [field]: finalValue
+        }));
+    };
+
 
     const handleSearch = async () => {
-        const { reference_no, service_type, date, status } = InputValues;
+        const { reference_no, service_type, date, invoice_status } = InputValues;
 
-        if (!reference_no && !date && !service_type && !status) {
+        if (!reference_no && !date && !service_type && !invoice_status) {
             Swal.fire({
                 icon: 'warning',
                 title: 'Please enter at least one search field',
@@ -1706,6 +2300,7 @@ const Invoice: React.FC = () => {
             });
             return;
         }
+
 
         switch (service_type) {
             case 'taxi':
@@ -1728,6 +2323,167 @@ const Invoice: React.FC = () => {
                 return;
         }
     };
+
+
+    type ServiceType = "Flight" | "Taxi" | "Train" | "Bus" | "Hotel";
+    const SERVICE_TYPE_MAP: Record<string, ServiceType> = {
+        "Flight Bookings": "Flight",
+        "Taxi Bookings": "Taxi",
+        "Train Bookings": "Train",
+        "Bus Bookings": "Bus",
+        "Hotel Bookings": "Hotel",
+    };
+    const INVOICE_API_MAP: Record<ServiceType, string> = {
+        Flight: `${API_BASE_URL}/flights/getAllAdminInvoiceFlightBookings`,
+        Taxi: `${API_BASE_URL}/taxis/getAllAdminInvoiceTaxiBookings`,
+        Train: `${API_BASE_URL}/trains/getAllAdminInvoiceTrainBookings`,
+        Bus: `${API_BASE_URL}/bus/getAllAdminInvoiceBusBookings`,
+        Hotel: `${API_BASE_URL}/hotels/getAllAdminInvoiceHotelBookings`,
+    };
+
+    const FILE_NAME_MAP: Record<ServiceType, string> = {
+        Flight: "Flight_Invoice_Report",
+        Taxi: "Taxi_Invoice_Report",
+        Train: "Train_Invoice_Report",
+        Bus: "Bus_Invoice_Report",
+        Hotel: "Hotel_Invoice_Report",
+    };
+
+    const handleDownloadInvoices = async () => {
+        const access_token = localStorage.getItem("access_token");
+
+        if (!access_token) {
+            alert("Access Token Missing!");
+            return;
+        }
+        const today = new Date();
+        const formattedMonth = today.getMonth() + 1;
+        const formattedYear = today.getFullYear();
+
+        const billing_date_basis = billingDateBasis;
+
+        const backendType = SERVICE_TYPE_MAP[activeBookingTab];
+        const apiUrl = INVOICE_API_MAP[backendType];
+
+        if (!apiUrl) {
+            alert("Invalid service type selected!");
+            return;
+        }
+
+        const formData = new URLSearchParams();
+
+        formData.append("access_token", access_token);
+
+        // Dates
+        formData.append("from_date", InputValues.fromdate || "");
+        formData.append("to_date", InputValues.todate || "");
+        formData.append("billing_date_basis", InputValues.Data || "");
+        if (invoiceStatus === "all") {
+            formData.append("invoice_status", "all");
+        } else {
+            formData.append("invoice_status", JSON.stringify(invoiceStatus));
+        }
+        const d = new Date(InputValues.fromdate);
+        const month = d.getMonth() + 1;
+        const year = d.getFullYear();
+
+        formData.append("month", month.toString());
+        formData.append("year", year.toString());
+
+        formData.append("is_filter", "1");
+
+        if (InputValues.people_id) {
+            formData.append("people_id", InputValues.people_id);
+        }
+        if (InputValues.spoc_id) {
+            formData.append("spoc_id", InputValues.spoc_id);
+        }
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body: formData.toString(),
+            });
+
+            const data = await response.json();
+
+            if (data.success === "1" && data.response?.InvoicesReport) {
+                const reportUrl = data.response.InvoicesReport;
+
+
+                const backendType = SERVICE_TYPE_MAP[activeBookingTab];
+                const fileBaseName = FILE_NAME_MAP[backendType];
+
+                const fileName = `${fileBaseName}_${d.getMonth() + 1}_${d.getFullYear()}.csv`;
+
+                const link = document.createElement("a");
+                link.href = reportUrl;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                setModal3(false);
+
+                Swal.fire({
+                    icon: "success",
+                    title: "File Downloaded Successfully",
+                    // text: `${fileName} has been downloaded.`,
+                    confirmButtonColor: "#785eff",
+                    customClass: "sweet-alerts",
+                });
+
+            }
+            else if (data.success === "0") {
+                Swal.fire({
+                    icon: "warning",
+                    title: "No Data Found",
+                    text: "Data not found for the selected filters",
+                    confirmButtonColor: "#785eff",
+                    customClass: "sweet-alerts",
+                });
+            }
+            else {
+                console.error("Invalid response", data);
+                Swal.fire({
+                    icon: "error",
+                    title: "Unexpected Response",
+                    text: "Unable to download report",
+                });
+            }
+
+        } catch (error) {
+            console.error("Invoice download error", error);
+            Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: "Something went wrong!",
+            });
+        } finally {
+
+            setLoading(false);
+        }
+
+    };
+
+    const formatToDDMMYYYY = (isoDate: string) => {
+        if (!isoDate) return "";
+        const [y, m, d] = isoDate.split("-");
+        return `${d}/${m}/${y}`;
+    };
+
+
+    useEffect(() => {
+        if (InputValues.fromdate) {
+            reset({
+                fromdate: formatToDDMMYYYY(InputValues.fromdate),
+                todate: formatToDDMMYYYY(InputValues.todate)
+            });
+        }
+    }, [InputValues.fromdate, InputValues.todate, reset]);
 
     return (
         <div>
@@ -1848,9 +2604,9 @@ const Invoice: React.FC = () => {
                                                             onChange={(e) => handleInputChange('reference_no', e.target.value)}
                                                         />
                                                     </div>
-                                                    <div className="flex sm:flex-row flex-col">
+                                                     <div className="flex sm:flex-row flex-col">
                                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Service Type
+                                                            Service Type<span className="text-red-500">*</span>
                                                         </label>
                                                         <select id="service_type" className="form-select text-white-dark" onChange={(e) => handleInputChange('service_type', e.target.value)}>
                                                             <option value="">Select Service Type</option>
@@ -1886,14 +2642,22 @@ const Invoice: React.FC = () => {
                                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                             Status
                                                         </label>
-                                                        <select id="service_type" className="form-select text-white-dark" onChange={(e) => handleInputChange('service_type', e.target.value)}>
+                                                        <select
+                                                            id="invoice_status"
+                                                            className="form-select text-white-dark"
+                                                            onChange={(e) => handleStatusChange('invoice_status', e.target.value)}
+                                                        >
                                                             <option value="">Select Status</option>
-                                                            <option value="pending for spoc approval">pending for spoc approval</option>
-                                                            <option value="pending for admin approval">pending for Admin approval</option>
-                                                            <option value="Approved for billing">Approved for billing</option>
-                                                            <option value="comment raised">Comment raised / correction</option>
-                                                            <option value="billed">billed | shared for billing</option>
+
+                                                            <option value="1">pending for spoc approval</option>
+                                                            <option value="2">pending for Admin approval</option>
+                                                            <option value="6">Approved for billing</option>
+                                                            <option value="3">Comment raised / correction</option>
+
+                                                            {/* billed → 4,5,9,10 */}
+                                                            <option value="4,5,9,10">billed | shared for billing</option>
                                                         </select>
+
                                                     </div>
 
                                                     <div className="button-center mt-5">
@@ -1911,23 +2675,36 @@ const Invoice: React.FC = () => {
                     </Transition>
                 </div>
                 <Tab.Group>
-                    {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                            <button type="submit" className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 " onClick={() => setModal2(true)}>
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 mt-6 gap-1">
+                        {/* <div className="ltr:ml-auto rtl:mr-auto flex gap-1">
+                            <button
+                                className="btn btn-success button_color test2 mr-1"
+                                onClick={() => setModal3(true)}
+                            >
+                                Download&nbsp;Invoices&nbsp;Report
+                            </button>
+                        </div> */}
+
+                        <div className="ltr:ml-auto rtl:mr-auto flex gap-1">
+                            <button
+                                type="submit"
+                                className="btn btn-success button_color test2 ltr:ml-2 rtl:mr-2"
+                                onClick={() => setModal2(true)}
+                            >
                                 Advance&nbsp;search&nbsp;
                             </button>
                         </div>
-                    </div> */}
-                    <Tab.List className="mt-2 flex flex-wrap gap-1 justify-center border-b border-white-light dark:border-[#191e3a]">
-                        <Tab as={Fragment}>
+                    </div>
+
+                    {/* <Tab.List className="mt-2 flex flex-wrap gap-1 justify-center border-b border-white-light dark:border-[#191e3a]"> 
+                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Flight Bookings
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1938,11 +2715,10 @@ const Invoice: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Taxi Bookings
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1953,11 +2729,10 @@ const Invoice: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Train Bookings
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1968,11 +2743,10 @@ const Invoice: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Bus Bookings
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1983,22 +2757,74 @@ const Invoice: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Hotel Bookings
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                 </button>
                             )}
-                        </Tab>
+                        </Tab> */}
+                    {/* <Tab.Group
+                            selectedIndex={bookingTabs.indexOf(activeBookingTab)}
+                            onChange={(index) => setActiveBookingTab(bookingTabs[index])}
+                        >
+                            <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+                                {bookingTabs.map((tabName) => (
+                                    <Tab as={Fragment} key={tabName}>
+                                        {({ selected }) => (
+                                            <button
+                                                className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+              ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
+                                            >
+                                                {tabName}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
+                                            </button>
+                                        )}
+                                    </Tab>
+                                ))}
+                            </Tab.List>
+                        </Tab.Group> */}
+
+
+                    {/* 
+                    </Tab.List> */}
+
+                    <Tab.List className="mt-2 flex flex-wrap gap-1 justify-center border-b border-white-light dark:border-[#191e3a]">
+                        {bookingTabs.map((tabName) => (
+                            <Tab as={Fragment} key={tabName}>
+                                {({ selected }) => (
+                                    <button
+                                        onClick={() => {
+                                            setActiveBookingTab(tabName);
+                                            localStorage.setItem("activeBookingTab", tabName);
+                                        }}
+                                        className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+            ${activeBookingTab === tabName
+                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            }`}
+                                    >
+                                        {tabName}
+                                        {activeBookingTab === tabName && (
+                                            <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                        )}
+                                    </button>
+                                )}
+                            </Tab>
+                        ))}
                     </Tab.List>
                     <Tab.List className="mt-2 flex flex-wrap gap-1 justify-center border-b border-white-light dark:border-[#191e3a]"></Tab.List>
 
                     <Tab.Panels>
                         <Tab.Panel>
+
+
                             {/* Month tabs */}
                             <Tab.Group
                                 selectedIndex={flightMonthIndex}
@@ -2006,6 +2832,9 @@ const Invoice: React.FC = () => {
                                     setFlightMonthIndex(index);
                                     const selectedMonth = months[index];
                                     callFlightApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
+
+                                    setSelectedMonth(selectedMonth.index + 1);  // 1-based month
+                                    setSelectedYear(currentDate.getFullYear());
                                 }}
                             >
                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
@@ -2014,11 +2843,10 @@ const Invoice: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                    ${
-                                        selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                    }`}
+                                    ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                                 >
                                                     {month.name}
                                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2032,18 +2860,17 @@ const Invoice: React.FC = () => {
                                     {months.map((month: any) => (
                                         <Tab.Panel key={month.index}>
                                             {/* Status tabs - same for all months */}
-                                            <Tab.Group>
+                                            {/* <Tab.Group>
                                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                                                     {admin_id !== '13' && (
                                                         <Tab as={Fragment}>
                                                             {({ selected }) => (
                                                                 <button
                                                                     className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                        }`}
                                                                 >
                                                                     Pending For Spoc Approval
                                                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2056,11 +2883,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Pending For Admin Approval
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2071,11 +2897,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Approved For Billing
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2086,11 +2911,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Comments raised/Correction
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2101,17 +2925,120 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Billed | Shared For Billing
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                                             </button>
                                                         )}
                                                     </Tab>
+                                                </Tab.List> */}
+                                            <Tab.Group
+                                                selectedIndex={invoiceTabs.indexOf(activeInvoiceTab)}
+                                                onChange={(index) => {
+                                                    const tab = invoiceTabs[index];
+                                                    setActiveInvoiceTab(tab);
+                                                    localStorage.setItem("active_invoice_tab", tab);
+                                                }}
+                                            >
+
+                                                <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+
+                                                    {/* Pending For Spoc Approval (conditionally shown) */}
+                                                    {admin_id !== '13' && (
+                                                        <Tab as={Fragment} key="Pending For Spoc Approval">
+                                                            {({ selected }) => (
+                                                                <button
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                        ${selected
+                                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                        }`}
+                                                                >
+                                                                    Pending For Spoc Approval
+                                                                    {selected && (
+                                                                        <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                    )}
+                                                                </button>
+                                                            )}
+                                                        </Tab>
+                                                    )}
+
+                                                    {/* Pending For Admin Approval */}
+                                                    <Tab as={Fragment} key="Pending For Admin Approval">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Pending For Admin Approval
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Approved For Billing */}
+                                                    <Tab as={Fragment} key="Approved For Billing">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Approved For Billing
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Comments raised/Correction */}
+                                                    <Tab as={Fragment} key="Comments raised/Correction">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Comments raised/Correction
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Billed | Shared For Billing */}
+                                                    <Tab as={Fragment} key="Billed | Shared For Billing">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Billed | Shared For Billing
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
                                                 </Tab.List>
 
                                                 <Tab.Panels>
@@ -2119,15 +3046,25 @@ const Invoice: React.FC = () => {
                                                         <Tab.Panel>
                                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                    {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                        <button
-                                                                                                            type="submit"
-                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                            disabled={buttonDisabled} // Disable button based on state
-                                                                                                        >
-                                                                                                            Download&nbsp;Invoice&nbsp;Report
-                                                                                                        </button>
-                                                                                                    </form> */}
+                                                                    <form
+                                                                        onSubmit={(e) =>
+                                                                            handleDownloadClick1(
+                                                                                e,
+                                                                                1,
+                                                                                selectedMonth ?? 0,
+                                                                                selectedYear ?? currentDate.getFullYear()
+                                                                            )
+                                                                        }
+                                                                    >
+
+                                                                        <button
+                                                                            type="submit"
+                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                        // disabled={buttonDisabled}
+                                                                        >
+                                                                            Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                    </form>
+
 
                                                                     <input
                                                                         type="text"
@@ -2457,15 +3394,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                          <button
-                                                                                                              type="submit"
-                                                                                                              className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                              disabled={buttonDisabled} // Disable button based on state
-                                                                                                          >
-                                                                                                              Download&nbsp;Invoice&nbsp;Report
-                                                                                                          </button>
-                                                                                                      </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick1(
+                                                                            e,
+                                                                            2,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
 
                                                                 <input
                                                                     type="text"
@@ -2968,16 +3914,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                        <button
-                                                                                                            type="submit"
-                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                            disabled={buttonDisabled} // Disable button based on state
-                                                                                                        >
-                                                                                                            Download&nbsp;Invoice&nbsp;Report
-                                                                                                        </button>
-                                                                                                    </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick1(
+                                                                            e,
+                                                                            6,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
 
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
                                                                 <input
                                                                     type="text"
                                                                     className="form-input shadow search-width"
@@ -3332,15 +4286,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                          <button
-                                                                                                              type="submit"
-                                                                                                              className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                              disabled={buttonDisabled} // Disable button based on state
-                                                                                                          >
-                                                                                                              Download&nbsp;Invoice&nbsp;Report
-                                                                                                          </button>
-                                                                                                      </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick1(
+                                                                            e,
+                                                                            3,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
 
                                                                 <input
                                                                     type="text"
@@ -3698,15 +4661,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                          <button
-                                                                                                              type="submit"
-                                                                                                              className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                              disabled={buttonDisabled} // Disable button based on state
-                                                                                                          >
-                                                                                                              Download&nbsp;Invoice&nbsp;Report
-                                                                                                          </button>
-                                                                                                      </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick1(
+                                                                            e,
+                                                                            [4, 5, 9, 10],
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
 
                                                                 <input
                                                                     type="text"
@@ -4017,12 +4989,16 @@ const Invoice: React.FC = () => {
                         {/* TaxiBooking */}
                         <Tab.Panel>
                             {/* Month tabs */}
+
                             <Tab.Group
                                 selectedIndex={taxiMonthIndex}
                                 onChange={(index) => {
                                     setTaxiMonthIndex(index);
                                     const selectedMonth = months[index];
                                     callTaxiApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
+
+                                    setSelectedMonth(selectedMonth.index + 1);
+                                    setSelectedYear(currentDate.getFullYear());
                                 }}
                             >
                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
@@ -4031,11 +5007,10 @@ const Invoice: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                    ${
-                                        selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                    }`}
+                                    ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                                 >
                                                     {month.name}
                                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -4049,18 +5024,17 @@ const Invoice: React.FC = () => {
                                     {months.map((month: any) => (
                                         <Tab.Panel key={month.index}>
                                             {/* Status tabs - same for all months */}
-                                            <Tab.Group>
+                                            {/* <Tab.Group>
                                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                                                     {admin_id !== '13' && (
                                                         <Tab as={Fragment}>
                                                             {({ selected }) => (
                                                                 <button
                                                                     className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                        }`}
                                                                 >
                                                                     Pending For Spoc Approval
                                                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -4072,11 +5046,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Pending For Admin Approval
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -4087,11 +5060,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Approved For Billing
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -4102,11 +5074,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Comments raised/Correction
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -4117,17 +5088,120 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Billed | Shared For Billing
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                                             </button>
                                                         )}
                                                     </Tab>
+                                                </Tab.List> */}
+                                            <Tab.Group
+                                                selectedIndex={invoiceTabs.indexOf(activeInvoiceTab)}
+                                                onChange={(index) => {
+                                                    const tab = invoiceTabs[index];
+                                                    setActiveInvoiceTab(tab);
+                                                    localStorage.setItem("active_invoice_tab", tab);
+                                                }}
+                                            >
+
+                                                <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+
+                                                    {/* Pending For Spoc Approval (conditionally shown) */}
+                                                    {admin_id !== '13' && (
+                                                        <Tab as={Fragment} key="Pending For Spoc Approval">
+                                                            {({ selected }) => (
+                                                                <button
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                        ${selected
+                                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                        }`}
+                                                                >
+                                                                    Pending For Spoc Approval
+                                                                    {selected && (
+                                                                        <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                    )}
+                                                                </button>
+                                                            )}
+                                                        </Tab>
+                                                    )}
+
+                                                    {/* Pending For Admin Approval */}
+                                                    <Tab as={Fragment} key="Pending For Admin Approval">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Pending For Admin Approval
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Approved For Billing */}
+                                                    <Tab as={Fragment} key="Approved For Billing">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Approved For Billing
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Comments raised/Correction */}
+                                                    <Tab as={Fragment} key="Comments raised/Correction">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Comments raised/Correction
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Billed | Shared For Billing */}
+                                                    <Tab as={Fragment} key="Billed | Shared For Billing">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Billed | Shared For Billing
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
                                                 </Tab.List>
 
                                                 <Tab.Panels>
@@ -4135,15 +5209,24 @@ const Invoice: React.FC = () => {
                                                         <Tab.Panel>
                                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                    {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                        <button
-                                                                                                            type="submit"
-                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                            disabled={buttonDisabled} // Disable button based on state
-                                                                                                        >
-                                                                                                            Download&nbsp;Invoice&nbsp;Report
-                                                                                                        </button>
-                                                                                                    </form> */}
+                                                                    <form
+                                                                        onSubmit={(e) =>
+                                                                            handleDownloadClick2(
+                                                                                e,
+                                                                                1,
+                                                                                selectedMonth ?? 0,
+                                                                                selectedYear ?? currentDate.getFullYear()
+                                                                            )
+                                                                        }
+                                                                    >
+
+                                                                        <button
+                                                                            type="submit"
+                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                        // disabled={buttonDisabled}
+                                                                        >
+                                                                            Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                    </form>
 
                                                                     <input
                                                                         type="text"
@@ -4501,15 +5584,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                        <button
-                                                                                                            type="submit"
-                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                            disabled={buttonDisabled} // Disable button based on state
-                                                                                                        >
-                                                                                                            Download&nbsp;Invoice&nbsp;Report
-                                                                                                        </button>
-                                                                                                    </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick2(
+                                                                            e,
+                                                                            2,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
 
                                                                 <input
                                                                     type="text"
@@ -4997,15 +6089,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                        <button
-                                                                                                            type="submit"
-                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                            disabled={buttonDisabled} // Disable button based on state
-                                                                                                        >
-                                                                                                            Download&nbsp;Invoice&nbsp;Report
-                                                                                                        </button>
-                                                                                                    </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick2(
+                                                                            e,
+                                                                            6,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
 
                                                                 <input
                                                                     type="text"
@@ -5380,15 +6481,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                        <button
-                                                                                                            type="submit"
-                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                            disabled={buttonDisabled} // Disable button based on state
-                                                                                                        >
-                                                                                                            Download&nbsp;Invoice&nbsp;Report
-                                                                                                        </button>
-                                                                                                    </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick2(
+                                                                            e,
+                                                                            3,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
 
                                                                 <input
                                                                     type="text"
@@ -5776,15 +6886,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                        <button
-                                                                                                            type="submit"
-                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                            disabled={buttonDisabled} // Disable button based on state
-                                                                                                        >
-                                                                                                            Download&nbsp;Invoice&nbsp;Report
-                                                                                                        </button>
-                                                                                                    </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick2(
+                                                                            e,
+                                                                            [4, 5, 9, 10],
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
 
                                                                 <input
                                                                     type="text"
@@ -6131,6 +7250,9 @@ const Invoice: React.FC = () => {
                                     setTrainMonthIndex(index);
                                     const selectedMonth = months[index];
                                     callTrainApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
+
+                                    setSelectedMonth(selectedMonth.index + 1);
+                                    setSelectedYear(currentDate.getFullYear());
                                 }}
                             >
                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
@@ -6139,11 +7261,10 @@ const Invoice: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                    ${
-                                        selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                    }`}
+                                    ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                                 >
                                                     {month.name}
                                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -6157,18 +7278,17 @@ const Invoice: React.FC = () => {
                                     {months.map((month: any) => (
                                         <Tab.Panel key={month.index}>
                                             {/* Status tabs - same for all months */}
-                                            <Tab.Group>
+                                            {/* <Tab.Group>
                                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                                                     {admin_id !== '13' && (
                                                         <Tab as={Fragment}>
                                                             {({ selected }) => (
                                                                 <button
                                                                     className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                        }`}
                                                                 >
                                                                     Pending For Spoc Approval
                                                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -6180,11 +7300,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Pending For Admin Approval
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -6195,11 +7314,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Approved For Billing
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -6210,11 +7328,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Comments raised/Correction
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -6225,17 +7342,120 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Billed | Shared For Billing
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                                             </button>
                                                         )}
                                                     </Tab>
+                                                </Tab.List> */}
+                                            <Tab.Group
+                                                selectedIndex={invoiceTabs.indexOf(activeInvoiceTab)}
+                                                onChange={(index) => {
+                                                    const tab = invoiceTabs[index];
+                                                    setActiveInvoiceTab(tab);
+                                                    localStorage.setItem("active_invoice_tab", tab);
+                                                }}
+                                            >
+
+                                                <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+
+                                                    {/* Pending For Spoc Approval (conditionally shown) */}
+                                                    {admin_id !== '13' && (
+                                                        <Tab as={Fragment} key="Pending For Spoc Approval">
+                                                            {({ selected }) => (
+                                                                <button
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                        ${selected
+                                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                        }`}
+                                                                >
+                                                                    Pending For Spoc Approval
+                                                                    {selected && (
+                                                                        <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                    )}
+                                                                </button>
+                                                            )}
+                                                        </Tab>
+                                                    )}
+
+                                                    {/* Pending For Admin Approval */}
+                                                    <Tab as={Fragment} key="Pending For Admin Approval">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Pending For Admin Approval
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Approved For Billing */}
+                                                    <Tab as={Fragment} key="Approved For Billing">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Approved For Billing
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Comments raised/Correction */}
+                                                    <Tab as={Fragment} key="Comments raised/Correction">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Comments raised/Correction
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Billed | Shared For Billing */}
+                                                    <Tab as={Fragment} key="Billed | Shared For Billing">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Billed | Shared For Billing
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
                                                 </Tab.List>
 
                                                 <Tab.Panels>
@@ -6243,15 +7463,25 @@ const Invoice: React.FC = () => {
                                                         <Tab.Panel>
                                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                    {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                        <button
-                                                                                                            type="submit"
-                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                            disabled={buttonDisabled} // Disable button based on state
-                                                                                                        >
-                                                                                                             Download&nbsp;Invoice&nbsp;Report
-                                                                                                        </button>
-                                                                                                    </form> */}
+                                                                    <form
+                                                                        onSubmit={(e) =>
+                                                                            handleDownloadClick3(
+                                                                                e,
+                                                                                1,
+                                                                                selectedMonth ?? 0,
+                                                                                selectedYear ?? currentDate.getFullYear()
+                                                                            )
+                                                                        }
+                                                                    >
+
+                                                                        <button
+                                                                            type="submit"
+                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                        // disabled={buttonDisabled}
+                                                                        >
+                                                                            Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                    </form>
+
 
                                                                     <input
                                                                         type="text"
@@ -6593,15 +7823,25 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                      <button
-                                                                                                          type="submit"
-                                                                                                          className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                          disabled={buttonDisabled} // Disable button based on state
-                                                                                                      >
-                                                                                                             Download&nbsp;Invoice&nbsp;Report
-                                                                                                      </button>
-                                                                                                  </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick3(
+                                                                            e,
+                                                                            2,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
+
 
                                                                 <input
                                                                     type="text"
@@ -7086,15 +8326,25 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                      <button
-                                                                                                          type="submit"
-                                                                                                          className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                          disabled={buttonDisabled} // Disable button based on state
-                                                                                                      >
-                                                                                                           Download&nbsp;Invoice&nbsp;Report
-                                                                                                      </button>
-                                                                                                  </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick3(
+                                                                            e,
+                                                                            6,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
+
 
                                                                 <input
                                                                     type="text"
@@ -7457,15 +8707,25 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                      <button
-                                                                                                          type="submit"
-                                                                                                          className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                          disabled={buttonDisabled} // Disable button based on state
-                                                                                                      >
-                                                                                                             Download&nbsp;Invoice&nbsp;Report
-                                                                                                      </button>
-                                                                                                  </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick3(
+                                                                            e,
+                                                                            3,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
+
 
                                                                 <input
                                                                     type="text"
@@ -7811,15 +9071,25 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                      <button
-                                                                                                          type="submit"
-                                                                                                          className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                          disabled={buttonDisabled} // Disable button based on state
-                                                                                                      >
-                                                                                                             Download&nbsp;Invoice&nbsp;Report
-                                                                                                      </button>
-                                                                                                  </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick3(
+                                                                            e,
+                                                                            [4, 5, 9, 10],
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
+
 
                                                                 <input
                                                                     type="text"
@@ -8142,6 +9412,10 @@ const Invoice: React.FC = () => {
                                     setBusMonthIndex(index);
                                     const selectedMonth = months[index];
                                     callBusApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
+
+
+                                    setSelectedMonth(selectedMonth.index + 1);
+                                    setSelectedYear(currentDate.getFullYear());
                                 }}
                             >
                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
@@ -8150,11 +9424,10 @@ const Invoice: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                    ${
-                                        selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                    }`}
+                                    ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                                 >
                                                     {month.name}
                                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -8168,18 +9441,17 @@ const Invoice: React.FC = () => {
                                     {months.map((month: any) => (
                                         <Tab.Panel key={month.index}>
                                             {/* Status tabs - same for all months */}
-                                            <Tab.Group>
+                                            {/* <Tab.Group>
                                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                                                     {admin_id !== '13' && (
                                                         <Tab as={Fragment}>
                                                             {({ selected }) => (
                                                                 <button
                                                                     className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                        }`}
                                                                 >
                                                                     Pending For Spoc Approval
                                                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -8191,11 +9463,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Pending For Admin Approval
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -8206,11 +9477,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Approved For Billing
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -8221,11 +9491,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Comments raised/Correction
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -8236,17 +9505,120 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Billed | Shared For Billing
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                                             </button>
                                                         )}
                                                     </Tab>
+                                                </Tab.List> */}
+                                            <Tab.Group
+                                                selectedIndex={invoiceTabs.indexOf(activeInvoiceTab)}
+                                                onChange={(index) => {
+                                                    const tab = invoiceTabs[index];
+                                                    setActiveInvoiceTab(tab);
+                                                    localStorage.setItem("active_invoice_tab", tab);
+                                                }}
+                                            >
+
+                                                <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+
+                                                    {/* Pending For Spoc Approval (conditionally shown) */}
+                                                    {admin_id !== '13' && (
+                                                        <Tab as={Fragment} key="Pending For Spoc Approval">
+                                                            {({ selected }) => (
+                                                                <button
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                        ${selected
+                                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                        }`}
+                                                                >
+                                                                    Pending For Spoc Approval
+                                                                    {selected && (
+                                                                        <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                    )}
+                                                                </button>
+                                                            )}
+                                                        </Tab>
+                                                    )}
+
+                                                    {/* Pending For Admin Approval */}
+                                                    <Tab as={Fragment} key="Pending For Admin Approval">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Pending For Admin Approval
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Approved For Billing */}
+                                                    <Tab as={Fragment} key="Approved For Billing">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Approved For Billing
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Comments raised/Correction */}
+                                                    <Tab as={Fragment} key="Comments raised/Correction">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Comments raised/Correction
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Billed | Shared For Billing */}
+                                                    <Tab as={Fragment} key="Billed | Shared For Billing">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Billed | Shared For Billing
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
                                                 </Tab.List>
 
                                                 <Tab.Panels>
@@ -8254,15 +9626,24 @@ const Invoice: React.FC = () => {
                                                         <Tab.Panel>
                                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                    {/* <form onSubmit={handleDownloadClick2}>
-                                                                                                        <button
-                                                                                                            type="submit"
-                                                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                                                                            disabled={buttonDisabled} // Disable button based on state
-                                                                                                        >
-                                                                                                            Download&nbsp;Invoice&nbsp;Report
-                                                                                                        </button>
-                                                                                                    </form> */}
+                                                                    <form
+                                                                        onSubmit={(e) =>
+                                                                            handleDownloadClick4(
+                                                                                e,
+                                                                                1,
+                                                                                selectedMonth ?? 0,
+                                                                                selectedYear ?? currentDate.getFullYear()
+                                                                            )
+                                                                        }
+                                                                    >
+
+                                                                        <button
+                                                                            type="submit"
+                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                        // disabled={buttonDisabled}
+                                                                        >
+                                                                            Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                    </form>
 
                                                                     <input
                                                                         type="text"
@@ -8606,15 +9987,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                    <button
-                                                        type="submit"
-                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                        disabled={buttonDisabled} // Disable button based on state
-                                                    >
-                                                        Download&nbsp;Invoice&nbsp;Report
-                                                    </button>
-                                                </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick4(
+                                                                            e,
+                                                                            2,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
 
                                                                 <input
                                                                     type="text"
@@ -8884,8 +10274,8 @@ const Invoice: React.FC = () => {
                                                                                             <span className="label">SPOC Clearance Date | Time </span>
                                                                                             <span className="data">
                                                                                                 {row.spoc_accept_time === '0000-00-00 00:00:00' ||
-                                                                                                row.spoc_accept_time === 'NA' ||
-                                                                                                row.spoc_accept_time === null
+                                                                                                    row.spoc_accept_time === 'NA' ||
+                                                                                                    row.spoc_accept_time === null
                                                                                                     ? 'NA'
                                                                                                     : formatDate(row.spoc_accept_time)}
                                                                                             </span>
@@ -8895,8 +10285,8 @@ const Invoice: React.FC = () => {
                                                                                     return (
                                                                                         <span>
                                                                                             {row.spoc_accept_time === '0000-00-00 00:00:00' ||
-                                                                                            row.spoc_accept_time === 'NA' ||
-                                                                                            row.spoc_accept_time === null
+                                                                                                row.spoc_accept_time === 'NA' ||
+                                                                                                row.spoc_accept_time === null
                                                                                                 ? 'NA'
                                                                                                 : formatDate(row.spoc_accept_time)}
                                                                                         </span>
@@ -9063,15 +10453,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                    <button
-                                                        type="submit"
-                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                        disabled={buttonDisabled} // Disable button based on state
-                                                    >
-                                                        Download&nbsp;Invoice&nbsp;Report
-                                                    </button>
-                                                </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick4(
+                                                                            e,
+                                                                            6,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
 
                                                                 <input
                                                                     type="text"
@@ -9323,8 +10722,8 @@ const Invoice: React.FC = () => {
                                                                                             <span className="label">SPOC Clearance Date | Time </span>
                                                                                             <span className="data">
                                                                                                 {row.spoc_accept_time === '0000-00-00 00:00:00' ||
-                                                                                                row.spoc_accept_time === 'NA' ||
-                                                                                                row.spoc_accept_time === null
+                                                                                                    row.spoc_accept_time === 'NA' ||
+                                                                                                    row.spoc_accept_time === null
                                                                                                     ? 'NA'
                                                                                                     : formatDate(row.spoc_accept_time)}
                                                                                             </span>
@@ -9334,8 +10733,8 @@ const Invoice: React.FC = () => {
                                                                                     return (
                                                                                         <span>
                                                                                             {row.spoc_accept_time === '0000-00-00 00:00:00' ||
-                                                                                            row.spoc_accept_time === 'NA' ||
-                                                                                            row.spoc_accept_time === null
+                                                                                                row.spoc_accept_time === 'NA' ||
+                                                                                                row.spoc_accept_time === null
                                                                                                 ? 'NA'
                                                                                                 : formatDate(row.spoc_accept_time)}
                                                                                         </span>
@@ -9355,8 +10754,8 @@ const Invoice: React.FC = () => {
                                                                                             <span className="label">Admin Clearance Date | Time </span>
                                                                                             <span className="data">
                                                                                                 {row.admin_accept_time === '0000-00-00 00:00:00' ||
-                                                                                                row.admin_accept_time === 'NA' ||
-                                                                                                row.admin_accept_time === null
+                                                                                                    row.admin_accept_time === 'NA' ||
+                                                                                                    row.admin_accept_time === null
                                                                                                     ? 'NA'
                                                                                                     : formatDate(row.admin_accept_time)}
                                                                                             </span>
@@ -9366,8 +10765,8 @@ const Invoice: React.FC = () => {
                                                                                     return (
                                                                                         <span>
                                                                                             {row.admin_accept_time === '0000-00-00 00:00:00' ||
-                                                                                            row.admin_accept_time === 'NA' ||
-                                                                                            row.admin_accept_time === null
+                                                                                                row.admin_accept_time === 'NA' ||
+                                                                                                row.admin_accept_time === null
                                                                                                 ? 'NA'
                                                                                                 : formatDate(row.admin_accept_time)}
                                                                                         </span>
@@ -9454,15 +10853,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                    <button
-                                                        type="submit"
-                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                        disabled={buttonDisabled} // Disable button based on state
-                                                    >
-                                                        Download&nbsp;Invoice&nbsp;Report
-                                                    </button>
-                                                </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick4(
+                                                                            e,
+                                                                            3,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
 
                                                                 <input
                                                                     type="text"
@@ -9793,15 +11201,24 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                                {/* <form onSubmit={handleDownloadClick2}>
-                                                    <button
-                                                        type="submit"
-                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
-                                                        disabled={buttonDisabled} // Disable button based on state
-                                                    >
-                                                        Download&nbsp;Invoice&nbsp;Report
-                                                    </button>
-                                                </form> */}
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick4(
+                                                                            e,
+                                                                            [4, 5, 9, 10],
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
 
                                                                 <input
                                                                     type="text"
@@ -10092,6 +11509,9 @@ const Invoice: React.FC = () => {
                                     setHotelMonthIndex(index);
                                     const selectedMonth = months[index];
                                     callHotelApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
+
+                                    setSelectedMonth(selectedMonth.index + 1);
+                                    setSelectedYear(currentDate.getFullYear());
                                 }}
                             >
                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
@@ -10100,11 +11520,10 @@ const Invoice: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                    ${
-                                        selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                    }`}
+                                    ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                                 >
                                                     {month.name}
                                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -10118,18 +11537,17 @@ const Invoice: React.FC = () => {
                                     {months.map((month: any) => (
                                         <Tab.Panel key={month.index}>
                                             {/* Status tabs - same for all months */}
-                                            <Tab.Group>
+                                            {/* <Tab.Group>
                                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                                                     {admin_id !== '13' && (
                                                         <Tab as={Fragment}>
                                                             {({ selected }) => (
                                                                 <button
                                                                     className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                        }`}
                                                                 >
                                                                     Pending For Spoc Approval
                                                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -10141,11 +11559,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Pending For Admin Approval
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -10156,11 +11573,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Approved For Billing
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -10171,11 +11587,10 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Comments raised/Correction
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -10186,17 +11601,120 @@ const Invoice: React.FC = () => {
                                                         {({ selected }) => (
                                                             <button
                                                                 className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
-                                                ${
-                                                    selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                }`}
+                                                ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
                                                             >
                                                                 Billed | Shared For Billing
                                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                                             </button>
                                                         )}
                                                     </Tab>
+                                                </Tab.List> */}
+                                            <Tab.Group
+                                                selectedIndex={invoiceTabs.indexOf(activeInvoiceTab)}
+                                                onChange={(index) => {
+                                                    const tab = invoiceTabs[index];
+                                                    setActiveInvoiceTab(tab);
+                                                    localStorage.setItem("active_invoice_tab", tab);
+                                                }}
+                                            >
+
+                                                <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+
+                                                    {/* Pending For Spoc Approval (conditionally shown) */}
+                                                    {admin_id !== '13' && (
+                                                        <Tab as={Fragment} key="Pending For Spoc Approval">
+                                                            {({ selected }) => (
+                                                                <button
+                                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                        ${selected
+                                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                        }`}
+                                                                >
+                                                                    Pending For Spoc Approval
+                                                                    {selected && (
+                                                                        <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                    )}
+                                                                </button>
+                                                            )}
+                                                        </Tab>
+                                                    )}
+
+                                                    {/* Pending For Admin Approval */}
+                                                    <Tab as={Fragment} key="Pending For Admin Approval">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Pending For Admin Approval
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Approved For Billing */}
+                                                    <Tab as={Fragment} key="Approved For Billing">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Approved For Billing
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Comments raised/Correction */}
+                                                    <Tab as={Fragment} key="Comments raised/Correction">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Comments raised/Correction
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
+                                                    {/* Billed | Shared For Billing */}
+                                                    <Tab as={Fragment} key="Billed | Shared For Billing">
+                                                        {({ selected }) => (
+                                                            <button
+                                                                className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
+                    ${selected
+                                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                                    }`}
+                                                            >
+                                                                Billed | Shared For Billing
+                                                                {selected && (
+                                                                    <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>
+                                                                )}
+                                                            </button>
+                                                        )}
+                                                    </Tab>
+
                                                 </Tab.List>
 
                                                 <Tab.Panels>
@@ -10204,6 +11722,25 @@ const Invoice: React.FC = () => {
                                                         <Tab.Panel>
                                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                    <form
+                                                                        onSubmit={(e) =>
+                                                                            handleDownloadClick5(
+                                                                                e,
+                                                                                1,
+                                                                                selectedMonth ?? 0,
+                                                                                selectedYear ?? currentDate.getFullYear()
+                                                                            )
+                                                                        }
+                                                                    >
+
+                                                                        <button
+                                                                            type="submit"
+                                                                            className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                        // disabled={buttonDisabled}
+                                                                        >
+                                                                            Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                    </form>
+
                                                                     <input
                                                                         type="text"
                                                                         className="form-input shadow search-width"
@@ -10571,6 +12108,25 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick5(
+                                                                            e,
+                                                                            2,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
+
                                                                 <input
                                                                     type="text"
                                                                     className="form-input shadow search-width"
@@ -11052,6 +12608,25 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick5(
+                                                                            e,
+                                                                            6,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
+
                                                                 <input
                                                                     type="text"
                                                                     className="form-input shadow search-width"
@@ -11414,6 +12989,25 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick5(
+                                                                            e,
+                                                                            3,
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
+
                                                                 <input
                                                                     type="text"
                                                                     className="form-input shadow search-width"
@@ -11841,6 +13435,25 @@ const Invoice: React.FC = () => {
                                                     <Tab.Panel>
                                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                <form
+                                                                    onSubmit={(e) =>
+                                                                        handleDownloadClick5(
+                                                                            e,
+                                                                            [4, 5, 9, 10],
+                                                                            selectedMonth ?? 0,
+                                                                            selectedYear ?? currentDate.getFullYear()
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    <button
+                                                                        type="submit"
+                                                                        className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4"
+                                                                    // disabled={buttonDisabled}
+                                                                    >
+                                                                        Download&nbsp;Invoice&nbsp;Report    </button>
+                                                                </form>
+
                                                                 <input
                                                                     type="text"
                                                                     className="form-input shadow search-width"
@@ -12273,6 +13886,254 @@ const Invoice: React.FC = () => {
                         </Tab.Panel>
                     </Tab.Panels>
                 </Tab.Group>
+                <div className="mb-5">
+                    <Transition appear show={modal3} as={Fragment}>
+                        <Dialog as="div" open={modal3} onClose={() => setModal3(true)}>
+                            <Transition.Child
+                                as={Fragment}
+                                enter="ease-out duration-300"
+                                enterFrom="opacity-0"
+                                enterTo="opacity-100"
+                                leave="ease-in duration-200"
+                                leaveFrom="opacity-100"
+                                leaveTo="opacity-0"
+                            >
+                                <div className="fixed inset-0" />
+                            </Transition.Child>
+                            <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                                    <Transition.Child
+                                        as={Fragment}
+                                        enter="ease-out duration-300"
+                                        enterFrom="opacity-0 scale-95"
+                                        enterTo="opacity-100 scale-100"
+                                        leave="ease-in duration-200"
+                                        leaveFrom="opacity-100 scale-100"
+                                        leaveTo="opacity-0 scale-95"
+                                    >
+                                        <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                            <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                <div className="text-sm  font-bold">Download Report</div>
+                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal3(false)}
+                                                >
+                                                    <IconX />
+                                                </button>
+                                            </div>
+                                            <div className="p-5">
+                                                <form className="space-y-2 center">
+                                                    <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                        <label htmlFor="serviceType" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Service Type
+                                                        </label>
+                                                        {/* <select
+                                                            id="serviceType"
+                                                            className="form-select text-white-dark"
+                                                            value={activeBookingTab}
+                                                            onChange={(e) => handleInputChange('service_type', e.target.value)}
+                                                            required
+                                                        > */}
+                                                        <select
+                                                            id="serviceType"
+                                                            className="form-select text-white-dark"
+                                                            value={activeBookingTab}
+                                                            onChange={(e) => {
+                                                                setActiveBookingTab(e.target.value);  // UI update
+                                                                handleInputChange('service_type', e.target.value); // form data update
+                                                            }}
+                                                        >
+
+                                                            {bookingTabs.map((tabName) => (
+                                                                <option key={tabName} value={tabName}>
+                                                                    {tabName}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                    </div>
+
+                                                    {/* <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                        <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            From Date
+                                                        </label>
+                                                        <input
+                                                            type="date"
+                                                            value={InputValues.fromdate}
+                                                            onChange={(e) => handleInputChange('fromdate', e.target.value)}
+                                                            className="form-input"
+                                                        />
+                                                    </div>
+                                                    <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                        <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            To Date
+                                                        </label>
+                                                        <input
+                                                            type="date"
+                                                            value={InputValues.todate}
+                                                            onChange={(e) => handleInputChange('todate', e.target.value)}
+                                                            className="form-input"
+                                                        />
+                                                    </div> */}
+
+                                                    <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                        <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            From Date
+                                                        </label>
+                                                        {/* <input
+                                                            type="date"
+                                                            value={InputValues.fromdate}
+                                                            onChange={(e) => handleInputChange('fromdate', e.target.value)}
+                                                            className="form-input"
+                                                        /> */}
+
+                                                        <Controller
+                                                            name="fromdate"
+                                                            control={control}
+                                                            defaultValue={formatToDDMMYYYY(InputValues.fromdate)}
+                                                            render={({ field }) => (
+                                                                <>
+
+
+                                                                    <Flatpickr
+                                                                        {...field}
+                                                                        value={field.value}
+                                                                        options={{ dateFormat: "d/m/Y" }}
+                                                                        onChange={(date) => {
+                                                                            const formatted = format(date[0], "dd/MM/yyyy");
+                                                                            field.onChange(formatted);
+                                                                            handleInputChange("fromdate", formatted);
+                                                                        }}
+                                                                        className="Select input text-white-dark w-full border border-gray-300 bg-white px-3 py-2 text-sm focus:border-[#785EFF] focus:outline-none focus:ring-1 focus:ring-[#785EFF] placeholder:text-gray-400 rounded-none"
+                                                                        placeholder="DD/MM/YYYY"
+                                                                    />
+                                                                </>
+                                                            )}
+                                                        />
+                                                    </div>
+                                                    <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                        <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            To Date
+                                                        </label>
+
+                                                        <Controller
+                                                            name="todate"
+                                                            control={control}
+                                                            defaultValue={formatToDDMMYYYY(InputValues.todate)}
+                                                            render={({ field }) => (
+                                                                <>
+
+                                                                    <Flatpickr
+                                                                        {...field}
+                                                                        value={field.value}
+                                                                        options={{ dateFormat: "d/m/Y" }}
+                                                                        onChange={(date) => {
+                                                                            const formatted = format(date[0], "dd/MM/yyyy");
+                                                                            field.onChange(formatted);
+                                                                            handleInputChange("todate", formatted);
+                                                                        }}
+                                                                        className="Select input text-white-dark w-full border border-gray-300 bg-white px-3 py-2 text-sm focus:border-[#785EFF] focus:outline-none focus:ring-1 focus:ring-[#785EFF] placeholder:text-gray-400 rounded-none"
+                                                                        placeholder="DD/MM/YYYY"
+                                                                    />
+                                                                </>
+                                                            )}
+                                                        />
+                                                    </div>
+                                                    <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                        <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Date Type                                                    </label>
+                                                        <select
+                                                            id="ctnSelect1"
+                                                            className="form-select text-white-dark"
+                                                            value={InputValues.Data}
+                                                            onChange={(e) => handleInputChange('Data', e.target.value)}
+                                                            required
+                                                        >
+                                                            <option value="">--Select By--</option>
+                                                            <option value="booking_date">Booking Date</option>
+                                                            <option value="service_date">Service Date</option>
+                                                        </select>
+
+                                                    </div>
+
+                                                    <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                        <label htmlFor="invoiceStatus" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Invoice Status
+                                                        </label>
+                                                        <select
+                                                            id="invoiceStatus"
+                                                            className="form-select text-white-dark"
+                                                            value={typeof invoiceStatus === "object" ? JSON.stringify(invoiceStatus) : invoiceStatus}
+                                                            onChange={(e) => {
+                                                                const val = e.target.value;
+                                                                if (val === "all") {
+                                                                    setInvoiceStatus("all");
+                                                                    handleInputChange('invoice_status', "all");
+                                                                } else {
+                                                                    const parsed = JSON.parse(val);
+                                                                    setInvoiceStatus(parsed);
+                                                                    handleInputChange('invoice_status', parsed);
+                                                                }
+                                                            }}
+                                                            required
+                                                        >
+                                                            <option value="all">All</option>
+                                                            {invoiceTabs.map((tabName) => (
+                                                                <option key={tabName} value={JSON.stringify(invoiceStatusMap[tabName])}>
+                                                                    {tabName}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                    </div>
+                                                    <div className="flex flex-row items-center w-full gap-6 sm:gap-4 employees">
+                                                        <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Select Employee
+                                                        </label>
+
+                                                        <Select
+                                                            id="horizontalSpocid"
+                                                            className="Select input"
+                                                            options={EmployeeOptions} // Use `options` for react-select
+                                                            onChange={(selectedOption: any) => handleInputChange('people_id', selectedOption ? selectedOption.value : InputValues.people_id)}
+                                                            isClearable // For react-select, use `isClearable`
+                                                        // required
+                                                        />
+                                                    </div>
+                                                    <div className="flex flex-row items-center w-full gap-6 sm:gap-4  ">
+                                                        <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Select Spoc
+                                                        </label>
+                                                        <Select
+                                                            id="horizontalSpocid"
+                                                            className="Select input"
+                                                            options={spocOptions}
+                                                            onChange={(selectedOption: any) => handleInputChange('spoc_id', selectedOption?.value || InputValues.spoc_id)}
+                                                            menuPlacement="auto"
+                                                            isClearable
+                                                        // required
+                                                        />
+                                                    </div>
+                                                    {/* {error && <div className="text-red-500">{error}</div>} */}
+                                                    <div className="mt-8 flex items-center p-1 justify-end gap-x-3">
+                                                        <button type="button" className="btn btn-danger danger test2" onClick={() => setModal3(false)}
+                                                        >
+                                                            Close
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-primary test2 button_color"
+                                                            onClick={handleDownloadInvoices}
+                                                        >
+                                                            Download
+                                                        </button>
+
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </Dialog.Panel>
+                                    </Transition.Child>
+                                </div>
+                            </div>
+                        </Dialog>
+                    </Transition>
+                </div>
             </div>
         </div>
     );

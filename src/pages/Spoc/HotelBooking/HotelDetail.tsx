@@ -34,6 +34,8 @@ interface PackageData {
     spoc_cancel_date: string;
     taxivaxi_reject_time: string;
     feedback_detail: null;
+    meal_plan: any;
+    // country_name:string;
     issue_types: string;
     booking_status: string;
     rate_name: string; // Add other properties as needed
@@ -130,7 +132,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
 
     const location = useLocation();
     const { index, id } = location.state || {};
-
+    const hasSbtAccess = localStorage.getItem("has_sbt_access") == '1';
     const [rowData, setRowData] = useState(location.state?.rowData);
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [invoice_id, setinvoice] = useState('');
@@ -176,9 +178,12 @@ const ActveUnassignHotelDetail: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const issues = (e: any) => {
         setIssueType(e);
@@ -1071,7 +1076,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
             } else {
                 setPolicyData([]);
             }
-        } catch {}
+        } catch { }
     };
     return (
         <div className="panel">
@@ -1592,9 +1597,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -1641,6 +1646,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -1653,6 +1659,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -1863,9 +1877,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -1911,6 +1925,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -1923,6 +1938,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -2133,9 +2156,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -2181,6 +2204,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -2193,6 +2217,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -2403,9 +2435,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -2451,7 +2483,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
+
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
                                                                     </tr>
@@ -2463,6 +2497,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -2673,9 +2715,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -2733,6 +2775,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -2745,6 +2788,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -2955,9 +3006,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -2991,8 +3042,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data?.employee_cancel_date === '0000-00-00 00:00:00' ||
-                                                                            Data?.employee_cancel_date === 'NA' ||
-                                                                            Data?.employee_cancel_date === null
+                                                                                Data?.employee_cancel_date === 'NA' ||
+                                                                                Data?.employee_cancel_date === null
                                                                                 ? 'NA'
                                                                                 : formatDate(Data?.employee_cancel_date || '')}
                                                                         </td>
@@ -3017,6 +3068,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -3029,6 +3081,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -3296,6 +3356,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -3308,6 +3369,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -3518,9 +3587,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -3554,8 +3623,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data?.taxivaxi_reject_time === '0000-00-00 00:00:00' ||
-                                                                            Data?.taxivaxi_reject_time === 'NA' ||
-                                                                            Data?.taxivaxi_reject_time === null
+                                                                                Data?.taxivaxi_reject_time === 'NA' ||
+                                                                                Data?.taxivaxi_reject_time === null
                                                                                 ? 'NA'
                                                                                 : formatDate(Data?.taxivaxi_reject_time || '')}
                                                                         </td>
@@ -3580,6 +3649,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -3592,6 +3662,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -3802,9 +3880,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -3850,6 +3928,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -3862,6 +3941,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -4113,9 +4200,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                Data.auth_accept_time === 'NA' ||
-                                                                                Data.auth_accept_time === null ||
-                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                    Data.auth_accept_time === 'NA' ||
+                                                                                    Data.auth_accept_time === null ||
+                                                                                    Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                     ? 'NA'
                                                                                     : formatDate(Data.auth_accept_time)}
                                                                             </td>
@@ -4146,17 +4233,17 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                             <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Voucher</td>
-                                                                        <td className="mb-5 mr-5 table-cell title">
-                                                                            {Data.voucher ? (
-                                                                                <a href={Data.voucher} target="_blank" rel="noopener noreferrer" style={{ color: 'blue', textDecoration: 'underline' }}>
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <span style={{ color: 'red' }}>Voucher is not available</span>
-                                                                            )}
-                                                                        </td>
-                                                                    </tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">
+                                                                                {Data.voucher ? (
+                                                                                    <a href={Data.voucher} target="_blank" rel="noopener noreferrer" style={{ color: 'blue', textDecoration: 'underline' }}>
+                                                                                        Click To Open
+                                                                                    </a>
+                                                                                ) : (
+                                                                                    <span style={{ color: 'red' }}>Voucher is not available</span>
+                                                                                )}
+                                                                            </td>
+                                                                        </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.city}</td>
@@ -4166,6 +4253,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                         </tr>
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -4178,6 +4266,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
+                                                                        {hasSbtAccess && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">
@@ -4235,7 +4331,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                        
+
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                 <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                     <div className="py-7 px-6 cards-top-border">
@@ -4302,7 +4398,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                                {has_auth_level == '1' && Data && (
+                                            {has_auth_level == '1' && Data && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -4490,9 +4586,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -4522,6 +4618,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -4534,6 +4631,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -4744,9 +4849,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -4795,6 +4900,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -4807,6 +4913,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -5018,9 +5132,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -5069,6 +5183,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -5081,6 +5196,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -5291,9 +5414,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -5338,6 +5461,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                     </tr>
+
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -5350,6 +5474,14 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                     </tr>
+                                                                    {hasSbtAccess && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">

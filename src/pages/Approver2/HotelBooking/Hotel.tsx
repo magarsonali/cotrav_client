@@ -115,7 +115,7 @@ const Hotel: React.FC = () => {
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'arrival_datetime', direction: 'asc' });
     const access_token = localStorage.getItem('approver2_access_token');
     const has_auth_level_after_options = localStorage.getItem('has_auth_level_after_options') ?? 0;
-    
+
     const [selectedHotels, setSelectedHotels] = useState<string[]>([]);
     const [enabledRoomTypes, setEnabledRoomTypes] = useState<Record<string, boolean>>({});
     const [selectedRooms, setSelectedRooms] = useState<Record<string, string>>({});
@@ -131,6 +131,9 @@ const Hotel: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
@@ -1474,57 +1477,54 @@ const Hotel: React.FC = () => {
     //     });
     // };
 
-    const handleCheckboxChange = (
-        e: React.ChangeEvent<HTMLInputElement>,
-        hotelId: string
-    ) => {
-        const { checked } = e.target;
+    const handleRoomSelect = (hotelId: string, room: any) => {
 
-        // STEP 1: Enable / Disable Room Type radios for this hotel
-        setEnabledRoomTypes((prev) => ({
-            ...prev,
-            [hotelId]: checked   // ✔ true → enable, false → disable
-        }));
+        const currentSelectedRoom = selectedRooms[hotelId];
+        const clickedRoomId = room.option_room_id;
 
-        // STEP 2: If unchecking hotel → remove selected room also
-        if (!checked) {
+        if (currentSelectedRoom === clickedRoomId) {
+
             setSelectedRooms((prev) => {
                 const updated = { ...prev };
                 delete updated[hotelId];
                 return updated;
             });
+
+            setSelectedHotels((prev) => prev.filter((id) => id !== hotelId));
+
+            return;
         }
 
-        // STEP 3: Your existing logic (unchanged)
+        if (!selectedHotels.includes(hotelId) && selectedHotels.length >= 2) {
+            Swal.fire({
+                icon: "warning",
+                title: "Limit Reached",
+                text: "You can only select up to 2 hotels.",
+                customClass: "sweet-alerts",
+            });
+            return;
+        }
+
         setSelectedHotels((prev) => {
-            if (checked) {
-                if (prev.length >= 2) {
-                    Swal.fire({
-                        icon: "warning",
-                        title: "Limit Reached",
-                        text: "You can only select up to 2 hotels.",
-                    });
-
-                    // If limit reached → revert enabling room types
-                    setEnabledRoomTypes((p) => ({
-                        ...p,
-                        [hotelId]: false
-                    }));
-
-                    return prev;
-                }
-                return [...prev, hotelId];
-            } else {
-                return prev.filter((id) => id !== hotelId);
-            }
+            if (!prev.includes(hotelId)) return [...prev, hotelId];
+            return prev;
         });
-    };
-    const handleRoomSelect = (hotelId: string, room: any) => {
+
+        setEnabledRoomTypes((prev) => ({
+            ...prev,
+            [hotelId]: true,
+        }));
+
         setSelectedRooms((prev) => ({
             ...prev,
-            [hotelId]: room.option_room_id,
+            [hotelId]: clickedRoomId,
         }));
     };
+
+
+
+
+
 
 
     const handleApproveHotelSBT = async (selectedHotels: any, rowData: any) => {
@@ -1686,6 +1686,9 @@ const Hotel: React.FC = () => {
             Data: '',
             Comment: '',
         });
+        setSelectedHotels([]);
+        setSelectedRooms({});
+        setEnabledRoomTypes({});
     };
     const capitalizeFirstLetter = (text: string | null | undefined) => {
         if (!text) return 'NA';
@@ -1755,7 +1758,7 @@ const Hotel: React.FC = () => {
                                                     <thead>
 
                                                         <tr className="theme_color-200" style={{ fontSize: '12px' }}>
-                                                            <th className="border border-gray-300  theme_color text-white px-1 py-1 ">Select</th>
+                                                            {/* <th className="border border-gray-300  theme_color text-white px-1 py-1 ">Select</th> */}
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Hotel Name</th>
                                                             <th className="border border-gray-300  theme_color text-white px-2 py-2 ">Address</th>
                                                             <th className="border border-gray-300  theme_color text-white px-2 py-2 ">Room Type</th>
@@ -1786,19 +1789,29 @@ const Hotel: React.FC = () => {
                                                                 }, i: React.Key | null | undefined) => (
                                                                     <tr key={i} className="hover:bg-gray-50">
 
-                                                                        {i === 0 ? (
+                                                                        {/* {i === 0 ? (
                                                                             <td rowSpan={Hotels.Rooms.length} className="border border-gray-300 text-xs px-2 py-2">
                                                                                 <input
                                                                                     type="checkbox"
                                                                                     value={Hotels.id}
                                                                                     checked={selectedHotels.includes(Hotels.id)}
                                                                                     onChange={(e) => handleCheckboxChange(e, Hotels.id)}
-                                                                                    disabled={isHotelFullyApproved(Hotels)}   // Correct condition
+                                                                                    disabled={isHotelFullyApproved(Hotels)}  
                                                                                     className="form-checkbox h-4 w-4 text-blue-600"
                                                                                 />
 
                                                                             </td>
-                                                                        ) : null}
+                                                                        ) : null} */}
+                                                                        {/* {i === 0 ? (
+    <input
+        type="checkbox"
+        hidden
+        value={Hotels.id}
+        checked={selectedHotels.includes(Hotels.id)}
+        onChange={(e) => handleCheckboxChange(e, Hotels.id)}
+    />
+) : null} */}
+
 
                                                                         {i === 0 ? (
                                                                             <td rowSpan={Hotels.Rooms.length} className="border border-gray-300 text-xs px-2 py-2">
@@ -1814,7 +1827,7 @@ const Hotel: React.FC = () => {
 
                                                                         <td className="border border-gray-300 text-xs px-2 py-2">
                                                                             <div className="flex items-center gap-2">
-                                                                                <input
+                                                                                {/* <input
                                                                                     type="radio"
                                                                                     name={`selectedRoom_${Hotels.id}`}
                                                                                     value={room.option_room_id}
@@ -1823,11 +1836,24 @@ const Hotel: React.FC = () => {
         ${isRoomApproved(room) ||
                                                                                             isHotelFullyApproved(Hotels) ||
                                                                                             !selectedHotels.includes(Hotels.id)
-                                                                                            ? "pointer-events-none opacity-100" // disable but no visual change
+                                                                                            ? "pointer-events-none opacity-100" 
                                                                                             : ""
                                                                                         }
     `}
+                                                                                /> */}
+
+                                                                                <input
+                                                                                    type="radio"
+                                                                                    name={`selectedRoom_${Hotels.id}`}
+                                                                                    value={room.option_room_id}
+                                                                                    onClick={() => handleRoomSelect(Hotels.id, room)}
+                                                                                    checked={selectedRooms[Hotels.id] === room.option_room_id}
+                                                                                    disabled={isRoomApproved(room) || isHotelFullyApproved(Hotels)}
+                                                                                    className="form-radio h-4 w-4"
                                                                                 />
+
+
+
 
 
 
@@ -1858,7 +1884,7 @@ const Hotel: React.FC = () => {
                                                                             {room.is_approved === "1" ? (
                                                                                 <span className="text-green-600 font-semibold">Approved</span>
                                                                             ) : (
-                                                                                <span className="text-orange-500 font-semibold">UnApproved</span>
+                                                                                <span className="text-orange-500 font-semibold">Pending</span>
                                                                             )}
                                                                         </td>
 

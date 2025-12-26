@@ -55,9 +55,12 @@ const Admin_WaterBottle = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     // Format date function
     const formatDate = (dateString: string) => {
@@ -331,27 +334,27 @@ const Admin_WaterBottle = () => {
         },
         ...(selectedTab === 'changed'
             ? [
-                  {
-                      accessor: 'old_per_carton',
-                      title: 'Initial Bottle Count | Updated Bottle Count',
-                      sortable: true,
-                      render: (row: any) => {
-                          const isMobileView = window.innerWidth <= 768;
-                          return isMobileView ? (
-                              <div className="table-row">
-                                  <span className="label">Initial Bottle Count | Updated Bottle Count</span>
-                                  <span className="data">
-                                      {row.old_units_required || 0}|{row.units_required || 0}
-                                  </span>
-                              </div>
-                          ) : (
-                              <>
-                                  {row.old_units_required || 0}|{row.units_required || 0}
-                              </>
-                          );
-                      },
-                  },
-              ]
+                {
+                    accessor: 'old_per_carton',
+                    title: 'Initial Bottle Count | Updated Bottle Count',
+                    sortable: true,
+                    render: (row: any) => {
+                        const isMobileView = window.innerWidth <= 768;
+                        return isMobileView ? (
+                            <div className="table-row">
+                                <span className="label">Initial Bottle Count | Updated Bottle Count</span>
+                                <span className="data">
+                                    {row.old_units_required || 0}|{row.units_required || 0}
+                                </span>
+                            </div>
+                        ) : (
+                            <>
+                                {row.old_units_required || 0}|{row.units_required || 0}
+                            </>
+                        );
+                    },
+                },
+            ]
             : []),
 
         {
@@ -592,11 +595,10 @@ const Admin_WaterBottle = () => {
                                 {({ selected }) => (
                                     <button
                                         className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            }`}
                                     >
                                         {label}
                                         {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}

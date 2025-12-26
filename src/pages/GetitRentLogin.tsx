@@ -46,7 +46,7 @@ const GetitRentLogin = () => {
     const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
     const [showMessage, setshowMessage] = useState(true);
-    const [Successfulllogin,setsuccessfullogin]=useState('0');
+    const [Successfulllogin, setsuccessfullogin] = useState('0');
     localStorage.setItem('userRole', '');
 
     // useEffect(() => {
@@ -133,7 +133,7 @@ const GetitRentLogin = () => {
     const [showRoleDropdown, setShowRoleDropdown] = useState(false);
     const [selectedRole, setSelectedRole] = useState<Role | null>(null);
     const [colors, setColors] = useState<Record<string, any> | null>(null);
-    const defaultHeaderBgColor = "#ffc0bb"; 
+    const defaultHeaderBgColor = "#ffc0bb";
     useEffect(() => {
         if (otpExpiration) {
             const interval = setInterval(() => {
@@ -152,7 +152,7 @@ const GetitRentLogin = () => {
         }
     }, [otpExpiration]);
 
-    
+
     const handleLogin = async (event: any) => {
         event.preventDefault();
 
@@ -160,40 +160,40 @@ const GetitRentLogin = () => {
             setError('You must accept the terms and conditions.');
             return;
         }
-         // Get OS, browser, and version details
-    const userAgent = navigator.userAgent;
-    let os = 'Unknown OS';
-    let browser = 'Unknown Browser';
-    let version = 'Unknown Version';
+        // Get OS, browser, and version details
+        const userAgent = navigator.userAgent;
+        let os = 'Unknown OS';
+        let browser = 'Unknown Browser';
+        let version = 'Unknown Version';
 
-    // Detect OS
-    if (userAgent.includes('Windows')) os = 'Windows';
-    else if (userAgent.includes('Macintosh')) os = 'Mac';
-    else if (userAgent.includes('Linux')) os = 'Linux';
-    else if (userAgent.includes('Android')) os = 'Android';
-    else if (userAgent.includes('iPhone') || userAgent.includes('iPad')) os = 'iOS';
+        // Detect OS
+        if (userAgent.includes('Windows')) os = 'Windows';
+        else if (userAgent.includes('Macintosh')) os = 'Mac';
+        else if (userAgent.includes('Linux')) os = 'Linux';
+        else if (userAgent.includes('Android')) os = 'Android';
+        else if (userAgent.includes('iPhone') || userAgent.includes('iPad')) os = 'iOS';
 
-    // Detect Browser
-    // Detect Browser
-if (userAgent.includes('Edg/')) {
-    browser = 'Edge';
-    version = userAgent.match(/Edg\/([0-9.]+)/)?.[1] || 'Unknown Version';
-} else if (userAgent.includes('Chrome')) {
-    browser = 'Chrome';
-    version = userAgent.match(/Chrome\/([0-9.]+)/)?.[1] || 'Unknown Version';
-} else if (userAgent.includes('Firefox')) {
-    browser = 'Firefox';
-    version = userAgent.match(/Firefox\/([0-9.]+)/)?.[1] || 'Unknown Version';
-} else if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) {
-    browser = 'Safari';
-    version = userAgent.match(/Version\/([0-9.]+)/)?.[1] || 'Unknown Version';
-} else if (userAgent.includes('MSIE') || userAgent.includes('Trident')) {
-    browser = 'Internet Explorer';
-    version = userAgent.match(/(MSIE\s|rv:)([0-9.]+)/)?.[2] || 'Unknown Version';
-}
+        // Detect Browser
+        // Detect Browser
+        if (userAgent.includes('Edg/')) {
+            browser = 'Edge';
+            version = userAgent.match(/Edg\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('Chrome')) {
+            browser = 'Chrome';
+            version = userAgent.match(/Chrome\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('Firefox')) {
+            browser = 'Firefox';
+            version = userAgent.match(/Firefox\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) {
+            browser = 'Safari';
+            version = userAgent.match(/Version\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('MSIE') || userAgent.includes('Trident')) {
+            browser = 'Internet Explorer';
+            version = userAgent.match(/(MSIE\s|rv:)([0-9.]+)/)?.[2] || 'Unknown Version';
+        }
 
-    const osBrowserVersion = `${os}_${browser}_${version}`;
-    // console.log(osBrowserVersion);
+        const osBrowserVersion = `${os}_${browser}_${version}`;
+        // console.log(osBrowserVersion);
 
         if (!emailValidated) {
             // Email Verification (Sending OTP)
@@ -204,12 +204,12 @@ if (userAgent.includes('Edg/')) {
                 },
                 body: new URLSearchParams({
                     email: email,
-                    os_browser_version : osBrowserVersion,
+                    os_browser_version: osBrowserVersion,
                 }).toString(),
             });
 
             const responseData = await response.json();
-            
+
             if (responseData.success === '1') {
                 // OTP sent successfully, store the validation code
                 setValidationCode(responseData.response.validation_code);
@@ -271,7 +271,7 @@ if (userAgent.includes('Edg/')) {
     const handleRoleSelection = (selectedRole: any) => {
         navigateToDashboard(selectedRole.name, selectedRole.data);
     };
-// console.log(validationCode);
+    // console.log(validationCode);
     const navigateToDashboard = (roleName: string, roleData: any) => {
         switch (roleName) {
             case 'Employee':
@@ -285,68 +285,72 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('employee_group_id', roleData.group_id);
                 localStorage.setItem('employee_subgroup_id', roleData.subgroup_id);
                 localStorage.setItem('contact', roleData.employee_contact);
-                localStorage.setItem('employee_gender',roleData.gender);
+                localStorage.setItem('employee_gender', roleData.gender);
                 localStorage.setItem('userRole', 'employee');
                 localStorage.setItem('employee_emp_id', roleData.emp_id);
                 localStorage.setItem('employee_has_assessment_codes', roleData.has_assessment_codes);
-                localStorage.setItem('employee_has_project_code',roleData.has_project_code);
+                localStorage.setItem('employee_has_project_code', roleData.has_project_code);
                 localStorage.setItem('employee_has_auth_level', roleData.has_auth_level);
                 localStorage.setItem('employee_has_employee_booking_access', roleData.has_employee_booking_access);
-                localStorage.setItem('employee_is_local',roleData.is_local);
-                localStorage.setItem('employee_is_outstation',roleData.is_outstation);
-                localStorage.setItem('employee_is_bus',roleData.is_bus);
-                localStorage.setItem('employee_is_train',roleData.is_train);
-                localStorage.setItem('employee_is_hotel',roleData.is_hotel);
-                localStorage.setItem('employee_is_flight',roleData.is_flight);
-                localStorage.setItem('employee_is_radio',roleData.is_radio);
+                localStorage.setItem('employee_is_local', roleData.is_local);
+                localStorage.setItem('employee_is_outstation', roleData.is_outstation);
+                localStorage.setItem('employee_is_bus', roleData.is_bus);
+                localStorage.setItem('employee_is_train', roleData.is_train);
+                localStorage.setItem('employee_is_hotel', roleData.is_hotel);
+                localStorage.setItem('employee_is_flight', roleData.is_flight);
+                localStorage.setItem('employee_is_radio', roleData.is_radio);
                 localStorage.setItem('employee_userID', roleData.employee_id);
                 localStorage.setItem('employee_userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.employee_email);
                 localStorage.setItem('contact', roleData.employee_contact);
-                localStorage.setItem('approver1_email',roleData.approver1_email);
-                localStorage.setItem('approver1_name',roleData.approver1_name);
-                localStorage.setItem('approver1_contact',roleData.approver1_contact);
-                localStorage.setItem('approver2_name',roleData.approver2_name);
-                localStorage.setItem('approver2_email',roleData.approver2_email);
-                localStorage.setItem('approver2_contact',roleData.approver2_contact);
-                localStorage.setItem('employee_spoc_name',roleData.spoc_details.spoc_name);
-                localStorage.setItem('employee_spoc_contact',roleData.spoc_details.spoc_contact);
-                localStorage.setItem('employee_spoc_email',roleData.spoc_details.spoc_email);
+                localStorage.setItem('approver1_email', roleData.approver1_email);
+                localStorage.setItem('approver1_name', roleData.approver1_name);
+                localStorage.setItem('approver1_contact', roleData.approver1_contact);
+                localStorage.setItem('approver2_name', roleData.approver2_name);
+                localStorage.setItem('approver2_email', roleData.approver2_email);
+                localStorage.setItem('approver2_contact', roleData.approver2_contact);
+                localStorage.setItem('employee_spoc_name', roleData.spoc_details.spoc_name);
+                localStorage.setItem('employee_spoc_contact', roleData.spoc_details.spoc_contact);
+                localStorage.setItem('employee_spoc_email', roleData.spoc_details.spoc_email);
                 localStorage.setItem('employee_company_name', roleData.corporate_name);
-                localStorage.setItem('employee_has_trip_booking_access',roleData.has_trip_booking_access);
+                localStorage.setItem('employee_has_trip_booking_access', roleData.has_trip_booking_access);
                 localStorage.setItem('currentRole', 'employee');
                 localStorage.setItem('employee_designation', roleData.designation);
-                localStorage.setItem('employee_department',roleData.department);
+                localStorage.setItem('employee_department', roleData.department);
                 localStorage.setItem('band', roleData.band_name);
-                localStorage.setItem('employee_web_logo',roleData.website_logo);
-                localStorage.setItem('privacy_policy',roleData.privacy_policy);
-                localStorage.setItem('faq',roleData.faq);
-                localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
-                localStorage.setItem('terms_conditions',roleData.terms_conditions);
-                localStorage.setItem('disclaimer',roleData.disclaimer);
-                localStorage.setItem('customer_care',roleData.customer_care);
-                localStorage.setItem('employee_colors',JSON.stringify(roleData.colors));
+                localStorage.setItem('employee_web_logo', roleData.website_logo);
+                localStorage.setItem('privacy_policy', roleData.privacy_policy);
+                localStorage.setItem('faq', roleData.faq);
+                localStorage.setItem('relationalship_manager', roleData.relationalship_manager);
+                localStorage.setItem('terms_conditions', roleData.terms_conditions);
+                localStorage.setItem('disclaimer', roleData.disclaimer);
+                localStorage.setItem('customer_care', roleData.customer_care);
+                localStorage.setItem('employee_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('employee_ticket_price', roleData.show_ticket_price);
                 localStorage.setItem('billing_date_basis', roleData.billing_date_basis);
                 localStorage.setItem('hotel_service_date_basis', roleData.hotel_service_date_basis);
                 document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
-                document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
+                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header["Background-color"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
                 document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
+
+                document.documentElement.style.setProperty('--variable--body--title--text', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--body--hover--text', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--header--text', JSON.stringify(roleData.colors.header['textColor']));
                 document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
                 document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--footer-maincolor',JSON.stringify(roleData.colors.footerContent["mainColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text',JSON.stringify(roleData.colors.footerContent["textColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text2',JSON.stringify(roleData.colors.footerContent["textColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade1',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
-                document.documentElement.style.setProperty('--variable--pie-shade2',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
-                document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
-                document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
-                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
-               
+                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent["mainColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent["textColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent["textColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
+                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
+                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
+                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+                document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
+
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
             case 'SPOC':
@@ -355,9 +359,9 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('spoc_access_token', roleData.access_token);
                 localStorage.setItem('token_timestamp', Date.now().toString());
                 localStorage.setItem('spoc_has_assessment_codes', roleData.has_assessment_codes);
-                localStorage.setItem('spoc_has_project_code',roleData.has_project_code);
+                localStorage.setItem('spoc_has_project_code', roleData.has_project_code);
                 localStorage.setItem('spoc_has_auth_level', roleData.has_auth_level);
-                localStorage.setItem('spoc_has_trip_booking_access',roleData.has_trip_booking_access);
+                localStorage.setItem('spoc_has_trip_booking_access', roleData.has_trip_booking_access);
                 localStorage.setItem('spoc_group_id', roleData.group_id);
                 localStorage.setItem('spoc_subgroup_id', roleData.subgroup_id);
                 localStorage.setItem('spoc_has_single_employee', roleData.has_single_employee);
@@ -376,44 +380,47 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('spoc_id', roleData.id);
                 localStorage.setItem('currentRole', 'spoc');
                 localStorage.setItem('spoc_userName', roleData.employee_name);
-                localStorage.setItem('approver1_email',roleData.approver1_email);
-                localStorage.setItem('approver1_name',roleData.approver1_name);
-                localStorage.setItem('approver1_contact',roleData.approver1_contact);
-                localStorage.setItem('approver2_name',roleData.approver2_name);
-                localStorage.setItem('approver2_email',roleData.approver2_email);
-                localStorage.setItem('approver2_contact',roleData.approver2_contact);
+                localStorage.setItem('approver1_email', roleData.approver1_email);
+                localStorage.setItem('approver1_name', roleData.approver1_name);
+                localStorage.setItem('approver1_contact', roleData.approver1_contact);
+                localStorage.setItem('approver2_name', roleData.approver2_name);
+                localStorage.setItem('approver2_email', roleData.approver2_email);
+                localStorage.setItem('approver2_contact', roleData.approver2_contact);
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('spoc_company_name', roleData.corporate_name);
-                localStorage.setItem('spoc_web_logo',roleData.website_logo);
+                localStorage.setItem('spoc_web_logo', roleData.website_logo);
                 localStorage.setItem('contact', roleData.user_contact);
-                localStorage.setItem('privacy_policy',roleData.privacy_policy);
-                localStorage.setItem('faq',roleData.faq);
-                localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
-                localStorage.setItem('terms_conditions',roleData.terms_conditions);
-                localStorage.setItem('disclaimer',roleData.disclaimer);
-                localStorage.setItem('customer_care',roleData.customer_care);
-                localStorage.setItem('spoc_colors',JSON.stringify(roleData.colors));
+                localStorage.setItem('privacy_policy', roleData.privacy_policy);
+                localStorage.setItem('faq', roleData.faq);
+                localStorage.setItem('relationalship_manager', roleData.relationalship_manager);
+                localStorage.setItem('terms_conditions', roleData.terms_conditions);
+                localStorage.setItem('disclaimer', roleData.disclaimer);
+                localStorage.setItem('customer_care', roleData.customer_care);
+                localStorage.setItem('spoc_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('spoc_ticket_price', roleData.show_ticket_price);
                 localStorage.setItem('billing_date_basis', roleData.billing_date_basis);
                 localStorage.setItem('hotel_service_date_basis', roleData.hotel_service_date_basis);
                 document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
-                document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
+                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header["Background-color"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
                 document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
+                document.documentElement.style.setProperty('--variable--header--text', JSON.stringify(roleData.colors.header['textColor']));
                 document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
+                document.documentElement.style.setProperty('--variable--body--title--text', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--body--hover--text', JSON.stringify(roleData.colors.Body['textColor2']));
                 document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--footer-maincolor',JSON.stringify(roleData.colors.footerContent["mainColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text',JSON.stringify(roleData.colors.footerContent["textColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text2',JSON.stringify(roleData.colors.footerContent["textColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade1',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
-                document.documentElement.style.setProperty('--variable--pie-shade2',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
-                document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
-                document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
-                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
-            
+                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent["mainColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent["textColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent["textColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
+                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
+                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
+                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+                document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
+
                 navigate('/Spoc/Dashboard', { replace: true });
                 break;
             case 'Approver1':
@@ -427,38 +434,41 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('userRole', 'approver1');
                 localStorage.setItem('approver1_company_name', roleData.corporate_name);
                 localStorage.setItem('approver1_admin_id', roleData.admin_id);
-                localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options)
-                localStorage.setItem('approver1_has_trip_booking_access',roleData.has_trip_booking_access);
+                localStorage.setItem('has_auth_level_after_options', roleData.has_auth_level_after_options)
+                localStorage.setItem('approver1_has_trip_booking_access', roleData.has_trip_booking_access);
                 localStorage.setItem('currentRole', 'approver1');
-                localStorage.setItem('approver1_web_logo',roleData.website_logo);
-                localStorage.setItem('privacy_policy',roleData.privacy_policy);
-                localStorage.setItem('faq',roleData.faq);
-                localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
-                localStorage.setItem('terms_conditions',roleData.terms_conditions);
-                localStorage.setItem('disclaimer',roleData.disclaimer);
-                localStorage.setItem('customer_care',roleData.customer_care);
-                localStorage.setItem('approver1_colors',JSON.stringify(roleData.colors));
+                localStorage.setItem('approver1_web_logo', roleData.website_logo);
+                localStorage.setItem('privacy_policy', roleData.privacy_policy);
+                localStorage.setItem('faq', roleData.faq);
+                localStorage.setItem('relationalship_manager', roleData.relationalship_manager);
+                localStorage.setItem('terms_conditions', roleData.terms_conditions);
+                localStorage.setItem('disclaimer', roleData.disclaimer);
+                localStorage.setItem('customer_care', roleData.customer_care);
+                localStorage.setItem('approver1_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('billing_date_basis', roleData.billing_date_basis);
                 localStorage.setItem('hotel_service_date_basis', roleData.hotel_service_date_basis);
                 localStorage.setItem('approver1_ticket_price', roleData.show_ticket_price);
                 document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
-                document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
+                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header["Background-color"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
                 document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
+                document.documentElement.style.setProperty('--variable--header--text', JSON.stringify(roleData.colors.header['textColor']));
+                document.documentElement.style.setProperty('--variable--body--title--text', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--body--hover--text', JSON.stringify(roleData.colors.Body['textColor2']));
                 document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
                 document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--footer-maincolor',JSON.stringify(roleData.colors.footerContent["mainColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text',JSON.stringify(roleData.colors.footerContent["textColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text2',JSON.stringify(roleData.colors.footerContent["textColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade1',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
-                document.documentElement.style.setProperty('--variable--pie-shade2',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
-                document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
-                document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
-                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
-               
+                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent["mainColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent["textColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent["textColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
+                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
+                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
+                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+                document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
+
                 navigate('/Approver1/Dashboard', { replace: true });
                 break;
             case 'Approver2':
@@ -473,37 +483,40 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('userRole', 'approver2');
                 localStorage.setItem('approver2_admin_id', roleData.admin_id);
                 localStorage.setItem('currentRole', 'approver2');
-                localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options)
-                localStorage.setItem('approver2_web_logo',roleData.website_logo);
-                localStorage.setItem('privacy_policy',roleData.privacy_policy);
-                localStorage.setItem('faq',roleData.faq);
-                localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
-                localStorage.setItem('terms_conditions',roleData.terms_conditions);
-                localStorage.setItem('disclaimer',roleData.disclaimer);
-                localStorage.setItem('customer_care',roleData.customer_care);
-                localStorage.setItem('approver2_has_trip_booking_access',roleData.has_trip_booking_access);
-                localStorage.setItem('approver2_colors',JSON.stringify(roleData.colors));
+                localStorage.setItem('has_auth_level_after_options', roleData.has_auth_level_after_options)
+                localStorage.setItem('approver2_web_logo', roleData.website_logo);
+                localStorage.setItem('privacy_policy', roleData.privacy_policy);
+                localStorage.setItem('faq', roleData.faq);
+                localStorage.setItem('relationalship_manager', roleData.relationalship_manager);
+                localStorage.setItem('terms_conditions', roleData.terms_conditions);
+                localStorage.setItem('disclaimer', roleData.disclaimer);
+                localStorage.setItem('customer_care', roleData.customer_care);
+                localStorage.setItem('approver2_has_trip_booking_access', roleData.has_trip_booking_access);
+                localStorage.setItem('approver2_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('approver2_ticket_price', roleData.show_ticket_price);
                 localStorage.setItem('billing_date_basis', roleData.billing_date_basis);
                 localStorage.setItem('hotel_service_date_basis', roleData.hotel_service_date_basis);
                 document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
-                document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
+                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header["Background-color"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
                 document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
+                document.documentElement.style.setProperty('--variable--body--title--text', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--body--hover--text', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--header--text', JSON.stringify(roleData.colors.header['textColor']));
                 document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
                 document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--footer-maincolor',JSON.stringify(roleData.colors.footerContent["mainColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text',JSON.stringify(roleData.colors.footerContent["textColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text2',JSON.stringify(roleData.colors.footerContent["textColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade1',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
-                document.documentElement.style.setProperty('--variable--pie-shade2',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
-                document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
-                document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
-                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
-               
+                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent["mainColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent["textColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent["textColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
+                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
+                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
+                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+                document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
+
                 navigate('/Approver2/Dashboard', { replace: true });
                 // console.log(roleData.website_logo)
                 break;
@@ -518,45 +531,48 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('userRole', 'admin');
                 localStorage.setItem('admin_company_name', roleData.corporate_name);
                 localStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
-                localStorage.setItem('admin_has_project_code',roleData.has_project_code);
-                localStorage.setItem('has_assessment_code_validity',roleData.has_assessment_code_validity);
-                localStorage.setItem('admin_has_auth_level',roleData.has_auth_level);
+                localStorage.setItem('admin_has_project_code', roleData.has_project_code);
+                localStorage.setItem('has_assessment_code_validity', roleData.has_assessment_code_validity);
+                localStorage.setItem('admin_has_auth_level', roleData.has_auth_level);
                 localStorage.setItem('currentRole', 'admin');
-                localStorage.setItem('admin_web_logo',roleData.website_logo);
-                localStorage.setItem('privacy_policy',roleData.privacy_policy);
-                localStorage.setItem('faq',roleData.faq);
-                localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
-                localStorage.setItem('terms_conditions',roleData.terms_conditions);
-                localStorage.setItem('disclaimer',roleData.disclaimer);
-                localStorage.setItem('customer_care',roleData.customer_care);
-                localStorage.setItem('admin_has_reporting_manager',roleData.has_reporting_manager);
-                localStorage.setItem('admin_has_admin_approve',roleData.has_admin_approve);
-                localStorage.setItem('admin_has_trip_booking_access',roleData.has_trip_booking_access);
-                localStorage.setItem('admin_colors',JSON.stringify(roleData.colors));
+                localStorage.setItem('admin_web_logo', roleData.website_logo);
+                localStorage.setItem('privacy_policy', roleData.privacy_policy);
+                localStorage.setItem('faq', roleData.faq);
+                localStorage.setItem('relationalship_manager', roleData.relationalship_manager);
+                localStorage.setItem('terms_conditions', roleData.terms_conditions);
+                localStorage.setItem('disclaimer', roleData.disclaimer);
+                localStorage.setItem('customer_care', roleData.customer_care);
+                localStorage.setItem('admin_has_reporting_manager', roleData.has_reporting_manager);
+                localStorage.setItem('admin_has_admin_approve', roleData.has_admin_approve);
+                localStorage.setItem('admin_has_trip_booking_access', roleData.has_trip_booking_access);
+                localStorage.setItem('admin_colors', JSON.stringify(roleData.colors));
                 localStorage.setItem('admin_ticket_price', roleData.show_ticket_price);
                 localStorage.setItem('billing_date_basis', roleData.billing_date_basis);
                 localStorage.setItem('hotel_service_date_basis', roleData.hotel_service_date_basis);
                 document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
-                document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
+                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header["Background-color"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
                 document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
+                document.documentElement.style.setProperty('--variable--header--text', JSON.stringify(roleData.colors.header['textColor']));
+                document.documentElement.style.setProperty('--variable--body--title--text', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--body--hover--text', JSON.stringify(roleData.colors.Body['textColor2']));
                 document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
                 document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--footer-maincolor',JSON.stringify(roleData.colors.footerContent["mainColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text',JSON.stringify(roleData.colors.footerContent["textColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text2',JSON.stringify(roleData.colors.footerContent["textColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade1',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
-                document.documentElement.style.setProperty('--variable--pie-shade2',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
-                document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
-                document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
-                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
-               
+                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent["mainColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent["textColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent["textColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
+                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
+                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
+                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+                document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
 
-                
-                
+
+
+
                 // console.log(roleData.website_logo)
 
                 navigate('/Admin/Dashboard', { replace: true });
@@ -565,13 +581,13 @@ if (userAgent.includes('Edg/')) {
                 setError('Invalid role selected');
         }
     };
-    
+
 
     const hideOtp = async (event: any) => {
         setSelectUser(true);
         setError('');
     };
-    
+
     const resendOtp = async () => {
         if (!email) {
             console.error('Email is required to resend OTP');
@@ -618,6 +634,8 @@ if (userAgent.includes('Edg/')) {
         setOtp('');
         setError('');
         setMessage('');
+        setIsChecked(false);
+
     };
     const formatTime = (seconds: number) => {
         const minutes = Math.floor(seconds / 60);
@@ -626,7 +644,7 @@ if (userAgent.includes('Edg/')) {
     };
     const handleAlert = (event: any) => {
         event.preventDefault();
-        
+
         Swal.fire({
             title: 'Are you sure?',
             text: "Do you really want to exit?",
@@ -636,7 +654,7 @@ if (userAgent.includes('Edg/')) {
             cancelButtonColor: '#d33',  // Color for "No" button
             confirmButtonText: 'Yes, exit!',
             cancelButtonText: 'No, stay',
-            customClass:'sweet-alerts',
+            customClass: 'sweet-alerts',
         }).then((result) => {
             if (result.isConfirmed) {
                 // User clicked "Yes"
@@ -644,11 +662,11 @@ if (userAgent.includes('Edg/')) {
                 window.location.reload();  // Reloads the page
             } else {
                 // User clicked "No" or dismissed the alert
-                
+
             }
         });
     };
-   
+
     return (
         <div className='p-7 px-0'>
             <div className="relative flex  items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16 lg:px-2 ">
@@ -673,16 +691,16 @@ if (userAgent.includes('Edg/')) {
                     <div className="relative flex w-full flex-col items-center justify-center gap-6 px-4 pb-10 pt-4 sm:px-6 lg:max-w-[667px]">
                         <div className="w-full max-w-[440px] lg:mt-16">
                             <div className="mb-10">
-                                {Successfulllogin =='0' &&(
-                                <h1 className="text-3xl font-extrabold uppercase !leading-snug  md:text-4xl" style={{ color: 'black' }}>
-                                    Sign in
-                                </h1>
+                                {Successfulllogin == '0' && (
+                                    <h1 className="text-3xl font-extrabold uppercase !leading-snug  md:text-4xl" style={{ color: 'black' }}>
+                                        Sign in
+                                    </h1>
                                 )}
                                 {!showOtp && !selectUser && !showRoleDropdown && <p className="text-base font-bold leading-normal text-white-dark ">Enter your email</p>}
-                                {Successfulllogin =='0' &&(
-                                <>
-                                {showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Enter your OTP</p>}
-                                </>
+                                {Successfulllogin == '0' && (
+                                    <>
+                                        {showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Enter your OTP</p>}
+                                    </>
                                 )}
                                 {showRoleDropdown && !showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Please Select The Role </p>}
                             </div>
@@ -715,7 +733,7 @@ if (userAgent.includes('Edg/')) {
                                         <label htmlFor="OTP" className="text-sm">
                                             OTP
                                         </label>
-                                       
+
                                         <div className="relative text-white-dark">
                                             <input
                                                 id="OTP"
@@ -750,11 +768,11 @@ if (userAgent.includes('Edg/')) {
                                                 )}
                                             </div>
                                         )}
-                                        
+
                                     </div>
                                 )}
-    
-                               {  resendOtpMessage && (
+
+                                {resendOtpMessage && (
                                     <div className={`alert alert-success`} role="alert">
                                         {resendOtpMessage}
                                     </div>
@@ -777,14 +795,14 @@ if (userAgent.includes('Edg/')) {
                                 )}
 
                                 {!showOtp && !showRoleDropdown && (
-                                    <button type="submit" className="btn  !mt-6 w-full border-0 uppercase shadow-none " style={{ background: "#567BB9", color:'white' }}onClick={handleLogin}>
+                                    <button type="submit" className="btn  !mt-6 w-full border-0 uppercase shadow-none " style={{ background: "#567BB9", color: 'white' }} onClick={handleLogin}>
                                         Verify Email
                                     </button>
                                 )}
 
                                 <div className="mb-5" >
                                     <Transition appear show={modal1} as={Fragment}>
-                                        <Dialog as="div" open={modal1} onClose={() => {}} >
+                                        <Dialog as="div" open={modal1} onClose={() => { }} >
                                             <Transition.Child
                                                 as={Fragment}
                                                 enter="ease-out duration-300"
@@ -810,7 +828,7 @@ if (userAgent.includes('Edg/')) {
                                                         <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                                             <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                                                 <div className="text-sm font-bold">Select Role</div>
-                                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={()=>handleAlert(event)}>
+                                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleAlert(event)}>
                                                                     <IconX />
                                                                 </button>
                                                             </div>
@@ -820,7 +838,7 @@ if (userAgent.includes('Edg/')) {
                                                                         key={index}
                                                                         onClick={() => handleRoleSelection(role)}
                                                                         className="flex items-center justify-center px-2 py-2 btn-success button_color text-white transition-all"
-                                                                        style={{ flexGrow: 0,  minWidth: "30%" }}
+                                                                        style={{ flexGrow: 0, minWidth: "30%" }}
                                                                     >
                                                                         {role.name}
                                                                     </button>
@@ -864,7 +882,7 @@ if (userAgent.includes('Edg/')) {
                                     </button>
                                 )} */}
                                 {showOtp && !showRoleDropdown && (
-                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" style={{ background: "#567BB9", color:'white' }} onClick={handleLogin} >
+                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" style={{ background: "#567BB9", color: 'white' }} onClick={handleLogin} >
                                         Verify OTP
                                     </button>
                                 )}

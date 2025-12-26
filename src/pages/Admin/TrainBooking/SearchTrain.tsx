@@ -33,6 +33,7 @@ interface InputState {
     // pickup_datetime2: string;
     spoc_name1: string;
     prn_no1: string;
+    invoice_status: any;
     city1: string;
     date1: string;
     reference_no: string;
@@ -64,7 +65,7 @@ const SearchTrain: React.FC = () => {
     const access_token = localStorage.getItem('admin_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [spoc, setSpoc] = useState<Spoc[]>([]);
-    const[modal2,setModal2]=useState(false);
+    const [modal2, setModal2] = useState(false);
     const [loading, setLoading] = useState(true); // State to track loading
     const [InputValues, setInputValues] = useState<InputState>({
         reference_no1: '',
@@ -73,6 +74,7 @@ const SearchTrain: React.FC = () => {
         city1: '',
         prn_no1: '',
         date1: '',
+        invoice_status: '',
         reference_no: '',
         // pickup_datetime2: '',
         spoc_name: '',
@@ -124,12 +126,12 @@ const SearchTrain: React.FC = () => {
     };
 
     useEffect(() => {
-        if (InputValues.reference_no || InputValues.prn_no || InputValues.date || InputValues.spoc_name || InputValues.city) {
+        if (InputValues.reference_no || InputValues.prn_no || InputValues.invoice_status || InputValues.date || InputValues.spoc_name || InputValues.city) {
             fetchData();
         }
     }, [InputValues]);
     // console.log(access_token);
-  
+
 
     const fetchData = async () => {
         try {
@@ -143,9 +145,9 @@ const SearchTrain: React.FC = () => {
                 });
                 return;
             }
-    
+
             setLoading(true); // Start loading state
-    
+
             const user = 'cadmin';
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
@@ -155,6 +157,7 @@ const SearchTrain: React.FC = () => {
             formData.append('spoc_name', InputValues.spoc_name);
             formData.append('pnr_no', InputValues.prn_no);
             formData.append('city', InputValues.city);
+            formData.append('invoice_status', InputValues.invoice_status);
 
             // console.log(formData.toString());
             const response = await fetch(`${API_BASE_URL}/search/searchTrainBookings`, {
@@ -167,12 +170,12 @@ const SearchTrain: React.FC = () => {
             if (!response.ok) {
                 throw new Error('Network response was not ok');
             }
-    
+
             const responseData = await response.json();
-    
+
             if (responseData.success === '1') {
                 const bookings = responseData.response.Bookings;
-    
+
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings); // Set all fetched records
                     setRecordsData(bookings.slice(0, pageSize)); // Set data for the current page
@@ -199,106 +202,109 @@ const SearchTrain: React.FC = () => {
             setLoading(false); // Ensure loading state is reset
         }
     };
-    
-// console.log(InputValues.reference_no2);
-const handleSearch = async () => {
-    try {
-        // Check if all fields are empty before making the API request
-        const { reference_no1, prn_no1, date1, city1 ,spoc_name1} = InputValues;
-        if (!reference_no1 && !prn_no1 && !date1 &&!city1 &&!spoc_name1 ) {
-            Swal.fire({
-                title: 'Field Required',
-                text: 'Please fill in at least one field to proceed.',
-                customClass: 'sweet-alerts',
-                confirmButtonText: 'OK',
-            });
-            return; // Stop further execution
-        }
 
-        if (!access_token) {
-            Swal.fire({
-                title: 'Authentication Error',
-                text: 'Access token is missing or invalid.',
-                customClass: 'sweet-alerts',
-                confirmButtonText: 'OK',
-            });
-            return;
-        }
-
-        setLoading(true); // Set loading state to true while fetching data
-
-        const user = 'cadmin';
-        const formData = new URLSearchParams();
-        formData.append('access_token', access_token);
-        formData.append('user', user);
-        formData.append('booking_id', InputValues.reference_no1);
-        formData.append('pickup_date', InputValues.date1);
-        formData.append('spoc_name', InputValues.spoc_name1);
-        formData.append('pnr_no', InputValues.prn_no1);
-        formData.append('city', InputValues.city1);
-
-        // console.log(formData.toString());
-        const response = await fetch(`${API_BASE_URL}/search/searchTrainBookings`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: formData.toString(),
-        });
-
-
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-
-        const responseData = await response.json();
-// console.log(responseData);
-        if (response.ok && responseData.success === '1') {
-            const bookings = responseData.response.Bookings;
-
-            if (Array.isArray(bookings)) {
-                setInitialRecords(bookings);
-                setRecordsData(bookings.slice(0, pageSize)); // Adjust page size as needed
-            } else {
-                console.error('Error: Response data is not an array');
+    // console.log(InputValues.reference_no2);
+    const handleSearch = async () => {
+        try {
+            // Check if all fields are empty before making the API request
+            const { reference_no1, prn_no1, date1, city1, spoc_name1 } = InputValues;
+            if (!reference_no1 && !prn_no1 && !date1 && !city1 && !spoc_name1) {
+                Swal.fire({
+                    title: 'Field Required',
+                    text: 'Please fill in at least one field to proceed.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+                return; // Stop further execution
             }
 
-            // Reset modal and input values after successful fetch
-            setModal2(false);
-            setInputValues({
-                reference_no1: '',
-                // pickup_datetime2: '',
-                spoc_name1: '',
-                city1: '',
-                prn_no1: '',
-                date1: '',
-                reference_no: '',
-                // pickup_datetime2: '',
-                spoc_name: '',
-                city: '',
-                prn_no: '',
-                date: '',
+            if (!access_token) {
+                Swal.fire({
+                    title: 'Authentication Error',
+                    text: 'Access token is missing or invalid.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+                return;
+            }
+
+            setLoading(true); // Set loading state to true while fetching data
+
+            const user = 'cadmin';
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('user', user);
+            formData.append('booking_id', InputValues.reference_no1);
+            formData.append('pickup_date', InputValues.date1);
+            formData.append('spoc_name', InputValues.spoc_name1);
+            formData.append('pnr_no', InputValues.prn_no1);
+            formData.append('city', InputValues.city1);
+            formData.append('invoice_status', InputValues.invoice_status);
+
+
+            // console.log(formData.toString());
+            const response = await fetch(`${API_BASE_URL}/search/searchTrainBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
             });
-        } else {
+
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const responseData = await response.json();
+            // console.log(responseData);
+            if (response.ok && responseData.success === '1') {
+                const bookings = responseData.response.Bookings;
+
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings);
+                    setRecordsData(bookings.slice(0, pageSize)); // Adjust page size as needed
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+
+                // Reset modal and input values after successful fetch
+                setModal2(false);
+                setInputValues({
+                    reference_no1: '',
+                    // pickup_datetime2: '',
+                    spoc_name1: '',
+                    city1: '',
+                    prn_no1: '',
+                    date1: '',
+                    invoice_status: '',
+                    reference_no: '',
+                    // pickup_datetime2: '',
+                    spoc_name: '',
+                    city: '',
+                    prn_no: '',
+                    date: '',
+                });
+            } else {
+                Swal.fire({
+                    title: 'No result found',
+                    text: responseData.error || 'Something went wrong. Please try again later.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+            }
+        } catch (error) {
+            console.error('Error fetching data:', error);
             Swal.fire({
-                title: 'No result found',
-                text: responseData.error || 'Something went wrong. Please try again later.',
+                title: 'Error',
+                text: 'An error occurred while fetching data. Please try again later.',
                 customClass: 'sweet-alerts',
                 confirmButtonText: 'OK',
             });
+        } finally {
+            setLoading(false); // Ensure loading is stopped in both success and error cases
         }
-    } catch (error) {
-        console.error('Error fetching data:', error);
-        Swal.fire({
-            title: 'Error',
-            text: 'An error occurred while fetching data. Please try again later.',
-            customClass: 'sweet-alerts',
-            confirmButtonText: 'OK',
-        });
-    } finally {
-        setLoading(false); // Ensure loading is stopped in both success and error cases
-    }
-};
+    };
 
 
     useEffect(() => {
@@ -349,23 +355,24 @@ const handleSearch = async () => {
         const url = `/Admin/Train/view/${rowData.id}`;
         window.open(url, '_blank');
     };
-const handleClear = async()=>{
-setModal2(false);
-setInputValues({
-    reference_no1: '',
-    // pickup_datetime2: '',
-    spoc_name1: '',
-    city1: '',
-    prn_no1: '',
-    date1: '',
-    reference_no: '',
-    // pickup_datetime2: '',
-    spoc_name: '',
-    city: '',
-    prn_no: '',
-    date: '',
-})
-}
+    const handleClear = async () => {
+        setModal2(false);
+        setInputValues({
+            reference_no1: '',
+            // pickup_datetime2: '',
+            spoc_name1: '',
+            city1: '',
+            prn_no1: '',
+            date1: '',
+            reference_no: '',
+            invoice_status: '',
+            // pickup_datetime2: '',
+            spoc_name: '',
+            city: '',
+            prn_no: '',
+            date: '',
+        })
+    }
     return (
         <div>
             <div className="panel mt-6">
@@ -380,79 +387,79 @@ setInputValues({
                     </button>
                 </div>
                 <div className="">
-                <Transition appear show={modal2} as={Fragment}>
-                    <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
-                        <Transition.Child
-                            as={Fragment}
-                            enter="ease-out duration-300"
-                            enterFrom="opacity-0"
-                            enterTo="opacity-100"
-                            leave="ease-in duration-200"
-                            leaveFrom="opacity-100"
-                            leaveTo="opacity-0"
-                        >
-                            <div className="fixed inset-0" />
-                        </Transition.Child>
-                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
-                                <Transition.Child
-                                    as={Fragment}
-                                    enter="ease-out duration-300"
-                                    enterFrom="opacity-0 scale-95"
-                                    enterTo="opacity-100 scale-100"
-                                    leave="ease-in duration-200"
-                                    leaveFrom="opacity-100 scale-100"
-                                    leaveTo="opacity-0 scale-95"
-                                >
-                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
-                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Search Train Booking</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
-                                                <IconX />
-                                            </button>
-                                        </div>
-                                        <div className="p-5">
-                                        <form className="space-y-5 ml-2 item-center">
-                                        <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Booking ID
-                                        </label>
-                                        <input
-                                            id="horizontalEmail"
-                                            type="text"
-                                            placeholder="Booking ID "
-                                            className="form-input text-white-dark"
-                                            value={InputValues.reference_no1}
-                                            onChange={(e) => handleInputChange('reference_no1', e.target.value)}
-                                        />
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            PNR NO
-                                        </label>
-                                        <input
-                                            id="horizontalPassword"
-                                            type="text"
-                                            placeholder="PRN"
-                                            className="form-input text-white-dark"
-                                            value={InputValues.prn_no1}
-                                            onChange={(e) => handleInputChange('prn_no1', e.target.value)}
-                                        />
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            City
-                                        </label>
-                                        <input
-                                            id="horizontalPassword"
-                                            type="text"
-                                            placeholder="City Name"
-                                            className="form-input text-white-dark"
-                                            value={InputValues.city1}
-                                            onChange={(e) => handleInputChange('city1', e.target.value)}
-                                        />
-                                    </div>
-                                    <div className="flex sm:flex-row flex-col">
+                    <Transition appear show={modal2} as={Fragment}>
+                        <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
+                            <Transition.Child
+                                as={Fragment}
+                                enter="ease-out duration-300"
+                                enterFrom="opacity-0"
+                                enterTo="opacity-100"
+                                leave="ease-in duration-200"
+                                leaveFrom="opacity-100"
+                                leaveTo="opacity-0"
+                            >
+                                <div className="fixed inset-0" />
+                            </Transition.Child>
+                            <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                <div className="flex min-h-screen items-start justify-center px-4">
+                                    <Transition.Child
+                                        as={Fragment}
+                                        enter="ease-out duration-300"
+                                        enterFrom="opacity-0 scale-95"
+                                        enterTo="opacity-100 scale-100"
+                                        leave="ease-in duration-200"
+                                        leaveFrom="opacity-100 scale-100"
+                                        leaveTo="opacity-0 scale-95"
+                                    >
+                                        <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                            <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                <div className="text-sm font-bold">Search Train Booking</div>
+                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
+                                                    <IconX />
+                                                </button>
+                                            </div>
+                                            <div className="p-5">
+                                                <form className="space-y-5 ml-2 item-center">
+                                                    <div className="flex sm:flex-row flex-col">
+                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Booking ID
+                                                        </label>
+                                                        <input
+                                                            id="horizontalEmail"
+                                                            type="text"
+                                                            placeholder="Booking ID "
+                                                            className="form-input text-white-dark"
+                                                            value={InputValues.reference_no1}
+                                                            onChange={(e) => handleInputChange('reference_no1', e.target.value)}
+                                                        />
+                                                    </div>
+                                                    <div className="flex sm:flex-row flex-col">
+                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            PNR NO
+                                                        </label>
+                                                        <input
+                                                            id="horizontalPassword"
+                                                            type="text"
+                                                            placeholder="PRN"
+                                                            className="form-input text-white-dark"
+                                                            value={InputValues.prn_no1}
+                                                            onChange={(e) => handleInputChange('prn_no1', e.target.value)}
+                                                        />
+                                                    </div>
+                                                    <div className="flex sm:flex-row flex-col">
+                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            City
+                                                        </label>
+                                                        <input
+                                                            id="horizontalPassword"
+                                                            type="text"
+                                                            placeholder="City Name"
+                                                            className="form-input text-white-dark"
+                                                            value={InputValues.city1}
+                                                            onChange={(e) => handleInputChange('city1', e.target.value)}
+                                                        />
+                                                    </div>
+                                                    <div className="flex sm:flex-row flex-col">
                                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                             Journey Date
                                                         </label>
@@ -474,7 +481,7 @@ setInputValues({
                                                         />
                                                     </div>
 
-                                    {/* <div className="flex sm:flex-row flex-col">
+                                                    {/* <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Journey Date
                                         </label>
@@ -495,19 +502,19 @@ setInputValues({
                                                         className="form-input text-white-dark"
                                                     />
                                     </div> */}
-                                    <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            SPOC Name
-                                        </label>
-                                        <input
-                                            id="horizontalPassword"
-                                            type="text"
-                                            placeholder='Spoc Name'
-                                            className="form-input text-white-dark"
-                                            value={InputValues.spoc_name1}
-                                            onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
-                                        />
-                                        {/* <select
+                                                    <div className="flex sm:flex-row flex-col">
+                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            SPOC Name
+                                                        </label>
+                                                        <input
+                                                            id="horizontalPassword"
+                                                            type="text"
+                                                            placeholder='Spoc Name'
+                                                            className="form-input text-white-dark"
+                                                            value={InputValues.spoc_name1}
+                                                            onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
+                                                        />
+                                                        {/* <select
                                             id="ctnSelect1"
                                             className="form-select text-white-dark"
                                             value={inputValues.spoc_name2}
@@ -522,126 +529,126 @@ setInputValues({
                                                     </option>
                                                 ))}
                                         </select> */}
-                                    </div>
-                                    <div className="button-center mt-5">
-                                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button" onClick={handleSearch}>
-                                                        Search
-                                                    </button>
                                                     </div>
-                                </form>
-                                        </div>
-                                    </Dialog.Panel>
-                                </Transition.Child>
+                                                    <div className="button-center mt-5">
+                                                        <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button" onClick={handleSearch}>
+                                                            Search
+                                                        </button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </Dialog.Panel>
+                                    </Transition.Child>
+                                </div>
                             </div>
-                        </div>
-                    </Dialog>
-                </Transition>
-            </div>
+                        </Dialog>
+                    </Transition>
+                </div>
                 {loading ? ( // Display loader if loading state is true
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-                </div>
-            ) : ( 
-                <div className="datatables">
-                    <DataTable
-                        highlightOnHover
-                        className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
-                        records={recordsData}
-                        columns={[
-                        {
-                                                            accessor: 'reference_no',
-                                                            title: 'Booking ID',
-                                                            sortable: true,
-                                                            render: (rowData) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Booking ID</span>
-                                                                            <span className="data ">
-                                                                                {' '}
-                                                                                <a className=" cursor-pointer hover:underline color-text" onClick={() => handleSearchDeatils(rowData)}>
-                                                                                    {rowData.reference_no}
-                                                                                </a>
-                                                                            </span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return (
-                                                                        <span className="data ">
-                                                                            {' '}
-                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleSearchDeatils(rowData)}>
-                                                                                {rowData.reference_no}
-                                                                            </a>
-                                                                        </span>
-                                                                    ); // or return an empty string, or a different JSX element
-                                                                }
-                                                            },
-                                                        },
-                            { accessor: 'pnr_number', title: 'PNR NO', sortable: true },
-                            { accessor: 'from_city', title: 'From City', sortable: true },
-                            { accessor: 'to_city', title: 'To City', sortable: true },
-                            { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
-                            { accessor: 'boarding_point', title: 'Boarding Point', sortable: true },
-                            { accessor: 'date_of_journey', title: 'Date Of Journey', sortable: true },
-                            { accessor: 'coach_type_priority_1', title: 'Train Type Requested(Assigned)', sortable: true },
-                            {
-                                accessor: 'user_name',
-                                title: 'SPOC Details',
-                                sortable: true,
-                                render: (rowData: RowData) => (
-                                    <span>
-                                        {rowData.user_name}
-                                        <br />({rowData.user_contact})
-                                    </span>
-                                ),
-                            },
-                            {
-                                accessor: 'status',
-                                title: 'Client Approval Status',
-                                sortable: true,
-                                 render: (rowData) => {
-                                    const isMobileView = window.innerWidth <= 768;
-                                    if (isMobileView) {
-                                      return (
-                                        <div className="table-row">
-                                          <span className="label">Client Approval Status</span>
-                                          <span className="data" style={{ color: rowData.status_color }}>{rowData.status}</span>
+                    <div className="loader custom-loader item-center justify-center">
+                        <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                    </div>
+                ) : (
+                    <div className="datatables">
+                        <DataTable
+                            highlightOnHover
+                            className={`${isRtl ? 'whitespace-wrap table-hover' : 'whitespace-wrap table-hover'}`}
+                            records={recordsData}
+                            columns={[
+                                {
+                                    accessor: 'reference_no',
+                                    title: 'Booking ID',
+                                    sortable: true,
+                                    render: (rowData) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Booking ID</span>
+                                                    <span className="data ">
+                                                        {' '}
+                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleSearchDeatils(rowData)}>
+                                                            {rowData.reference_no}
+                                                        </a>
+                                                    </span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return (
+                                                <span className="data ">
+                                                    {' '}
+                                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleSearchDeatils(rowData)}>
+                                                        {rowData.reference_no}
+                                                    </a>
+                                                </span>
+                                            ); // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                { accessor: 'pnr_number', title: 'PNR NO', sortable: true },
+                                { accessor: 'from_city', title: 'From City', sortable: true },
+                                { accessor: 'to_city', title: 'To City', sortable: true },
+                                { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },
+                                { accessor: 'boarding_point', title: 'Boarding Point', sortable: true },
+                                { accessor: 'date_of_journey', title: 'Date Of Journey', sortable: true },
+                                { accessor: 'coach_type_priority_1', title: 'Train Type Requested(Assigned)', sortable: true },
+                                {
+                                    accessor: 'user_name',
+                                    title: 'SPOC Details',
+                                    sortable: true,
+                                    render: (rowData: RowData) => (
+                                        <span>
+                                            {rowData.user_name}
+                                            <br />({rowData.user_contact})
+                                        </span>
+                                    ),
+                                },
+                                {
+                                    accessor: 'status',
+                                    title: 'Client Approval Status',
+                                    sortable: true,
+                                    render: (rowData) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Client Approval Status</span>
+                                                    <span className="data" style={{ color: rowData.status_color }}>{rowData.status}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return <span style={{ color: rowData.status_color }}>
+                                                {rowData.status}
+                                            </span>; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+
+                                },
+
+                                {
+                                    accessor: 'actions',
+                                    title: 'Details',
+                                    sortable: false,
+                                    render: (rowData: RowData) => (
+                                        <div onClick={() => handleSearchDeatils(rowData)}>
+                                            <IconSearch />
                                         </div>
-                                      );
-                                    } else {
-                                      return  <span style={{ color: rowData.status_color }}>
-                                      {rowData.status}
-                                  </span>; // or return an empty string, or a different JSX element
-                                    }
-                                  }, 
-                                
-                            },
-                        
-                            {
-                                accessor: 'actions',
-                                title: 'Details',
-                                sortable: false,
-                                render: (rowData: RowData) => (
-                                    <div onClick={() => handleSearchDeatils(rowData)}>
-                                        <IconSearch />
-                                    </div>
-                                ),
-                            },
-                        ]}
-                        totalRecords={initialRecords.length}
-                        recordsPerPage={pageSize}
-                        page={page}
-                        onPageChange={(p) => setPage(p)}
-                        recordsPerPageOptions={PAGE_SIZES}
-                        onRecordsPerPageChange={setPageSize}
-                        sortStatus={sortStatus}
-                        onSortStatusChange={setSortStatus}
-                        minHeight={200}
-                        paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                    />
-                </div>
-            )} 
+                                    ),
+                                },
+                            ]}
+                            totalRecords={initialRecords.length}
+                            recordsPerPage={pageSize}
+                            page={page}
+                            onPageChange={(p) => setPage(p)}
+                            recordsPerPageOptions={PAGE_SIZES}
+                            onRecordsPerPageChange={setPageSize}
+                            sortStatus={sortStatus}
+                            onSortStatusChange={setSortStatus}
+                            minHeight={200}
+                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                        />
+                    </div>
+                )}
             </div>
         </div>
     );

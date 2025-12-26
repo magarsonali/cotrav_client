@@ -133,9 +133,12 @@ const Detail: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
 
     const issues = (e: any) => {
@@ -634,7 +637,7 @@ const Detail: React.FC = () => {
                 const Data = responseData.response.Policies;
                 setPolicyData(Data);
                 //   console.log(Data);
-            } catch {}
+            } catch { }
         };
         if (ParamsId) {
             TravelPolicy();
@@ -772,9 +775,9 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.approved_date === '0000-00-00 00:00:00' ||
-                                                                        Data.approved_date === 'NA' ||
-                                                                        Data.approved_date === null ||
-                                                                        Data.approved_date === '1970-01-01 05:30:00'
+                                                                            Data.approved_date === 'NA' ||
+                                                                            Data.approved_date === null ||
+                                                                            Data.approved_date === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.approved_date)}
                                                                     </td>
@@ -1059,9 +1062,9 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.approved_date === '0000-00-00 00:00:00' ||
-                                                                            Data.approved_date === 'NA' ||
-                                                                            Data.approved_date === null ||
-                                                                            Data.approved_date === '1970-01-01 05:30:00'
+                                                                                Data.approved_date === 'NA' ||
+                                                                                Data.approved_date === null ||
+                                                                                Data.approved_date === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.approved_date)}
                                                                         </td>
@@ -1647,9 +1650,9 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.approved_date === '0000-00-00 00:00:00' ||
-                                                                        Data.approved_date === 'NA' ||
-                                                                        Data.approved_date === null ||
-                                                                        Data.approved_date === '1970-01-01 05:30:00'
+                                                                            Data.approved_date === 'NA' ||
+                                                                            Data.approved_date === null ||
+                                                                            Data.approved_date === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.approved_date)}
                                                                     </td>
@@ -1914,9 +1917,9 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {' '}
                                                                         {Data.approved_date === '0000-00-00 00:00:00' ||
-                                                                        Data.approved_date === 'NA' ||
-                                                                        Data.approved_date === null ||
-                                                                        Data.approved_date === '1970-01-01 05:30:00'
+                                                                            Data.approved_date === 'NA' ||
+                                                                            Data.approved_date === null ||
+                                                                            Data.approved_date === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.approved_date)}
                                                                     </td>
@@ -1926,18 +1929,18 @@ const Detail: React.FC = () => {
                                                                     <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Ticket</td>
-                                                                                        <td className="mb-5 mr-5 table-cell title">
-                                                                                            {Data.duty_slip ? (
-                                                                                                <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
-                                                                                                    {' '}
-                                                                                                    Click To Open
-                                                                                                </a>
-                                                                                            ) : (
-                                                                                                <span style={{ color: 'red' }}>Ticket Not Available</span>
-                                                                                            )}
-                                                                                        </td>
-                                                                                    </tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                        {Data.duty_slip ? (
+                                                                            <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
+                                                                                {' '}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
                                                                 {Data.booking_status == 'Rejected By Vendor' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title"> Rejection Reason </td>
@@ -2606,9 +2609,9 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.approved_date === '0000-00-00 00:00:00' ||
-                                                                                Data.approved_date === 'NA' ||
-                                                                                Data.approved_date === null ||
-                                                                                Data.approved_date === '1970-01-01 05:30:00'
+                                                                                    Data.approved_date === 'NA' ||
+                                                                                    Data.approved_date === null ||
+                                                                                    Data.approved_date === '1970-01-01 05:30:00'
                                                                                     ? 'NA'
                                                                                     : formatDate(Data.approved_date)}
                                                                             </td>

@@ -86,7 +86,7 @@ const dashboard: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
         document.documentElement.style.setProperty('--variable--pie--shade1', themeColor.Pie_chart_color['shadeColor1']);
@@ -94,6 +94,9 @@ const dashboard: React.FC = () => {
         document.documentElement.style.setProperty('--variable--pie--shade3', themeColor.Pie_chart_color['shadeColor3']);
         document.documentElement.style.setProperty('--variable--pie--shade4', themeColor.Pie_chart_color['shadeColor4']);
         document.documentElement.style.setProperty('--variable--pie--shade5', themeColor.Pie_chart_color['shadeColor5']);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const storedCardColor = localStorage.getItem(`${currentRole}_card_bg_color`);
     if (storedCardColor) {
@@ -867,7 +870,7 @@ const dashboard: React.FC = () => {
     const handleClear = () => {
         setModal7(false);
         setSelectedFlights([]);
-    setSelectedFare({});
+        setSelectedFare({});
         setModal6(false);
         setModal5(false);
         setInputValues({ Comment: '' });
@@ -879,16 +882,16 @@ const dashboard: React.FC = () => {
         if (!access_token || !rowData) return;
 
         const { id, reference_no, type } = rowData;
-if (!InputValues.Comment.trim()) {
-                        Swal.fire({
-                            // title: 'Error',
-                            title: 'Rejection reason is required',
-                            confirmButtonColor: '#d33',
-                            // icon: 'error',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Exit if the comment is empty
-                    }
+        if (!InputValues.Comment.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Rejection reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
         // decide endpoint
         let endpoint = '';
         switch (type) {
@@ -1289,14 +1292,14 @@ if (!InputValues.Comment.trim()) {
         }));
     };
 
-useEffect(() => {
-    if (!modal7) {
-        // Reset selections when modal closes
-        setSelectedFlights([]);
-        setSelectedFare({});
-    }
-}, [modal7]);
-const authLevel = String(has_auth_level_after_options);
+    useEffect(() => {
+        if (!modal7) {
+            // Reset selections when modal closes
+            setSelectedFlights([]);
+            setSelectedFare({});
+        }
+    }, [modal7]);
+    const authLevel = String(has_auth_level_after_options);
     return (
         <div>
             <div className="panel">
@@ -1768,30 +1771,30 @@ const authLevel = String(has_auth_level_after_options);
                                     //     { label: 'Approve', onClick: () => handleApprove('flight', bookings.flight.id, bookings.flight.reference_no) },
                                     //     { label: 'Reject', onClick: () => handleReject('flight', bookings.flight) },
                                     // ]}
-                                buttons={[
-    ...((
-        (authLevel === '1' && bookings.flight.is_flight_options_available === '1') ||
-        authLevel === '0'
-    )
-        ? [
-              {
-                  label: 'Approve',
-                  onClick: () => {
-                      if (authLevel === '1' && bookings.flight.is_flight_options_available === '1') {
-                          handleDetailsButtonFlightClick(bookings.flight);
-                      } else if (authLevel === '0') {
-                          handleApprove('flight', bookings.flight.id, bookings.flight.reference_no);
-                      }
-                  },
-              },
-          ]
-        : []),
+                                    buttons={[
+                                        ...((
+                                            (authLevel === '1' && bookings.flight.is_flight_options_available === '1') ||
+                                            authLevel === '0'
+                                        )
+                                            ? [
+                                                {
+                                                    label: 'Approve',
+                                                    onClick: () => {
+                                                        if (authLevel === '1' && bookings.flight.is_flight_options_available === '1') {
+                                                            handleDetailsButtonFlightClick(bookings.flight);
+                                                        } else if (authLevel === '0') {
+                                                            handleApprove('flight', bookings.flight.id, bookings.flight.reference_no);
+                                                        }
+                                                    },
+                                                },
+                                            ]
+                                            : []),
 
-    {
-        label: 'Reject',
-        onClick: () => handleReject('flight', bookings.flight),
-    },
-]}
+                                        {
+                                            label: 'Reject',
+                                            onClick: () => handleReject('flight', bookings.flight),
+                                        },
+                                    ]}
                                     onClick={() => navigate(`/Approver_1/Flight/view/${bookings.flight.id}`)}
                                 />
                             )}
@@ -1808,26 +1811,26 @@ const authLevel = String(has_auth_level_after_options);
                                     //     { label: 'Reject', onClick: () => handleReject('hotel', bookings.hotel) },
                                     // ]}
                                     buttons={[
-    ...((
-        (authLevel === '1' && bookings.hotel.if_hotel_sbt_option_avaiilable === '1') ||
-        authLevel === '0'
-    )
-        ? [
-              {
-                  label: 'Approve',
-                  onClick: () => {
-                      if (authLevel === '1' && bookings.hotel.if_hotel_sbt_option_avaiilable === '1') {
-                          handleDetailsButtonClick(bookings.hotel);
-                      } else if (authLevel === '0') {
-                          handleApprove('hotel', bookings.hotel.id, bookings.hotel.reference_no);
-                      }
-                  },
-              },
-          ]
-        : []),
+                                        ...((
+                                            (authLevel === '1' && bookings.hotel.if_hotel_sbt_option_avaiilable === '1') ||
+                                            authLevel === '0'
+                                        )
+                                            ? [
+                                                {
+                                                    label: 'Approve',
+                                                    onClick: () => {
+                                                        if (authLevel === '1' && bookings.hotel.if_hotel_sbt_option_avaiilable === '1') {
+                                                            handleDetailsButtonClick(bookings.hotel);
+                                                        } else if (authLevel === '0') {
+                                                            handleApprove('hotel', bookings.hotel.id, bookings.hotel.reference_no);
+                                                        }
+                                                    },
+                                                },
+                                            ]
+                                            : []),
 
-{ label: 'Reject', onClick: () => handleReject('hotel', bookings.hotel) },
-]}
+                                        { label: 'Reject', onClick: () => handleReject('hotel', bookings.hotel) },
+                                    ]}
                                     // buttons={[
                                     //     ...((has_auth_level_after_options === '1' && bookings.hotel.if_hotel_sbt_option_avaiilable === '1') || has_auth_level_after_options === '0'
                                     //         ? [

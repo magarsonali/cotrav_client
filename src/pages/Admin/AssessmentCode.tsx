@@ -84,9 +84,12 @@ const Assessment: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const access_token = localStorage.getItem('admin_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -1350,43 +1353,43 @@ const Assessment: React.FC = () => {
                                 },
                                 ...(has_assessment_code_validity == '1'
                                     ? [
-                                          {
-                                              accessor: 'from_date',
-                                              title: 'Valid From',
-                                              sortable: true,
-                                              render: (row: any) => {
-                                                  const isMobileView = window.innerWidth <= 768;
-                                                  if (isMobileView) {
-                                                      return (
-                                                          <div className="table-row">
-                                                              <span className="label">Valid From </span>
-                                                              <span className="data">{formatDate(row.from_date)}</span>
-                                                          </div>
-                                                      );
-                                                  } else {
-                                                      return formatDate(row.from_date); // or return an empty string, or a different JSX element
-                                                  }
-                                              },
-                                          },
-                                          {
-                                              accessor: 'to_date',
-                                              title: 'Valid Till',
-                                              sortable: true,
-                                              render: (row: any) => {
-                                                  const isMobileView = window.innerWidth <= 768;
-                                                  if (isMobileView) {
-                                                      return (
-                                                          <div className="table-row">
-                                                              <span className="label">Valid Till </span>
-                                                              <span className="data">{formatDate(row.to_date)}</span>
-                                                          </div>
-                                                      );
-                                                  } else {
-                                                      return formatDate(row.to_date); // or return an empty string, or a different JSX element
-                                                  }
-                                              },
-                                          },
-                                      ]
+                                        {
+                                            accessor: 'from_date',
+                                            title: 'Valid From',
+                                            sortable: true,
+                                            render: (row: any) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                    return (
+                                                        <div className="table-row">
+                                                            <span className="label">Valid From </span>
+                                                            <span className="data">{formatDate(row.from_date)}</span>
+                                                        </div>
+                                                    );
+                                                } else {
+                                                    return formatDate(row.from_date); // or return an empty string, or a different JSX element
+                                                }
+                                            },
+                                        },
+                                        {
+                                            accessor: 'to_date',
+                                            title: 'Valid Till',
+                                            sortable: true,
+                                            render: (row: any) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                    return (
+                                                        <div className="table-row">
+                                                            <span className="label">Valid Till </span>
+                                                            <span className="data">{formatDate(row.to_date)}</span>
+                                                        </div>
+                                                    );
+                                                } else {
+                                                    return formatDate(row.to_date); // or return an empty string, or a different JSX element
+                                                }
+                                            },
+                                        },
+                                    ]
                                     : []),
                                 {
                                     accessor: 'is_active',
@@ -1416,41 +1419,41 @@ const Assessment: React.FC = () => {
                                 },
                                 ...(has_project_code !== '1'
                                     ? [
-                                          {
-                                              accessor: '',
-                                              title: 'Service Dates',
-                                              sortable: true,
-                                              render: (rowData: any) => {
-                                                  const isMobileView = window.innerWidth <= 768;
-                                                  if (isMobileView) {
-                                                      return (
-                                                          <div className="table-row">
-                                                              <span className="label">Service Dates </span>
-                                                              <span className="data">
-                                                                  <div onClick={() => handleservice(rowData)}>
-                                                                      <IconPlus className="datatable-icon" />
-                                                                  </div>
-                                                                  <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
-                                                                      <IconEye className="datatable-icon" />
-                                                                  </div>
-                                                              </span>
-                                                          </div>
-                                                      );
-                                                  } else {
-                                                      return (
-                                                          <div className="flex">
-                                                              <div onClick={() => handleservice(rowData)}>
-                                                                  <IconPlus className="datatable-icon" />
-                                                              </div>
-                                                              <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
-                                                                  <IconEye className="datatable-icon" />
-                                                              </div>
-                                                          </div>
-                                                      ); // or return an empty string, or a different JSX element
-                                                  }
-                                              },
-                                          },
-                                      ]
+                                        {
+                                            accessor: '',
+                                            title: 'Service Dates',
+                                            sortable: true,
+                                            render: (rowData: any) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                    return (
+                                                        <div className="table-row">
+                                                            <span className="label">Service Dates </span>
+                                                            <span className="data">
+                                                                <div onClick={() => handleservice(rowData)}>
+                                                                    <IconPlus className="datatable-icon" />
+                                                                </div>
+                                                                <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
+                                                                    <IconEye className="datatable-icon" />
+                                                                </div>
+                                                            </span>
+                                                        </div>
+                                                    );
+                                                } else {
+                                                    return (
+                                                        <div className="flex">
+                                                            <div onClick={() => handleservice(rowData)}>
+                                                                <IconPlus className="datatable-icon" />
+                                                            </div>
+                                                            <div onClick={(event) => fetchServiceDates(event, rowData.id)}>
+                                                                <IconEye className="datatable-icon" />
+                                                            </div>
+                                                        </div>
+                                                    ); // or return an empty string, or a different JSX element
+                                                }
+                                            },
+                                        },
+                                    ]
                                     : []),
                                 {
                                     accessor: 'edit',

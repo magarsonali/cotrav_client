@@ -40,7 +40,9 @@ interface PackageData {
     city: string;
     preferred_hotel: string;
     dep_datetime: string;
+    meal_plan: any;
     days: string;
+    // country_name: string;
     employee_cancel_date: string;
     employee_cancel_reason: string;
     reason_booking: string;
@@ -139,6 +141,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const paramsId = useParams();
     const navigate = useNavigate();
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
+    const hasSbtAccess = localStorage.getItem("has_sbt_access") == '1';
+
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [loading, setLoading] = useState(true); // State to track loading
@@ -176,6 +180,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     //    console.log(emp_id);
     const issues = (e: any) => {
@@ -1167,6 +1174,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                         </tr>
 
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.preferred_hotel || 'NA'}</td>
@@ -1183,6 +1191,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
+                                                                        {hasSbtAccess && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
+
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td>{formatRaisedBy(Data.created_type)}</td>
@@ -1403,6 +1421,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                         </tr>
 
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -1415,6 +1434,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
+                                                                        {hasSbtAccess && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
+
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td>{formatRaisedBy(Data.created_type)}</td>
@@ -1640,6 +1669,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                         </tr>
 
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.preferred_hotel || 'NA'}</td>
@@ -1656,6 +1686,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
+                                                                        {hasSbtAccess && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
+
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td>{formatRaisedBy(Data.created_type)}</td>
@@ -1883,6 +1923,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                         </tr>
 
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.preferred_hotel || 'NA'}</td>
@@ -1899,6 +1940,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
+                                                                        {hasSbtAccess && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
+
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td>{formatRaisedBy(Data.created_type)}</td>
@@ -2134,6 +2185,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                         </tr>
 
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.preferred_hotel || 'NA'}</td>
@@ -2150,6 +2202,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
+                                                                        {hasSbtAccess && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
+
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td>{formatRaisedBy(Data.created_type)}</td>
@@ -2401,6 +2463,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
+                                                                        {hasSbtAccess && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
+
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td>{formatRaisedBy(Data.created_type)}</td>
@@ -2631,6 +2703,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                         </tr>
 
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.preferred_hotel || 'NA'}</td>
@@ -2647,6 +2720,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
+                                                                        {hasSbtAccess && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
+
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td>{formatRaisedBy(Data.created_type)}</td>
@@ -2891,6 +2974,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                             </tr>
+                                                                            {hasSbtAccess && (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                    </td>
+                                                                                </tr>
+                                                                            )}
+
+
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                                 <td>{formatRaisedBy(Data.created_type)}</td>
@@ -3142,17 +3235,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Voucher</td>
-                                                                        <td className="mb-5 mr-5 table-cell title">
-                                                                            {Data.voucher ? (
-                                                                                <a href={Data.voucher} target="_blank" rel="noopener noreferrer" style={{ color: 'blue', textDecoration: 'underline' }}>
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <span style={{ color: 'red' }}>Voucher is not available</span>
-                                                                            )}
-                                                                        </td>
-                                                                    </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Voucher</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">
+                                                                                    {Data.voucher ? (
+                                                                                        <a href={Data.voucher} target="_blank" rel="noopener noreferrer" style={{ color: 'blue', textDecoration: 'underline' }}>
+                                                                                            Click To Open
+                                                                                        </a>
+                                                                                    ) : (
+                                                                                        <span style={{ color: 'red' }}>Voucher is not available</span>
+                                                                                    )}
+                                                                                </td>
+                                                                            </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
@@ -3167,6 +3260,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                             </tr>
+
 
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
@@ -3184,6 +3278,15 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                             </tr>
+                                                                            {hasSbtAccess && (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                    </td>
+                                                                                </tr>
+                                                                            )}
+
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                                 <td>{formatRaisedBy(Data.created_type)}</td>
@@ -3533,6 +3636,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
+                                                                        {hasSbtAccess && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
+
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td>{formatRaisedBy(Data.created_type)}</td>
@@ -3780,6 +3893,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
+                                                                        {hasSbtAccess && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Meal Plan</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.meal_plan && Data.meal_plan !== "0" ? Data.meal_plan : "NA"}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
+
+
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td>{formatRaisedBy(Data.created_type)}</td>

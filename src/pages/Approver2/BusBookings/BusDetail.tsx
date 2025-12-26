@@ -143,9 +143,12 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const [Apierror, setApierror] = useState('');
     // console.log(bookingId);
@@ -630,7 +633,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 const Data = responseData.response.Policies;
                 setPolicyData(Data);
                 //   console.log(Data);
-            } catch {}
+            } catch { }
         };
         if (ParamsId) {
             TravelPolicy();
@@ -769,9 +772,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -1017,9 +1020,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -1029,20 +1032,20 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Ticket</td>
-                                                                            {InvoiceData.map((invoice, index) => (
-                                                                                <td className="mb-5 mr-5 table-cell title">
-                                                                                    {invoice.ticket ? (
-                                                                                        <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
-                                                                                            {' '}
-                                                                                            Click To Open
-                                                                                        </a>
-                                                                                    ) : (
-                                                                                        <span style={{ color: 'red' }}>Ticket Not Available</span>
-                                                                                    )}
-                                                                                </td>
-                                                                            ))}
-                                                                        </tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                        {InvoiceData.map((invoice, index) => (
+                                                                            <td className="mb-5 mr-5 table-cell title">
+                                                                                {invoice.ticket ? (
+                                                                                    <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
+                                                                                        {' '}
+                                                                                        Click To Open
+                                                                                    </a>
+                                                                                ) : (
+                                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                )}
+                                                                            </td>
+                                                                        ))}
+                                                                    </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Bus Priority Requested</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -1339,9 +1342,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -1588,9 +1591,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -1839,9 +1842,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -1855,20 +1858,20 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title text-red-500">{Data.taxivaxi_comment}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Ticket</td>
-                                                                            {InvoiceData.map((invoice, index) => (
-                                                                                <td className="mb-5 mr-5 table-cell title">
-                                                                                    {invoice.ticket ? (
-                                                                                        <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
-                                                                                            {' '}
-                                                                                            Click To Open
-                                                                                        </a>
-                                                                                    ) : (
-                                                                                        <span style={{ color: 'red' }}>Ticket Not Available</span>
-                                                                                    )}
-                                                                                </td>
-                                                                            ))}
-                                                                        </tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                    {InvoiceData.map((invoice, index) => (
+                                                                        <td className="mb-5 mr-5 table-cell title">
+                                                                            {invoice.ticket ? (
+                                                                                <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
+                                                                                    {' '}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                            )}
+                                                                        </td>
+                                                                    ))}
+                                                                </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Bus Priority Requested</td>
                                                                     <td className="mb-5 mr-5 table-cell">
@@ -2121,9 +2124,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -2359,9 +2362,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -2894,9 +2897,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -3143,9 +3146,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                Data.auth_accept_time === 'NA' ||
-                                                                                Data.auth_accept_time === null ||
-                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                    Data.auth_accept_time === 'NA' ||
+                                                                                    Data.auth_accept_time === null ||
+                                                                                    Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                     ? 'NA'
                                                                                     : formatDate(Data.auth_accept_time)}
                                                                             </td>

@@ -112,6 +112,9 @@ const Bus: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -443,7 +446,7 @@ const Bus: React.FC = () => {
         });
     };
 
-       const sortRecords = (data: any, sortStatus: any) => {
+    const sortRecords = (data: any, sortStatus: any) => {
         if (!sortStatus.columnAccessor) return data;
 
         const { columnAccessor, direction } = sortStatus;
@@ -480,10 +483,10 @@ const Bus: React.FC = () => {
     };
 
     //Unassigned
-     useEffect(() => {
-           const lowerSearch = search.toLowerCase();
-           const filtered = unassignedRecords.filter((item) =>
-                [
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = unassignedRecords.filter((item) =>
+            [
                 item.reference_no,
                 item.created_type,
                 item.user_name,
@@ -496,19 +499,19 @@ const Bus: React.FC = () => {
                 item.passenger_details,
             ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
-           setFilteredUnassignedRecords(filtered);
-   
-           setPage(1);
-       }, [search, unassignedRecords]);
-   
-       useEffect(() => {
-           const start = (page - 1) * pageSize;
-           const end = start + pageSize;
-   
-           const sortedData = sortRecords(filteredUnassignedRecords, sortStatus);
-   
-           setUnassignedRecordsData(sortedData.slice(start, end));
-       }, [filteredUnassignedRecords, sortStatus, page, pageSize]);
+        setFilteredUnassignedRecords(filtered);
+
+        setPage(1);
+    }, [search, unassignedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredUnassignedRecords, sortStatus);
+
+        setUnassignedRecordsData(sortedData.slice(start, end));
+    }, [filteredUnassignedRecords, sortStatus, page, pageSize]);
 
     // const formattedDate = dateObject.format('DD MMM YYYY | HH:mm');
 
@@ -565,10 +568,10 @@ const Bus: React.FC = () => {
     };
 
     //Assigned
-      useEffect(() => {
-          const lowerSearch = search.toLowerCase();
-          const filtered = assignedRecords.filter((item) =>
-               [
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = assignedRecords.filter((item) =>
+            [
                 item.reference_no,
                 item.created_type,
                 item.user_name,
@@ -581,19 +584,19 @@ const Bus: React.FC = () => {
                 item.passenger_details,
             ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
-          setFilteredAssignedRecords(filtered);
-  
-          setPage(1);
-      }, [search, assignedRecords]);
-  
-      useEffect(() => {
-          const start = (page - 1) * pageSize;
-          const end = start + pageSize;
-  
-          const sortedData = sortRecords(filteredAssignedRecords, sortStatus);
-  
-          setAssignedRecordsData(sortedData.slice(start, end));
-      }, [filteredAssignedRecords, sortStatus, page, pageSize]);
+        setFilteredAssignedRecords(filtered);
+
+        setPage(1);
+    }, [search, assignedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredAssignedRecords, sortStatus);
+
+        setAssignedRecordsData(sortedData.slice(start, end));
+    }, [filteredAssignedRecords, sortStatus, page, pageSize]);
 
 
     const handleActionClick = (rowData: RowData) => {
@@ -649,10 +652,10 @@ const Bus: React.FC = () => {
     };
 
     //Archived
-      useEffect(() => {
-          const lowerSearch = search.toLowerCase();
-          const filtered = archivedRecords.filter((item) =>
-                [
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = archivedRecords.filter((item) =>
+            [
                 item.reference_no,
                 item.created_type,
                 item.user_name,
@@ -665,19 +668,19 @@ const Bus: React.FC = () => {
                 item.passenger_details,
             ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
-          setFilteredArchivedRecords(filtered);
-  
-          setPage(1);
-      }, [search, archivedRecords]);
-  
-      useEffect(() => {
-          const start = (page - 1) * pageSize;
-          const end = start + pageSize;
-  
-          const sortedData = sortRecords(filteredArchivedRecords, sortStatus);
-  
-          setArchivedRecordsData(sortedData.slice(start, end));
-      }, [filteredArchivedRecords, sortStatus, page, pageSize]);
+        setFilteredArchivedRecords(filtered);
+
+        setPage(1);
+    }, [search, archivedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredArchivedRecords, sortStatus);
+
+        setArchivedRecordsData(sortedData.slice(start, end));
+    }, [filteredArchivedRecords, sortStatus, page, pageSize]);
 
 
     const handleActionClick2 = (rowData: RowData) => {
@@ -734,9 +737,9 @@ const Bus: React.FC = () => {
 
     //Cancelled
     useEffect(() => {
-           const lowerSearch = search.toLowerCase();
-           const filtered = cancelledRecords.filter((item) =>
-                [
+        const lowerSearch = search.toLowerCase();
+        const filtered = cancelledRecords.filter((item) =>
+            [
                 item.reference_no,
                 item.created_type,
                 item.user_name,
@@ -749,20 +752,20 @@ const Bus: React.FC = () => {
                 item.passenger_details,
             ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
-           setFilteredCancelledRecords(filtered);
-   
-           setPage(1);
-       }, [search, cancelledRecords]);
-   
-       useEffect(() => {
-           const start = (page - 1) * pageSize;
-           const end = start + pageSize;
-   
-           const sortedData = sortRecords(filteredCancelledRecords, sortStatus);
-   
-           setCancelledRecordsData(sortedData.slice(start, end));
-       }, [filteredCancelledRecords, sortStatus, page, pageSize]);
-   
+        setFilteredCancelledRecords(filtered);
+
+        setPage(1);
+    }, [search, cancelledRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredCancelledRecords, sortStatus);
+
+        setCancelledRecordsData(sortedData.slice(start, end));
+    }, [filteredCancelledRecords, sortStatus, page, pageSize]);
+
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -815,11 +818,11 @@ const Bus: React.FC = () => {
         }
     };
 
-   //Spocapproval
-      useEffect(() => {
-          const lowerSearch = search.toLowerCase();
-          const filtered = spocapproRecords.filter((item) =>
-                [
+    //Spocapproval
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = spocapproRecords.filter((item) =>
+            [
                 item.reference_no,
                 item.created_type,
                 item.user_name,
@@ -832,19 +835,19 @@ const Bus: React.FC = () => {
                 item.passenger_details,
             ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
-          setFilteredSpocapproRecords(filtered);
-  
-          setPage(1);
-      }, [search, spocapproRecords]);
-  
-      useEffect(() => {
-          const start = (page - 1) * pageSize;
-          const end = start + pageSize;
-  
-          const sortedData = sortRecords(filteredSpocapproRecords, sortStatus);
-  
-          setSpocapproRecordsData(sortedData.slice(start, end));
-      }, [filteredSpocapproRecords, sortStatus, page, pageSize]);
+        setFilteredSpocapproRecords(filtered);
+
+        setPage(1);
+    }, [search, spocapproRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredSpocapproRecords, sortStatus);
+
+        setSpocapproRecordsData(sortedData.slice(start, end));
+    }, [filteredSpocapproRecords, sortStatus, page, pageSize]);
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -898,10 +901,10 @@ const Bus: React.FC = () => {
     };
 
     //admin
-      useEffect(() => {
-          const lowerSearch = search.toLowerCase();
-          const filtered = adminapproRecords.filter((item) =>
-             [
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = adminapproRecords.filter((item) =>
+            [
                 item.reference_no,
                 item.created_type,
                 item.user_name,
@@ -914,19 +917,19 @@ const Bus: React.FC = () => {
                 item.passenger_details,
             ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
-          setFilteredAdminapproRecords(filtered);
-  
-          setPage(1);
-      }, [search, adminapproRecords]);
-  
-      useEffect(() => {
-          const start = (page - 1) * pageSize;
-          const end = start + pageSize;
-  
-          const sortedData = sortRecords(filteredAdminapproRecords, sortStatus);
-  
-          setAdminapproRecordsData(sortedData.slice(start, end));
-      }, [filteredAdminapproRecords, sortStatus, page, pageSize]);
+        setFilteredAdminapproRecords(filtered);
+
+        setPage(1);
+    }, [search, adminapproRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredAdminapproRecords, sortStatus);
+
+        setAdminapproRecordsData(sortedData.slice(start, end));
+    }, [filteredAdminapproRecords, sortStatus, page, pageSize]);
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -979,11 +982,11 @@ const Bus: React.FC = () => {
         }
     };
 
-   //Unbilled
-       useEffect(() => {
-           const lowerSearch = search.toLowerCase();
-           const filtered = unbilledRecords.filter((item) =>
-                [
+    //Unbilled
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = unbilledRecords.filter((item) =>
+            [
                 item.reference_no,
                 item.created_type,
                 item.user_name,
@@ -996,19 +999,19 @@ const Bus: React.FC = () => {
                 item.passenger_details,
             ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
-           setFilteredUnbilledRecords(filtered);
-   
-           setPage(1);
-       }, [search, unbilledRecords]);
-   
-       useEffect(() => {
-           const start = (page - 1) * pageSize;
-           const end = start + pageSize;
-   
-           const sortedData = sortRecords(filteredUnbilledRecords, sortStatus);
-   
-           setUnbilledRecordsData(sortedData.slice(start, end));
-       }, [filteredUnbilledRecords, sortStatus, page, pageSize]);
+        setFilteredUnbilledRecords(filtered);
+
+        setPage(1);
+    }, [search, unbilledRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredUnbilledRecords, sortStatus);
+
+        setUnbilledRecordsData(sortedData.slice(start, end));
+    }, [filteredUnbilledRecords, sortStatus, page, pageSize]);
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1062,10 +1065,10 @@ const Bus: React.FC = () => {
     };
 
     //pending
-       useEffect(() => {
-           const lowerSearch = search.toLowerCase();
-           const filtered = pendingRecords.filter((item) =>
-                [
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = pendingRecords.filter((item) =>
+            [
                 item.reference_no,
                 item.created_type,
                 item.user_name,
@@ -1078,19 +1081,19 @@ const Bus: React.FC = () => {
                 item.passenger_details,
             ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
-           setFilteredPendingRecords(filtered);
-   
-           setPage(1);
-       }, [search, pendingRecords]);
-   
-       useEffect(() => {
-           const start = (page - 1) * pageSize;
-           const end = start + pageSize;
-   
-           const sortedData = sortRecords(filteredPendingRecords, sortStatus);
-   
-           setPendingRecordsData(sortedData.slice(start, end));
-       }, [filteredPendingRecords, sortStatus, page, pageSize]);
+        setFilteredPendingRecords(filtered);
+
+        setPage(1);
+    }, [search, pendingRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredPendingRecords, sortStatus);
+
+        setPendingRecordsData(sortedData.slice(start, end));
+    }, [filteredPendingRecords, sortStatus, page, pageSize]);
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1141,11 +1144,11 @@ const Bus: React.FC = () => {
             // console.error('Error fetching data');
         }
     };
-   //billunpiad
-      useEffect(() => {
-          const lowerSearch = search.toLowerCase();
-          const filtered = billunpaidRecords.filter((item) =>
-               [
+    //billunpiad
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = billunpaidRecords.filter((item) =>
+            [
                 item.reference_no,
                 item.created_type,
                 item.user_name,
@@ -1158,19 +1161,19 @@ const Bus: React.FC = () => {
                 item.passenger_details,
             ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
-          setFilteredBillunpaidRecords(filtered);
-  
-          setPage(1);
-      }, [search, billunpaidRecords]);
-  
-      useEffect(() => {
-          const start = (page - 1) * pageSize;
-          const end = start + pageSize;
-  
-          const sortedData = sortRecords(filteredBillunpaidRecords, sortStatus);
-  
-          setBillunpaidRecordsData(sortedData.slice(start, end));
-      }, [filteredBillunpaidRecords, sortStatus, page, pageSize]);
+        setFilteredBillunpaidRecords(filtered);
+
+        setPage(1);
+    }, [search, billunpaidRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredBillunpaidRecords, sortStatus);
+
+        setBillunpaidRecordsData(sortedData.slice(start, end));
+    }, [filteredBillunpaidRecords, sortStatus, page, pageSize]);
 
 
     const handleActionClick8 = (rowData: RowData) => {
@@ -1224,12 +1227,12 @@ const Bus: React.FC = () => {
         }
     };
 
-   
-   //Billpaid
-       useEffect(() => {
-           const lowerSearch = search.toLowerCase();
-           const filtered = billpaidRecords.filter((item) =>
-                 [
+
+    //Billpaid
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = billpaidRecords.filter((item) =>
+            [
                 item.reference_no,
                 item.created_type,
                 item.user_name,
@@ -1242,19 +1245,19 @@ const Bus: React.FC = () => {
                 item.passenger_details,
             ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
         );
-           setFilteredBillpaidRecords(filtered);
-   
-           setPage(1);
-       }, [search, billpaidRecords]);
-   
-       useEffect(() => {
-           const start = (page - 1) * pageSize;
-           const end = start + pageSize;
-   
-           const sortedData = sortRecords(filteredBillpaidRecords, sortStatus);
-   
-           setBillpaidRecordsData(sortedData.slice(start, end));
-       }, [filteredBillpaidRecords, sortStatus, page, pageSize]);
+        setFilteredBillpaidRecords(filtered);
+
+        setPage(1);
+    }, [search, billpaidRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredBillpaidRecords, sortStatus);
+
+        setBillpaidRecordsData(sortedData.slice(start, end));
+    }, [filteredBillpaidRecords, sortStatus, page, pageSize]);
 
 
     const handleActionClick9 = (rowData: RowData) => {
@@ -1593,7 +1596,7 @@ const Bus: React.FC = () => {
                                                     type="submit"
                                                     className="btn btn-primary  details-button test2 ltr:ml-4 rtl:mr-4"
                                                     onClick={() => Reject(selectedRowData)}
-                                                    // onClick={handleSubmit}
+                                                // onClick={handleSubmit}
                                                 >
                                                     Submit
                                                 </button>
@@ -1742,11 +1745,10 @@ const Bus: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Bus Bookings
                                 </button>
@@ -1756,11 +1758,10 @@ const Bus: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                 >
                                     Bus Invoices
                                 </button>
@@ -1775,11 +1776,10 @@ const Bus: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Active Bookings: Unassigned
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1790,11 +1790,10 @@ const Bus: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Active Bookings: Assigned
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1805,11 +1804,10 @@ const Bus: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Archived Bookings
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1820,11 +1818,10 @@ const Bus: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Cancelled | Rejected Bookings
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -3145,11 +3142,10 @@ const Bus: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
@@ -3161,11 +3157,10 @@ const Bus: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
@@ -3177,11 +3172,10 @@ const Bus: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
@@ -3193,11 +3187,10 @@ const Bus: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
@@ -3209,11 +3202,10 @@ const Bus: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('4')}
                                             >
                                                 Billed | Unpaid
@@ -3225,11 +3217,10 @@ const Bus: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('5')}
                                             >
                                                 Billed | Paid

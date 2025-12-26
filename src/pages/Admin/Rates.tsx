@@ -60,9 +60,12 @@ const Rate: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     useEffect(() => {
         // Fetch data from API
@@ -140,35 +143,35 @@ const Rate: React.FC = () => {
     // }, [sortStatus]);
 
     useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-    setRecordsData(filteredRecords.slice(from, to));
-}, [filteredRecords, page, pageSize]);
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setRecordsData(filteredRecords.slice(from, to));
+    }, [filteredRecords, page, pageSize]);
 
     useEffect(() => {
-    let data = [...initialRecords];
+        let data = [...initialRecords];
 
-    if (search) {
-        data = data.filter((item) =>
-            Object.values(item).some((value) =>
-                value.toString().toLowerCase().includes(search.toLowerCase())
-            )
-        );
-    }
+        if (search) {
+            data = data.filter((item) =>
+                Object.values(item).some((value) =>
+                    value.toString().toLowerCase().includes(search.toLowerCase())
+                )
+            );
+        }
 
-    if (sortStatus.columnAccessor) {
-        data.sort((a, b) => {
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
-            if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
-            if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
-            return 0;
-        });
-    }
+        if (sortStatus.columnAccessor) {
+            data.sort((a, b) => {
+                const aVal = a[sortStatus.columnAccessor];
+                const bVal = b[sortStatus.columnAccessor];
+                if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
+                if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
 
-    setFilteredRecords(data);
-    setPage(1);
-}, [initialRecords, search, sortStatus]);
+        setFilteredRecords(data);
+        setPage(1);
+    }, [initialRecords, search, sortStatus]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);

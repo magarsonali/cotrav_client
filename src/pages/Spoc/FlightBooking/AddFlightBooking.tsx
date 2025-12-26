@@ -31,6 +31,7 @@ interface InputState {
     departure_date: string;
     Preferred: string;
     class: string;
+        po_number_id: string;
     assessment_city: string;
     assessment_code: string;
     Trip_Type: string;
@@ -43,6 +44,11 @@ interface InputState {
     id_proof_no: string;
     Flight_Type: string;
     // employeeDetails: Employee[];
+}
+interface PONumber {
+    id?: number;
+    po_number_id: string;
+    po_number?: string;
 }
 interface Airport {
     airport_municipality: string;
@@ -116,12 +122,18 @@ const AddTaxiBookings: React.FC = () => {
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
+     const [poNumbers, setPoNumbers] = useState<PONumber[]>([]);
+        const [loadingPoNumbers, setLoadingPoNumbers] = useState<boolean>(false);
+
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     useEffect(() => {
         if (currentRole) {
@@ -198,6 +210,7 @@ const AddTaxiBookings: React.FC = () => {
         to_city: '',
         numberOfDays: '',
         departure_date: '',
+        po_number_id: '',
         Preferred: '',
         class: '',
         boarding: '',
@@ -608,6 +621,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
+                                        formData.append('po_number_id', inputValues.po_number_id);
+
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
@@ -818,6 +833,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
+                                        formData.append('po_number_id', inputValues.po_number_id);
+
                     // console.log(formData.toString());
                     const selectedEmployeeIds = employeeDetails
                         .filter((emp) => emp) // Filter out null/undefined employee objects
@@ -878,19 +895,19 @@ const AddTaxiBookings: React.FC = () => {
                                     if (response.ok && data.success === '0') {
                                         setLoading3(false);
                                         const message2 = data.error;
-                                const confirmation = await Swal.fire({
-                            title: 'Something Went Wrong',
-                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
-                            text: message2,
-                            icon: 'error',
+                                        const confirmation = await Swal.fire({
+                                            title: 'Something Went Wrong',
+                                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                                            text: message2,
+                                            icon: 'error',
 
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
+                                            confirmButtonText: 'OK',
+                                            customClass: 'sweet-alerts',
+                                        });
 
-                        if (confirmation.isConfirmed) {
-                            navigate('/Spoc/Flight');
-                        }
+                                        if (confirmation.isConfirmed) {
+                                            navigate('/Spoc/Flight');
+                                        }
                                     } else if (response.ok && data.success === '1') {
                                         setLoading3(false);
                                         const message = data.response.Message;
@@ -942,20 +959,20 @@ const AddTaxiBookings: React.FC = () => {
 
                             if (response.ok && data.success === '0') {
                                 setLoading3(false);
-                                    const message2 = data.error;
+                                const message2 = data.error;
                                 const confirmation = await Swal.fire({
-                            title: 'Something Went Wrong',
-                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
-                            text: message2,
-                            icon: 'error',
+                                    title: 'Something Went Wrong',
+                                    // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                                    text: message2,
+                                    icon: 'error',
 
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
+                                    confirmButtonText: 'OK',
+                                    customClass: 'sweet-alerts',
+                                });
 
-                        if (confirmation.isConfirmed) {
-                            navigate('/Spoc/Flight');
-                        }
+                                if (confirmation.isConfirmed) {
+                                    navigate('/Spoc/Flight');
+                                }
                             } else if (response.ok && data.success === '1') {
                                 setLoading3(false);
                                 const message = data.response.Message;
@@ -965,18 +982,18 @@ const AddTaxiBookings: React.FC = () => {
                                 // const message2 = data.error;
                                 const message2 = data.error;
                                 const confirmation = await Swal.fire({
-                            title: 'Something Went Wrong',
-                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
-                            text: message2,
-                            icon: 'error',
+                                    title: 'Something Went Wrong',
+                                    // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                                    text: message2,
+                                    icon: 'error',
 
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
+                                    confirmButtonText: 'OK',
+                                    customClass: 'sweet-alerts',
+                                });
 
-                        if (confirmation.isConfirmed) {
-                            navigate('/Spoc/Flight');
-                        }
+                                if (confirmation.isConfirmed) {
+                                    navigate('/Spoc/Flight');
+                                }
                             }
                         }
                     } //   console.log(data);
@@ -1406,6 +1423,61 @@ const AddTaxiBookings: React.FC = () => {
             setModal1(true);
         }
     };
+        const fetchPoNumbers = async () => {
+            try {
+                setLoadingPoNumbers(true);
+    
+                if (access_token && admin_id) {
+                    const formData = new URLSearchParams();
+                    formData.append('access_token', access_token);
+                    formData.append('admin_id', admin_id);
+    
+                    const response = await fetch(`${API_BASE_URL}/getPoNumbers`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+    
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+    
+                    const responseData = await response.json();
+                    const data = responseData?.response?.po_details || [];
+                    setPoNumbers(data);
+    
+                    const transformedData: PONumber[] = (data as any[]).map((item: any) => ({
+                        ...item,
+                        po_number_id: item.po_number_id || item.po_number || item.id?.toString() || ''
+                    }));
+    
+                    setPoNumbers(transformedData);
+                }
+            } catch (error) {
+                console.error('Error fetching PO numbers:', error);
+            } finally {
+                setLoadingPoNumbers(false);
+            }
+        };
+    
+        useEffect(() => {
+            fetchPoNumbers();
+        }, [access_token, admin_id]);
+    
+        const handlePoChange = (name: string, value: string) => {
+            setInputValues((prev) => ({
+                ...prev,
+                [name]: value,
+            }));
+    
+            setReqErrors((prev) => ({
+                ...prev,
+                [name]: '',
+            }));
+        };
+    
     return (
         <div>
             {loading3 && (
@@ -1425,7 +1497,7 @@ const AddTaxiBookings: React.FC = () => {
             )}
             <div className="mb-5">
                 <Transition appear show={Modal1} as={Fragment}>
-                    <Dialog as="div" open={Modal1} onClose={() => {}}>
+                    <Dialog as="div" open={Modal1} onClose={() => { }}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -1517,6 +1589,14 @@ const AddTaxiBookings: React.FC = () => {
                                                                 <td className="mb-2 mr-2 preview text-xs">{inputValues.assessment_code}</td>
                                                             </tr>
                                                         )}
+                                                         {admin_id === '89' && inputValues.po_number_id && (
+                                                            <tr>
+                                                                <td className="mb-2 mr-2 preview text-xs title">PO Number</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">
+                                                                    {inputValues.po_number_id}
+                                                                </td>
+                                                            </tr>
+                                                        )}
                                                         <tr>
                                                             <td className="mb-2 mr-2 preview text-xs title">Preferred Flight / Time</td>
                                                             <td className="mb-2 mr-2 preview text-xs">{inputValues.Preferred}</td>
@@ -1599,8 +1679,8 @@ const AddTaxiBookings: React.FC = () => {
                                                     handleInputChange('Trip_Type', e.target.value);
                                                     clearErrors('Trip_Type');
                                                 }}
-                                                // onBlur={() => handleInputBlur('Trip_Type')}
-                                                // required
+                                            // onBlur={() => handleInputBlur('Trip_Type')}
+                                            // required
                                             >
                                                 <option value="">--Select--</option>
                                                 <option value="One Way">One Way</option>
@@ -1701,7 +1781,7 @@ const AddTaxiBookings: React.FC = () => {
                                                     }}
                                                     autoComplete="off"
                                                     onKeyUp={(e) => SortAirport2((e.target as HTMLInputElement).value, setToCity)}
-                                                    // onBlur={handleCity()}
+                                                // onBlur={handleCity()}
                                                 />
 
                                                 <div id="autocomplete-list2" className="autocomplete-items"></div>
@@ -1951,7 +2031,7 @@ const AddTaxiBookings: React.FC = () => {
                                                     clearErrors('Preferred');
                                                 }}
                                                 autoComplete="off"
-                                                // onBlur={() => handleInputBlur('Preferred')}
+                                            // onBlur={() => handleInputBlur('Preferred')}
                                             />
                                             {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
                                             {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
@@ -1978,7 +2058,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         clearErrors('bookingReason');
                                                     }}
 
-                                                    // onBlur={() => handleInputBlur('bookingReason')}
+                                                // onBlur={() => handleInputBlur('bookingReason')}
                                                 />
 
                                                 {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
@@ -2005,7 +2085,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         clearErrors('bookingReason');
                                                     }}
 
-                                                    // onBlur={() => handleInputBlur('bookingReason')}
+                                                // onBlur={() => handleInputBlur('bookingReason')}
                                                 />
 
                                                 {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
@@ -2103,6 +2183,56 @@ const AddTaxiBookings: React.FC = () => {
                                             </div>
                                         </div>
                                     )}
+                                     {admin_id === '89' && (
+                                <div className="flex flex-row w-full gap-4 mt-5 items-start">
+                                    <label htmlFor="po_number_id" className="w-1/4 pt-2 sm:ltr:mr-2 rtl:ml-2">
+                                        PO Number <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <div className="w-full">
+                                        <Controller
+                                            name="po_number_id"
+                                            control={control}
+                                            rules={{ required: 'Select the PO Number' }}
+                                            render={({ field }) => (
+                                                <Select
+                                                    {...field}
+                                                    id="po_number_id"
+                                                    className="Select input text-white-dark"
+                                                    classNamePrefix="select"
+                                                    placeholder="--Select PO Number--"
+                                                    isClearable
+                                                    isSearchable
+                                                    options={poNumbers.map((po: any) => ({
+                                                        label: po.po_numbers,
+                                                        value: po.po_numbers,
+                                                    }))}
+                                                    value={
+                                                        poNumbers
+                                                            .map((po: any) => ({
+                                                                label: po.po_numbers,
+                                                                value: po.po_numbers,
+                                                            }))
+                                                            .find((option) => option.value === field.value) || null
+                                                    }
+                                                    onChange={(selectedOption: any) => {
+                                                        field.onChange(selectedOption?.value || '');
+                                                        setInputValues((prev) => ({
+                                                            ...prev,
+                                                            po_number_id: selectedOption?.value || '',
+                                                        }));
+                                                        clearErrors('po_number_id');
+                                                    }}
+                                                    styles={selectStyles}
+                                                />
+                                            )}
+                                        />
+                                      
+                                        {errors.po_number_id && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.po_number_id.message)}</p>}
+
+                                    </div>
+                                </div>
+                            )}
                                 </div>
                             </div>
 
@@ -2140,9 +2270,9 @@ const AddTaxiBookings: React.FC = () => {
                                                                 value={
                                                                     employeeDetails[index] && (employeeDetails[index] as Employee).people_name
                                                                         ? {
-                                                                              value: (employeeDetails[index] as Employee).people_name,
-                                                                              label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
-                                                                          }
+                                                                            value: (employeeDetails[index] as Employee).people_name,
+                                                                            label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
+                                                                        }
                                                                         : null
                                                                 }
                                                                 onChange={(selectedOption: any) => {

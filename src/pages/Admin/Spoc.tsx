@@ -83,7 +83,7 @@ const OrderSorting: React.FC = () => {
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
-                const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
+    const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
@@ -103,9 +103,12 @@ const OrderSorting: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const [activeTab, setActiveTab] = useState<any>(1);
     const [activeTab1, setActiveTab1] = useState<any>(1);
@@ -274,42 +277,42 @@ const OrderSorting: React.FC = () => {
     //     setPage(1);
     // }, [sortStatus]);
 
-            useEffect(() => {
-                const from = (page - 1) * pageSize;
-                const to = from + pageSize;
-                setRecordsData(filteredRecords.slice(from, to));
-            }, [filteredRecords, page, pageSize]);
-            
-             useEffect(() => {
-            let data = [...initialRecords];
-        
-            if (search) {
-                const lowerSearch = search.toLowerCase();
-        
-                data = data.filter((item) =>
-                    Object.values(item).some((value) =>
-                        value !== null && value !== undefined && value.toString().toLowerCase().includes(lowerSearch)
-                    )
-                );
-            }
-        
-            if (sortStatus.columnAccessor) {
-                data.sort((a, b) => {
-                    const aVal = a[sortStatus.columnAccessor];
-                    const bVal = b[sortStatus.columnAccessor];
-        
-                    if (aVal === null || aVal === undefined) return 1;
-                    if (bVal === null || bVal === undefined) return -1;
-        
-                    if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
-                    if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
-                    return 0;
-                });
-            }
-        
-            setFilteredRecords(data);
-            setPage(1);
-        }, [initialRecords, search, sortStatus]);
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setRecordsData(filteredRecords.slice(from, to));
+    }, [filteredRecords, page, pageSize]);
+
+    useEffect(() => {
+        let data = [...initialRecords];
+
+        if (search) {
+            const lowerSearch = search.toLowerCase();
+
+            data = data.filter((item) =>
+                Object.values(item).some((value) =>
+                    value !== null && value !== undefined && value.toString().toLowerCase().includes(lowerSearch)
+                )
+            );
+        }
+
+        if (sortStatus.columnAccessor) {
+            data.sort((a, b) => {
+                const aVal = a[sortStatus.columnAccessor];
+                const bVal = b[sortStatus.columnAccessor];
+
+                if (aVal === null || aVal === undefined) return 1;
+                if (bVal === null || bVal === undefined) return -1;
+
+                if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
+                if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+
+        setFilteredRecords(data);
+        setPage(1);
+    }, [initialRecords, search, sortStatus]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -1582,43 +1585,43 @@ const OrderSorting: React.FC = () => {
                                 },
                                 ...(has_reporting_manager !== '1'
                                     ? [
-                                          {
-                                              accessor: 'subgroup_name',
-                                              title: 'Sub Group name',
-                                              sortable: true,
-                                              render: (row: any) => {
-                                                  const isMobileView = window.innerWidth <= 768;
-                                                  if (isMobileView) {
-                                                      return (
-                                                          <div className="table-row">
-                                                              <span className="label">Sub Group name </span>
-                                                              <span className="data">{row.subgroup_name}</span>
-                                                          </div>
-                                                      );
-                                                  } else {
-                                                      return row.subgroup_name; // or return an empty string, or a different JSX element
-                                                  }
-                                              },
-                                          },
-                                          {
-                                              accessor: 'group_name',
-                                              title: 'Group name',
-                                              sortable: true,
-                                              render: (row: any) => {
-                                                  const isMobileView = window.innerWidth <= 768;
-                                                  if (isMobileView) {
-                                                      return (
-                                                          <div className="table-row">
-                                                              <span className="label">Group name </span>
-                                                              <span className="data">{row.group_name}</span>
-                                                          </div>
-                                                      );
-                                                  } else {
-                                                      return row.group_name; // or return an empty string, or a different JSX element
-                                                  }
-                                              },
-                                          },
-                                      ]
+                                        {
+                                            accessor: 'subgroup_name',
+                                            title: 'Sub Group name',
+                                            sortable: true,
+                                            render: (row: any) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                    return (
+                                                        <div className="table-row">
+                                                            <span className="label">Sub Group name </span>
+                                                            <span className="data">{row.subgroup_name}</span>
+                                                        </div>
+                                                    );
+                                                } else {
+                                                    return row.subgroup_name; // or return an empty string, or a different JSX element
+                                                }
+                                            },
+                                        },
+                                        {
+                                            accessor: 'group_name',
+                                            title: 'Group name',
+                                            sortable: true,
+                                            render: (row: any) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                    return (
+                                                        <div className="table-row">
+                                                            <span className="label">Group name </span>
+                                                            <span className="data">{row.group_name}</span>
+                                                        </div>
+                                                    );
+                                                } else {
+                                                    return row.group_name; // or return an empty string, or a different JSX element
+                                                }
+                                            },
+                                        },
+                                    ]
                                     : []),
                                 {
                                     accessor: 'status',

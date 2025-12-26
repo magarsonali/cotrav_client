@@ -168,9 +168,12 @@ const ActiveUnassignHotelDetail: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     // const bookingIds = id;
     // console.log(bookingIds);
@@ -834,7 +837,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
             } else {
                 setPolicyData([]);
             }
-        } catch {}
+        } catch { }
     };
     return (
         <div className="panel">
@@ -1325,10 +1328,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             {Data.is_assign == 0
                                                                                 ? 'NA'
                                                                                 : Data.checkout_acknowledge_mail
-                                                                                ? 'Email Acknowledged'
-                                                                                : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                ? 'Email Sent'
-                                                                                : 'Email Not Sent'}
+                                                                                    ? 'Email Acknowledged'
+                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                        ? 'Email Sent'
+                                                                                        : 'Email Not Sent'}
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -1629,10 +1632,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             {Data.is_assign == 0
                                                                                 ? 'NA'
                                                                                 : Data.checkout_acknowledge_mail
-                                                                                ? 'Email Acknowledged'
-                                                                                : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                ? 'Email Sent'
-                                                                                : 'Email Not Sent'}
+                                                                                    ? 'Email Acknowledged'
+                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                        ? 'Email Sent'
+                                                                                        : 'Email Not Sent'}
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -1928,10 +1931,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             {Data.is_assign == 0
                                                                                 ? 'NA'
                                                                                 : Data.checkout_acknowledge_mail
-                                                                                ? 'Email Acknowledged'
-                                                                                : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                ? 'Email Sent'
-                                                                                : 'Email Not Sent'}
+                                                                                    ? 'Email Acknowledged'
+                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                        ? 'Email Sent'
+                                                                                        : 'Email Not Sent'}
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -2227,10 +2230,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             {Data.is_assign == 0
                                                                                 ? 'NA'
                                                                                 : Data.checkout_acknowledge_mail
-                                                                                ? 'Email Acknowledged'
-                                                                                : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                ? 'Email Sent'
-                                                                                : 'Email Not Sent'}
+                                                                                    ? 'Email Acknowledged'
+                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                        ? 'Email Sent'
+                                                                                        : 'Email Not Sent'}
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -2538,10 +2541,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             {Data.is_assign == 0
                                                                                 ? 'NA'
                                                                                 : Data.checkout_acknowledge_mail
-                                                                                ? 'Email Acknowledged'
-                                                                                : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                ? 'Email Sent'
-                                                                                : 'Email Not Sent'}
+                                                                                    ? 'Email Acknowledged'
+                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                        ? 'Email Sent'
+                                                                                        : 'Email Not Sent'}
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -2855,10 +2858,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             {Data.is_assign == 0
                                                                                 ? 'NA'
                                                                                 : Data.checkout_acknowledge_mail
-                                                                                ? 'Email Acknowledged'
-                                                                                : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                ? 'Email Sent'
-                                                                                : 'Email Not Sent'}
+                                                                                    ? 'Email Acknowledged'
+                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                        ? 'Email Sent'
+                                                                                        : 'Email Not Sent'}
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -3172,10 +3175,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             {Data.is_assign == 0
                                                                                 ? 'NA'
                                                                                 : Data.checkout_acknowledge_mail
-                                                                                ? 'Email Acknowledged'
-                                                                                : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                ? 'Email Sent'
-                                                                                : 'Email Not Sent'}
+                                                                                    ? 'Email Acknowledged'
+                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                        ? 'Email Sent'
+                                                                                        : 'Email Not Sent'}
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -3487,10 +3490,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             {Data.is_assign == 0
                                                                                 ? 'NA'
                                                                                 : Data.checkout_acknowledge_mail
-                                                                                ? 'Email Acknowledged'
-                                                                                : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                ? 'Email Sent'
-                                                                                : 'Email Not Sent'}
+                                                                                    ? 'Email Acknowledged'
+                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                        ? 'Email Sent'
+                                                                                        : 'Email Not Sent'}
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -4088,10 +4091,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 {Data.is_assign == '0'
                                                                                     ? 'NA'
                                                                                     : Data.checkout_acknowledge_mail
-                                                                                    ? 'Email Acknowledged'
-                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                    ? 'Email Sent'
-                                                                                    : 'Email Not Sent'}
+                                                                                        ? 'Email Acknowledged'
+                                                                                        : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                            ? 'Email Sent'
+                                                                                            : 'Email Not Sent'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -4198,12 +4201,12 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 {Data.is_prepaid_booking === 1
                                                                                     ? 'Payment Completed'
                                                                                     : Data.balance_remaining === 0
-                                                                                    ? 'Payment Completed'
-                                                                                    : Data.balance_remaining < Data.paid_by_taxivaxi
-                                                                                    ? 'Partial Payment Done'
-                                                                                    : new Date(Data.dep_datetime).getTime() > Date.now()
-                                                                                    ? 'Final check-out date awaited. Payment shall be initiated after that.'
-                                                                                    : 'Payment Under Process'}
+                                                                                        ? 'Payment Completed'
+                                                                                        : Data.balance_remaining < Data.paid_by_taxivaxi
+                                                                                            ? 'Partial Payment Done'
+                                                                                            : new Date(Data.dep_datetime).getTime() > Date.now()
+                                                                                                ? 'Final check-out date awaited. Payment shall be initiated after that.'
+                                                                                                : 'Payment Under Process'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -4554,10 +4557,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             {Data.is_assign == 0
                                                                                 ? 'NA'
                                                                                 : Data.checkout_acknowledge_mail
-                                                                                ? 'Email Acknowledged'
-                                                                                : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                ? 'Email Sent'
-                                                                                : 'Email Not Sent'}
+                                                                                    ? 'Email Acknowledged'
+                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                        ? 'Email Sent'
+                                                                                        : 'Email Not Sent'}
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -4872,10 +4875,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             {Data.is_assign == 0
                                                                                 ? 'NA'
                                                                                 : Data.checkout_acknowledge_mail
-                                                                                ? 'Email Acknowledged'
-                                                                                : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                ? 'Email Sent'
-                                                                                : 'Email Not Sent'}
+                                                                                    ? 'Email Acknowledged'
+                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                        ? 'Email Sent'
+                                                                                        : 'Email Not Sent'}
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -5185,10 +5188,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             {Data.is_assign == 0
                                                                                 ? 'NA'
                                                                                 : Data.checkout_acknowledge_mail
-                                                                                ? 'Email Acknowledged'
-                                                                                : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
-                                                                                ? 'Email Sent'
-                                                                                : 'Email Not Sent'}
+                                                                                    ? 'Email Acknowledged'
+                                                                                    : Data.checkout_mail_log && Data.checkout_mail_log.length > 0
+                                                                                        ? 'Email Sent'
+                                                                                        : 'Email Not Sent'}
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>

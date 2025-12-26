@@ -33,6 +33,7 @@ interface InputState {
     pickup_location: string;
     pickup_datetime: string;
     spoc_name: string;
+    invoice_status: any;
     date: string;
     reference_no2: string;
     pickup_location2: string;
@@ -69,6 +70,7 @@ const SerchTaxi: React.FC = () => {
         pickup_location: '',
         date: '',
         reference_no2: '',
+        invoice_status: '',
         pickup_datetime2: '',
         spoc_name2: '',
         pickup_location2: '',
@@ -119,7 +121,7 @@ const SerchTaxi: React.FC = () => {
     };
 
     useEffect(() => {
-        if (InputValues.reference_no || InputValues.pickup_location || InputValues.date || InputValues.spoc_name) {
+        if (InputValues.reference_no || InputValues.pickup_location || InputValues.invoice_status || InputValues.date || InputValues.spoc_name) {
             fetchData();
         }
     }, [InputValues]);
@@ -148,6 +150,8 @@ const SerchTaxi: React.FC = () => {
             formData.append('pickup_date', InputValues.date);
             formData.append('spoc_name', InputValues.spoc_name);
             formData.append('pickup_location', InputValues.pickup_location);
+            formData.append('invoice_status', InputValues.invoice_status);
+
 
             // console.log(formData.toString());
             const response = await fetch(`${API_BASE_URL}/search/searchTaxiBookings`, {
@@ -229,6 +233,8 @@ const SerchTaxi: React.FC = () => {
             formData.append('pickup_date', InputValues.date2);
             formData.append('spoc_name', InputValues.spoc_name2);
             formData.append('pickup_location', InputValues.pickup_location2);
+            formData.append('invoice_status', InputValues.invoice_status);
+
 
             // console.log(formData.toString());
             const response = await fetch(`${API_BASE_URL}/search/searchTaxiBookings`, {
@@ -263,6 +269,7 @@ const SerchTaxi: React.FC = () => {
                     spoc_name: '',
                     pickup_location: '',
                     date: '',
+                    invoice_status: '',
                     reference_no2: '',
                     pickup_datetime2: '',
                     spoc_name2: '',
@@ -345,6 +352,7 @@ const SerchTaxi: React.FC = () => {
             spoc_name: '',
             pickup_location: '',
             date: '',
+            invoice_status: '',
             reference_no2: '',
             pickup_datetime2: '',
             spoc_name2: '',

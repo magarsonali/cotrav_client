@@ -47,10 +47,10 @@ const dashboard: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
-        
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--pie--shade1', themeColor.Pie_chart_color['shadeColor1']);
         document.documentElement.style.setProperty('--variable--pie--shade2', themeColor.Pie_chart_color['shadeColor2']);
         document.documentElement.style.setProperty('--variable--pie--shade3', themeColor.Pie_chart_color['shadeColor3']);
@@ -58,9 +58,9 @@ const dashboard: React.FC = () => {
         document.documentElement.style.setProperty('--variable--pie--shade5', themeColor.Pie_chart_color['shadeColor5']);
     }
     const storedCardColor = localStorage.getItem(`${currentRole}_card_bg_color`);
-if (storedCardColor) {
-  document.documentElement.style.setProperty('--variable--Card_bgColor', storedCardColor);
-}
+    if (storedCardColor) {
+        document.documentElement.style.setProperty('--variable--Card_bgColor', storedCardColor);
+    }
 
     const themecolor = getComputedStyle(document.documentElement).getPropertyValue('--variable--body--hovercolor').trim();
     const shade1 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade1').trim();
@@ -508,7 +508,7 @@ if (storedCardColor) {
             <div className="p-6 panel">
                 {bookings !== null && (
                     <>
-                        <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">UPCOMING BOOKINGS</h5>
+                        <h5 className="  font-semibold text-sm text-base dark:text-white-light flex tems-center ">UPCOMING BOOKINGS</h5>
                         <div className="flex gap-4 overflow-x-auto p-4 scrollbar-hide">
                             {bookings?.bus && (
                                 <UpcomingCard
@@ -529,34 +529,34 @@ if (storedCardColor) {
                                 />
                             )}
 
-{bookings?.flight && (() => {
-    const buttons = [
-        
-        ticket_price === "1" && bookings.flight.ticket
-            ? { label: "Ticket", href: bookings.flight.ticket }
-            : null,
+                            {bookings?.flight && (() => {
+                                const buttons = [
 
-        ticket_price === "0"
-            ? { label: "Voucher", href: bookings.flight.voucher }
-            : null,
-    
-        bookings.flight.boarding_pass
-            ? { label: "Boarding Pass", href: bookings.flight.boarding_pass }
-            : null,
-    ].filter(Boolean) as { label: string; href: string }[];
+                                    ticket_price === "1" && bookings.flight.ticket
+                                        ? { label: "Ticket", href: bookings.flight.ticket }
+                                        : null,
 
-    return (
-        <UpcomingCard
-            type="flight"
-            title={`${bookings.flight.flight_name}`}
-            subtitle={`${bookings.flight.from_city} → ${bookings.flight.to_city}`}
-            BookingId={bookings.flight.reference_no}
-            details={formatDate(bookings.flight.departure_datetime_taxivaxi)}
-            buttons={buttons}
-            onClick={() => navigate(`/Employee/Flight/view/${bookings.flight.id}`)}
-        />
-    );
-})()}
+                                    ticket_price === "0"
+                                        ? { label: "Voucher", href: bookings.flight.voucher }
+                                        : null,
+
+                                    bookings.flight.boarding_pass
+                                        ? { label: "Boarding Pass", href: bookings.flight.boarding_pass }
+                                        : null,
+                                ].filter(Boolean) as { label: string; href: string }[];
+
+                                return (
+                                    <UpcomingCard
+                                        type="flight"
+                                        title={`${bookings.flight.flight_name}`}
+                                        subtitle={`${bookings.flight.from_city} → ${bookings.flight.to_city}`}
+                                        BookingId={bookings.flight.reference_no}
+                                        details={formatDate(bookings.flight.departure_datetime_taxivaxi)}
+                                        buttons={buttons}
+                                        onClick={() => navigate(`/Employee/Flight/view/${bookings.flight.id}`)}
+                                    />
+                                );
+                            })()}
 
                             {bookings?.hotel && (
                                 <UpcomingCard
@@ -600,7 +600,7 @@ if (storedCardColor) {
                     </>
                 )}
 
-                <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">BOOKING PENDING FOR APPROVAL</h5>
+                <h5 className="body-text-color font-semibold text-sm text-base dark:text-white-light flex tems-center ">BOOKING PENDING FOR APPROVAL</h5>
                 <div className="grid grid-cols-1 lg:grid-cols-6 w-auto   ">
                     <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
                         <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
@@ -608,7 +608,7 @@ if (storedCardColor) {
                                 <div className="cards cards-1 line-height ">
                                     {/* <FontAwesomeIcon icon={faCab} style={{width:'18px'}}/> */}
                                     <span className="text-lg justify-center flex line-height font-bold color-text">{card}</span>
-                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Taxi </h6>
+                                    <h6 className="text-black body-text-color font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Taxi </h6>
                                 </div>
                             </div>
                         </div>
@@ -669,7 +669,7 @@ if (storedCardColor) {
                         </div>
                     </div>
                 </div>
-                <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center  ">TRIPS TODAY / TOMORROW</h5>
+                <h5 className="text-black body-text-color font-semibold text-sm text-base dark:text-white-light flex tems-center  ">TRIPS TODAY / TOMORROW</h5>
 
                 <div className="grid grid-cols-1 lg:grid-cols-6 ">
                     <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">

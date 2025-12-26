@@ -158,9 +158,11 @@ const Train: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
@@ -1749,8 +1751,7 @@ const Train: React.FC = () => {
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Date
-                                                    </label>
+                                                        Date Type                                                    </label>
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
@@ -1774,7 +1775,7 @@ const Train: React.FC = () => {
                                                         options={EmployeeOptions} // Use `options` for react-select
                                                         onChange={(selectedOption: any) => handleInputChange('people_id', selectedOption ? selectedOption.value : InputValues.people_id)}
                                                         isClearable // For react-select, use `isClearable`
-                                                        // required
+                                                    // required
                                                     />
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-6 sm:gap-4  ">
@@ -1789,7 +1790,7 @@ const Train: React.FC = () => {
                                                         // value={spocOptions.find((option) => option.value.toString() === InputValues.spoc_name)}
                                                         menuPlacement="auto"
                                                         isClearable
-                                                        // required
+                                                    // required
                                                     />
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4">
@@ -1955,7 +1956,7 @@ const Train: React.FC = () => {
             </div>
             <div className="mb-5">
                 <Transition appear show={Cancelpreview} as={Fragment}>
-                    <Dialog as="div" open={Cancelpreview} onClose={() => {}}>
+                    <Dialog as="div" open={Cancelpreview} onClose={() => { }}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -2082,8 +2083,7 @@ const Train: React.FC = () => {
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Date
-                                                    </label>
+                                                        Date Type                                                    </label>
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
@@ -2108,7 +2108,7 @@ const Train: React.FC = () => {
                                                         options={EmployeeOptions} // Use `options` for react-select
                                                         onChange={(selectedOption: any) => handleInputChange('people_id1', selectedOption ? selectedOption.value : InputValues.people_id1)}
                                                         isClearable // For react-select, use `isClearable`
-                                                        // required
+                                                    // required
                                                     />
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-6 sm:gap-4  ">
@@ -2123,7 +2123,7 @@ const Train: React.FC = () => {
                                                         // value={spocOptions.find((option) => option.value.toString() === InputValues.spoc_name)}
                                                         menuPlacement="auto"
                                                         isClearable
-                                                        // required
+                                                    // required
                                                     />
                                                 </div>
 
@@ -2189,11 +2189,10 @@ const Train: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                     onClick={() => {
                                         handleDownloadreport('1');
                                     }}
@@ -2207,11 +2206,10 @@ const Train: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                     onClick={() => {
                                         handleDownloadreport('2');
                                     }}
@@ -2230,11 +2228,10 @@ const Train: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Active Bookings: Unassigned
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2245,11 +2242,10 @@ const Train: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Active Bookings: Assigned
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2260,11 +2256,10 @@ const Train: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Archived Bookings
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2275,11 +2270,10 @@ const Train: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Cancelled / Rejected Bookings
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -2564,87 +2558,87 @@ const Train: React.FC = () => {
                                                         },
                                                         ...(has_admin_approve == '1'
                                                             ? [
-                                                                  {
-                                                                      accessor: 'Approve',
-                                                                      title: 'Approve On Behalf of Approver',
-                                                                      sortable: false,
-                                                                      render: (rowData: any) => {
-                                                                          const isMobileView = window.innerWidth <= 768;
-                                                                          const approvebutton = (rowData: RowData) => {
-                                                                              const isJourney = rowData.journey_id;
-                                                                              if (isJourney !== '0') {
-                                                                                  return (
-                                                                                      <div className="text-green-500" style={{ fontSize: '11px' }}>
-                                                                                          Approve from Trip Bookings
-                                                                                      </div>
-                                                                                  );
-                                                                              }
-                                                                              if (rowData.status_company == 'Pending | Approver' && isJourney == '0') {
-                                                                                  return (
-                                                                                      <button className="btn btn-success datatable-icon success" onClick={() => handleapprove(rowData)}>
-                                                                                          {' '}
-                                                                                          Approve{' '}
-                                                                                      </button>
-                                                                                  );
-                                                                              }
-                                                                          };
-                                                                          if (isMobileView) {
-                                                                              return (
-                                                                                  <div className="table-row">
-                                                                                      <span className="label">Approve On Behalf of Approver</span>
-                                                                                      <span className="data ">{approvebutton(rowData)}</span>
-                                                                                  </div>
-                                                                              );
-                                                                          } else {
-                                                                              return (
-                                                                                  <div>
-                                                                                      <center>{approvebutton(rowData)}</center>
-                                                                                  </div>
-                                                                              );
-                                                                          }
-                                                                      },
-                                                                  },
-                                                                  {
-                                                                      accessor: 'Reject_booking',
-                                                                      title: 'Reject On Behalf of Approver',
-                                                                      sortable: false,
-                                                                      render: (rowData: any) => {
-                                                                          const isMobileView = window.innerWidth <= 768;
-                                                                          const Rejectbooking = () => {
-                                                                              const id = rowData.id;
-                                                                              const isCancelled = cancelledIds.includes(id);
-                                                                              const { journey_id } = rowData;
-                                                                              if (journey_id !== '0') {
-                                                                                  return (
-                                                                                      <div className="text-red-500" style={{ fontSize: '11px' }}>
-                                                                                          Reject from Trip Bookings
-                                                                                      </div>
-                                                                                  );
-                                                                              }
-                                                                              if (rowData.status_taxivaxi === 'Accepted') {
-                                                                                  return null; // Hide the Cancel button
-                                                                              }
-                                                                              return isCancelled ? (
-                                                                                  <p style={{ color: 'red' }}>Rejected</p>
-                                                                              ) : (
-                                                                                  <button className="btn btn-danger datatable-icon danger" onClick={() => handleAdminReject(rowData)}>
-                                                                                      Reject
-                                                                                  </button>
-                                                                              );
-                                                                          };
-                                                                          if (isMobileView) {
-                                                                              return (
-                                                                                  <div className="table-row">
-                                                                                      <span className="label">Reject On Behalf of Approver</span>
-                                                                                      <span className="data">{Rejectbooking()}</span>
-                                                                                  </div>
-                                                                              );
-                                                                          } else {
-                                                                              return Rejectbooking(); // or return an empty string, or a different JSX element
-                                                                          }
-                                                                      },
-                                                                  },
-                                                              ]
+                                                                {
+                                                                    accessor: 'Approve',
+                                                                    title: 'Approve On Behalf of Approver',
+                                                                    sortable: false,
+                                                                    render: (rowData: any) => {
+                                                                        const isMobileView = window.innerWidth <= 768;
+                                                                        const approvebutton = (rowData: RowData) => {
+                                                                            const isJourney = rowData.journey_id;
+                                                                            if (isJourney !== '0') {
+                                                                                return (
+                                                                                    <div className="text-green-500" style={{ fontSize: '11px' }}>
+                                                                                        Approve from Trip Bookings
+                                                                                    </div>
+                                                                                );
+                                                                            }
+                                                                            if (rowData.status_company == 'Pending | Approver' && isJourney == '0') {
+                                                                                return (
+                                                                                    <button className="btn btn-success datatable-icon success" onClick={() => handleapprove(rowData)}>
+                                                                                        {' '}
+                                                                                        Approve{' '}
+                                                                                    </button>
+                                                                                );
+                                                                            }
+                                                                        };
+                                                                        if (isMobileView) {
+                                                                            return (
+                                                                                <div className="table-row">
+                                                                                    <span className="label">Approve On Behalf of Approver</span>
+                                                                                    <span className="data ">{approvebutton(rowData)}</span>
+                                                                                </div>
+                                                                            );
+                                                                        } else {
+                                                                            return (
+                                                                                <div>
+                                                                                    <center>{approvebutton(rowData)}</center>
+                                                                                </div>
+                                                                            );
+                                                                        }
+                                                                    },
+                                                                },
+                                                                {
+                                                                    accessor: 'Reject_booking',
+                                                                    title: 'Reject On Behalf of Approver',
+                                                                    sortable: false,
+                                                                    render: (rowData: any) => {
+                                                                        const isMobileView = window.innerWidth <= 768;
+                                                                        const Rejectbooking = () => {
+                                                                            const id = rowData.id;
+                                                                            const isCancelled = cancelledIds.includes(id);
+                                                                            const { journey_id } = rowData;
+                                                                            if (journey_id !== '0') {
+                                                                                return (
+                                                                                    <div className="text-red-500" style={{ fontSize: '11px' }}>
+                                                                                        Reject from Trip Bookings
+                                                                                    </div>
+                                                                                );
+                                                                            }
+                                                                            if (rowData.status_taxivaxi === 'Accepted') {
+                                                                                return null; // Hide the Cancel button
+                                                                            }
+                                                                            return isCancelled ? (
+                                                                                <p style={{ color: 'red' }}>Rejected</p>
+                                                                            ) : (
+                                                                                <button className="btn btn-danger datatable-icon danger" onClick={() => handleAdminReject(rowData)}>
+                                                                                    Reject
+                                                                                </button>
+                                                                            );
+                                                                        };
+                                                                        if (isMobileView) {
+                                                                            return (
+                                                                                <div className="table-row">
+                                                                                    <span className="label">Reject On Behalf of Approver</span>
+                                                                                    <span className="data">{Rejectbooking()}</span>
+                                                                                </div>
+                                                                            );
+                                                                        } else {
+                                                                            return Rejectbooking(); // or return an empty string, or a different JSX element
+                                                                        }
+                                                                    },
+                                                                },
+                                                            ]
                                                             : []),
                                                         {
                                                             accessor: 'actions',
@@ -3663,11 +3657,10 @@ const Train: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
@@ -3679,11 +3672,10 @@ const Train: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
@@ -3695,11 +3687,10 @@ const Train: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
@@ -3711,11 +3702,10 @@ const Train: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
@@ -3727,11 +3717,10 @@ const Train: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('4')}
                                             >
                                                 Billed | Unpaid
@@ -3743,11 +3732,10 @@ const Train: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('5')}
                                             >
                                                 Billed | Paid

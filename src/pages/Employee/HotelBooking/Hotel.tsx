@@ -76,9 +76,11 @@ const Hotel: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     useEffect(() => {
         if (location.state && location.state.message) {
@@ -296,7 +298,7 @@ const Hotel: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = currentRecords.filter((item) =>
-            [item.reference_no, item.tour_type, item.created_type,item.user_name, item.city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -318,7 +320,7 @@ const Hotel: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = upcomingRecords.filter((item) =>
-           [item.reference_no, item.tour_type, item.created_type,item.user_name, item.city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -340,7 +342,7 @@ const Hotel: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = archivedRecords.filter((item) =>
-          [item.reference_no, item.tour_type, item.created_type,item.user_name, item.city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -362,7 +364,7 @@ const Hotel: React.FC = () => {
     useEffect(() => {
         const lowerSearch = search.toLowerCase();
         const filtered = cancelledRecords.filter((item) =>
-            [item.reference_no, item.tour_type, item.created_type,item.user_name, item.city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
+            [item.reference_no, item.tour_type, item.created_type, item.user_name, item.city, item.status_company, item.status_tv, item.passenger_details].some((value) =>
                 value?.toString().toLowerCase().includes(lowerSearch)
             )
         );
@@ -837,11 +839,10 @@ const Hotel: React.FC = () => {
                                 {({ selected }) => (
                                     <button
                                         className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            }`}
                                     >
                                         Current
                                         {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -852,11 +853,10 @@ const Hotel: React.FC = () => {
                                 {({ selected }) => (
                                     <button
                                         className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            }`}
                                     >
                                         Upcoming
                                         {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color    transition-all duration-300"></span>}
@@ -867,11 +867,10 @@ const Hotel: React.FC = () => {
                                 {({ selected }) => (
                                     <button
                                         className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            }`}
                                     >
                                         Archived
                                         {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color    transition-all duration-300"></span>}
@@ -882,11 +881,10 @@ const Hotel: React.FC = () => {
                                 {({ selected }) => (
                                     <button
                                         className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            }`}
                                     >
                                         Cancelled
                                         {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color    transition-all duration-300"></span>}
@@ -1135,8 +1133,8 @@ const Hotel: React.FC = () => {
                                                                                 <p>
                                                                                     (
                                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                    rowData.auth_accept_time === 'NA' ||
-                                                                                    rowData.auth_accept_time === null
+                                                                                        rowData.auth_accept_time === 'NA' ||
+                                                                                        rowData.auth_accept_time === null
                                                                                         ? 'NA'
                                                                                         : formatDate(rowData.auth_accept_time)}
                                                                                     )
@@ -1475,8 +1473,8 @@ const Hotel: React.FC = () => {
                                                                                 <p>
                                                                                     (
                                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                    rowData.auth_accept_time === 'NA' ||
-                                                                                    rowData.auth_accept_time === null
+                                                                                        rowData.auth_accept_time === 'NA' ||
+                                                                                        rowData.auth_accept_time === null
                                                                                         ? 'NA'
                                                                                         : formatDate(rowData.auth_accept_time)}
                                                                                     )
@@ -1867,8 +1865,8 @@ const Hotel: React.FC = () => {
                                                                                 <p>
                                                                                     (
                                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                    rowData.auth_accept_time === 'NA' ||
-                                                                                    rowData.auth_accept_time === null
+                                                                                        rowData.auth_accept_time === 'NA' ||
+                                                                                        rowData.auth_accept_time === null
                                                                                         ? 'NA'
                                                                                         : formatDate(rowData.auth_accept_time)}
                                                                                     )
@@ -2219,8 +2217,8 @@ const Hotel: React.FC = () => {
                                                                                 <p>
                                                                                     (
                                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                    rowData.auth_accept_time === 'NA' ||
-                                                                                    rowData.auth_accept_time === null
+                                                                                        rowData.auth_accept_time === 'NA' ||
+                                                                                        rowData.auth_accept_time === null
                                                                                         ? 'NA'
                                                                                         : formatDate(rowData.auth_accept_time)}
                                                                                     )
@@ -2234,8 +2232,8 @@ const Hotel: React.FC = () => {
                                                                                 <p>
                                                                                     (
                                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                    rowData.auth_accept_time === 'NA' ||
-                                                                                    rowData.auth_accept_time === null
+                                                                                        rowData.auth_accept_time === 'NA' ||
+                                                                                        rowData.auth_accept_time === null
                                                                                         ? 'NA'
                                                                                         : formatDate(rowData.auth_accept_time)}
                                                                                     )
@@ -2265,8 +2263,8 @@ const Hotel: React.FC = () => {
                                                                                 <p>
                                                                                     (
                                                                                     {rowData.employee_cancel_date === '0000-00-00 00:00:00' ||
-                                                                                    rowData.employee_cancel_date === 'NA' ||
-                                                                                    rowData.employee_cancel_date === null
+                                                                                        rowData.employee_cancel_date === 'NA' ||
+                                                                                        rowData.employee_cancel_date === null
                                                                                         ? 'NA'
                                                                                         : formatDate(rowData.employee_cancel_date)}
                                                                                     )

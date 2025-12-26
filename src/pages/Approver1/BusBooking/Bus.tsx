@@ -104,6 +104,9 @@ const Bus: React.FC = () => {
             document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
             document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
             document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+            document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+            document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
         }
         const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
         const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'date_of_journey', direction: 'asc' });
@@ -1191,7 +1194,7 @@ const Bus: React.FC = () => {
                 const Data = responseData.result;
                 setPolicyData(Data);
                 // console.log(Data);
-            } catch {}
+            } catch { }
         };
 
         //Accept Bookings
@@ -1639,11 +1642,10 @@ const Bus: React.FC = () => {
                                 {({ selected }) => (
                                     <button
                                         className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            }`}
                                     >
                                         Bus Bookings
                                         {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1654,11 +1656,10 @@ const Bus: React.FC = () => {
                                 {({ selected }) => (
                                     <button
                                         className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            }`}
                                     >
                                         Bus Invoices
                                         {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1674,10 +1675,9 @@ const Bus: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 >
                                                     Active Bookings: Unassigned
@@ -1689,10 +1689,9 @@ const Bus: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 >
                                                     Active Bookings: Assigned
@@ -1704,10 +1703,9 @@ const Bus: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 >
                                                     Archived Bookings
@@ -1719,10 +1717,9 @@ const Bus: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 >
                                                     Cancelled / Rejected Bookings
@@ -1953,8 +1950,8 @@ const Bus: React.FC = () => {
                                                                                     <p>
                                                                                         (
                                                                                         {row.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                        row.auth_accept_time === 'NA' ||
-                                                                                        row.auth_accept_time === null
+                                                                                            row.auth_accept_time === 'NA' ||
+                                                                                            row.auth_accept_time === null
                                                                                             ? 'NA'
                                                                                             : formatDate(row.auth_accept_time)}
                                                                                         )
@@ -1995,8 +1992,8 @@ const Bus: React.FC = () => {
                                                                                     <p>
                                                                                         (
                                                                                         {rowData.taxivaxi_accept_time === '0000-00-00 00:00:00' ||
-                                                                                        rowData.taxivaxi_accept_time === 'NA' ||
-                                                                                        rowData.taxivaxi_accept_time === null
+                                                                                            rowData.taxivaxi_accept_time === 'NA' ||
+                                                                                            rowData.taxivaxi_accept_time === null
                                                                                             ? 'NA'
                                                                                             : formatDate(rowData.taxivaxi_accept_time)}
                                                                                         )
@@ -2604,8 +2601,8 @@ const Bus: React.FC = () => {
                                                                                     <p>
                                                                                         (
                                                                                         {row.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                        row.auth_accept_time === 'NA' ||
-                                                                                        row.auth_accept_time === null
+                                                                                            row.auth_accept_time === 'NA' ||
+                                                                                            row.auth_accept_time === null
                                                                                             ? 'NA'
                                                                                             : formatDate(row.auth_accept_time)}
                                                                                         )
@@ -2646,8 +2643,8 @@ const Bus: React.FC = () => {
                                                                                     <p>
                                                                                         (
                                                                                         {rowData.taxivaxi_accept_time === '0000-00-00 00:00:00' ||
-                                                                                        rowData.taxivaxi_accept_time === 'NA' ||
-                                                                                        rowData.taxivaxi_accept_time === null
+                                                                                            rowData.taxivaxi_accept_time === 'NA' ||
+                                                                                            rowData.taxivaxi_accept_time === null
                                                                                             ? 'NA'
                                                                                             : formatDate(rowData.taxivaxi_accept_time)}
                                                                                         )
@@ -2661,8 +2658,8 @@ const Bus: React.FC = () => {
                                                                                     <p>
                                                                                         (
                                                                                         {rowData.taxivaxi_assign_time === '0000-00-00 00:00:00' ||
-                                                                                        rowData.taxivaxi_assign_time === 'NA' ||
-                                                                                        rowData.taxivaxi_assign_time === null
+                                                                                            rowData.taxivaxi_assign_time === 'NA' ||
+                                                                                            rowData.taxivaxi_assign_time === null
                                                                                             ? 'NA'
                                                                                             : formatDate(rowData.taxivaxi_assign_time)}
                                                                                         )
@@ -2961,8 +2958,8 @@ const Bus: React.FC = () => {
                                                                                     <p>
                                                                                         (
                                                                                         {row.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                        row.auth_accept_time === 'NA' ||
-                                                                                        row.auth_accept_time === null
+                                                                                            row.auth_accept_time === 'NA' ||
+                                                                                            row.auth_accept_time === null
                                                                                             ? 'NA'
                                                                                             : formatDate(row.auth_accept_time)}
                                                                                         )
@@ -2976,8 +2973,8 @@ const Bus: React.FC = () => {
                                                                                     <p>
                                                                                         (
                                                                                         {row.auth_reject_time === '0000-00-00 00:00:00' ||
-                                                                                        row.auth_reject_time === 'NA' ||
-                                                                                        row.auth_reject_time === null
+                                                                                            row.auth_reject_time === 'NA' ||
+                                                                                            row.auth_reject_time === null
                                                                                             ? 'NA'
                                                                                             : formatDate(row.auth_reject_time)}
                                                                                         )
@@ -2991,8 +2988,8 @@ const Bus: React.FC = () => {
                                                                                     <p>
                                                                                         (
                                                                                         {row.spoc_cancel_date === '0000-00-00 00:00:00' ||
-                                                                                        row.spoc_cancel_date === 'NA' ||
-                                                                                        row.spoc_cancel_date === null
+                                                                                            row.spoc_cancel_date === 'NA' ||
+                                                                                            row.spoc_cancel_date === null
                                                                                             ? 'NA'
                                                                                             : formatDate(row.spoc_cancel_date)}
                                                                                         )
@@ -3006,8 +3003,8 @@ const Bus: React.FC = () => {
                                                                                     <p>
                                                                                         (
                                                                                         {row.employee_cancel_date === '0000-00-00 00:00:00' ||
-                                                                                        row.employee_cancel_date === 'NA' ||
-                                                                                        row.employee_cancel_date === null
+                                                                                            row.employee_cancel_date === 'NA' ||
+                                                                                            row.employee_cancel_date === null
                                                                                             ? 'NA'
                                                                                             : formatDate(row.employee_cancel_date)}
                                                                                         )
@@ -3042,8 +3039,8 @@ const Bus: React.FC = () => {
                                                                                     <p>
                                                                                         (
                                                                                         {rowData.taxivaxi_reject_time === '0000-00-00 00:00:00' ||
-                                                                                        rowData.taxivaxi_reject_time === 'NA' ||
-                                                                                        rowData.taxivaxi_reject_time === null
+                                                                                            rowData.taxivaxi_reject_time === 'NA' ||
+                                                                                            rowData.taxivaxi_reject_time === null
                                                                                             ? 'NA'
                                                                                             : formatDate(rowData.taxivaxi_reject_time)}
                                                                                         )
@@ -3121,10 +3118,9 @@ const Bus: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                     onClick={() => handleTabClick('1')}
                                                 >
@@ -3137,10 +3133,9 @@ const Bus: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                     onClick={() => handleTabClick('2')}
                                                 >
@@ -3153,10 +3148,9 @@ const Bus: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                     onClick={() => handleTabClick('6')}
                                                 >
@@ -3169,10 +3163,9 @@ const Bus: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                     onClick={() => handleTabClick('3')}
                                                 >
@@ -3185,10 +3178,9 @@ const Bus: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs  px-3 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                     onClick={() => handleTabClick('4')}
                                                 >
@@ -3201,10 +3193,9 @@ const Bus: React.FC = () => {
                                             {({ selected }) => (
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        ${selected
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                     onClick={() => handleTabClick('5')}
                                                 >
@@ -4764,6 +4755,7 @@ const Bus: React.FC = () => {
                                                             Download&nbsp;Booking&nbsp;Report
                                                         </button>
                                                     </div> */}
+
 
                                                     <input
                                                         type="text"

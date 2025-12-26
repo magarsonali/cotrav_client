@@ -9,7 +9,7 @@ import { IRootState } from '../../../store';
 import { Controller, useForm } from 'react-hook-form';
 import { an } from '@fullcalendar/core/internal-common';
 import { Dialog, Transition } from '@headlessui/react';
-import Preview from '../../Apps/Invoice/Preview';
+// import Preview from '../../Apps/Invoice/Preview';
 import IconX from '../../../components/Icon/IconX';
 import Swal from 'sweetalert2';
 import moment from 'moment';

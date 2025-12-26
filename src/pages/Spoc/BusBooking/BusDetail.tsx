@@ -183,9 +183,12 @@ const ActveUnassignBustDetail: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
@@ -1110,7 +1113,7 @@ const ActveUnassignBustDetail: React.FC = () => {
             } else {
                 setPolicyData([]);
             }
-        } catch {}
+        } catch { }
     };
     return (
         <div className="panel">
@@ -1635,9 +1638,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                            Data.auth_accept_time === 'NA' ||
-                                                                            Data.auth_accept_time === null ||
-                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                Data.auth_accept_time === 'NA' ||
+                                                                                Data.auth_accept_time === null ||
+                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                 ? 'NA'
                                                                                 : formatDate(Data.auth_accept_time)}
                                                                         </td>
@@ -1654,13 +1657,13 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                     <a href={CompanyData.ticket} target="blank" style={{ color: 'blue' }}>
                                                                                         {' '}
                                                                                         Click To Open
-                                                                                        </a>
-                                                                                    ) : (
-                                                                                        <span style={{ color: 'red' }}>Ticket Not Available</span>
-                                                                                    )}
-                                                                                </td>
-                                                                            ))}
-                                                                        </tr>
+                                                                                    </a>
+                                                                                ) : (
+                                                                                    <span style={{ color: 'red' }}>Ticket Not Available</span>
+                                                                                )}
+                                                                            </td>
+                                                                        ))}
+                                                                    </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                         <td className="mb-5 mr-5 table-cell title">
@@ -2039,9 +2042,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                Data.auth_accept_time === 'NA' ||
-                                                                                Data.auth_accept_time === null ||
-                                                                                Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                                    Data.auth_accept_time === 'NA' ||
+                                                                                    Data.auth_accept_time === null ||
+                                                                                    Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                                     ? 'NA'
                                                                                     : formatDate(Data.auth_accept_time)}
                                                                             </td>
@@ -2406,9 +2409,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -2684,9 +2687,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -2983,9 +2986,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -3281,9 +3284,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -3317,8 +3320,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data?.employee_cancel_date === '0000-00-00 00:00:00' ||
-                                                                        Data?.employee_cancel_date === 'NA' ||
-                                                                        Data?.employee_cancel_date === null
+                                                                            Data?.employee_cancel_date === 'NA' ||
+                                                                            Data?.employee_cancel_date === null
                                                                             ? 'NA'
                                                                             : formatDate(Data?.employee_cancel_date || '')}
                                                                     </td>
@@ -3566,9 +3569,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -3854,9 +3857,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>
@@ -4447,9 +4450,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                        Data.auth_accept_time === 'NA' ||
-                                                                        Data.auth_accept_time === null ||
-                                                                        Data.auth_accept_time === '1970-01-01 05:30:00'
+                                                                            Data.auth_accept_time === 'NA' ||
+                                                                            Data.auth_accept_time === null ||
+                                                                            Data.auth_accept_time === '1970-01-01 05:30:00'
                                                                             ? 'NA'
                                                                             : formatDate(Data.auth_accept_time)}
                                                                     </td>

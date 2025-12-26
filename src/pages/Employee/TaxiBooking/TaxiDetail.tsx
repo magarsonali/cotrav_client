@@ -176,6 +176,9 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     // console.log(emp_id);
     const issues = (e: any) => {
@@ -756,7 +759,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                 setPolicyData([]);
             }
             // console.log();
-        } catch {}
+        } catch { }
     };
     return (
         <div>
@@ -1071,7 +1074,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                         size={15}
                                                                         color={
                                                                             starValue <=
-                                                                            Number(userFeedback.filter((feedback: any) => feedback.user_id === emp_id).map((feedback: any) => feedback.rating)[0])
+                                                                                Number(userFeedback.filter((feedback: any) => feedback.user_id === emp_id).map((feedback: any) => feedback.rating)[0])
                                                                                 ? '#FFD700'
                                                                                 : '#C0C0C0'
                                                                         }

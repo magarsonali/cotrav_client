@@ -51,6 +51,16 @@
     html {
         @apply scroll-smooth;
     }
+    .hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.force-purple-header {
+    background-color: #503FAA !important;
+    color: white !important;
+}
+
+
 
     body {
         @apply bg-[#fafafa] font-nunito;
@@ -582,6 +592,24 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
     .dropdown ul li > button {
         @apply w-full;
     }
+/* table.custom-header thead tr {
+    background-color: #503FAA !important;
+} */
+/* Narrow scrollbar */
+.narrow-scrollbar::-webkit-scrollbar {
+  width: 4px;           
+}
+
+.narrow-scrollbar::-webkit-scrollbar-track {
+  background: #503faa;   /* light grey track (#E5E7EB ~ Tailwind gray-200) */
+}
+
+.narrow-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #503faa;   /* grey thumb (#9CA3AF ~ Tailwind gray-400) */
+  border-radius: 10px;
+}
+
+
 
     /* tables */
     .table-responsive {
@@ -597,7 +625,7 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
     table thead tr th,
     table tfoot tr th,
     table tbody tr td {
-        @apply py-3 px-4 ltr:text-left rtl:text-right;
+        @apply py-3 px-4 ltr:text-left rtl:text-right ;
     }
     table thead tr th,
     table tfoot tr th {

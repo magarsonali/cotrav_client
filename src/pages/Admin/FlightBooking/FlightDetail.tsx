@@ -159,10 +159,13 @@ const ActiveUnassignFlightDetail: React.FC = () => {
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        // document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
@@ -880,7 +883,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
             } else {
                 setPolicyData([]);
             }
-        } catch {}
+        } catch { }
     };
     return (
         <div className="panel">
@@ -2573,8 +2576,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                         <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">
                                                                                             {flight.arrival_datetime === '0000-00-00 00:00:00' ||
-                                                                                            flight.arrival_datetime === 'NA' ||
-                                                                                            flight.arrival_datetime === null
+                                                                                                flight.arrival_datetime === 'NA' ||
+                                                                                                flight.arrival_datetime === null
                                                                                                 ? 'NA'
                                                                                                 : formatDate(flight.arrival_datetime)}
                                                                                         </td>
@@ -2583,8 +2586,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                         <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">
                                                                                             {flight.departure_datetime === '0000-00-00 00:00:00' ||
-                                                                                            flight.departure_datetime === 'NA' ||
-                                                                                            flight.departure_datetime === null
+                                                                                                flight.departure_datetime === 'NA' ||
+                                                                                                flight.departure_datetime === null
                                                                                                 ? 'NA'
                                                                                                 : formatDate(flight.departure_datetime)}
                                                                                         </td>
@@ -2659,8 +2662,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                                 <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
                                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                                     {flight.arrival_datetime === '0000-00-00 00:00:00' ||
-                                                                                                    flight.arrival_datetime === 'NA' ||
-                                                                                                    flight.arrival_datetime === null
+                                                                                                        flight.arrival_datetime === 'NA' ||
+                                                                                                        flight.arrival_datetime === null
                                                                                                         ? 'NA'
                                                                                                         : formatDate(flight.arrival_datetime)}
                                                                                                 </td>
@@ -2669,8 +2672,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                                 <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
                                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                                     {flight.departure_datetime === '0000-00-00 00:00:00' ||
-                                                                                                    flight.departure_datetime === 'NA' ||
-                                                                                                    flight.departure_datetime === null
+                                                                                                        flight.departure_datetime === 'NA' ||
+                                                                                                        flight.departure_datetime === null
                                                                                                         ? 'NA'
                                                                                                         : formatDate(flight.departure_datetime)}
                                                                                                 </td>
@@ -3851,8 +3854,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                         <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">
                                                                                             {flight.arrival_datetime === '0000-00-00 00:00:00' ||
-                                                                                            flight.arrival_datetime === 'NA' ||
-                                                                                            flight.arrival_datetime === null
+                                                                                                flight.arrival_datetime === 'NA' ||
+                                                                                                flight.arrival_datetime === null
                                                                                                 ? 'NA'
                                                                                                 : formatDate(flight.arrival_datetime)}
                                                                                         </td>
@@ -3861,8 +3864,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                         <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">
                                                                                             {flight.departure_datetime === '0000-00-00 00:00:00' ||
-                                                                                            flight.departure_datetime === 'NA' ||
-                                                                                            flight.departure_datetime === null
+                                                                                                flight.departure_datetime === 'NA' ||
+                                                                                                flight.departure_datetime === null
                                                                                                 ? 'NA'
                                                                                                 : formatDate(flight.departure_datetime)}
                                                                                         </td>
@@ -3939,8 +3942,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                                 <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
                                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                                     {flight.arrival_datetime === '0000-00-00 00:00:00' ||
-                                                                                                    flight.arrival_datetime === 'NA' ||
-                                                                                                    flight.arrival_datetime === null
+                                                                                                        flight.arrival_datetime === 'NA' ||
+                                                                                                        flight.arrival_datetime === null
                                                                                                         ? 'NA'
                                                                                                         : formatDate(flight.arrival_datetime)}
                                                                                                 </td>
@@ -3949,8 +3952,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                                 <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
                                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                                     {flight.departure_datetime === '0000-00-00 00:00:00' ||
-                                                                                                    flight.departure_datetime === 'NA' ||
-                                                                                                    flight.departure_datetime === null
+                                                                                                        flight.departure_datetime === 'NA' ||
+                                                                                                        flight.departure_datetime === null
                                                                                                         ? 'NA'
                                                                                                         : formatDate(flight.departure_datetime)}
                                                                                                 </td>
@@ -4154,8 +4157,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                                     <td className="mb-5 mr-5 table-cell">
                                                                                         {Data.auth_accept_time === '0000-00-00 00:00:00' ||
-                                                                                        Data.auth_accept_time === 'NA' ||
-                                                                                        Data.auth_accept_time === null
+                                                                                            Data.auth_accept_time === 'NA' ||
+                                                                                            Data.auth_accept_time === null
                                                                                             ? 'NA'
                                                                                             : formatDate(Data.auth_accept_time)}
                                                                                     </td>
@@ -4359,8 +4362,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                                     <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
                                                                                                     <td className="mb-5 mr-5 table-cell">
                                                                                                         {flight.arrival_datetime === '0000-00-00 00:00:00' ||
-                                                                                                        flight.arrival_datetime === 'NA' ||
-                                                                                                        flight.arrival_datetime === null
+                                                                                                            flight.arrival_datetime === 'NA' ||
+                                                                                                            flight.arrival_datetime === null
                                                                                                             ? 'NA'
                                                                                                             : formatDate(flight.arrival_datetime)}
                                                                                                     </td>
@@ -4369,8 +4372,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                                     <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
                                                                                                     <td className="mb-5 mr-5 table-cell">
                                                                                                         {flight.departure_datetime === '0000-00-00 00:00:00' ||
-                                                                                                        flight.departure_datetime === 'NA' ||
-                                                                                                        flight.departure_datetime === null
+                                                                                                            flight.departure_datetime === 'NA' ||
+                                                                                                            flight.departure_datetime === null
                                                                                                             ? 'NA'
                                                                                                             : formatDate(flight.departure_datetime)}
                                                                                                     </td>
@@ -4448,8 +4451,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                                             <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
                                                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                                                 {flight.arrival_datetime === '0000-00-00 00:00:00' ||
-                                                                                                                flight.arrival_datetime === 'NA' ||
-                                                                                                                flight.arrival_datetime === null
+                                                                                                                    flight.arrival_datetime === 'NA' ||
+                                                                                                                    flight.arrival_datetime === null
                                                                                                                     ? 'NA'
                                                                                                                     : formatDate(flight.arrival_datetime)}
                                                                                                             </td>
@@ -4458,8 +4461,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                                             <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
                                                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                                                 {flight.departure_datetime === '0000-00-00 00:00:00' ||
-                                                                                                                flight.departure_datetime === 'NA' ||
-                                                                                                                flight.departure_datetime === null
+                                                                                                                    flight.departure_datetime === 'NA' ||
+                                                                                                                    flight.departure_datetime === null
                                                                                                                     ? 'NA'
                                                                                                                     : formatDate(flight.departure_datetime)}
                                                                                                             </td>

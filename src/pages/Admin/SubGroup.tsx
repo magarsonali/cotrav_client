@@ -75,9 +75,12 @@ const OrderSorting: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const [inputValues, setInputValues] = useState({
         subgroup_auth_email: '',
@@ -639,9 +642,9 @@ const OrderSorting: React.FC = () => {
                                                         value={
                                                             inputValues.group_id
                                                                 ? {
-                                                                      value: inputValues.group_id,
-                                                                      label: group.find((g) => g.group_id === inputValues.group_id)?.group_name || '',
-                                                                  }
+                                                                    value: inputValues.group_id,
+                                                                    label: group.find((g) => g.group_id === inputValues.group_id)?.group_name || '',
+                                                                }
                                                                 : null
                                                         }
                                                         onChange={(selected: any) => handleInputChange('group_id', selected?.value || '')}
@@ -664,8 +667,8 @@ const OrderSorting: React.FC = () => {
                                                         className="form-input"
                                                         value={inputValues.subgroup_auth_contact}
                                                         onChange={(e) => handleInputChange('subgroup_auth_contact', e.target.value)}
-                                                        // onChange={(e) => handleInputChange('group_auth_contact', e.target.value)}
-                                                        // className="form-input"
+                                                    // onChange={(e) => handleInputChange('group_auth_contact', e.target.value)}
+                                                    // className="form-input"
                                                     />
                                                 </div>
                                                 {errors.subgroup_auth_contact && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.subgroup_auth_contact}</div>}

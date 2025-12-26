@@ -5,7 +5,7 @@ import { IRootState } from '../../store';
 import IconCode from '../../components/Icon/IconCode';
 import ReactApexChart from 'react-apexcharts';
 import { useNavigate } from 'react-router-dom';
-import Charts from '../../pages/Charts';
+// import Charts from '../../pages/Charts';
 import IconLoader from '../../components/Icon/IconLoader';
 import IconUser from '../../components/Icon/IconUser';
 import IconClock from '../../components/Icon/IconClock';
@@ -58,14 +58,27 @@ interface Spoc {
 }
 const dashborad: React.FC = () => {
     useAuth();
-    
+
     const navigate = useNavigate();
-const dispatch = useDispatch();
+    const dispatch = useDispatch();
     useEffect(() => {
         dispatch(setPageTitle('Dashboard'));
     }, [dispatch]);
 
     const [loading, setLoading] = useState(true); // State to track loading\
+
+    const [busRoutes, setBusRoutes] = useState<any[]>([]);
+    const [trainRoutes, setTrainRoutes] = useState<any[]>([]);
+    const [flightRoutes, setFlightRoutes] = useState<any[]>([]);
+    const [stateTaxiRoutes, setStateTaxiRoutes] = useState<any[]>([]);
+    const [stateHotelRoutes, setStateHotelRoutes] = useState<any[]>([]);
+
+    const [busTableData, setBusTableData] = useState<any[]>([]);
+    const [trainTableData, setTrainTableData] = useState<any[]>([]);
+    const [flightTableData, setFlightTableData] = useState<any[]>([]);
+    const [statesTaxiTableData, setStatesTaxiTableData] = useState<any[]>([]);
+    const [statesHotelTableData, setStatesHotelTableData] = useState<any[]>([]);
+
 
     const access_token = localStorage.getItem('admin_access_token');
     const Admin_id = localStorage.getItem('admin_admin_id') == '1';
@@ -76,10 +89,12 @@ const dispatch = useDispatch();
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
 
+
+
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
         document.documentElement.style.setProperty('--variable--pie--shade1', themeColor.Pie_chart_color['shadeColor1']);
@@ -87,6 +102,9 @@ const dispatch = useDispatch();
         document.documentElement.style.setProperty('--variable--pie--shade3', themeColor.Pie_chart_color['shadeColor3']);
         document.documentElement.style.setProperty('--variable--pie--shade4', themeColor.Pie_chart_color['shadeColor4']);
         document.documentElement.style.setProperty('--variable--pie--shade5', themeColor.Pie_chart_color['shadeColor5']);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const themecolor = getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
     const shade1 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade1').trim();
@@ -320,88 +338,8 @@ const dispatch = useDispatch();
         series: [],
     });
 
-    //pie data 3(State-Wise Taxi Booking)
-    const [pieData3, setPieData3] = useState<{
-        options: {
-            chart: {
-                height: number;
-                type: string;
-            };
-            labels: string[];
-        };
-        series: number[];
-    }>({
-        options: {
-            chart: {
-                height: 350,
-                type: 'pie', // Use pie chart type
-            },
-            labels: [],
-        },
-        series: [],
-    });
 
-    //pie data 4(Route-Wise Flight Booking)
-    const [pieData4, setPieData4] = useState<{
-        options: {
-            chart: {
-                height: number;
-                type: string;
-            };
-            labels: string[];
-        };
-        series: number[];
-    }>({
-        options: {
-            chart: {
-                height: 350,
-                type: 'pie', // Use pie chart type
-            },
-            labels: [],
-        },
-        series: [],
-    });
-    // pie data 5 (route bus booking)
-    const [pieData5, setPieData5] = useState<{
-        options: {
-            chart: {
-                height: number;
-                type: string;
-            };
-            labels: string[];
-        };
-        series: number[];
-    }>({
-        options: {
-            chart: {
-                height: 350,
-                type: 'pie', // Use pie chart type
-            },
-            labels: [],
-        },
-        series: [],
-    });
 
-    //pie data 6(Route-Wise Train Booking)
-    const [pieData6, setPieData6] = useState<{
-        options: {
-            chart: {
-                height: number;
-                type: string;
-            };
-            labels: string[];
-        };
-        series: number[];
-    }>({
-        options: {
-            chart: {
-                height: 350,
-                type: 'pie', // Use pie chart type
-            },
-            labels: [],
-        },
-        series: [],
-    });
 
     //Bar grpah3 ( days between booking)
     const [chartData3, setChartData3] = useState<{
@@ -528,12 +466,10 @@ const dispatch = useDispatch();
     const fetchData2 = async () => {
         try {
             if (access_token) {
-                // const access_token = '453c2fec05e5f842dfa1a4bd4f9ec38a';
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('year', inputValues.year);
-                // console.log(formData.toString());
 
                 const response = await fetch(`${API_BASE_URL}/analytics/getBussinessAdminBookingAnalyticsDetails`, {
                     method: 'POST',
@@ -579,6 +515,43 @@ const dispatch = useDispatch();
                         data: Object.values(FlightVolume).map((value: any) => parseInt(value)),
                     },
                 ];
+                const StateHotelRoutesData: {
+                    state_name: string; hotel_booking_count: string
+                }[] =
+                    data.response.stateRoutes;
+
+                setStateHotelRoutes(StateHotelRoutesData);
+
+
+                const StateTaxiRoutesData: {
+                    state_name: string; hotel_booking_count: string
+                }[] =
+                    data.response.stateTaxiRoutes;
+
+                setStateTaxiRoutes(StateTaxiRoutesData);
+
+                const BusRoutesData: { bus_pickup: string; bus_drop: string; routeBusBookings: string }[] =
+                    data.response.busRoutes;
+
+                setBusRoutes(BusRoutesData);
+
+                const TrainRoutesData: { train_from_city: string; train_to_city: string; routeTrainBookings: string }[] =
+                    data.response.trainRoutes;
+
+                setTrainRoutes(TrainRoutesData);
+
+                const FlightRoutesData: {
+                    from_flight_route: string; TO_flight_route: string; routeBookings: string
+                }[] =
+                    data.response.flightRoutes;
+
+                setFlightRoutes(FlightRoutesData);
+
+
+
+
+
+
 
                 const chartData2 = {
                     options: {
@@ -607,13 +580,12 @@ const dispatch = useDispatch();
                     flightSubTotalAmount: Booking.flightSubTotalAmount,
                 };
 
-                // const categories = Object.keys(filteredBooking);
                 const values2 = Object.values(filteredBooking).map((value: any) => parseInt(value));
                 const pieChartColors = [shade1, shade2, shade3, shade4, shade5];
                 const pieData = {
                     options: {
                         chart: {
-                            height: 350, // Add the height property
+                            height: 350,
                             type: 'pie',
                         },
                         labels: ['Taxi', 'Bus', 'Train', 'Hotel', 'Flight'],
@@ -642,8 +614,7 @@ const dispatch = useDispatch();
                 setPieData(pieData);
 
                 const monthly = data.response.MonthlyBookingDetails[5];
-                // console.log(monthly);
-                // console.log(data.response.MonthlyBookingDetails);
+
 
                 const categories3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -672,185 +643,22 @@ const dispatch = useDispatch();
 
                 setChartData(chartData);
 
-                const stateRoutes: { state_name: string; hotel_booking_count: string }[] = data.response.stateRoutes;
 
-                if (!!stateRoutes[0].state_name) {
-                    const categories4 = stateRoutes.map((item) => item.state_name);
-                    const values4 = stateRoutes.map((item) => parseInt(item.hotel_booking_count));
 
-                    const pieData2 = {
-                        options: {
-                            chart: {
-                                height: 350, // Add the height property
-                                type: 'pie',
-                            },
-                            labels: categories4,
-                            colors: pieChartColors,
-                            responsive: [
-                                {
-                                    breakpoint: 480,
-                                    options: {
-                                        chart: {
-                                            width: 350,
-                                        },
-                                    },
-                                },
-                            ],
-                            stroke: {
-                                show: false,
-                            },
-                            legend: {
-                                show: false, // Hide the legend
-                            },
-                        },
-                        series: values4,
-                    };
-
-                    setPieData2(pieData2);
-                }
 
                 const stateTaxiRoutes: { state_name: string; taxi_booking_count: string }[] = data.response.stateTaxiRoutes;
                 const pieChartColors2 = [shade1, shade2, shade3, shade4, shade5];
                 const categories5 = stateTaxiRoutes.map((item) => item.state_name);
                 const values5 = stateTaxiRoutes.map((item) => parseInt(item.taxi_booking_count));
 
-                const pieData3 = {
-                    options: {
-                        chart: {
-                            height: 350, // Add the height property
-                            type: 'pie',
-                        },
-                        labels: categories5,
-                        colors: pieChartColors2,
-                        responsive: [
-                            {
-                                breakpoint: 480,
-                                options: {
-                                    chart: {
-                                        width: 350,
-                                    },
-                                },
-                            },
-                        ],
-                        stroke: {
-                            show: false,
-                        },
-                        legend: {
-                            show: false, // Hide the legend
-                        },
-                    },
-                    series: values5,
-                };
 
-                setPieData3(pieData3);
-                const FlightRoutes: { from_flight_route: string; TO_flight_route: string; routeBookings: string }[] = data.response.flightRoutes[0];
-                if (!!FlightRoutes[0].from_flight_route) {
-                    // Extract flight routes and bookings
-                    const categories6 = FlightRoutes.map((item) => `${item.from_flight_route} - ${item.TO_flight_route}`);
-                    const values6 = FlightRoutes.map((item) => parseInt(item.routeBookings));
 
-                    const pieData4 = {
-                        options: {
-                            chart: {
-                                height: 400, // Add the height property
-                                type: 'pie',
-                            },
-                            labels: categories6,
-                            colors: pieChartColors,
-                            responsive: [
-                                {
-                                    breakpoint: 480,
-                                    options: {
-                                        chart: {
-                                            width: 350,
-                                        },
-                                    },
-                                },
-                            ],
-                            stroke: {
-                                show: false,
-                            },
-                            legend: {
-                                show: false, // Hide the legend
-                            },
-                        },
-                        series: values6,
-                    };
-
-                    setPieData4(pieData4);
-                }
                 const Booking2 = data.response.trainRoutes;
                 // console.log(Booking);
                 const TrainRoutes: { train_from_city: string; train_to_city: string; routeTrainBookings: string }[] = data.response.trainRoutes;
-                if (!!TrainRoutes[0].train_from_city) {
-                    const categories7 = TrainRoutes.map((item) => `${item.train_from_city} - ${item.train_to_city}`);
-                    const values7 = TrainRoutes.map((item) => parseInt(item.routeTrainBookings));
 
-                    const pieData6 = {
-                        options: {
-                            chart: {
-                                height: 350, // Add the height property
-                                type: 'pie',
-                            },
-                            labels: categories7,
-                            colors: pieChartColors,
-                            responsive: [
-                                {
-                                    breakpoint: 480,
-                                    options: {
-                                        chart: {
-                                            width: 350,
-                                        },
-                                    },
-                                },
-                            ],
-                            stroke: {
-                                show: false,
-                            },
-                            legend: {
-                                show: false, // Hide the legend
-                            },
-                        },
-                        series: values7,
-                    };
-
-                    setPieData6(pieData6);
-                }
                 const BusRoutes: { bus_pickup: string; bus_drop: string; routeBusBookings: string }[] = data.response.busRoutes;
-                // console.log(Booking);
-                if (!!BusRoutes[0].bus_pickup) {
-                    const categories8 = BusRoutes.map((item) => `${item.bus_pickup} - ${item.bus_drop}`);
-                    const values8 = BusRoutes.map((item) => parseInt(item.routeBusBookings));
-                    const pieData5 = {
-                        options: {
-                            chart: {
-                                height: 400, // Add the height property
-                                type: 'pie',
-                            },
-                            labels: categories8,
-                            colors: pieChartColors,
-                            responsive: [
-                                {
-                                    breakpoint: 480,
-                                    options: {
-                                        chart: {
-                                            width: 350,
-                                        },
-                                    },
-                                },
-                            ],
-                            stroke: {
-                                show: false,
-                            },
-                            legend: {
-                                show: false, // Hide the legend
-                            },
-                        },
-                        series: values8,
-                    };
 
-                    setPieData5(pieData5);
-                }
 
                 const taxiDays = data.response.MonthlyBookingDetails[6];
                 const BusDays = data.response.MonthlyBookingDetails[7];
@@ -1049,11 +857,136 @@ const dispatch = useDispatch();
                 }
             }
         } catch (error) {
-            // console.error('Error fetching data:', error);
         } finally {
             setLoading(false);
         }
     };
+    useEffect(() => {
+        if (stateHotelRoutes.length > 0) {
+
+            const totalBookings = stateHotelRoutes
+                .reduce((sum, item) => sum + parseInt(item.hotel_booking_count), 0);
+
+            const formatted = stateHotelRoutes
+                .map((item) => {
+                    const bookings = parseInt(item.hotel_booking_count);
+
+                    return {
+                        states: item.state_name,
+                        bookings: bookings,
+                        percentage: totalBookings > 0
+                            ? ((bookings / totalBookings) * 100).toFixed(2)
+                            : "0.00"
+                    };
+                })
+                .sort((a, b) => b.bookings - a.bookings);
+
+            setStatesHotelTableData(formatted);
+        }
+    }, [stateHotelRoutes]);
+
+
+    useEffect(() => {
+        if (stateTaxiRoutes.length > 0) {
+
+            const totalBookings = stateTaxiRoutes
+                .reduce((sum, item) => sum + parseInt(item.taxi_booking_count), 0);
+
+            const formatted1 = stateTaxiRoutes
+                .map((item) => {
+                    const bookings = parseInt(item.taxi_booking_count);
+
+                    return {
+                        states1: item.state_name,
+                        bookings1: bookings,
+                        percentage1:
+                            totalBookings > 0
+                                ? ((bookings / totalBookings) * 100).toFixed(2)
+                                : "0.00"
+                    };
+                })
+                .sort((a, b) => b.bookings1 - a.bookings1);
+
+            setStatesTaxiTableData(formatted1);
+        }
+    }, [stateTaxiRoutes]);
+
+
+
+    useEffect(() => {
+        if (flightRoutes.length > 0 && Array.isArray(flightRoutes[0])) {
+
+            const totalBookings = flightRoutes[0]
+                .reduce((sum, item) => sum + parseInt(item.routeBookings), 0);
+
+            const formatted = flightRoutes[0]
+                .map((item) => {
+                    const bookings = parseInt(item.routeBookings);
+
+                    return {
+                        route2: `${item.from_flight_route} - ${item.TO_flight_route}`,
+                        bookings2: bookings,
+                        percentage2: totalBookings > 0
+                            ? ((bookings / totalBookings) * 100).toFixed(2)
+                            : "0.00"
+                    };
+                })
+                .sort((a, b) => b.bookings2 - a.bookings2);
+
+            setFlightTableData(formatted);
+        }
+    }, [flightRoutes]);
+
+
+    useEffect(() => {
+        if (busRoutes.length > 0) {
+            const totalBookings = busRoutes
+                .reduce((sum, item) => sum + parseInt(item.routeBusBookings), 0);
+
+            const formatted = busRoutes
+                .map((item) => {
+                    const bookings = parseInt(item.routeBusBookings);
+
+                    return {
+                        route3: `${item.bus_pickup} - ${item.bus_drop}`,
+                        bookings3: bookings,
+                        percentage3: totalBookings > 0
+                            ? ((bookings / totalBookings) * 100).toFixed(2)
+                            : "0.00"
+                    };
+                })
+                .sort((a, b) => b.bookings3 - a.bookings3);
+
+            setBusTableData(formatted);
+        }
+    }, [busRoutes]);
+
+
+    useEffect(() => {
+        if (trainRoutes.length > 0) {
+            const totalBookings = trainRoutes
+                .reduce((sum, item) => sum + parseInt(item.routeTrainBookings), 0);
+
+            const formatted = trainRoutes
+                .map((item) => {
+                    const bookings = parseInt(item.routeTrainBookings);
+
+                    return {
+                        route4: `${item.train_from_city} - ${item.train_to_city}`,
+                        bookings4: bookings,
+                        percentage4: totalBookings > 0
+                            ? ((bookings / totalBookings) * 100).toFixed(2)
+                            : "0.00"
+                    };
+                })
+                .sort((a, b) => b.bookings4 - a.bookings4);
+
+            setTrainTableData(formatted);
+        }
+    }, [trainRoutes]);
+
+
+
 
     const [rowData, setRowData] = useState<RowData[]>([]);
 
@@ -1161,7 +1094,6 @@ const dispatch = useDispatch();
                                 <h6 className="font-bold mt-2 text-xs text-center">
                                     {inputValues.year && `Monthwise Data Of Invoice Volume (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
                                 </h6>
-                                {/* <ReactApexChart series={columnChart.series} options={columnChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="bar" height={300} /> */}
                                 {chartData && (
                                     <ReactApexChart
                                         options={{
@@ -1188,7 +1120,6 @@ const dispatch = useDispatch();
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">Breakup Of Booking Amount</h6>
-                                {/* <ReactApexChart series={pieChart.series} options={pieChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
                                 {pieData && pieData.series.length > 0 ? (
                                     <ReactApexChart key="pieData" options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
                                 ) : (
@@ -1200,7 +1131,7 @@ const dispatch = useDispatch();
                         </div>
                     </div>
                 )}
-                {loading ? ( // Display loader if loading state is true
+                {loading ? (
                     <div className="theme loader custom-loader item-center justify-center">
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                     </div>
@@ -1216,7 +1147,7 @@ const dispatch = useDispatch();
                                     <ReactApexChart
                                         options={{
                                             chart: {
-                                                type: 'bar', // Set the chart type to 'bar'
+                                                type: 'bar',
                                             },
                                             xaxis: {
                                                 categories: chartData.options.xaxis.categories,
@@ -1236,45 +1167,88 @@ const dispatch = useDispatch();
                         </div>
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-xs text-center">State-Wise Hotel Booking</h6>
 
-                                {pieData2 && pieData2.series.length > 0 ? (
-                                    <ReactApexChart
-                                        key="pieData2"
-                                        options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }}
-                                        series={pieData2.series}
-                                        type="pie"
-                                        height="250"
-                                    />
+                                <h6 className="font-bold mt-2 text-xs ml-2 pb-2">State-Wise Hotel Booking</h6>
+
+                                {statesHotelTableData && statesHotelTableData.length > 0 ? (
+                                    <div style={{ maxHeight: "250px", overflowY: "auto" }} className="hide-scrollbar">
+                                        <table className="min-w-full text-left border-collapse custom-header">
+                                            {/* <thead className="font-bold text-[11px] text-white sticky top-0 bg-white dark:bg-[#191e3a] z-10"> */}
+                                            <tr className='nav-color2 font-bold sticky top-0  z-10 text-[11px]'
+                                            // style={{
+                                            //     borderBottom: "2px solid #503FAA",
+                                            //     backgroundColor: "#503FAA"
+                                            // }}
+                                            >
+                                                <th className="px-2 py-1 text-left">States</th>
+                                                <th className="px-2 py-1 text-left">Bookings</th>
+                                                <th className="px-2 py-1 text-left">Total %</th>
+
+                                            </tr>
+                                            {/* </thead> */}
+                                            <tbody className='text-[10px]'>
+                                                {statesHotelTableData.map((row, index) => (
+                                                    <tr key={index}>
+                                                        <td className="px-3 py-2">{row.states}</td>
+                                                        <td className="px-3 py-2">{row.bookings}</td>
+                                                        <td className="px-3 py-2">{row.percentage}%</td>
+
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: "250px" }}>
                                         No data found
                                     </p>
                                 )}
+
                             </div>
                         </div>
+
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-xs text-center">State-Wise Taxi Booking</h6>
 
-                                {pieData3 && pieData3.series.length > 0 ? (
-                                    <ReactApexChart
-                                        key="pieData3"
-                                        options={{ ...pieData3.options, chart: { ...pieData3.options.chart, type: 'pie' } }}
-                                        series={pieData3.series}
-                                        type="pie"
-                                        height="250"
-                                    />
+                                <h6 className="font-bold mt-2 text-xs ml-2 pb-2">State-Wise Taxi Booking</h6>
+
+                                {statesTaxiTableData && statesTaxiTableData.length > 0 ? (
+                                    <div style={{ maxHeight: "250px", overflowY: "auto" }} className="hide-scrollbar">
+                                        <table className="min-w-full text-left border-collapse custom-header">
+                                            {/* <thead className="font-bold text-[11px] text-white sticky top-0 bg-white dark:bg-[#191e3a] z-10"> */}
+                                            <tr className='nav-color2 font-bold sticky top-0  z-10 text-[11px]'
+                                            // style={{
+                                            //     borderBottom: "2px solid #503FAA",
+                                            //     backgroundColor: "#503FAA"
+                                            // }}
+                                            >
+                                                <th className="px-2  py-1 text-left">States</th>
+                                                <th className="px-2 py-1 text-left">Bookings</th>
+                                                <th className="px-2 py-1 text-left ">Total %</th>
+                                            </tr>
+                                            {/* </thead> */}
+                                            <tbody className='text-[10px]'>
+                                                {statesTaxiTableData.map((row, index) => (
+                                                    <tr key={index}>
+                                                        <td className="px-3 py-2">{row.states1}</td>
+                                                        <td className="px-3 py-2">{row.bookings1}</td>
+                                                        <td className="px-3 py-2">{row.percentage1}%</td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: "250px" }}>
                                         No data found
                                     </p>
                                 )}
+
                             </div>
                         </div>
                     </div>
                 )}
-                {loading ? ( // Display loader if loading state is true
+                {loading ? (
                     <div className="theme loader custom-loader item-center justify-center">
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                     </div>
@@ -1282,59 +1256,120 @@ const dispatch = useDispatch();
                     <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Flight Booking</h6>
 
-                                {pieData4 && pieData4.series.length > 0 ? (
-                                    <ReactApexChart
-                                        key="pieData4"
-                                        options={{ ...pieData4.options, chart: { ...pieData4.options.chart, type: 'pie' } }}
-                                        series={pieData4.series}
-                                        type="pie"
-                                        height="250"
-                                    />
+                                <h6 className="font-bold mt-2 text-xs ml-2 pb-2">Route-Wise Flight Booking</h6>
+
+                                {flightTableData && flightTableData.length > 0 ? (
+                                    <div style={{ maxHeight: "250px", overflowY: "auto" }} className="hide-scrollbar">
+                                        <table className="min-w-full text-left border-collapse custom-header">
+                                            {/* <thead className="font-bold text-[11px] text-white sticky top-0 bg-white dark:bg-[#191e3a] z-10"> */}
+                                            <tr className='nav-color2 font-bold sticky top-0  z-10 text-[11px]'
+
+                                            // style={{
+                                            //     borderBottom: "2px solid #503FAA",
+                                            //     backgroundColor: "#503FAA"
+                                            // }}
+                                            >
+                                                <th className="px-2 py-1 text-left">Route</th>
+                                                <th className="px-2 py-1 text-left">Bookings</th>
+                                                <th className="px-2 py-1 text-left">Total %</th>
+
+                                            </tr>
+                                            {/* </thead> */}
+                                            <tbody className='text-[10px]'>
+                                                {flightTableData.map((row, index) => (
+                                                    <tr key={index}>
+                                                        <td className="px-3 py-2">{row.route2}</td>
+                                                        <td className="px-3 py-2">{row.bookings2}</td>
+                                                        <td className="px-3 py-2">{row.percentage2}%</td>
+
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: "250px" }}>
                                         No data found
                                     </p>
                                 )}
+
                             </div>
                         </div>
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Bus Booking</h6>
 
-                                {pieData5 && pieData5.series.length > 0 ? (
-                                    <ReactApexChart
-                                        key="pieData5"
-                                        options={{ ...pieData5.options, chart: { ...pieData5.options.chart, type: 'pie' } }}
-                                        series={pieData5.series}
-                                        type="pie"
-                                        height="250"
-                                    />
+                                <h6 className="font-bold mt-2 text-xs ml-2 pb-2">Route-Wise Bus Booking</h6>
+
+                                {busTableData && busTableData.length > 0 ? (
+                                    <div style={{ maxHeight: "250px", overflowY: "auto" }} className="hide-scrollbar">
+                                        <table className="min-w-full text-left border-collapse custom-header">
+                                            <tr className='nav-color2 font-bold sticky top-0  z-10 text-[11px]'
+
+
+                                            >  <th className="px-2 py-1 text-left">Route</th>
+                                                <th className="px-2 py-1 text-left">Bookings</th>
+                                                <th className="px-2 py-1 text-left">Total %</th>
+                                            </tr>
+                                            <tbody className='text-[10px]'>
+                                                {busTableData.map((row, index) => (
+                                                    <tr key={index}>
+                                                        <td className="px-3 py-2">{row.route3}</td>
+                                                        <td className="px-3 py-2">{row.bookings3}</td>
+                                                        <td className="px-3 py-2">{row.percentage3}%</td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: "250px" }}>
                                         No data found
                                     </p>
                                 )}
+
                             </div>
                         </div>
+
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-xs ml-2 ">Route-Wise Train Booking</h6>
 
-                                {pieData6 && pieData6.series.length > 0 ? (
-                                    <ReactApexChart
-                                        key="pieData6"
-                                        options={{ ...pieData6.options, chart: { ...pieData6.options.chart, type: 'pie' } }}
-                                        series={pieData6.series}
-                                        type="pie"
-                                        height="250"
-                                    />
+                                <h6 className="font-bold mt-2 text-xs ml-2 pb-2">Route-Wise Train Booking</h6>
+
+                                {trainTableData && trainTableData.length > 0 ? (
+                                    <div style={{ maxHeight: "250px", overflowY: "auto" }} className="hide-scrollbar">
+                                        <table className="min-w-full text-left border-collapse ">
+                                            {/* <thead className="font-bold text-[11px]  top-0  z-10 nav-color2"> */}
+                                            <tr className='nav-color2 font-bold sticky top-0  z-10 text-[11px]'
+                                            // style={{
+                                            //     borderBottom: "2px solid shade1",
+                                            //     // backgroundColor: "shade1"
+                                            // }}
+                                            >
+                                                <th className="px-2 py-1 text-left">Route</th>
+                                                <th className="px-2 py-1 text-left">Bookings</th>
+                                                <th className="px-2 py-1 text-left">Total %</th>
+                                            </tr>
+                                            {/* </thead> */}
+
+
+                                            <tbody className='text-[10px]'>
+                                                {trainTableData.map((row, index) => (
+                                                    <tr key={index}>
+                                                        <td className="px-3 py-2">{row.route4}</td>
+                                                        <td className="px-3 py-2">{row.bookings4}</td>
+                                                        <td className="px-3 py-2">{row.percentage4}%</td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                    <p className="text-center get-text-middle" style={{ height: "250px" }}>
                                         No data found
                                     </p>
                                 )}
+
                             </div>
                         </div>
                     </div>

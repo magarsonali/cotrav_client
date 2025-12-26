@@ -102,7 +102,7 @@ const Header: React.FC = () => {
     const DefaultUser = localStorage.getItem('user');
     const has_trip_booking_access = localStorage.getItem(`${currentRole}_has_trip_booking_access`) || '';
     const web_logo = localStorage.getItem(`${currentRole}_web_logo`);
-    console.log(web_logo);
+    // console.log(web_logo);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
@@ -110,8 +110,11 @@ const Header: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header['Background-color']);
+        document.documentElement.style.setProperty('--variable--header--text', themeColor.header['textColor']);
         document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header['hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
 
     const themeColor = getComputedStyle(document.documentElement).getPropertyValue('--variable--header--bgcolor').trim();
@@ -126,7 +129,7 @@ const Header: React.FC = () => {
     const defaultRoute = location.pathname;
 
     const selected = location.pathname;
-    const handleSelect = (route: string) => {};
+    const handleSelect = (route: string) => { };
     const [selectedRole, setSelectedRole] = useState<string>('');
     const [availableRoles, setAvailableRoles] = useState<{ name: string }[]>([]);
     const handleLogout = () => {
@@ -211,7 +214,7 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_has_assessment_codes`]: roleData.data.has_assessment_codes,
                     [`${lowerCaseRole}_has_project_code`]: roleData.data.has_project_code,
                     [`${lowerCaseRole}_has_auth_level`]: roleData.data.has_auth_level,
-                    
+
                     [`${lowerCaseRole}_has_single_employee`]: roleData.data.has_single_employee,
                     [`${lowerCaseRole}_is_outstation`]: roleData.data.is_outstation,
                     [`${lowerCaseRole}_is_radio`]: roleData.data.is_radio,
@@ -506,9 +509,8 @@ const Header: React.FC = () => {
                                             <NavLink to="/login" className="">
                                                 <div className="flex items-center" onClick={() => handleSelect('/login')}>
                                                     <span
-                                                        className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${
-                                                            selected === '/login' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '
-                                                        }`}
+                                                        className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${selected === '/login' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '
+                                                            }`}
                                                     >
                                                         {t('Login')}
                                                     </span>
@@ -519,9 +521,8 @@ const Header: React.FC = () => {
                                             <NavLink to="/sign_up" className="">
                                                 <div className="flex items-center" onClick={() => handleSelect('/sign_up')}>
                                                     <span
-                                                        className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${
-                                                            selected === '/sign_up' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '
-                                                        }`}
+                                                        className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${selected === '/sign_up' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '
+                                                            }`}
                                                     >
                                                         {t('Sign up')}
                                                     </span>
@@ -827,7 +828,9 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Flight') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Flight')}>
+                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Flight')
+                                    // || location.pathname.startsWith('/admin/flight/SearchFlight')
+                                    ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Flight')}>
                                     <NavLink to="/Admin/Flight" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1411,9 +1414,8 @@ const Header: React.FC = () => {
                 <div className={`${(showCustomizer && '!block') || ''} fixed inset-0 bg-[black]/60 z-[51] px-4 hidden transition-[display]`} onClick={() => setShowCustomizer(false)}></div>
 
                 <nav
-                    className={`${
-                        (showCustomizer && 'ltr:!right-3 rtl:!left-0') || ''
-                    } bg-white fixed ltr:-right-[400px] rtl:-left-[400px] notifications top-0 bottom-0 w-full max-w-[286px] shadow-[5px_0_25px_0_rgba(94,92,154,0.1)] transition-[right] duration-300 z-[51] dark:bg-black p-4`}
+                    className={`${(showCustomizer && 'ltr:!right-3 rtl:!left-0') || ''
+                        } bg-white fixed ltr:-right-[400px] rtl:-left-[400px] notifications top-0 bottom-0 w-full max-w-[286px] shadow-[5px_0_25px_0_rgba(94,92,154,0.1)] transition-[right] duration-300 z-[51] dark:bg-black p-4`}
                 >
                     <div className="flex items-center justify-between font-semibold mb-4">
                         <h4 className="text-sm">Notifications</h4>

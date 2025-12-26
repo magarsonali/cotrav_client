@@ -164,6 +164,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const issues = (e: any) => {
         setIssueType(e);
@@ -792,7 +795,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
             } else {
                 setPolicyData([]);
             }
-        } catch {}
+        } catch { }
     };
 
     return (
@@ -1107,9 +1110,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             size={15}
                                                                             color={
                                                                                 starValue <=
-                                                                                Number(
-                                                                                    userFeedback.filter((feedback: any) => feedback.user_id === employee_id).map((feedback: any) => feedback.rating)[0]
-                                                                                )
+                                                                                    Number(
+                                                                                        userFeedback.filter((feedback: any) => feedback.user_id === employee_id).map((feedback: any) => feedback.rating)[0]
+                                                                                    )
                                                                                     ? '#FFD700'
                                                                                     : '#C0C0C0'
                                                                             }

@@ -63,7 +63,7 @@ interface InputState {
     tagging_start_date: string;
     subgroup_name: string;
     tagging_end_date: string;
-    spoc_id :string;
+    spoc_id: string;
 }
 interface PickupOption {
     value: string;
@@ -108,7 +108,7 @@ const TaxiEmployee: React.FC = () => {
 
     // const [tourType, setTourType] = useState([]);
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
-                const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
+    const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
@@ -125,9 +125,12 @@ const TaxiEmployee: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const navigate = useNavigate();
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
@@ -152,7 +155,7 @@ const TaxiEmployee: React.FC = () => {
         people_id: '',
         tagging_start_date: '',
         tagging_end_date: '',
-        spoc_id:'',
+        spoc_id: '',
     });
     const {
         register,
@@ -260,7 +263,7 @@ const TaxiEmployee: React.FC = () => {
         } else if (inputValues.aadhar_card_number.length !== 12) {
             newErrors.aadhar_card_number = 'Aadhar card number must be 12 digits long';
         }
-            if (!inputValues.spoc_name) newErrors.spoc_name = 'Spoc is required'
+        if (!inputValues.spoc_name) newErrors.spoc_name = 'Spoc is required'
 
         if (!inputValues.people_email) newErrors.people_email = 'Email is required';
 
@@ -359,7 +362,7 @@ const TaxiEmployee: React.FC = () => {
                             tagging_end_date: '',
                             people_id: '',
                             subgroup_name: '',
-                            spoc_id:'',
+                            spoc_id: '',
                         });
                         navigate('/Admin/TaxiEmployee', { state: { message } });
                     } else {
@@ -401,7 +404,7 @@ const TaxiEmployee: React.FC = () => {
             Location: rowData.home_city,
             tagging_start_date: rowData.tagging_start_date,
             tagging_end_date: rowData.tagging_end_date,
-            spoc_id:'',
+            spoc_id: '',
         });
         const id = rowData.id;
         setPeopleId(id);
@@ -490,35 +493,35 @@ const TaxiEmployee: React.FC = () => {
                 // if (!validateForm2()) return;
                 // console.log('hello');
                 if (!inputValues.spoc_id) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Missing Spoc',
-                    text: 'Please select a Spoc before saving.',
-                    confirmButtonColor: '#d33',
-                    customClass: 'sweet-alerts',
-                });
-                return; // Stop form submission
-            }
-            if (!inputValues.tagging_start_date) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Missing Tagging Start Date',
-                    text: 'Please select a Tagging Start Date before saving.',
-                    confirmButtonColor: '#d33',
-                    customClass: 'sweet-alerts',
-                });
-                return; 
-            }
-            if (!inputValues.tagging_end_date) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Missing Tagging End Date',
-                    text: 'Please select a Tagging End Date before saving.',
-                    confirmButtonColor: '#d33',
-                    customClass: 'sweet-alerts',
-                });
-                return; 
-            }
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Missing Spoc',
+                        text: 'Please select a Spoc before saving.',
+                        confirmButtonColor: '#d33',
+                        customClass: 'sweet-alerts',
+                    });
+                    return; // Stop form submission
+                }
+                if (!inputValues.tagging_start_date) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Missing Tagging Start Date',
+                        text: 'Please select a Tagging Start Date before saving.',
+                        confirmButtonColor: '#d33',
+                        customClass: 'sweet-alerts',
+                    });
+                    return;
+                }
+                if (!inputValues.tagging_end_date) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Missing Tagging End Date',
+                        text: 'Please select a Tagging End Date before saving.',
+                        confirmButtonColor: '#d33',
+                        customClass: 'sweet-alerts',
+                    });
+                    return;
+                }
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
@@ -526,7 +529,7 @@ const TaxiEmployee: React.FC = () => {
                 formData.append('people_name', inputValues.people_name);
                 formData.append('people_cid', inputValues.people_cid);
                 formData.append('people_id', people_id);
-            formData.append('spoc_id', inputValues.spoc_id);
+                formData.append('spoc_id', inputValues.spoc_id);
 
                 formData.append('people_contact', inputValues.people_contact);
                 formData.append('people_email', inputValues.people_email);
@@ -690,39 +693,39 @@ const TaxiEmployee: React.FC = () => {
     //     setRecordsData(sortedData.slice(0, pageSize));
     //     setPage(1);
     // }, [sortStatus]);
-            useEffect(() => {
-            const from = (page - 1) * pageSize;
-            const to = from + pageSize;
-            setRecordsData(filteredRecords.slice(from, to));
-        }, [filteredRecords, page, pageSize]);
-        
-         useEffect(() => {
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setRecordsData(filteredRecords.slice(from, to));
+    }, [filteredRecords, page, pageSize]);
+
+    useEffect(() => {
         let data = [...initialRecords];
-    
+
         if (search) {
             const lowerSearch = search.toLowerCase();
-    
+
             data = data.filter((item) =>
                 Object.values(item).some((value) =>
                     value !== null && value !== undefined && value.toString().toLowerCase().includes(lowerSearch)
                 )
             );
         }
-    
+
         if (sortStatus.columnAccessor) {
             data.sort((a, b) => {
                 const aVal = a[sortStatus.columnAccessor];
                 const bVal = b[sortStatus.columnAccessor];
-    
+
                 if (aVal === null || aVal === undefined) return 1;
                 if (bVal === null || bVal === undefined) return -1;
-    
+
                 if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
                 if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
                 return 0;
             });
         }
-    
+
         setFilteredRecords(data);
         setPage(1);
     }, [initialRecords, search, sortStatus]);
@@ -963,16 +966,16 @@ const TaxiEmployee: React.FC = () => {
 
                                                     {/* React Select component */}
                                                     <Select
-    id="horizontalSpocid"
-    className="Select input"
-    options={spocOptions} // options should look like { value: spoc_id, label: "spoc_name (subgroup_name)" }
-    onChange={(selectedOption: any) =>
-        handleInputChange('spoc_id', selectedOption?.value || '') // ✅ save ID instead of name
-    }
-    value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
-    placeholder="Select Spoc"
-    required
-/>
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={spocOptions} // options should look like { value: spoc_id, label: "spoc_name (subgroup_name)" }
+                                                        onChange={(selectedOption: any) =>
+                                                            handleInputChange('spoc_id', selectedOption?.value || '') // ✅ save ID instead of name
+                                                        }
+                                                        value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
+                                                        placeholder="Select Spoc"
+                                                        required
+                                                    />
 
                                                 </div>
                                                 {errors.spoc_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_name}</div>}

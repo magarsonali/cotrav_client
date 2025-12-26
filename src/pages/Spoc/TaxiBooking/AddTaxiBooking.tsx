@@ -52,6 +52,7 @@ interface InputState {
     dropLocation: string;
     dropLocation2: string;
     dropLocation3: string;
+    po_number_id: string;
     employee2: string;
     numberOfDays2: string;
     assessment_code2: string;
@@ -64,7 +65,12 @@ interface InputState {
     selectReason: string;
     selectReason2: string;
     selectReason3: string;
-    ExtraDriver : string;
+    ExtraDriver: string;
+}
+interface PONumber {
+    id?: number;
+    po_number_id: string;
+    po_number?: string;
 }
 interface Package {
     package_name: string;
@@ -85,7 +91,7 @@ interface Employee {
     people_cid: string;
     people_contact: string;
     age: string;
-    department:string;
+    department: string;
     gender: string;
     id_proof_type: string;
     id_proof_no: string;
@@ -146,15 +152,21 @@ const AddTaxiBookings: React.FC = () => {
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [has_assessment_codes, setHasAsessementCodes] = useState<boolean | null>(null);
     const has_project_code = localStorage.getItem(`${currentRole}_has_project_code`) || '';
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
+    const [poNumbers, setPoNumbers] = useState<PONumber[]>([]);
+    const [loadingPoNumbers, setLoadingPoNumbers] = useState<boolean>(false);
+
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     useEffect(() => {
         if (currentRole) {
@@ -220,7 +232,7 @@ const AddTaxiBookings: React.FC = () => {
             }));
             return;
         }
-    
+
         let city = '';
         const addressComponents = place.address_components;
         if (addressComponents) {
@@ -284,7 +296,7 @@ const AddTaxiBookings: React.FC = () => {
             }));
             return;
         }
-    
+
         let city = '';
         const addressComponents = place.address_components;
         if (addressComponents) {
@@ -335,7 +347,7 @@ const AddTaxiBookings: React.FC = () => {
             }));
             return;
         }
-    
+
         let city = '';
         const addressComponents = place.address_components;
         if (addressComponents) {
@@ -372,7 +384,7 @@ const AddTaxiBookings: React.FC = () => {
     const [pickUpLocation2, setPickupLocation2] = useState<string>('');
     // const [city, setCity] = useState<string>('');
 
-    const handleSelect2 = (fieldName: keyof InputState, place: google.maps.places.PlaceResult|null) => {
+    const handleSelect2 = (fieldName: keyof InputState, place: google.maps.places.PlaceResult | null) => {
         // console.log('handleSelect called with place:', place); // Check what place contains
         if (!place || !place.formatted_address) {
             // User cleared the field manually or no valid place selected
@@ -387,7 +399,7 @@ const AddTaxiBookings: React.FC = () => {
             }));
             return;
         }
-    
+
         let city = '';
         const addressComponents = place.address_components;
         if (addressComponents) {
@@ -482,6 +494,7 @@ const AddTaxiBookings: React.FC = () => {
         dropLocation3: '',
         numberOfDays: '',
         assessment_code: '',
+        po_number_id: '',
         assessment_city: '',
         people_cid: '',
         people_contact: '',
@@ -510,7 +523,7 @@ const AddTaxiBookings: React.FC = () => {
         assessment_city3: '',
         selectReason2: '',
         selectReason3: '',
-        ExtraDriver : '',
+        ExtraDriver: '',
 
     });
 
@@ -561,6 +574,13 @@ const AddTaxiBookings: React.FC = () => {
                 newErrors.assessment_code = 'Enter  Project Code'; valid = false;
             }
         }
+        if (admin_id === '89') {
+            if (!inputValues.po_number_id) {
+                newErrors.po_number_id = 'Select PO Number';
+                valid = false;
+            }
+        }
+
         if (spoc_admin_id) {
             if (!inputValues.selectReason) { newErrors.selectReason = 'Select Booking Reason'; valid = false; }
         }
@@ -825,6 +845,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
+                    formData.append('po_number_id', inputValues.po_number_id);
+
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
@@ -850,8 +872,8 @@ const AddTaxiBookings: React.FC = () => {
                         customClass: 'sweet-alerts',
                     });
 
-                      if (confirmation.isConfirmed) {
-                    setLoading(true);
+                    if (confirmation.isConfirmed) {
+                        setLoading(true);
                         const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                             method: 'POST',
                             headers: {
@@ -863,27 +885,27 @@ const AddTaxiBookings: React.FC = () => {
                         const data = await response.json();
 
                         if (response.ok && data.success === '1') {
-                                setLoading(false);
+                            setLoading(false);
                             const message = data.response.Message;
                             // console.log
 
                             navigate('/Spoc/Taxi', { state: { message } });
                         } else {
-                                setLoading(false);
+                            setLoading(false);
                             const message2 = data.error;
-                                const confirmation = await Swal.fire({
-                            title: 'Something Went Wrong',
-                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
-                            text: message2,
-                            icon: 'error',
+                            const confirmation = await Swal.fire({
+                                title: 'Something Went Wrong',
+                                // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                                text: message2,
+                                icon: 'error',
 
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
+                                confirmButtonText: 'OK',
+                                customClass: 'sweet-alerts',
+                            });
 
-                        if (confirmation.isConfirmed) {
-                            navigate('/Spoc/Taxi');
-                        }
+                            if (confirmation.isConfirmed) {
+                                navigate('/Spoc/Taxi');
+                            }
                         }
                     }
                 }
@@ -929,6 +951,8 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
+                formData.append('po_number_id', inputValues.po_number_id);
+
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
                     html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
@@ -942,7 +966,7 @@ const AddTaxiBookings: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-                  if (confirmation.isConfirmed) {
+                if (confirmation.isConfirmed) {
                     setLoading(true);
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
@@ -954,12 +978,12 @@ const AddTaxiBookings: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                            setLoading(false);
+                        setLoading(false);
                         const message = data.response.Message;
 
                         navigate('/Spoc/Taxi', { state: { message } });
                     } else {
-                            setLoading(false);
+                        setLoading(false);
                         const message2 = data.error;
                         const confirmation = await Swal.fire({
                             title: 'Something Went Wrong',
@@ -1030,6 +1054,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees2.toString());
                     formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
+                    formData.append('po_number_id', inputValues.po_number_id);
+
                     employeeDetails2.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
@@ -1056,8 +1082,8 @@ const AddTaxiBookings: React.FC = () => {
                     });
 
                     // console.log('Form Data:', formData.toString());
-                      if (confirmation.isConfirmed) {
-                    setLoading(true);
+                    if (confirmation.isConfirmed) {
+                        setLoading(true);
                         const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                             method: 'POST',
                             headers: {
@@ -1070,26 +1096,26 @@ const AddTaxiBookings: React.FC = () => {
 
                         // console.log(data);
                         if (response.ok && data.success === '1') {
-                                setLoading(false);
+                            setLoading(false);
                             const message = data.response.Message;
 
                             navigate('/Spoc/Taxi', { state: { message } });
                         } else {
-                                setLoading(false);
+                            setLoading(false);
                             const message2 = data.error;
                             const confirmation = await Swal.fire({
-                            title: 'Something Went Wrong',
-                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
-                            text: message2,
-                            icon: 'error',
+                                title: 'Something Went Wrong',
+                                // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                                text: message2,
+                                icon: 'error',
 
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
+                                confirmButtonText: 'OK',
+                                customClass: 'sweet-alerts',
+                            });
 
-                        if (confirmation.isConfirmed) {
-                            navigate('/Spoc/Taxi');
-                        }
+                            if (confirmation.isConfirmed) {
+                                navigate('/Spoc/Taxi');
+                            }
                         }
                     }
                 }
@@ -1136,6 +1162,8 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
+                formData.append('po_number_id', inputValues.po_number_id);
+
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
@@ -1150,7 +1178,7 @@ const AddTaxiBookings: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-                  if (confirmation.isConfirmed) {
+                if (confirmation.isConfirmed) {
                     setLoading(true);
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
@@ -1162,12 +1190,12 @@ const AddTaxiBookings: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                            setLoading(false);
+                        setLoading(false);
                         const message = data.response.Message;
 
                         navigate('/Spoc/Taxi', { state: { message } });
                     } else {
-                            setLoading(false);
+                        setLoading(false);
                         const message2 = data.error;
                         const confirmation = await Swal.fire({
                             title: 'Something Went Wrong',
@@ -1240,6 +1268,8 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees3.toString());
                     formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
+                    formData.append('po_number_id', inputValues.po_number_id);
+
                     employeeDetails3.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
@@ -1264,8 +1294,8 @@ const AddTaxiBookings: React.FC = () => {
                         // console.log(key + " : " + val);
                     });
                     // console.log('Form Data:', formData.toString());
-                      if (confirmation.isConfirmed) {
-                    setLoading(true);
+                    if (confirmation.isConfirmed) {
+                        setLoading(true);
                         const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                             method: 'POST',
                             headers: {
@@ -1278,26 +1308,26 @@ const AddTaxiBookings: React.FC = () => {
 
                         // console.log(data);
                         if (response.ok && data.success === '1') {
-                                setLoading(false);
+                            setLoading(false);
                             const message = data.response.Message;
 
                             navigate('/Spoc/Taxi', { state: { message } });
                         } else {
-                                setLoading(false);
+                            setLoading(false);
                             const message2 = data.error;
-                        const confirmation = await Swal.fire({
-                            title: 'Something Went Wrong',
-                            // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
-                            text: message2,
-                            icon: 'error',
+                            const confirmation = await Swal.fire({
+                                title: 'Something Went Wrong',
+                                // html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
+                                text: message2,
+                                icon: 'error',
 
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
+                                confirmButtonText: 'OK',
+                                customClass: 'sweet-alerts',
+                            });
 
-                        if (confirmation.isConfirmed) {
-                            navigate('/Spoc/Taxi');
-                        }
+                            if (confirmation.isConfirmed) {
+                                navigate('/Spoc/Taxi');
+                            }
                         }
                     }
                 }
@@ -1335,6 +1365,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
                 formData.append('no_of_seats', numberOfEmployees3.toString());
+                formData.append('po_number_id', inputValues.po_number_id);
 
                 formData.append('employee_id_1', '');
                 formData.append('employee_contact_1', '');
@@ -1355,7 +1386,7 @@ const AddTaxiBookings: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-                  if (confirmation.isConfirmed) {
+                if (confirmation.isConfirmed) {
                     setLoading(true);
                     const response = await fetch(`${API_BASE_URL}/taxis/addBooking`, {
                         method: 'POST',
@@ -1367,12 +1398,12 @@ const AddTaxiBookings: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                            setLoading(false);
+                        setLoading(false);
                         const message = data.response.Message;
 
                         navigate('/Spoc/Taxi', { state: { message } });
                     } else {
-                            setLoading(false);
+                        setLoading(false);
                         const message2 = data.error;
                         const confirmation = await Swal.fire({
                             title: 'Something Went Wrong',
@@ -1660,107 +1691,107 @@ const AddTaxiBookings: React.FC = () => {
         }
     };
     const [Pickupcity1, setpickupcity1] = useState('');
-const [Pickupcity2, setpickupcity2] = useState('');
-const [Pickupcity3, setpickupcity3] = useState('');
+    const [Pickupcity2, setpickupcity2] = useState('');
+    const [Pickupcity3, setpickupcity3] = useState('');
 
-const handlePickupChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
-    if (selectedOption) {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity: selectedOption.value,
-            taxiType: '',  // Reset taxiType when city changes
-            selectedPackage: ''  // Reset package when city changes
-        });
-        setpickupcity1(selectedOption ? selectedOption.label : '');
-        setSelectedTaxiName('');  // Clear taxi name display
-        setselectedpackagename1('');  // Clear package name display
-        setPackage([]);  // Clear package options
-    } else {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity: '',
-            taxiType: '',
-            selectedPackage: ''
-        });
-        setpickupcity1('');
-        setSelectedTaxiName('');
-        setselectedpackagename1('');
-        setPackage([]);
-    }
-    if (selectedOption) {
-        clearErrors(fieldName);
-        setReqErrors((prevErrors) => ({
-            ...prevErrors,
-            [fieldName]: '',
-            taxiType: '',  // Clear taxiType error
-            selectedPackage: ''  // Clear package error
-        }));
-    }
-};
+    const handlePickupChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({
+                ...inputValues,
+                pickupCity: selectedOption.value,
+                taxiType: '',  // Reset taxiType when city changes
+                selectedPackage: ''  // Reset package when city changes
+            });
+            setpickupcity1(selectedOption ? selectedOption.label : '');
+            setSelectedTaxiName('');  // Clear taxi name display
+            setselectedpackagename1('');  // Clear package name display
+            setPackage([]);  // Clear package options
+        } else {
+            setInputValues({
+                ...inputValues,
+                pickupCity: '',
+                taxiType: '',
+                selectedPackage: ''
+            });
+            setpickupcity1('');
+            setSelectedTaxiName('');
+            setselectedpackagename1('');
+            setPackage([]);
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+                taxiType: '',  // Clear taxiType error
+                selectedPackage: ''  // Clear package error
+            }));
+        }
+    };
 
-const handlePickupChange1 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
-    if (selectedOption) {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity2: selectedOption.value,
-            taxiType2: '',  // Reset taxiType2 when city changes
-            selectedPackage2: ''  // Reset package2 when city changes
-        });
-        setpickupcity2(selectedOption ? selectedOption.label : '');
-        setSelectedTaxiName1('');  // Clear taxi name display
-        // Add similar reset for package name display if exists
-        setPackage2([]);  // Clear package2 options
-    } else {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity2: '',
-            taxiType2: '',
-            selectedPackage2: ''
-        });
-        setpickupcity2('');
-        setSelectedTaxiName1('');
-        setPackage2([]);
-    }
-    if (selectedOption) {
-        clearErrors(fieldName);
-        setReqErrors((prevErrors) => ({
-            ...prevErrors,
-            [fieldName]: '',
-            taxiType2: '',  // Clear taxiType2 error
-            selectedPackage2: ''  // Clear package2 error
-        }));
-    }
-};
+    const handlePickupChange1 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({
+                ...inputValues,
+                pickupCity2: selectedOption.value,
+                taxiType2: '',  // Reset taxiType2 when city changes
+                selectedPackage2: ''  // Reset package2 when city changes
+            });
+            setpickupcity2(selectedOption ? selectedOption.label : '');
+            setSelectedTaxiName1('');  // Clear taxi name display
+            // Add similar reset for package name display if exists
+            setPackage2([]);  // Clear package2 options
+        } else {
+            setInputValues({
+                ...inputValues,
+                pickupCity2: '',
+                taxiType2: '',
+                selectedPackage2: ''
+            });
+            setpickupcity2('');
+            setSelectedTaxiName1('');
+            setPackage2([]);
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+                taxiType2: '',  // Clear taxiType2 error
+                selectedPackage2: ''  // Clear package2 error
+            }));
+        }
+    };
 
-const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
-    if (selectedOption) {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity3: selectedOption.value,
-            taxiType3: '',  // Reset taxiType3 when city changes
-            selectedPackage3: ''  // Reset package3 when city changes
-        });
-        setpickupcity3(selectedOption ? selectedOption.label : '');
-        // Add similar resets for taxi name and package if exists
-    } else {
-        setInputValues({ 
-            ...inputValues, 
-            pickupCity3: '',
-            taxiType3: '',
-            selectedPackage3: ''
-        });
-        setpickupcity3('');
-    }
-    if (selectedOption) {
-        clearErrors(fieldName);
-        setReqErrors((prevErrors) => ({
-            ...prevErrors,
-            [fieldName]: '',
-            taxiType3: '',  // Clear taxiType3 error
-            selectedPackage3: ''  // Clear package3 error
-        }));
-    }
-};
+    const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({
+                ...inputValues,
+                pickupCity3: selectedOption.value,
+                taxiType3: '',  // Reset taxiType3 when city changes
+                selectedPackage3: ''  // Reset package3 when city changes
+            });
+            setpickupcity3(selectedOption ? selectedOption.label : '');
+            // Add similar resets for taxi name and package if exists
+        } else {
+            setInputValues({
+                ...inputValues,
+                pickupCity3: '',
+                taxiType3: '',
+                selectedPackage3: ''
+            });
+            setpickupcity3('');
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+                taxiType3: '',  // Clear taxiType3 error
+                selectedPackage3: ''  // Clear package3 error
+            }));
+        }
+    };
     useEffect(() => {
         fetchEmployee();
     }, []);
@@ -2487,24 +2518,79 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
         return `${day} ${month} ${year} | ${formattedHours}:${minutes} ${period}`;
     }
     //    console.log(pick)
+
+    const fetchPoNumbers = async () => {
+        try {
+            setLoadingPoNumbers(true);
+
+            if (access_token && admin_id) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('admin_id', admin_id);
+
+                const response = await fetch(`${API_BASE_URL}/getPoNumbers`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData?.response?.po_details || [];
+                setPoNumbers(data);
+
+                const transformedData: PONumber[] = (data as any[]).map((item: any) => ({
+                    ...item,
+                    po_number_id: item.po_number_id || item.po_number || item.id?.toString() || ''
+                }));
+
+                setPoNumbers(transformedData);
+            }
+        } catch (error) {
+            console.error('Error fetching PO numbers:', error);
+        } finally {
+            setLoadingPoNumbers(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchPoNumbers();
+    }, [access_token, admin_id]);
+
+    const handlePoChange = (name: string, value: string) => {
+        setInputValues((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+
+        setReqErrors((prev) => ({
+            ...prev,
+            [name]: '',
+        }));
+    };
     return (
         <div>
-                {loading && (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
-        <div className=" theme loader mb-4">
-            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-        </div>
-        <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
-    </div>
-)}
-    {loading2 && (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
-        <div className=" theme loader mb-4">
-            <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-        </div>
-    
-    </div>
-)}
+            {loading && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+                    <p className="text-md theme-text font-semibold">Submitting your booking, please wait...</p>
+                </div>
+            )}
+            {loading2 && (
+                <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                    <div className=" theme loader mb-4">
+                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                    </div>
+
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={Modal1} as={Fragment}>
                     <Dialog as="div" open={Modal1} onClose={() => { }}>
@@ -2732,7 +2818,7 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason2}</td>
                                                             </tr>
                                                         )}
-                                                            {spoc_admin_id && (
+                                                        {spoc_admin_id && (
                                                             <tr>
                                                                 <td className='mb-2 mr-2 preview text-xs title'> Is Extra Driver Needed?</td>
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.ExtraDriver}</td>
@@ -2935,6 +3021,14 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                                             <tr>
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Project Code</td>
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code3}</td>
+                                                            </tr>
+                                                        )}
+                                                        {admin_id === '89' && inputValues.po_number_id && (
+                                                            <tr>
+                                                                <td className="mb-2 mr-2 preview text-xs title">PO Number</td>
+                                                                <td className="mb-2 mr-2 preview text-xs">
+                                                                    {inputValues.po_number_id}
+                                                                </td>
                                                             </tr>
                                                         )}
                                                         {admin_id == '13' ? (
@@ -3147,9 +3241,9 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                                         onPlaceSelected={(place) => handleSelect('pickupLocation', place)}
                                                         onChange={(e) => {
                                                             if (e.target as HTMLInputElement) {
-                                                              handleSelect('pickupLocation', null); // clear value
+                                                                handleSelect('pickupLocation', null); // clear value
                                                             }
-                                                          }}
+                                                        }}
                                                         options={{
                                                             types: ['geocode'],
                                                             componentRestrictions: { country: 'in' },
@@ -3173,9 +3267,9 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                                         onPlaceSelected={(place) => handleSelect5('dropLocation2', place)}
                                                         onChange={(e) => {
                                                             if (e.target as HTMLInputElement) {
-                                                              handleSelect('dropLocation2', null); // clear value
+                                                                handleSelect('dropLocation2', null); // clear value
                                                             }
-                                                          }}
+                                                        }}
                                                         options={{
                                                             types: ['geocode'],
                                                             componentRestrictions: { country: 'in' },
@@ -3496,6 +3590,63 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                                     </div>
                                                 </div>
                                             )}
+                                            {admin_id === '89' && (
+                                                <div className="flex flex-row w-full gap-4 mt-5 items-start">
+                                                    <label htmlFor="po_number_id" className="w-1/4 pt-2 sm:ltr:mr-2 rtl:ml-2">
+                                                        PO Number <span className="text-red-500">*</span>
+                                                    </label>
+
+                                                    <div className="w-full">
+                                                        <Controller
+                                                            name="po_number_id"
+                                                            control={control}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    {...field}
+                                                                    id="po_number_id"
+                                                                    className="Select input text-white-dark"
+                                                                    classNamePrefix="select"
+                                                                    placeholder="--Select PO Number--"
+                                                                    isClearable
+                                                                    isSearchable
+                                                                    options={poNumbers.map((po: any) => ({
+                                                                        label: po.po_numbers,
+                                                                        value: po.po_numbers,
+                                                                    }))}
+                                                                    value={
+                                                                        poNumbers
+                                                                            .map((po: any) => ({
+                                                                                label: po.po_numbers,
+                                                                                value: po.po_numbers,
+                                                                            }))
+                                                                            .find((option) => option.value === field.value) || null
+                                                                    }
+                                                                    onChange={(selectedOption: any) => {
+                                                                        const value = selectedOption?.value || '';
+
+                                                                        field.onChange(value);
+                                                                        setInputValues((prev) => ({
+                                                                            ...prev,
+                                                                            po_number_id: value,
+                                                                        }));
+
+                                                                        // ✅ MANUAL error clear
+                                                                        setReqErrors((prev) => ({
+                                                                            ...prev,
+                                                                            po_number_id: '',
+                                                                        }));
+                                                                    }}
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
+                                                        />
+
+
+                                                        {reqerrors.po_number_id && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.po_number_id}</div>}
+
+                                                    </div>
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
 
@@ -3682,7 +3833,7 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                                     </div>
                                                 </div>
                                             )}
-                                            
+
                                             <div className="flex flex-row items-center w-full gap-9 sm:gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     Pickup City<span className='text-red-500'>*</span>
@@ -3754,9 +3905,9 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                                         onPlaceSelected={(place) => handleSelect2('pickupLocation2', place)}
                                                         onChange={(e) => {
                                                             if (e.target as HTMLInputElement) {
-                                                              handleSelect('pickupLocation2', null); // clear value
+                                                                handleSelect('pickupLocation2', null); // clear value
                                                             }
-                                                          }}
+                                                        }}
                                                         options={{
                                                             types: ['geocode'],
                                                             componentRestrictions: { country: 'in' },
@@ -3781,9 +3932,9 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                                         onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
                                                         onChange={(e) => {
                                                             if (e.target as HTMLInputElement) {
-                                                              handleSelect('dropLocation', null); // clear value
+                                                                handleSelect('dropLocation', null); // clear value
                                                             }
-                                                          }}
+                                                        }}
                                                         options={{
                                                             types: ['geocode'],
                                                             componentRestrictions: { country: 'in' },
@@ -3832,7 +3983,7 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                         </div>
 
                                         <div className="lg:grid-rows-6 ">
-                                                {spoc_admin_id && (
+                                            {spoc_admin_id && (
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Is Extra Driver Needed?<span className='text-red-500'>*</span>
@@ -3852,7 +4003,7 @@ const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName:
                                                             <option value="">--Select--</option>
                                                             <option value="yes">yes</option>
                                                             <option value="No">No</option>
-                                                        
+
                                                         </select>
                                                         {reqerrors.ExtraDriver && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.ExtraDriver)}</div>}
                                                     </div>

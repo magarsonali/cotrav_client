@@ -256,7 +256,15 @@ const TCSlogin = () => {
                     responseData.response.Employee?.has_sbt_access === "1" ? "1" : "0"
                 );
 
+                const billingDateBasis =
+                    responseData?.response?.Employee?.billing_date_basis ??
+                    responseData?.response?.SPOC?.billing_date_basis ??
+                    responseData?.response?.Approver2?.billing_date_basis ??
+                    responseData?.response?.Admin?.billing_date_basis ??
+                    "";
 
+                localStorage.setItem("billing_date_basis", billingDateBasis);
+                // console.log(billingDateBasis);
 
                 if (responseData.success === '1') {
                     setValidationCode(responseData.response.validation_code);
@@ -532,6 +540,8 @@ const TCSlogin = () => {
             });
 
             const responseData = await response.json();
+
+
             if (responseData.success === '1') {
                 const { Employee, SPOC, Approver1, Approver2, Admin } = responseData.response;
                 // Collect roles with available access tokens
@@ -588,6 +598,8 @@ const TCSlogin = () => {
                     setShowResendOtp(false);
                     setMessage('OTP has been sent to registered email id.');
                     setError('');
+
+
                 } else {
                     setError(responseData.error);
                     // setSelectUser(true);
@@ -704,10 +716,11 @@ const TCSlogin = () => {
                 document.documentElement.style.setProperty('--variable--Card_bgColor', roleData.card_bg_color);
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
+                document.documentElement.style.setProperty('--variable--header--text', JSON.stringify(roleData.colors.header['textColor']));
                 document.documentElement.style.setProperty('--variable--body--maincolor', roleData.colors.Body['main color']);
                 document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body['Hover-color']));
-                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body['textColor']));
-                document.documentElement.style.setProperty('--variable--body--text2', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--body--title--text', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--body--hover--text', JSON.stringify(roleData.colors.Body['textColor2']));
                 document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent['mainColor']));
@@ -776,9 +789,10 @@ const TCSlogin = () => {
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));
+                document.documentElement.style.setProperty('--variable--header--text', JSON.stringify(roleData.colors.header['textColor']));
                 document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body['Hover-color']));
-                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body['textColor']));
-                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--body--title--text', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--body--hover--text', JSON.stringify(roleData.colors.Body['textColor2'])); document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent['mainColor']));
                 document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent['textColor']));
@@ -825,9 +839,10 @@ const TCSlogin = () => {
                 document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));
+                document.documentElement.style.setProperty('--variable--header--text', JSON.stringify(roleData.colors.header['textColor']));
                 document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body['Hover-color']));
-                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body['textColor']));
-                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--body--title--text', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--body--hover--text', JSON.stringify(roleData.colors.Body['textColor2'])); document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent['mainColor']));
                 document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent['textColor']));
@@ -874,8 +889,9 @@ const TCSlogin = () => {
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));
                 document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body['Hover-color']));
-                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body['textColor']));
-                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--header--text', JSON.stringify(roleData.colors.header['textColor']));
+                document.documentElement.style.setProperty('--variable--body--title--text', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--body--hover--text', JSON.stringify(roleData.colors.Body['textColor2'])); document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent['mainColor']));
                 document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent['textColor']));
@@ -928,7 +944,10 @@ const TCSlogin = () => {
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));
                 document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body['Hover-color']));
-                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--header--text', JSON.stringify(roleData.colors.header['textColor']));
+                document.documentElement.style.setProperty('--variable--body--title--text', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--body--hover--text', JSON.stringify(roleData.colors.Body['textColor2']));
+
                 document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
                 document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent['mainColor']));
@@ -1001,6 +1020,8 @@ const TCSlogin = () => {
         setOtp('');
         setError('');
         setMessage('');
+        setIsChecked(false);
+
     };
     const formatTime = (seconds: number) => {
         const minutes = Math.floor(seconds / 60);

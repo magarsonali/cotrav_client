@@ -132,7 +132,7 @@ const OrderSorting: React.FC = () => {
     const [loading2, setLoading2] = useState(false);
     const [loading3, setLoading3] = useState(false); // State to track loading
     const [loading4, setLoading4] = useState(false); // State to track loading
-    
+
     const location = useLocation();
     const [message, setMessage] = useState('');
     const [message2, setMessage2] = useState('');
@@ -152,6 +152,9 @@ const OrderSorting: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
@@ -540,366 +543,366 @@ const OrderSorting: React.FC = () => {
         }
     };
 
-    
-        const sortRecords = (data: any, sortStatus: any) => {
-            if (!sortStatus.columnAccessor) return data;
-    
-            const { columnAccessor, direction } = sortStatus;
-    
-            return [...data].sort((a, b) => {
-                const aVal = a[columnAccessor];
-                const bVal = b[columnAccessor];
-    
-                if (aVal == null && bVal == null) return 0;
-                if (aVal == null) return 1;
-                if (bVal == null) return -1;
-    
-                if (!isNaN(aVal) && !isNaN(bVal)) {
-                    return direction === 'asc' ? aVal - bVal : bVal - aVal;
-                }
-    
-                const aDate = new Date(aVal);
-                const bDate = new Date(bVal);
-                if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
-                    return direction === 'asc' ? aDate.getTime() - bDate.getTime() : bDate.getTime() - aDate.getTime();
-                }
-    
-                const aStr = aVal.toString().toLowerCase();
-                const bStr = bVal.toString().toLowerCase();
-    
-                if (aStr < bStr) return direction === 'asc' ? -1 : 1;
-                if (aStr > bStr) return direction === 'asc' ? 1 : -1;
-                return 0;
-            });
-        };
-        //Unassigned
-        useEffect(() => {
-            const lowerSearch = search.toLowerCase();
-            const filtered = unassignedRecords.filter((item) =>
-                [
-                    item.reference_no,
-                    item.user_name,
-                    item.created_type,
-                    item.from_city,
-                    item.to_city,
-                    item.status_company,
-                    item.status_taxivaxi,
-                    item.sub_total,
-                    item.room_occupancy,
-                    item.bill_date,
-                    item.days,
-                    item.passenger_details,
-                ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
-            );
-            setFilteredUnAssignedRecords(filtered);
-    
-            setPage(1);
-        }, [search, unassignedRecords]);
-    
-        useEffect(() => {
-            const start = (page - 1) * pageSize;
-            const end = start + pageSize;
-    
-            const sortedData = sortRecords(filteredUnassignedRecords, sortStatus);
-    
-            setUnAssignedRecordsData(sortedData.slice(start, end));
-        }, [filteredUnassignedRecords, sortStatus, page, pageSize]);
-    
-        //assigned
-        useEffect(() => {
-            const lowerSearch = search.toLowerCase();
-            const filtered = assignedRecords.filter((item) =>
-                [
-                    item.reference_no,
-                    item.user_name,
-                    item.created_type,
-                    item.from_city,
-                    item.to_city,
-                    item.status_company,
-                    item.status_taxivaxi,
-                    item.sub_total,
-                    item.room_occupancy,
-                    item.bill_date,
-                    item.days,
-                    item.passenger_details,
-                ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
-            );
-            setFilteredAssignedRecords(filtered);
-    
-            setPage(1);
-        }, [search, assignedRecords]);
-    
-        useEffect(() => {
-            const start = (page - 1) * pageSize;
-            const end = start + pageSize;
-    
-            const sortedData = sortRecords(filteredAssignedRecords, sortStatus);
-    
-            setAssignedRecordsData(sortedData.slice(start, end));
-        }, [filteredAssignedRecords, sortStatus, page, pageSize]);
-    
-        //Archived
-        useEffect(() => {
-            const lowerSearch = search.toLowerCase();
-            const filtered = archivedRecords.filter((item) =>
-                [
-                    item.reference_no,
-                    item.user_name,
-                    item.created_type,
-                    item.from_city,
-                    item.to_city,
-                    item.status_company,
-                    item.status_taxivaxi,
-                    item.sub_total,
-                    item.room_occupancy,
-                    item.bill_date,
-                    item.days,
-                    item.passenger_details,
-                ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
-            );
-            setFilteredArchivedRecords(filtered);
-    
-            setPage(1);
-        }, [search, archivedRecords]);
-    
-        useEffect(() => {
-            const start = (page - 1) * pageSize;
-            const end = start + pageSize;
-    
-            const sortedData = sortRecords(filteredArchivedRecords, sortStatus);
-    
-            setArchivedRecordsData(sortedData.slice(start, end));
-        }, [filteredArchivedRecords, sortStatus, page, pageSize]);
-    
-        //Reject
-        useEffect(() => {
-            const lowerSearch = search.toLowerCase();
-            const filtered = rejectedRecords.filter((item) =>
-                [
-                    item.reference_no,
-                    item.user_name,
-                    item.created_type,
-                    item.from_city,
-                    item.to_city,
-                    item.status_company,
-                    item.status_taxivaxi,
-                    item.sub_total,
-                    item.room_occupancy,
-                    item.bill_date,
-                    item.days,
-                    item.passenger_details,
-                ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
-            );
-            setFilteredRejectedRecords(filtered);
-    
-            setPage(1);
-        }, [search, rejectedRecords]);
-    
-        useEffect(() => {
-            const start = (page - 1) * pageSize;
-            const end = start + pageSize;
-    
-            const sortedData = sortRecords(filteredRejectedRecords, sortStatus);
-    
-            setRejectedRecordsData(sortedData.slice(start, end));
-        }, [filteredRejectedRecords, sortStatus, page, pageSize]);
-    
-        //unbilled
-        useEffect(() => {
-            const lowerSearch = search.toLowerCase();
-            const filtered = unbilledRecords.filter((item) =>
-                [
-                    item.reference_no,
-                    item.user_name,
-                    item.created_type,
-                    item.from_city,
-                    item.to_city,
-                    item.status_company,
-                    item.status_taxivaxi,
-                    item.sub_total,
-                    item.room_occupancy,
-                    item.bill_date,
-                    item.days,
-                    item.passenger_details,
-                ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
-            );
-            setFilteredUnbilledRecords(filtered);
-    
-            setPage(1);
-        }, [search, unbilledRecords]);
-    
-        useEffect(() => {
-            const start = (page - 1) * pageSize;
-            const end = start + pageSize;
-    
-            const sortedData = sortRecords(filteredUnbilledRecords, sortStatus);
-    
-            setUnbilledRecordsData(sortedData.slice(start, end));
-        }, [filteredUnbilledRecords, sortStatus, page, pageSize]);
-    
-        //pending
-        useEffect(() => {
-            const lowerSearch = search.toLowerCase();
-            const filtered = pendingRecords.filter((item) =>
-                [
-                    item.reference_no,
-                    item.user_name,
-                    item.created_type,
-                    item.from_city,
-                    item.to_city,
-                    item.status_company,
-                    item.status_taxivaxi,
-                    item.sub_total,
-                    item.room_occupancy,
-                    item.bill_date,
-                    item.days,
-                    item.passenger_details,
-                ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
-            );
-            setFilteredPendingRecords(filtered);
-    
-            setPage(1);
-        }, [search, pendingRecords]);
-    
-        useEffect(() => {
-            const start = (page - 1) * pageSize;
-            const end = start + pageSize;
-    
-            const sortedData = sortRecords(filteredPendingRecords, sortStatus);
-    
-            setPendingRecordsData(sortedData.slice(start, end));
-        }, [filteredPendingRecords, sortStatus, page, pageSize]);
-    
-        //clared for billing
-        useEffect(() => {
-            const lowerSearch = search.toLowerCase();
-            const filtered = clearedRecords.filter((item) =>
-                [
-                    item.reference_no,
-                    item.user_name,
-                    item.created_type,
-                    item.from_city,
-                    item.to_city,
-                    item.status_company,
-                    item.status_taxivaxi,
-                    item.sub_total,
-                    item.room_occupancy,
-                    item.bill_date,
-                    item.days,
-                    item.passenger_details,
-                ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
-            );
-            setFilteredClearedRecords(filtered);
-    
-            setPage(1);
-        }, [search, clearedRecords]);
-    
-        useEffect(() => {
-            const start = (page - 1) * pageSize;
-            const end = start + pageSize;
-    
-            const sortedData = sortRecords(filteredClearedRecords, sortStatus);
-    
-            setClearedRecordsData(sortedData.slice(start, end));
-        }, [filteredClearedRecords, sortStatus, page, pageSize]);
-    
-        //correaction
-        useEffect(() => {
-            const lowerSearch = search.toLowerCase();
-            const filtered = correactionRecords.filter((item) =>
-                [
-                    item.reference_no,
-                    item.user_name,
-                    item.created_type,
-                    item.city,
-                    item.status_company,
-                    item.status_taxivaxi,
-                    item.sub_total,
-                    item.room_occupancy,
-                    item.bill_date,
-                    item.days,
-                    item.passenger_details,
-                ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
-            );
-            setFilteredCorreactionRecords(filtered);
-    
-            setPage(1);
-        }, [search, correactionRecords]);
-    
-        useEffect(() => {
-            const start = (page - 1) * pageSize;
-            const end = start + pageSize;
-    
-            const sortedData = sortRecords(filteredCorreactionRecords, sortStatus);
-    
-            setCorreactionRecordsData(sortedData.slice(start, end));
-        }, [filteredCorreactionRecords, sortStatus, page, pageSize]);
-    
-        //Unpaid
-        useEffect(() => {
-            const lowerSearch = search.toLowerCase();
-            const filtered = unpaidRecords.filter((item) =>
-                [
-                    item.reference_no,
-                    item.user_name,
-                    item.created_type,
-                    item.from_city,
-                    item.to_city,
-                    item.status_company,
-                    item.status_taxivaxi,
-                    item.sub_total,
-                    item.room_occupancy,
-                    item.bill_date,
-                    item.days,
-                    item.passenger_details,
-                ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
-            );
-            setFilteredUnpaidRecords(filtered);
-    
-            setPage(1);
-        }, [search, unpaidRecords]);
-    
-        useEffect(() => {
-            const start = (page - 1) * pageSize;
-            const end = start + pageSize;
-    
-            const sortedData = sortRecords(filteredUnpaidRecords, sortStatus);
-    
-            setUnpaidRecordsData(sortedData.slice(start, end));
-        }, [filteredUnpaidRecords, sortStatus, page, pageSize]);
-    
-        //paid
-        useEffect(() => {
-            const lowerSearch = search.toLowerCase();
-            const filtered = paidRecords.filter((item) =>
-                [
-                    item.reference_no,
-                    item.user_name,
-                    item.created_type,
-                    item.from_city,
-                    item.to_city,
-                    item.status_company,
-                    item.status_taxivaxi,
-                    item.sub_total,
-                    item.room_occupancy,
-                    item.bill_date,
-                    item.days,
-                    item.passenger_details,
-                ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
-            );
-            setFilteredPaidRecords(filtered);
-    
-            setPage(1);
-        }, [search, paidRecords]);
-    
-        useEffect(() => {
-            const start = (page - 1) * pageSize;
-            const end = start + pageSize;
-    
-            const sortedData = sortRecords(filteredPaidRecords, sortStatus);
-    
-            setPaidRecordsData(sortedData.slice(start, end));
-        }, [filteredPaidRecords, sortStatus, page, pageSize]);
+
+    const sortRecords = (data: any, sortStatus: any) => {
+        if (!sortStatus.columnAccessor) return data;
+
+        const { columnAccessor, direction } = sortStatus;
+
+        return [...data].sort((a, b) => {
+            const aVal = a[columnAccessor];
+            const bVal = b[columnAccessor];
+
+            if (aVal == null && bVal == null) return 0;
+            if (aVal == null) return 1;
+            if (bVal == null) return -1;
+
+            if (!isNaN(aVal) && !isNaN(bVal)) {
+                return direction === 'asc' ? aVal - bVal : bVal - aVal;
+            }
+
+            const aDate = new Date(aVal);
+            const bDate = new Date(bVal);
+            if (!isNaN(aDate.getTime()) && !isNaN(bDate.getTime())) {
+                return direction === 'asc' ? aDate.getTime() - bDate.getTime() : bDate.getTime() - aDate.getTime();
+            }
+
+            const aStr = aVal.toString().toLowerCase();
+            const bStr = bVal.toString().toLowerCase();
+
+            if (aStr < bStr) return direction === 'asc' ? -1 : 1;
+            if (aStr > bStr) return direction === 'asc' ? 1 : -1;
+            return 0;
+        });
+    };
+    //Unassigned
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = unassignedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.user_name,
+                item.created_type,
+                item.from_city,
+                item.to_city,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.room_occupancy,
+                item.bill_date,
+                item.days,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredUnAssignedRecords(filtered);
+
+        setPage(1);
+    }, [search, unassignedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredUnassignedRecords, sortStatus);
+
+        setUnAssignedRecordsData(sortedData.slice(start, end));
+    }, [filteredUnassignedRecords, sortStatus, page, pageSize]);
+
+    //assigned
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = assignedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.user_name,
+                item.created_type,
+                item.from_city,
+                item.to_city,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.room_occupancy,
+                item.bill_date,
+                item.days,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredAssignedRecords(filtered);
+
+        setPage(1);
+    }, [search, assignedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredAssignedRecords, sortStatus);
+
+        setAssignedRecordsData(sortedData.slice(start, end));
+    }, [filteredAssignedRecords, sortStatus, page, pageSize]);
+
+    //Archived
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = archivedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.user_name,
+                item.created_type,
+                item.from_city,
+                item.to_city,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.room_occupancy,
+                item.bill_date,
+                item.days,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredArchivedRecords(filtered);
+
+        setPage(1);
+    }, [search, archivedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredArchivedRecords, sortStatus);
+
+        setArchivedRecordsData(sortedData.slice(start, end));
+    }, [filteredArchivedRecords, sortStatus, page, pageSize]);
+
+    //Reject
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = rejectedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.user_name,
+                item.created_type,
+                item.from_city,
+                item.to_city,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.room_occupancy,
+                item.bill_date,
+                item.days,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredRejectedRecords(filtered);
+
+        setPage(1);
+    }, [search, rejectedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredRejectedRecords, sortStatus);
+
+        setRejectedRecordsData(sortedData.slice(start, end));
+    }, [filteredRejectedRecords, sortStatus, page, pageSize]);
+
+    //unbilled
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = unbilledRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.user_name,
+                item.created_type,
+                item.from_city,
+                item.to_city,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.room_occupancy,
+                item.bill_date,
+                item.days,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredUnbilledRecords(filtered);
+
+        setPage(1);
+    }, [search, unbilledRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredUnbilledRecords, sortStatus);
+
+        setUnbilledRecordsData(sortedData.slice(start, end));
+    }, [filteredUnbilledRecords, sortStatus, page, pageSize]);
+
+    //pending
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = pendingRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.user_name,
+                item.created_type,
+                item.from_city,
+                item.to_city,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.room_occupancy,
+                item.bill_date,
+                item.days,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredPendingRecords(filtered);
+
+        setPage(1);
+    }, [search, pendingRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredPendingRecords, sortStatus);
+
+        setPendingRecordsData(sortedData.slice(start, end));
+    }, [filteredPendingRecords, sortStatus, page, pageSize]);
+
+    //clared for billing
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = clearedRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.user_name,
+                item.created_type,
+                item.from_city,
+                item.to_city,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.room_occupancy,
+                item.bill_date,
+                item.days,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredClearedRecords(filtered);
+
+        setPage(1);
+    }, [search, clearedRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredClearedRecords, sortStatus);
+
+        setClearedRecordsData(sortedData.slice(start, end));
+    }, [filteredClearedRecords, sortStatus, page, pageSize]);
+
+    //correaction
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = correactionRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.user_name,
+                item.created_type,
+                item.city,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.room_occupancy,
+                item.bill_date,
+                item.days,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredCorreactionRecords(filtered);
+
+        setPage(1);
+    }, [search, correactionRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredCorreactionRecords, sortStatus);
+
+        setCorreactionRecordsData(sortedData.slice(start, end));
+    }, [filteredCorreactionRecords, sortStatus, page, pageSize]);
+
+    //Unpaid
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = unpaidRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.user_name,
+                item.created_type,
+                item.from_city,
+                item.to_city,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.room_occupancy,
+                item.bill_date,
+                item.days,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredUnpaidRecords(filtered);
+
+        setPage(1);
+    }, [search, unpaidRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredUnpaidRecords, sortStatus);
+
+        setUnpaidRecordsData(sortedData.slice(start, end));
+    }, [filteredUnpaidRecords, sortStatus, page, pageSize]);
+
+    //paid
+    useEffect(() => {
+        const lowerSearch = search.toLowerCase();
+        const filtered = paidRecords.filter((item) =>
+            [
+                item.reference_no,
+                item.user_name,
+                item.created_type,
+                item.from_city,
+                item.to_city,
+                item.status_company,
+                item.status_taxivaxi,
+                item.sub_total,
+                item.room_occupancy,
+                item.bill_date,
+                item.days,
+                item.passenger_details,
+            ].some((value) => value?.toString().toLowerCase().includes(lowerSearch))
+        );
+        setFilteredPaidRecords(filtered);
+
+        setPage(1);
+    }, [search, paidRecords]);
+
+    useEffect(() => {
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+
+        const sortedData = sortRecords(filteredPaidRecords, sortStatus);
+
+        setPaidRecordsData(sortedData.slice(start, end));
+    }, [filteredPaidRecords, sortStatus, page, pageSize]);
 
 
     const formatDate = (dateString: string) => {
@@ -969,7 +972,7 @@ const OrderSorting: React.FC = () => {
     };
     // Function to handle cancellation request
     const handleCancel = async (rowData: RowData) => {
-            if (!InputValues.Comment1.trim()) {
+        if (!InputValues.Comment1.trim()) {
             Swal.fire({
                 // title: 'Error',
                 title: 'Cancellation reason is required',
@@ -1151,23 +1154,23 @@ const OrderSorting: React.FC = () => {
     const handleClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Spoc/Train/view/${rowData.id}`, { state: { rowData } });
-          const url = `/Spoc/Train/view/${rowData.id}`;
-  window.open(url, '_blank');
+        const url = `/Spoc/Train/view/${rowData.id}`;
+        window.open(url, '_blank');
     };
 
     const handleInvoiceClick = (rowData: RowData) => {
         // Navigate to home page with data
         // navigate(`/Spoc/Train/view/${rowData.id}`, { state: { rowData } });
-             const url = `/Spoc/Train/view/${rowData.id}`;
-  window.open(url, '_blank')
+        const url = `/Spoc/Train/view/${rowData.id}`;
+        window.open(url, '_blank')
     };
     const handlePendingClick = (rowData: RowData, index: number, id: any) => {
         // Navigate to home page with data
         // console.log(index);
         // console.log(id);
         // navigate(`/Spoc/Train/view/${rowData.id}`, { state: { rowData, index, id } });
-             const url = `/Spoc/Train/view/${rowData.id}`;
-  window.open(url, '_blank')
+        const url = `/Spoc/Train/view/${rowData.id}`;
+        window.open(url, '_blank')
     };
     const handleAdd = () => {
         // Navigate to home page with data
@@ -1281,7 +1284,7 @@ const OrderSorting: React.FC = () => {
                     });
 
                     const data = await response.json();
-setLoading3(false);
+                    setLoading3(false);
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
@@ -1409,7 +1412,7 @@ setLoading3(false);
     };
     return (
         <div>
-                {(loading2 || loading3) && (
+            {(loading2 || loading3) && (
                 <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
                     <div className="theme loader mb-4">
                         <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
@@ -1417,7 +1420,7 @@ setLoading3(false);
                     <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
                 </div>
             )}
-                {loading4 && (
+            {loading4 && (
                 <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
                     <div className="theme loader mb-4">
                         <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
@@ -1852,11 +1855,10 @@ setLoading3(false);
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                     onClick={() => {
                                         handleDownload('1');
                                     }}
@@ -1870,11 +1872,10 @@ setLoading3(false);
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        }`}
                                     onClick={() => {
                                         handleDownload('2');
                                     }}
@@ -1893,11 +1894,10 @@ setLoading3(false);
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Active Bookings: Unassigned
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1908,11 +1908,10 @@ setLoading3(false);
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Active Bookings: Assigned
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1923,11 +1922,10 @@ setLoading3(false);
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Archived Bookings
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1938,11 +1936,10 @@ setLoading3(false);
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                             >
                                                 Cancelled / Rejected Bookings
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1964,10 +1961,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2254,7 +2251,7 @@ setLoading3(false);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Vendor Contact Person</span>
-                                                                            <span className="data">{}</span>
+                                                                            <span className="data">{ }</span>
                                                                         </div>
                                                                     );
                                                                 } else {
@@ -2351,10 +2348,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2609,10 +2606,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -2686,7 +2683,7 @@ setLoading3(false);
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -2967,10 +2964,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3044,7 +3041,7 @@ setLoading3(false);
                                                             },
                                                         },
 
-                                                    {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -3299,11 +3296,10 @@ setLoading3(false);
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
@@ -3315,11 +3311,10 @@ setLoading3(false);
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
@@ -3331,11 +3326,10 @@ setLoading3(false);
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
@@ -3347,11 +3341,10 @@ setLoading3(false);
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
@@ -3363,11 +3356,10 @@ setLoading3(false);
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('4')}
                                             >
                                                 Billed | Unpaid
@@ -3379,11 +3371,10 @@ setLoading3(false);
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${
-                                                            selected
-                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                        ${selected
+                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                    }`}
                                                 onClick={() => handleTabClick('5')}
                                             >
                                                 Billed | Paid
@@ -3410,10 +3401,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3487,7 +3478,7 @@ setLoading3(false);
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -3791,10 +3782,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4116,10 +4107,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4459,10 +4450,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4801,10 +4792,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -4905,7 +4896,7 @@ setLoading3(false);
                                                             },
                                                         },
 
-                                                            {
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -5114,10 +5105,10 @@ setLoading3(false);
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
-                                                <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
-                    <div className="theme loader mb-4">
-                        <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
-                    </div>
+                                            <div className="fixed inset-0 z-[20000] flex flex-col items-center justify-center bg-white bg-opacity-70">
+                                                <div className="theme loader mb-4">
+                                                    <IconLoader className="w-12 h-12 animate-[spin_2s_linear_infinite]" />
+                                                </div>
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">

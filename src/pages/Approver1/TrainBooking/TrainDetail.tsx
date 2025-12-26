@@ -72,8 +72,8 @@ interface PackageData {
     auth_reject_reason: string;
     reference_no: string;
     preferred_trains: string;
-    comment_client : string;
-    pickup_datetime_taxivaxi : string;
+    comment_client: string;
+    pickup_datetime_taxivaxi: string;
     comment_taxivaxi: string;
 }
 interface Invoice {
@@ -117,9 +117,12 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     useEffect(() => {
         const fetchData = async () => {
@@ -585,7 +588,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 const Data = responseData.response.Policies;
                 setPolicyData(Data);
                 //   console.log(Data);
-            } catch {}
+            } catch { }
         };
         if (paramsId) {
             TravelPolicy();

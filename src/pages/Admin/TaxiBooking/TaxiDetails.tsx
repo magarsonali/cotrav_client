@@ -170,9 +170,12 @@ const Detail: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
@@ -894,7 +897,7 @@ const Detail: React.FC = () => {
                 setPolicyData([]);
             }
             // console.log();
-        } catch {}
+        } catch { }
     };
     return (
         <div className="panel">
@@ -1271,8 +1274,8 @@ const Detail: React.FC = () => {
                                                                                         <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">
                                                                                             {Data?.user_cancel_date === '0000-00-00 00:00:00' ||
-                                                                                            Data?.user_cancel_date === 'NA' ||
-                                                                                            Data?.user_cancel_date === null
+                                                                                                Data?.user_cancel_date === 'NA' ||
+                                                                                                Data?.user_cancel_date === null
                                                                                                 ? 'NA'
                                                                                                 : formatDate(Data?.user_cancel_date || '')}
                                                                                         </td>
@@ -1317,8 +1320,8 @@ const Detail: React.FC = () => {
                                                                                         <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">
                                                                                             {Data?.rejected_date === '0000-00-00 00:00:00' ||
-                                                                                            Data?.rejected_date === 'NA' ||
-                                                                                            Data?.rejected_date === null
+                                                                                                Data?.rejected_date === 'NA' ||
+                                                                                                Data?.rejected_date === null
                                                                                                 ? 'NA'
                                                                                                 : formatDate(Data?.rejected_date || '')}
                                                                                         </td>

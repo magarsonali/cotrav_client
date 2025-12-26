@@ -40,6 +40,7 @@ interface InputState {
     // pickup_datetime2: string;
     spoc_name3: string;
     prn_no3: string;
+    invoice_status: any;
     city3: string;
     date3: string;
     reference_no: string;
@@ -79,6 +80,7 @@ const searchHotel: React.FC = () => {
         spoc_name3: '',
         city3: '',
         prn_no3: '',
+        invoice_status: '',
         date3: '',
         reference_no: '',
         // pickup_datetime2: '',
@@ -133,7 +135,7 @@ const searchHotel: React.FC = () => {
     // console.log(access_token);
 
     useEffect(() => {
-        if (InputValues.reference_no || InputValues.prn_no || InputValues.date || InputValues.spoc_name || InputValues.city || InputValues.spoc_name) {
+        if (InputValues.reference_no || InputValues.prn_no || InputValues.invoice_status || InputValues.date || InputValues.spoc_name || InputValues.city || InputValues.spoc_name) {
             fetchData();
         }
     }, [InputValues]);
@@ -162,6 +164,8 @@ const searchHotel: React.FC = () => {
             formData.append('spoc_name', InputValues.spoc_name);
             formData.append('pnr_no', InputValues.prn_no);
             formData.append('city', InputValues.city);
+            formData.append('invoice_status', InputValues.invoice_status);
+
 
             // console.log(formData.toString());
             const response = await fetch(`${API_BASE_URL}/search/searchHotelBookings `, {
@@ -244,6 +248,8 @@ const searchHotel: React.FC = () => {
             formData.append('spoc_name', InputValues.spoc_name3);
             formData.append('pnr_no', InputValues.prn_no3);
             formData.append('city', InputValues.city3);
+            formData.append('invoice_status', InputValues.invoice_status);
+
 
             // console.log(formData.toString());
             const response = await fetch(`${API_BASE_URL}/search/searchHotelBookings `, {
@@ -278,6 +284,7 @@ const searchHotel: React.FC = () => {
                     city3: '',
                     prn_no3: '',
                     date3: '',
+                    invoice_status: '',
                     reference_no: '',
                     // pickup_datetime2: '',
                     spoc_name: '',
@@ -363,6 +370,7 @@ const searchHotel: React.FC = () => {
             spoc_name3: '',
             city3: '',
             prn_no3: '',
+            invoice_status: '',
             date3: '',
             reference_no: '',
             // pickup_datetime2: '',
@@ -600,8 +608,8 @@ const searchHotel: React.FC = () => {
                                         return <span style={{ color: 'red' }}>Rejected By TaxiVaxi</span>;
                                     } else if (rowData.status === 'Cancelled By SPOC') {
                                         return <span style={{ color: 'red' }}>Cancelled By SPOC</span>;
-                                    
-                                        } else if (rowData.status === 'Cancelled By Employee') {
+
+                                    } else if (rowData.status === 'Cancelled By Employee') {
                                         return <span style={{ color: 'red' }}>Cancelled By Employee</span>;
                                     }
                                     if (rowData.status === 'Booking Requested') {

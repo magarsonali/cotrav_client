@@ -68,8 +68,8 @@ const Group: React.FC = () => {
     const PAGE_SIZES = [10, 20, 30, 50, 100];
 
     // const [tourType, setTourType] = useState([]);
-        const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
-    
+    const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
+
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
@@ -88,9 +88,12 @@ const Group: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
@@ -252,42 +255,42 @@ const Group: React.FC = () => {
     //     setPage(1);
     // }, [sortStatus]);
 
-     useEffect(() => {
+    useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
         setRecordsData(filteredRecords.slice(from, to));
     }, [filteredRecords, page, pageSize]);
-    
-     useEffect(() => {
-    let data = [...initialRecords];
 
-    if (search) {
-        const lowerSearch = search.toLowerCase();
+    useEffect(() => {
+        let data = [...initialRecords];
 
-        data = data.filter((item) =>
-            Object.values(item).some((value) =>
-                value !== null && value !== undefined && value.toString().toLowerCase().includes(lowerSearch)
-            )
-        );
-    }
+        if (search) {
+            const lowerSearch = search.toLowerCase();
 
-    if (sortStatus.columnAccessor) {
-        data.sort((a, b) => {
-            const aVal = a[sortStatus.columnAccessor];
-            const bVal = b[sortStatus.columnAccessor];
+            data = data.filter((item) =>
+                Object.values(item).some((value) =>
+                    value !== null && value !== undefined && value.toString().toLowerCase().includes(lowerSearch)
+                )
+            );
+        }
 
-            if (aVal === null || aVal === undefined) return 1;
-            if (bVal === null || bVal === undefined) return -1;
+        if (sortStatus.columnAccessor) {
+            data.sort((a, b) => {
+                const aVal = a[sortStatus.columnAccessor];
+                const bVal = b[sortStatus.columnAccessor];
 
-            if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
-            if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
-            return 0;
-        });
-    }
+                if (aVal === null || aVal === undefined) return 1;
+                if (bVal === null || bVal === undefined) return -1;
 
-    setFilteredRecords(data);
-    setPage(1);
-}, [initialRecords, search, sortStatus]);
+                if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
+                if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+
+        setFilteredRecords(data);
+        setPage(1);
+    }, [initialRecords, search, sortStatus]);
 
 
     const formatDate = (dateString: string) => {

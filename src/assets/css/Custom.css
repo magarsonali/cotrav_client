@@ -5,8 +5,11 @@
     --variable--header--text: #ffffff;
     --variable--body--maincolor: #785eff;
     --variable--body--hovercolor: #503faa;
-    --variable--body--text1: #ffffff;
-    --variable--body--text2: #785eff;
+    --variable--body--title--text: #030304;
+    --variable--body--hover--text:#ffffff;
+        /* --variable--body--text1: #ffffff; */
+
+    /* --variable--body--text2: #785eff; */
     --variable--footer-maincolor: #785eff;
     --variable--footer-text1:#ffffff;
     --variable--footer--text2:#785eff;  
@@ -980,7 +983,7 @@ label {
 }
 
 .theme {
-    color: var(--variable--body--text2) !important;
+    color: var(--variable--body--maincolor) !important;
     font-weight: 900 !important;
 }
 

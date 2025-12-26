@@ -108,7 +108,7 @@ const Employee: React.FC = () => {
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     // const [tourType, setTourType] = useState([]);
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
-                const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
+    const [filteredRecords, setFilteredRecords] = useState<RowData[]>([]);
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
@@ -125,9 +125,12 @@ const Employee: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const [inputValues, setInputValues] = useState<InputState>({
         people_name: '',
@@ -160,11 +163,11 @@ const Employee: React.FC = () => {
     }, []);
 
     const handleViewClick = (rowData: any) => {
-   
 
-    console.log("Viewing details of:", rowData);
 
-};
+        console.log("Viewing details of:", rowData);
+
+    };
 
     const handleInputChange = (field: keyof InputState, value: string) => {
         if (field === 'aadhar_card_number') {
@@ -432,147 +435,147 @@ const Employee: React.FC = () => {
             },
         }),
     };
-const updateTableData = (peopleCid: any, updatedValues: any) => {
-    // Get the current record to preserve calculated fields
-    const currentRecord = recordsData.find(record => 
-        record.people_cid === peopleCid || record.id === peopleCid
-    );
-    
-    // Calculate age from date_of_birth
-    const calculateAge = (dob: string) => {
-        if (!dob) return 'NA';
-        const birthDate = new Date(dob);
-        const today = new Date();
-        let age = today.getFullYear() - birthDate.getFullYear();
-        const monthDiff = today.getMonth() - birthDate.getMonth();
-        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-            age--;
-        }
-        return age.toString();
+    const updateTableData = (peopleCid: any, updatedValues: any) => {
+        // Get the current record to preserve calculated fields
+        const currentRecord = recordsData.find(record =>
+            record.people_cid === peopleCid || record.id === peopleCid
+        );
+
+        // Calculate age from date_of_birth
+        const calculateAge = (dob: string) => {
+            if (!dob) return 'NA';
+            const birthDate = new Date(dob);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age.toString();
+        };
+
+        // Update the recordsData state
+        const updatedRecords = recordsData.map((record) => {
+            if (record.people_cid === peopleCid || record.id === peopleCid) {
+                return {
+                    ...record,
+                    people_cid: updatedValues.people_cid,
+                    people_contact: updatedValues.people_contact,
+                    people_email: updatedValues.people_email,
+                    is_active: updatedValues.is_active, // Changed from 'status' to 'is_active'
+                    people_name: updatedValues.people_name,
+                    spoc_id: updatedValues.spoc_id,
+                    spoc_name: updatedValues.spoc_name || record.spoc_name, // Preserve spoc_name
+                    designation_name: selectedDesignationId?.label || updatedValues.designation_name || record.designation_name,
+                    age: calculateAge(updatedValues.date_of_birth) || record.age,
+                    date_of_birth: updatedValues.date_of_birth,
+                    gender: updatedValues.gender,
+                    Location: updatedValues.Location,
+                    aadhar_card_number: updatedValues.aadhar_card_number,
+                    // Add other fields as needed
+                };
+            }
+            return record;
+        });
+
+        // Update the state that holds your records
+        setRecordsData(updatedRecords);
+
+        // Also update initialRecords if you're using it for filtering/sorting
+        const updatedInitialRecords = initialRecords.map((record) => {
+            if (record.people_cid === peopleCid || record.id === peopleCid) {
+                return {
+                    ...record,
+                    people_cid: updatedValues.people_cid,
+                    people_contact: updatedValues.people_contact,
+                    people_email: updatedValues.people_email,
+                    is_active: updatedValues.is_active, // Changed from 'status' to 'is_active'
+                    people_name: updatedValues.people_name,
+                    spoc_id: updatedValues.spoc_id,
+                    spoc_name: updatedValues.spoc_name || record.spoc_name,
+                    designation_name: selectedDesignationId?.label || updatedValues.designation_name || record.designation_name,
+                    age: calculateAge(updatedValues.date_of_birth) || record.age,
+                    date_of_birth: updatedValues.date_of_birth,
+                    gender: updatedValues.gender,
+                    Location: updatedValues.Location,
+                    aadhar_card_number: updatedValues.aadhar_card_number,
+                };
+            }
+            return record;
+        });
+
+        setInitialRecords(updatedInitialRecords);
     };
-
-    // Update the recordsData state
-    const updatedRecords = recordsData.map((record) => {
-        if (record.people_cid === peopleCid || record.id === peopleCid) {
-            return {
-                ...record,
-                people_cid: updatedValues.people_cid,
-                people_contact: updatedValues.people_contact,
-                people_email: updatedValues.people_email,
-                is_active: updatedValues.is_active, // Changed from 'status' to 'is_active'
-                people_name: updatedValues.people_name,
-                spoc_id: updatedValues.spoc_id,
-                spoc_name: updatedValues.spoc_name || record.spoc_name, // Preserve spoc_name
-                designation_name: selectedDesignationId?.label || updatedValues.designation_name || record.designation_name,
-                age: calculateAge(updatedValues.date_of_birth) || record.age,
-                date_of_birth: updatedValues.date_of_birth,
-                gender: updatedValues.gender,
-                Location: updatedValues.Location,
-                aadhar_card_number: updatedValues.aadhar_card_number,
-                // Add other fields as needed
-            };
-        }
-        return record;
-    });
-
-    // Update the state that holds your records
-    setRecordsData(updatedRecords);
-
-    // Also update initialRecords if you're using it for filtering/sorting
-    const updatedInitialRecords = initialRecords.map((record) => {
-        if (record.people_cid === peopleCid || record.id === peopleCid) {
-            return {
-                ...record,
-                people_cid: updatedValues.people_cid,
-                people_contact: updatedValues.people_contact,
-                people_email: updatedValues.people_email,
-                is_active: updatedValues.is_active, // Changed from 'status' to 'is_active'
-                people_name: updatedValues.people_name,
-                spoc_id: updatedValues.spoc_id,
-                spoc_name: updatedValues.spoc_name || record.spoc_name,
-                designation_name: selectedDesignationId?.label || updatedValues.designation_name || record.designation_name,
-                age: calculateAge(updatedValues.date_of_birth) || record.age,
-                date_of_birth: updatedValues.date_of_birth,
-                gender: updatedValues.gender,
-                Location: updatedValues.Location,
-                aadhar_card_number: updatedValues.aadhar_card_number,
-            };
-        }
-        return record;
-    });
-
-    setInitialRecords(updatedInitialRecords);
-};
     useEffect(() => {
-    // Load any saved updates from localStorage when component mounts
-    const loadSavedUpdates = () => {
-        const savedUpdates = [];
+        // Load any saved updates from localStorage when component mounts
+        const loadSavedUpdates = () => {
+            const savedUpdates = [];
 
-        // Loop through all localStorage keys - changed to employee-specific keys
-        for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            if (key && key.startsWith('updatedEmployee_')) {
-                const savedData = localStorage.getItem(key);
-                if (savedData) {
-                    savedUpdates.push(JSON.parse(savedData));
+            // Loop through all localStorage keys - changed to employee-specific keys
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith('updatedEmployee_')) {
+                    const savedData = localStorage.getItem(key);
+                    if (savedData) {
+                        savedUpdates.push(JSON.parse(savedData));
+                    }
                 }
             }
-        }
 
-        // Apply the saved updates to your data
-        if (savedUpdates.length > 0) {
-            let updatedRecords = [...recordsData];
-            let updatedInitialRecords = [...initialRecords];
+            // Apply the saved updates to your data
+            if (savedUpdates.length > 0) {
+                let updatedRecords = [...recordsData];
+                let updatedInitialRecords = [...initialRecords];
 
-            savedUpdates.forEach((update) => {
-                // Calculate age for saved updates
-                const calculateAge = (dob: string) => {
-                    if (!dob) return 'NA';
-                    const birthDate = new Date(dob);
-                    const today = new Date();
-                    let age = today.getFullYear() - birthDate.getFullYear();
-                    const monthDiff = today.getMonth() - birthDate.getMonth();
-                    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-                        age--;
-                    }
-                    return age.toString();
-                };
+                savedUpdates.forEach((update) => {
+                    // Calculate age for saved updates
+                    const calculateAge = (dob: string) => {
+                        if (!dob) return 'NA';
+                        const birthDate = new Date(dob);
+                        const today = new Date();
+                        let age = today.getFullYear() - birthDate.getFullYear();
+                        const monthDiff = today.getMonth() - birthDate.getMonth();
+                        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                            age--;
+                        }
+                        return age.toString();
+                    };
 
-                updatedRecords = updatedRecords.map((record) => 
-                    (record.people_cid === update.people_cid || record.id === update.people_cid) 
-                        ? { 
-                            ...record, 
-                            ...update,
-                            age: calculateAge(update.date_of_birth) || record.age
-                        } 
-                        : record
-                );
+                    updatedRecords = updatedRecords.map((record) =>
+                        (record.people_cid === update.people_cid || record.id === update.people_cid)
+                            ? {
+                                ...record,
+                                ...update,
+                                age: calculateAge(update.date_of_birth) || record.age
+                            }
+                            : record
+                    );
 
-                updatedInitialRecords = updatedInitialRecords.map((record) => 
-                    (record.people_cid === update.people_cid || record.id === update.people_cid) 
-                        ? { 
-                            ...record, 
-                            ...update,
-                            age: calculateAge(update.date_of_birth) || record.age
-                        } 
-                        : record
-                );
-            });
+                    updatedInitialRecords = updatedInitialRecords.map((record) =>
+                        (record.people_cid === update.people_cid || record.id === update.people_cid)
+                            ? {
+                                ...record,
+                                ...update,
+                                age: calculateAge(update.date_of_birth) || record.age
+                            }
+                            : record
+                    );
+                });
 
-            setRecordsData(updatedRecords);
-            setInitialRecords(updatedInitialRecords);
-        }
-    };
+                setRecordsData(updatedRecords);
+                setInitialRecords(updatedInitialRecords);
+            }
+        };
 
-    loadSavedUpdates();
-}, []); // Empty dependency array means this runs once on mount
+        loadSavedUpdates();
+    }, []); // Empty dependency array means this runs once on mount
 
     useEffect(() => {
         fetchCities();
     }, []);
     const handleSumbit = async () => {
         try {
-            
+
             if (!validateForm2()) return;
 
             const confirmation = await Swal.fire({
@@ -631,59 +634,60 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
                         // console.log('Success Message:', message);
-                     const updatedData = {
-                    ...inputValues,
-                    // Include calculated fields
-                    spoc_name: inputValues.spoc_name, // Make sure this is set in your form
-                    designation_name: selectedDesignationId?.label || inputValues.designation_name,
-                    age: calculateAge(inputValues.date_of_birth), // Add calculateAge function
-                    updatedAt: new Date().toISOString(),
-                };
-                
-                localStorage.setItem(`updatedEmployee_${inputValues.people_cid}`, JSON.stringify(updatedData));
-                
-                // Update the records data without reloading
-                updateTableData(inputValues.people_cid, updatedData);
+                        const updatedData = {
+                            ...inputValues,
+                            // Include calculated fields
+                            spoc_name: inputValues.spoc_name, // Make sure this is set in your form
+                            designation_name: selectedDesignationId?.label || inputValues.designation_name,
+                            age: calculateAge(inputValues.date_of_birth), // Add calculateAge function
+                            updatedAt: new Date().toISOString(),
+                        };
 
-                setModal1(false);
+                        localStorage.setItem(`updatedEmployee_${inputValues.people_cid}`, JSON.stringify(updatedData));
 
-                Swal.fire({
-                    title: 'Success!',
-                    text: 'Employee details updated successfully!',
-                    icon: 'success',
-                    customClass: 'sweet-alerts',
-                });
-            } else {
-                const message2 = data.error;
-                setModal1(false);
-                Swal.fire({
-                    title: 'Something Went Wrong',
-                    customClass: 'sweet-alerts',
-                    text: message2,
-                });
-            }}
+                        // Update the records data without reloading
+                        updateTableData(inputValues.people_cid, updatedData);
+
+                        setModal1(false);
+
+                        Swal.fire({
+                            title: 'Success!',
+                            text: 'Employee details updated successfully!',
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        });
+                    } else {
+                        const message2 = data.error;
+                        setModal1(false);
+                        Swal.fire({
+                            title: 'Something Went Wrong',
+                            customClass: 'sweet-alerts',
+                            text: message2,
+                        });
+                    }
+                }
             }
-        }  catch (error) {
-        console.error('Error updating employee:', error);
-        Swal.fire({
-            title: 'Error',
-            text: 'An error occurred while updating employee details.',
-            icon: 'error',
-            customClass: 'sweet-alerts',
-        });
-    }
+        } catch (error) {
+            console.error('Error updating employee:', error);
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while updating employee details.',
+                icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+        }
     };
     const calculateAge = (dob: string) => {
-    if (!dob) return 'NA';
-    const birthDate = new Date(dob);
-    const today = new Date();
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDiff = today.getMonth() - birthDate.getMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-        age--;
-    }
-    return age.toString();
-};
+        if (!dob) return 'NA';
+        const birthDate = new Date(dob);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        return age.toString();
+    };
     const validateForm = () => {
         const newErrors: Partial<InputState> = {};
 
@@ -972,42 +976,42 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
     //     setPage(1);
     // }, [sortStatus]);
 
-         useEffect(() => {
-                    const from = (page - 1) * pageSize;
-                    const to = from + pageSize;
-                    setRecordsData(filteredRecords.slice(from, to));
-                }, [filteredRecords, page, pageSize]);
-                
-                 useEffect(() => {
-                let data = [...initialRecords];
-            
-                if (search) {
-                    const lowerSearch = search.toLowerCase();
-            
-                    data = data.filter((item) =>
-                        Object.values(item).some((value) =>
-                            value !== null && value !== undefined && value.toString().toLowerCase().includes(lowerSearch)
-                        )
-                    );
-                }
-            
-                if (sortStatus.columnAccessor) {
-                    data.sort((a, b) => {
-                        const aVal = a[sortStatus.columnAccessor];
-                        const bVal = b[sortStatus.columnAccessor];
-            
-                        if (aVal === null || aVal === undefined) return 1;
-                        if (bVal === null || bVal === undefined) return -1;
-            
-                        if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
-                        if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
-                        return 0;
-                    });
-                }
-            
-                setFilteredRecords(data);
-                setPage(1);
-            }, [initialRecords, search, sortStatus]);
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setRecordsData(filteredRecords.slice(from, to));
+    }, [filteredRecords, page, pageSize]);
+
+    useEffect(() => {
+        let data = [...initialRecords];
+
+        if (search) {
+            const lowerSearch = search.toLowerCase();
+
+            data = data.filter((item) =>
+                Object.values(item).some((value) =>
+                    value !== null && value !== undefined && value.toString().toLowerCase().includes(lowerSearch)
+                )
+            );
+        }
+
+        if (sortStatus.columnAccessor) {
+            data.sort((a, b) => {
+                const aVal = a[sortStatus.columnAccessor];
+                const bVal = b[sortStatus.columnAccessor];
+
+                if (aVal === null || aVal === undefined) return 1;
+                if (bVal === null || bVal === undefined) return -1;
+
+                if (aVal < bVal) return sortStatus.direction === 'asc' ? -1 : 1;
+                if (aVal > bVal) return sortStatus.direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+
+        setFilteredRecords(data);
+        setPage(1);
+    }, [initialRecords, search, sortStatus]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -1862,25 +1866,25 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                 },
                                 ...(has_reporting_manager == '1'
                                     ? [
-                                          {
-                                              accessor: 'reporting_manager_name',
-                                              title: 'Reporting Manager',
-                                              sortable: true,
-                                              render: (row: any) => {
-                                                  const isMobileView = window.innerWidth <= 768;
-                                                  if (isMobileView) {
-                                                      return (
-                                                          <div className="table-row">
-                                                              <span className="label">Reporting Manager </span>
-                                                              <span className="data">{row.reporting_manager_name ? row.reporting_manager_name : 'NA'}</span>
-                                                          </div>
-                                                      );
-                                                  } else {
-                                                      return row.reporting_manager_name ? row.reporting_manager_name : 'NA'; // or return an empty string, or a different JSX element
-                                                  }
-                                              },
-                                          },
-                                      ]
+                                        {
+                                            accessor: 'reporting_manager_name',
+                                            title: 'Reporting Manager',
+                                            sortable: true,
+                                            render: (row: any) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                    return (
+                                                        <div className="table-row">
+                                                            <span className="label">Reporting Manager </span>
+                                                            <span className="data">{row.reporting_manager_name ? row.reporting_manager_name : 'NA'}</span>
+                                                        </div>
+                                                    );
+                                                } else {
+                                                    return row.reporting_manager_name ? row.reporting_manager_name : 'NA'; // or return an empty string, or a different JSX element
+                                                }
+                                            },
+                                        },
+                                    ]
                                     : []),
                                 {
                                     accessor: 'band',
@@ -1902,43 +1906,43 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                 },
                                 ...(has_reporting_manager !== '1'
                                     ? [
-                                          {
-                                              accessor: 'group_name',
-                                              title: 'Group Name',
-                                              sortable: true,
-                                              render: (row: any) => {
-                                                  const isMobileView = window.innerWidth <= 768;
-                                                  if (isMobileView) {
-                                                      return (
-                                                          <div className="table-row">
-                                                              <span className="label">Group Name </span>
-                                                              <span className="data">{row.group_name ? row.group_name : 'NA'}</span>
-                                                          </div>
-                                                      );
-                                                  } else {
-                                                      return row.group_name ? row.group_name : 'NA'; // or return an empty string, or a different JSX element
-                                                  }
-                                              },
-                                          },
-                                          {
-                                              accessor: 'subgroup_name',
-                                              title: 'Sub Group Name',
-                                              sortable: true,
-                                              render: (row: any) => {
-                                                  const isMobileView = window.innerWidth <= 768;
-                                                  if (isMobileView) {
-                                                      return (
-                                                          <div className="table-row">
-                                                              <span className="label">Sub Group Name </span>
-                                                              <span className="data">{row.subgroup_name ? row.subgroup_name : 'NA'}</span>
-                                                          </div>
-                                                      );
-                                                  } else {
-                                                      return row.subgroup_name ? row.subgroup_name : 'NA'; // or return an empty string, or a different JSX element
-                                                  }
-                                              },
-                                          },
-                                      ]
+                                        {
+                                            accessor: 'group_name',
+                                            title: 'Group Name',
+                                            sortable: true,
+                                            render: (row: any) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                    return (
+                                                        <div className="table-row">
+                                                            <span className="label">Group Name </span>
+                                                            <span className="data">{row.group_name ? row.group_name : 'NA'}</span>
+                                                        </div>
+                                                    );
+                                                } else {
+                                                    return row.group_name ? row.group_name : 'NA'; // or return an empty string, or a different JSX element
+                                                }
+                                            },
+                                        },
+                                        {
+                                            accessor: 'subgroup_name',
+                                            title: 'Sub Group Name',
+                                            sortable: true,
+                                            render: (row: any) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                    return (
+                                                        <div className="table-row">
+                                                            <span className="label">Sub Group Name </span>
+                                                            <span className="data">{row.subgroup_name ? row.subgroup_name : 'NA'}</span>
+                                                        </div>
+                                                    );
+                                                } else {
+                                                    return row.subgroup_name ? row.subgroup_name : 'NA'; // or return an empty string, or a different JSX element
+                                                }
+                                            },
+                                        },
+                                    ]
                                     : []),
                                 {
                                     accessor: 'spoc_name',
@@ -2027,32 +2031,32 @@ const updateTableData = (peopleCid: any, updatedValues: any) => {
                                     },
                                 },
                                 {
-    accessor: 'details',
-    title: 'Details',
-    sortable: false,
-    render: (rowData: any) => {
-        const isMobileView = window.innerWidth <= 768;
-        if (isMobileView) {
-            return (
-                <div className="table-row">
-                    <span className="label">Details </span>
-                    <span
-                        className="data"
-                        onClick={() => handleViewClick(rowData)}
-                    >
-                    
-                    </span>
-                </div>
-            );
-        } else {
-            return (
-                <div onClick={() => handleViewClick(rowData)}>
-                
-                </div>
-            );
-        }
-    },
-},
+                                    accessor: 'details',
+                                    title: 'Details',
+                                    sortable: false,
+                                    render: (rowData: any) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Details </span>
+                                                    <span
+                                                        className="data"
+                                                        onClick={() => handleViewClick(rowData)}
+                                                    >
+
+                                                    </span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return (
+                                                <div onClick={() => handleViewClick(rowData)}>
+
+                                                </div>
+                                            );
+                                        }
+                                    },
+                                },
 
                             ]}
                             totalRecords={filteredRecords.length}

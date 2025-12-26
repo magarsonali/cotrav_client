@@ -82,7 +82,7 @@ const dashboard: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        // document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         document.documentElement.style.setProperty('--variable--fontFamily', font_family);
         document.documentElement.style.setProperty('--variable--pie--shade1', themeColor.Pie_chart_color['shadeColor1']);
@@ -90,6 +90,9 @@ const dashboard: React.FC = () => {
         document.documentElement.style.setProperty('--variable--pie--shade3', themeColor.Pie_chart_color['shadeColor3']);
         document.documentElement.style.setProperty('--variable--pie--shade4', themeColor.Pie_chart_color['shadeColor4']);
         document.documentElement.style.setProperty('--variable--pie--shade5', themeColor.Pie_chart_color['shadeColor5']);
+
+        document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
+        document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
     const storedCardColor = localStorage.getItem(`${currentRole}_card_bg_color`);
     if (storedCardColor) {
@@ -1486,17 +1489,17 @@ const dashboard: React.FC = () => {
                                     buttons={[
                                         ...((authLevel === '1' && bookings.flight.is_flight_options_available === '1') || authLevel === '0'
                                             ? [
-                                                  {
-                                                      label: 'Approve',
-                                                      onClick: () => {
-                                                          if (authLevel === '1' && bookings.flight.is_flight_options_available === '1') {
-                                                              handleDetailsButtonFlightClick(bookings.flight);
-                                                          } else if (authLevel === '0') {
-                                                              handleApprove('flight', bookings.flight.id, bookings.flight.reference_no);
-                                                          }
-                                                      },
-                                                  },
-                                              ]
+                                                {
+                                                    label: 'Approve',
+                                                    onClick: () => {
+                                                        if (authLevel === '1' && bookings.flight.is_flight_options_available === '1') {
+                                                            handleDetailsButtonFlightClick(bookings.flight);
+                                                        } else if (authLevel === '0') {
+                                                            handleApprove('flight', bookings.flight.id, bookings.flight.reference_no);
+                                                        }
+                                                    },
+                                                },
+                                            ]
                                             : []),
 
                                         {
@@ -1522,17 +1525,17 @@ const dashboard: React.FC = () => {
                                     buttons={[
                                         ...((authLevel === '1' && bookings.hotel.if_hotel_sbt_option_avaiilable === '1') || authLevel === '0'
                                             ? [
-                                                  {
-                                                      label: 'Approve',
-                                                      onClick: () => {
-                                                          if (authLevel === '1' && bookings.hotel.if_hotel_sbt_option_avaiilable === '1') {
-                                                              handleDetailsButtonClick(bookings.hotel);
-                                                          } else if (authLevel === '0') {
-                                                              handleApprove('hotel', bookings.hotel.id, bookings.hotel.reference_no);
-                                                          }
-                                                      },
-                                                  },
-                                              ]
+                                                {
+                                                    label: 'Approve',
+                                                    onClick: () => {
+                                                        if (authLevel === '1' && bookings.hotel.if_hotel_sbt_option_avaiilable === '1') {
+                                                            handleDetailsButtonClick(bookings.hotel);
+                                                        } else if (authLevel === '0') {
+                                                            handleApprove('hotel', bookings.hotel.id, bookings.hotel.reference_no);
+                                                        }
+                                                    },
+                                                },
+                                            ]
                                             : []),
 
                                         { label: 'Reject', onClick: () => handleReject('hotel', bookings.hotel) },
