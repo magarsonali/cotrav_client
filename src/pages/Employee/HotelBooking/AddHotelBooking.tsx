@@ -2169,7 +2169,8 @@ const AddHotelBookings: React.FC = () => {
                                             className="textarea"
                                             value={inputValues.Preferred}
                                             {...register('Preferred', { required: 'Enter the Preferred Hotel' })}
-                                            onChange={(e) => {
+                                            onChange={(e) => {  
+                                                
                                                 const value = e.target.value;
                                                 const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                 handleInputChange('Preferred', alphanumericValue);

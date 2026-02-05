@@ -463,6 +463,405 @@ const dashborad: React.FC = () => {
         fetchData2();
     }, [inputValues.year]); // Fetch data when the year change
 
+
+    //    const fetchData2 = async () => {
+    //     try {
+    //         if (access_token) {
+
+    //             const formData = new URLSearchParams();
+    //             formData.append('access_token', access_token);
+    //             formData.append('year', inputValues.year);
+
+    //             const response = await fetch(`${API_BASE_URL}/analytics/getBussinessAdminBookingAnalyticsDetails`, {
+    //                 method: 'POST',
+    //                 headers: {
+    //                     'Content-Type': 'application/x-www-form-urlencoded',
+    //                 },
+    //                 body: formData.toString(),
+    //             });
+    //             // setLoading(false);
+    //             if (!response.ok) {
+    //                 throw new Error('Network response was not ok');
+    //             }
+
+    //             const data = await response.json();
+
+    //             const taxiVolume = data.response.MonthlyBookingDetails[0];
+    //             const BusVolume = data.response.MonthlyBookingDetails[1];
+    //             const TrainVolume = data.response.MonthlyBookingDetails[2];
+    //             const HotelVolume = data.response.MonthlyBookingDetails[3];
+    //             const FlightVolume = data.response.MonthlyBookingDetails[4];
+
+    //             const categories2 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    //             const seriesData2 = [
+    //                 {
+    //                     name: 'Taxi',
+    //                     data: Object.values(taxiVolume).map((value: any) => parseInt(value)),
+    //                 },
+    //                 {
+    //                     name: 'Bus',
+    //                     data: Object.values(BusVolume).map((value: any) => parseInt(value)),
+    //                 },
+    //                 {
+    //                     name: 'Train',
+    //                     data: Object.values(TrainVolume).map((value: any) => parseInt(value)),
+    //                 },
+    //                 {
+    //                     name: 'Hotel',
+    //                     data: Object.values(HotelVolume).map((value: any) => parseInt(value)),
+    //                 },
+    //                 {
+    //                     name: 'Flight',
+    //                     data: Object.values(FlightVolume).map((value: any) => parseInt(value)),
+    //                 },
+    //             ];
+    //             const StateHotelRoutesData: {
+    //                 state_name: string; hotel_booking_count: string
+    //             }[] =
+    //                 data.response.stateRoutes;
+
+    //             setStateHotelRoutes(StateHotelRoutesData);
+
+
+    //             const StateTaxiRoutesData: {
+    //                 state_name: string; hotel_booking_count: string
+    //             }[] =
+    //                 data.response.stateTaxiRoutes;
+
+    //             setStateTaxiRoutes(StateTaxiRoutesData);
+
+    //             const BusRoutesData: { bus_pickup: string; bus_drop: string; routeBusBookings: string }[] =
+    //                 data.response.busRoutes;
+
+    //             setBusRoutes(BusRoutesData);
+
+    //             const TrainRoutesData: { train_from_city: string; train_to_city: string; routeTrainBookings: string }[] =
+    //                 data.response.trainRoutes;
+
+    //             setTrainRoutes(TrainRoutesData);
+
+    //             const FlightRoutesData: {
+    //                 from_flight_route: string; TO_flight_route: string; routeBookings: string
+    //             }[] =
+    //                 data.response.flightRoutes;
+
+    //             setFlightRoutes(FlightRoutesData);
+
+
+
+
+
+
+
+    //             const chartData2 = {
+    //                 options: {
+    //                     chart: {
+    //                         type: 'bar',
+    //                     },
+    //                     xaxis: {
+    //                         categories: categories2,
+    //                     },
+    //                     dataLabels: {
+    //                         enabled: false,
+    //                     },
+    //                 },
+    //                 series: seriesData2,
+    //             };
+
+    //             setChartData2(chartData2);
+
+    //             const Booking = data.response.bookingAmount[0];
+
+    //             const filteredBooking = {
+    //                 taxiSubTotalAmount: Booking.taxiSubTotalAmount,
+    //                 busSubTotalAmount: Booking.busSubTotalAmount,
+    //                 trainSubTotalAmount: Booking.trainSubTotalAmount,
+    //                 hotelSubTotalAmount: Booking.hotelSubTotalAmount,
+    //                 flightSubTotalAmount: Booking.flightSubTotalAmount,
+    //             };
+
+    //             const values2 = Object.values(filteredBooking).map((value: any) => parseInt(value));
+    //             const pieChartColors = [shade1, shade2, shade3, shade4, shade5];
+    //             const pieData = {
+    //                 options: {
+    //                     chart: {
+    //                         height: 350,
+    //                         type: 'pie',
+    //                     },
+    //                     labels: ['Taxi', 'Bus', 'Train', 'Hotel', 'Flight'],
+    //                     colors: pieChartColors,
+    //                     responsive: [
+    //                         {
+    //                             breakpoint: 480,
+    //                             options: {
+    //                                 chart: {
+    //                                     width: 350,
+    //                                 },
+    //                             },
+    //                         },
+    //                     ],
+    //                     stroke: {
+    //                         show: false,
+    //                     },
+    //                     legend: {
+    //                         show: true, // Hide the legend
+    //                         position: 'bottom',
+    //                     },
+    //                 },
+    //                 series: values2,
+    //             };
+
+    //             setPieData(pieData);
+
+    //             const monthly = data.response.MonthlyBookingDetails[5];
+
+
+    //             const categories3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    //             const seriesData = [
+    //                 {
+    //                     name: 'Room Night',
+    //                     data: Object.values(monthly).map((value: any) => parseInt(value)),
+    //                     color: shade1,
+    //                 },
+    //             ];
+
+    //             const chartData = {
+    //                 options: {
+    //                     chart: {
+    //                         type: 'bar',
+    //                     },
+    //                     xaxis: {
+    //                         categories: categories3,
+    //                     },
+    //                     dataLabels: {
+    //                         enabled: false,
+    //                     },
+    //                 },
+    //                 series: seriesData,
+    //             };
+
+    //             setChartData(chartData);
+
+
+
+
+    //             const stateTaxiRoutes: { state_name: string; taxi_booking_count: string }[] = data.response.stateTaxiRoutes;
+    //             const pieChartColors2 = [shade1, shade2, shade3, shade4, shade5];
+    //             const categories5 = stateTaxiRoutes.map((item) => item.state_name);
+    //             const values5 = stateTaxiRoutes.map((item) => parseInt(item.taxi_booking_count));
+
+
+
+    //             const Booking2 = data.response.trainRoutes;
+    //             // console.log(Booking);
+    //             const TrainRoutes: { train_from_city: string; train_to_city: string; routeTrainBookings: string }[] = data.response.trainRoutes;
+
+    //             const BusRoutes: { bus_pickup: string; bus_drop: string; routeBusBookings: string }[] = data.response.busRoutes;
+
+
+    //             const taxiDays = data.response.MonthlyBookingDetails[6];
+    //             const BusDays = data.response.MonthlyBookingDetails[7];
+    //             const TrainDays = data.response.MonthlyBookingDetails[8];
+    //             const HotelDays = data.response.MonthlyBookingDetails[9];
+    //             const FlightDays = data.response.MonthlyBookingDetails[10];
+    //             // console.log(data.response.MonthlyBookingDetails);
+
+    //             const categories9 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    //             const seriesData3 = [
+    //                 {
+    //                     name: 'Taxi',
+    //                     data: Object.values(taxiDays).map((value: any) => parseInt(value)),
+    //                     // color: '#644ed4',
+    //                 },
+    //                 {
+    //                     name: 'Bus',
+    //                     data: Object.values(BusDays).map((value: any) => parseInt(value)),
+    //                     // color: '#bcafff',
+    //                 },
+    //                 {
+    //                     name: 'Train',
+    //                     data: Object.values(TrainDays).map((value: any) => parseInt(value)),
+    //                     // color: '#785eff',
+    //                 },
+    //                 {
+    //                     name: 'Hotel',
+    //                     data: Object.values(HotelDays).map((value: any) => parseInt(value)),
+    //                     // color: '#a594ff',
+    //                 },
+    //                 {
+    //                     name: 'Flight',
+    //                     data: Object.values(FlightDays).map((value: any) => parseInt(value)),
+    //                     // color: '#8f79ff',
+    //                 },
+    //             ];
+
+    //             const chartData3 = {
+    //                 options: {
+    //                     chart: {
+    //                         type: 'bar',
+    //                     },
+    //                     xaxis: {
+    //                         categories: categories9,
+    //                     },
+    //                     dataLabels: {
+    //                         enabled: false,
+    //                     },
+    //                 },
+    //                 series: seriesData3,
+    //             };
+
+    //             setChartData3(chartData3);
+
+    //             const totalAssBookingAmount: { assessment_code: string; total_ass_bookings_amount: string }[] = data.response.totalAssBookingAmount;
+    //             if (totalAssBookingAmount && totalAssBookingAmount.length > 0) {
+    //                 const categories10 = totalAssBookingAmount.map((item) => item.assessment_code);
+    //                 const values10 = totalAssBookingAmount.map((item) => parseInt(item.total_ass_bookings_amount));
+
+    //                 const pieData7 = {
+    //                     options: {
+    //                         chart: {
+    //                             height: 350, // Add the height property
+    //                             type: 'pie',
+    //                         },
+    //                         labels: categories10,
+    //                         colors: pieChartColors,
+    //                         responsive: [
+    //                             {
+    //                                 breakpoint: 480,
+    //                                 options: {
+    //                                     chart: {
+    //                                         width: 350,
+    //                                     },
+    //                                 },
+    //                             },
+    //                         ],
+    //                         stroke: {
+    //                             show: false,
+    //                         },
+    //                         legend: {
+    //                             show: false, // Hide the legend
+    //                         },
+    //                     },
+    //                     series: values10,
+    //                 };
+    //                 setPieData7(pieData7);
+    //             }
+
+    //             const busAssBookingAmount: { assessment_code: string; total_bus_ass_bookings_amount: string }[] = data.response.busAssBookingAmount;
+    //             if (!!busAssBookingAmount[0].assessment_code) {
+    //                 const categories11 = busAssBookingAmount.map((item) => item.assessment_code);
+    //                 const values11 = busAssBookingAmount.map((item) => parseInt(item.total_bus_ass_bookings_amount));
+
+    //                 const pieData8 = {
+    //                     options: {
+    //                         chart: {
+    //                             height: 350, // Add the height property
+    //                             type: 'pie',
+    //                         },
+    //                         labels: categories11,
+    //                         colors: pieChartColors,
+    //                         responsive: [
+    //                             {
+    //                                 breakpoint: 480,
+    //                                 options: {
+    //                                     chart: {
+    //                                         width: 350,
+    //                                     },
+    //                                 },
+    //                             },
+    //                         ],
+    //                         stroke: {
+    //                             show: false,
+    //                         },
+    //                         legend: {
+    //                             show: false, // Hide the legend
+    //                         },
+    //                     },
+    //                     series: values11,
+    //                 };
+
+    //                 setPieData8(pieData8);
+    //             }
+    //             const total_train_ass_bookings_amount: { assessment_code: string; total_train_ass_bookings_amount: string }[] = data.response.trainAssBookingAmount;
+
+    //             if (!!total_train_ass_bookings_amount[0].assessment_code) {
+    //                 const categories12 = total_train_ass_bookings_amount.map((item) => item.assessment_code);
+    //                 const values12 = total_train_ass_bookings_amount.map((item) => parseInt(item.total_train_ass_bookings_amount));
+
+    //                 const pieData9 = {
+    //                     options: {
+    //                         chart: {
+    //                             height: 350, // Add the height property
+    //                             type: 'pie',
+    //                         },
+    //                         labels: categories12,
+    //                         colors: pieChartColors,
+    //                         responsive: [
+    //                             {
+    //                                 breakpoint: 480,
+    //                                 options: {
+    //                                     chart: {
+    //                                         width: 350,
+    //                                     },
+    //                                 },
+    //                             },
+    //                         ],
+    //                         stroke: {
+    //                             show: false,
+    //                         },
+    //                         legend: {
+    //                             show: false, // Hide the legend
+    //                         },
+    //                     },
+    //                     series: values12,
+    //                 };
+    //                 setPieData9(pieData9);
+    //             }
+
+    //             const hotelAssBookingAmount: { assessment_code: string; total_hotel_ass_bookings_amount: string }[] = data.response.hotelAssBookingAmount;
+    //             if (!!hotelAssBookingAmount[0].assessment_code) {
+    //                 const categories13 = hotelAssBookingAmount.map((item) => item.assessment_code);
+    //                 const values13 = hotelAssBookingAmount.map((item) => parseInt(item.total_hotel_ass_bookings_amount));
+
+    //                 const pieData10 = {
+    //                     options: {
+    //                         chart: {
+    //                             height: 350, // Add the height property
+    //                             type: 'pie',
+    //                         },
+    //                         labels: categories13,
+    //                         colors: pieChartColors,
+    //                         responsive: [
+    //                             {
+    //                                 breakpoint: 480,
+    //                                 options: {
+    //                                     chart: {
+    //                                         width: 350,
+    //                                     },
+    //                                 },
+    //                             },
+    //                         ],
+    //                         stroke: {
+    //                             show: false,
+    //                         },
+    //                         legend: {
+    //                             show: false, // Hide the legend
+    //                         },
+    //                     },
+    //                     series: values13,
+    //                 };
+
+    //                 setPieData10(pieData10);
+    //             }
+    //         }
+    //     } catch (error) {
+    //     } finally {
+    //         setLoading(false);
+    //     }
+    // };
     const fetchData2 = async () => {
         try {
             if (access_token) {
@@ -491,30 +890,47 @@ const dashborad: React.FC = () => {
                 const HotelVolume = data.response.MonthlyBookingDetails[3];
                 const FlightVolume = data.response.MonthlyBookingDetails[4];
 
-                const categories2 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const categories2 = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+
+
+                const rearrangeDataForFY = (dataObj: any) => {
+                    const monthOrder = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+
+                    const calendarData = Object.values(dataObj).map((value: any) => parseInt(value) || 0);
+
+                    const calendarMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+                    const fyData = monthOrder.map(month => {
+                        const index = calendarMonths.indexOf(month);
+                        return calendarData[index];
+                    });
+
+                    return fyData;
+                };
 
                 const seriesData2 = [
                     {
                         name: 'Taxi',
-                        data: Object.values(taxiVolume).map((value: any) => parseInt(value)),
+                        data: rearrangeDataForFY(taxiVolume),
                     },
                     {
                         name: 'Bus',
-                        data: Object.values(BusVolume).map((value: any) => parseInt(value)),
+                        data: rearrangeDataForFY(BusVolume),
                     },
                     {
                         name: 'Train',
-                        data: Object.values(TrainVolume).map((value: any) => parseInt(value)),
+                        data: rearrangeDataForFY(TrainVolume),
                     },
                     {
                         name: 'Hotel',
-                        data: Object.values(HotelVolume).map((value: any) => parseInt(value)),
+                        data: rearrangeDataForFY(HotelVolume),
                     },
                     {
                         name: 'Flight',
-                        data: Object.values(FlightVolume).map((value: any) => parseInt(value)),
+                        data: rearrangeDataForFY(FlightVolume),
                     },
                 ];
+
                 const StateHotelRoutesData: {
                     state_name: string; hotel_booking_count: string
                 }[] =
@@ -616,16 +1032,14 @@ const dashborad: React.FC = () => {
                 const monthly = data.response.MonthlyBookingDetails[5];
 
 
-                const categories3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
+                const categories3 = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
                 const seriesData = [
                     {
                         name: 'Room Night',
-                        data: Object.values(monthly).map((value: any) => parseInt(value)),
+                        data: rearrangeDataForFY(monthly),
                         color: shade1,
                     },
                 ];
-
                 const chartData = {
                     options: {
                         chart: {
@@ -667,33 +1081,27 @@ const dashborad: React.FC = () => {
                 const FlightDays = data.response.MonthlyBookingDetails[10];
                 // console.log(data.response.MonthlyBookingDetails);
 
-                const categories9 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
+                const categories9 = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
                 const seriesData3 = [
                     {
                         name: 'Taxi',
-                        data: Object.values(taxiDays).map((value: any) => parseInt(value)),
-                        // color: '#644ed4',
+                        data: rearrangeDataForFY(taxiDays),
                     },
                     {
                         name: 'Bus',
-                        data: Object.values(BusDays).map((value: any) => parseInt(value)),
-                        // color: '#bcafff',
+                        data: rearrangeDataForFY(BusDays),
                     },
                     {
                         name: 'Train',
-                        data: Object.values(TrainDays).map((value: any) => parseInt(value)),
-                        // color: '#785eff',
+                        data: rearrangeDataForFY(TrainDays),
                     },
                     {
                         name: 'Hotel',
-                        data: Object.values(HotelDays).map((value: any) => parseInt(value)),
-                        // color: '#a594ff',
+                        data: rearrangeDataForFY(HotelDays),
                     },
                     {
                         name: 'Flight',
-                        data: Object.values(FlightDays).map((value: any) => parseInt(value)),
-                        // color: '#8f79ff',
+                        data: rearrangeDataForFY(FlightDays),
                     },
                 ];
 
@@ -1411,7 +1819,7 @@ const dashborad: React.FC = () => {
                                 </div>
                             </div>
                         )}
-                        {Admin_id && (
+                        {/* {Admin_id && (
                             <div className="mb-5 flex items-center justify-center width-adjustment">
                                 <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                     <h6 className="font-bold mt-2 text-xs text-center">Assessment Wise Booking Amount</h6>
@@ -1430,6 +1838,45 @@ const dashborad: React.FC = () => {
                                     )}
                                 </div>
                             </div>
+                        )}  */}
+
+                        {Admin_id && (
+                            <div className="mb-5 flex items-center justify-center width-adjustment">
+                                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                    <h6 className="font-bold mt-2 text-xs ml-2 pb-2">Assessment Wise Booking Amount</h6>
+
+                                    {pieData7 && pieData7.series.length > 0 && pieData7.series.some((value) => value > 0) ? (
+                                        <div style={{ maxHeight: "250px", overflowY: "auto" }} className="hide-scrollbar">
+                                            <table className="min-w-full text-left border-collapse">
+                                                <tr className='nav-color2 font-bold sticky top-0 z-10 text-[11px]'>
+                                                    <th className="px-2 py-1 text-left">Assessment Code</th>
+                                                    <th className="px-2 py-1 text-left">Booking Amount</th>
+                                                    <th className="px-2 py-1 text-left">Total %</th>
+                                                </tr>
+                                                <tbody className='text-[10px]'>
+                                                    {pieData7.options.labels.map((label, index) => (
+                                                        <tr key={index}>
+                                                            <td className="px-3 py-2">{label}</td>
+                                                            <td className="px-3 py-2">{pieData7.series[index].toLocaleString()}</td>
+                                                            <td className="px-3 py-2">
+                                                                {(() => {
+                                                                    const total = pieData7.series.reduce((sum, val) => sum + val, 0);
+                                                                    const percentage = total > 0 ? ((pieData7.series[index] / total) * 100).toFixed(2) : "0.00";
+                                                                    return `${percentage}%`;
+                                                                })()}
+                                                            </td>
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: "250px" }}>
+                                            No data available
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
                         )}
                     </div>
                 )}
@@ -1439,7 +1886,7 @@ const dashborad: React.FC = () => {
                     </div>
                 ) : (
                     <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
-                        {Admin_id && (
+                        {/* {Admin_id && (
                             <div className="mb-5 flex items-center justify-center width-adjustment">
                                 <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                     <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Bus Booking Amount</h6>
@@ -1459,8 +1906,55 @@ const dashborad: React.FC = () => {
                                     )}
                                 </div>
                             </div>
-                        )}
+                        )} */}
                         {Admin_id && (
+                            <div className="mb-5 flex items-center justify-center width-adjustment">
+                                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                    <h6 className="font-bold mt-2 text-xs ml-2 pb-2">Assessment Wise Total Bus Booking Amount</h6>
+
+                                    {pieData8 && pieData8.series.length > 0 && pieData8.series.some(value => value > 0) ? (
+                                        <div style={{ maxHeight: "250px", overflowY: "auto" }} className="hide-scrollbar">
+                                            <table className="min-w-full text-left border-collapse">
+                                                <tr className='nav-color2 font-bold sticky top-0 z-10 text-[11px]'>
+                                                    <th className="px-2 py-1 text-left">Assessment Code</th>
+                                                    <th className="px-2 py-1 text-left">Amount</th>
+                                                    <th className="px-2 py-1 text-left">Total %</th>
+                                                </tr>
+                                                <tbody className='text-[10px]'>
+                                                    {(() => {
+                                                        // Data ko sort karne ke liye (highest to lowest)
+                                                        const data = pieData8.options.labels.map((label, index) => ({
+                                                            label,
+                                                            value: pieData8.series[index],
+                                                            index
+                                                        }))
+                                                            .filter(item => item.value > 0) // Sirf positive values
+                                                            .sort((a, b) => b.value - a.value);
+
+                                                        const total = data.reduce((sum, item) => sum + item.value, 0);
+
+                                                        return data.map((item, idx) => (
+                                                            <tr key={idx}>
+                                                                <td className="px-3 py-2">{item.label}</td>
+                                                                <td className="px-3 py-2">{item.value.toLocaleString()}</td>
+                                                                <td className="px-3 py-2">
+                                                                    {total > 0 ? ((item.value / total) * 100).toFixed(2) : "0.00"}%
+                                                                </td>
+                                                            </tr>
+                                                        ));
+                                                    })()}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data available
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                        {/* {Admin_id && (
                             <div className="mb-5 flex items-center justify-center width-adjustment">
                                 <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                     <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Train Booking Amount</h6>
@@ -1481,8 +1975,55 @@ const dashborad: React.FC = () => {
                                     )}
                                 </div>
                             </div>
-                        )}
+                        )} */}
                         {Admin_id && (
+                            <div className="mb-5 flex items-center justify-center width-adjustment">
+                                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                    <h6 className="font-bold mt-2 text-xs ml-2 pb-2">Assessment Wise Total Train Booking Amount</h6>
+
+                                    {pieData9 && pieData9.series.length > 0 && pieData9.series.some(value => value > 0) ? (
+                                        <div style={{ maxHeight: "250px", overflowY: "auto" }} className="hide-scrollbar">
+                                            <table className="min-w-full text-left border-collapse">
+                                                <tr className='nav-color2 font-bold sticky top-0 z-10 text-[11px]'>
+                                                    <th className="px-2 py-1 text-left">Assessment Code</th>
+                                                    <th className="px-2 py-1 text-left">Amount</th>
+                                                    <th className="px-2 py-1 text-left">Total %</th>
+                                                </tr>
+                                                <tbody className='text-[10px]'>
+                                                    {(() => {
+                                                        // Data ko sort karne ke liye (highest to lowest)
+                                                        const data = pieData9.options.labels.map((label, index) => ({
+                                                            label,
+                                                            value: pieData9.series[index],
+                                                            index
+                                                        }))
+                                                            .filter(item => item.value > 0) // Sirf positive values
+                                                            .sort((a, b) => b.value - a.value);
+
+                                                        const total = data.reduce((sum, item) => sum + item.value, 0);
+
+                                                        return data.map((item, idx) => (
+                                                            <tr key={idx}>
+                                                                <td className="px-3 py-2">{item.label}</td>
+                                                                <td className="px-3 py-2">{item.value.toLocaleString()}</td>
+                                                                <td className="px-3 py-2">
+                                                                    {total > 0 ? ((item.value / total) * 100).toFixed(2) : "0.00"}%
+                                                                </td>
+                                                            </tr>
+                                                        ));
+                                                    })()}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data available
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                        {/* {Admin_id && (
                             <div className="mb-5 flex items-center justify-center width-adjustment">
                                 <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                     <h6 className="font-bold mt-2 text-xs ml-2">Assesment wise Total Hotel Booking Amount</h6>
@@ -1496,6 +2037,53 @@ const dashborad: React.FC = () => {
                                             // width="100"
                                             height="250"
                                         />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data available
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        )} */}
+                        {Admin_id && (
+                            <div className="mb-5 flex items-center justify-center width-adjustment">
+                                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                    <h6 className="font-bold mt-2 text-xs ml-2 pb-2">Assessment Wise Total Hotel Booking Amount</h6>
+
+                                    {pieData10 && pieData10.series.length > 0 && pieData10.series.some(value => value > 0) ? (
+                                        <div style={{ maxHeight: "250px", overflowY: "auto" }} className="hide-scrollbar">
+                                            <table className="min-w-full text-left border-collapse">
+                                                <tr className='nav-color2 font-bold sticky top-0 z-10 text-[11px]'>
+                                                    <th className="px-2 py-1 text-left">Assessment Code</th>
+                                                    <th className="px-2 py-1 text-left">Amount</th>
+                                                    <th className="px-2 py-1 text-left">Total %</th>
+                                                </tr>
+                                                <tbody className='text-[10px]'>
+                                                    {(() => {
+                                                        // Data ko sort karne ke liye (highest to lowest)
+                                                        const data = pieData10.options.labels.map((label, index) => ({
+                                                            label,
+                                                            value: pieData10.series[index],
+                                                            index
+                                                        }))
+                                                            .filter(item => item.value > 0) // Sirf positive values
+                                                            .sort((a, b) => b.value - a.value);
+
+                                                        const total = data.reduce((sum, item) => sum + item.value, 0);
+
+                                                        return data.map((item, idx) => (
+                                                            <tr key={idx}>
+                                                                <td className="px-3 py-2">{item.label}</td>
+                                                                <td className="px-3 py-2">{item.value.toLocaleString()}</td>
+                                                                <td className="px-3 py-2">
+                                                                    {total > 0 ? ((item.value / total) * 100).toFixed(2) : "0.00"}%
+                                                                </td>
+                                                            </tr>
+                                                        ));
+                                                    })()}
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     ) : (
                                         <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                             No data available
