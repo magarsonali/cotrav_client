@@ -1270,15 +1270,15 @@ const Flight: React.FC = () => {
         const fareId = flight.flight_option_fare_id;
 
         setSelectedFlights((prev) => {
-            if (checked && prev.length >= 2) {
-                Swal.fire({
-                    icon: "warning",
-                    title: "Limit Reached",
-                    text: "You can only select up to 2 flights.",
-                    customClass: "sweet-alerts",
-                });
-                return prev;
-            }
+            // if (checked && prev.length >= 2) {
+            //     Swal.fire({
+            //         icon: "warning",
+            //         title: "Limit Reached",
+            //         text: "You can only select up to 2 flights.",
+            //         customClass: "sweet-alerts",
+            //     });
+            //     return prev;
+            // }
 
             return checked
                 ? [...prev, { uniqueId, fareId }]
@@ -1469,12 +1469,12 @@ const Flight: React.FC = () => {
                                                                                     type="checkbox"
                                                                                     value={uniqueFlightId}
                                                                                     onChange={(e) => handleCheckboxChange(e, flight, index)}
-                                                                                    disabled={
-                                                                                        selectedFlights.length >= 2 &&
-                                                                                        !selectedFlights.some(
-                                                                                            (item) => item.uniqueId === uniqueFlightId
-                                                                                        )
-                                                                                    }
+                                                                                    // disabled={
+                                                                                    //     selectedFlights.length >= 2 &&
+                                                                                    //     !selectedFlights.some(
+                                                                                    //         (item) => item.uniqueId === uniqueFlightId
+                                                                                    //     )
+                                                                                    // }
                                                                                     className="form-checkbox h-4 w-4 text-blue-600"
                                                                                 />
                                                                             ) : (
@@ -1527,8 +1527,30 @@ const Flight: React.FC = () => {
                                                                             <p className="text-gray-600">{flight.to_city}</p>
                                                                         </td>
 
+                                                                        {/* <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                            {flight.stops_details}
+                                                                        </td> */}
+
                                                                         <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                            {flight.via}
+                                                                            {flight.stops_details ? (
+                                                                                (() => {
+                                                                                    try {
+                                                                                        const stopsData = JSON.parse(flight.stops_details);
+                                                                                        if (Array.isArray(stopsData) && stopsData.length > 0) {
+                                                                                            return stopsData.map((stop, index) => (
+                                                                                                <div key={index}>
+                                                                                                    {stop.stop_airport},
+                                                                                                    <p className="text-gray-600">layover : {stop.duration}</p>
+                                                                                                </div>
+                                                                                            ));
+                                                                                        } else {
+                                                                                            return 'Non Stop';
+                                                                                        }
+                                                                                    } catch (error) {
+                                                                                        return 'Non Stop';
+                                                                                    }
+                                                                                })()
+                                                                            ) : 'Non Stop'}
                                                                         </td>
 
                                                                         <td className="border border-gray-300 text-xs px-2 py-2 align-justify">

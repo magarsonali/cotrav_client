@@ -115,53 +115,85 @@ const Invoice: React.FC = () => {
         value: spoc.id,
         label: `${spoc.user_name} (${spoc.user_cid})`,
     }));
-    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const monthDays = {
-        January: 31,
-        February: 28,
-        March: 31,
-        April: 30,
-        May: 31,
-        June: 30,
-        July: 31,
-        August: 31,
-        September: 30,
-        October: 31,
-        November: 30,
-        December: 31,
-    } as const;
+const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthDays = {
+    January: 31,
+    February: 28,
+    March: 31,
+    April: 30,
+    May: 31,
+    June: 30,
+    July: 31,
+    August: 31,
+    September: 30,
+    October: 31,
+    November: 30,
+    December: 31,
+} as const;
 
-    const months2 = monthNames.map((name, index) => ({
-        name,
-        index,
-        days: monthDays[name as keyof typeof monthDays]
-    }));
+const months2 = monthNames.map((name, index) => ({
+    name,
+    index,
+    days: monthDays[name as keyof typeof monthDays]
+}));
 
+const [modal3, setModal3] = useState(false);
+const currentDate = new Date();
+const currentYear = currentDate.getFullYear();
+const currentMonth = currentDate.getMonth(); // 0-indexed
+const startMonth = 3; // April (0-indexed)
 
+const getYearForMonth = (monthIndex: number, currentYear: number) => {
+    // monthIndex: 0 = Jan, 1 = Feb, ...
+    return monthIndex >= 3 ? currentYear - 1 : currentYear;
+};
 
-    const [modal3, setModal3] = useState(false);
-    const currentDate = new Date();
-    const currentMonth = currentDate.getMonth();
-    // console.log(currentMonth);
-    const startMonth = 3;
+// Function to generate months array from April of previous year to current month
+const months = useMemo(() => {
+    const list = [];
 
-    const months = useMemo(() => {
-        const list = [];
-        for (let m = startMonth; m <= currentMonth; m++) {
-            list.push({ name: monthNames[m], index: m });
+    // April–December → previous year (always visible)
+    for (let m = 3; m <= 11; m++) {
+        list.push({
+            name: monthNames[m],
+            index: m,
+            year: currentYear - 1,
+            label: `${monthNames[m]} ${currentYear - 1}`,
+        });
+    }
+
+    // January–March → current year (show only started months)
+    for (let m = 0; m <= 2; m++) {
+        if (m <= currentMonth) {
+            list.push({
+                name: monthNames[m],
+                index: m,
+                year: currentYear,
+                label: `${monthNames[m]} ${currentYear}`,
+            });
         }
-        return list;
-    }, [currentMonth]);
+    }
 
-    // const defaultMonthIndex = months.length - 1;
-    const defaultMonthIndex = months.findIndex((month) => month.index === currentMonth);
+    return list;
+}, [currentYear, currentMonth]);
 
-    const [flightMonthIndex, setFlightMonthIndex] = useState(defaultMonthIndex);
-    const [taxiMonthIndex, setTaxiMonthIndex] = useState(defaultMonthIndex);
-    const [trainMonthIndex, setTrainMonthIndex] = useState(defaultMonthIndex);
-    const [busMonthIndex, setBusMonthIndex] = useState(defaultMonthIndex);
-    const [hotelMonthIndex, setHotelMonthIndex] = useState(defaultMonthIndex);
-    const [selectedTabIndex, setSelectedTabIndex] = useState(0);
+
+// Find default index (current month)
+const defaultMonthIndex = months.findIndex(
+    m => m.index === currentMonth &&
+         m.year === getYearForMonth(currentMonth, currentYear)
+);
+// const [flightMonthIndex, setFlightMonthIndex] = useState(defaultMonthIndex);
+// const [taxiMonthIndex, setTaxiMonthIndex] = useState(defaultMonthIndex);
+// const [trainMonthIndex, setTrainMonthIndex] = useState(defaultMonthIndex);
+// const [busMonthIndex, setBusMonthIndex] = useState(defaultMonthIndex);
+// const [hotelMonthIndex, setHotelMonthIndex] = useState(defaultMonthIndex);
+// const [selectedTabIndex, setSelectedTabIndex] = useState(0);
+const [flightMonthIndex, setFlightMonthIndex] = useState(defaultMonthIndex >= 0 ? defaultMonthIndex : 0);
+const [taxiMonthIndex, setTaxiMonthIndex] = useState(defaultMonthIndex >= 0 ? defaultMonthIndex : 0);
+const [trainMonthIndex, setTrainMonthIndex] = useState(defaultMonthIndex >= 0 ? defaultMonthIndex : 0);
+const [busMonthIndex, setBusMonthIndex] = useState(defaultMonthIndex >= 0 ? defaultMonthIndex : 0);
+const [hotelMonthIndex, setHotelMonthIndex] = useState(defaultMonthIndex >= 0 ? defaultMonthIndex : 0);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
 
@@ -169,26 +201,51 @@ const Invoice: React.FC = () => {
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
 
-    const [selectedMonth, setSelectedMonth] = useState<number>(currentMonth + 1);
-    // console.log(selectedMonth);
-    const [selectedYear, setSelectedYear] = useState<number>(currentDate.getFullYear());
-
-    useEffect(() => {
-        const monthIndex = selectedMonth - 1;
-        const monthName = monthNames[monthIndex] as keyof typeof monthDays;
-        const daysInMonth = monthDays[monthName];
-
-        const from = `${selectedYear}-${String(selectedMonth).padStart(2, '0')}-01`;
-        const to = `${selectedYear}-${String(selectedMonth).padStart(2, '0')}-${daysInMonth}`;
-
-        setInputValues(prev => ({
-            ...prev,
-            fromdate: from,
-            todate: to,
-        }));
-    }, [selectedMonth, selectedYear]);
+const [selectedMonth, setSelectedMonth] = useState<number>(currentMonth + 1);
+const [selectedYear, setSelectedYear] = useState<number>(
+    currentMonth >= 3 ? currentYear - 1 : currentYear
+);
 
 
+//     useEffect(() => {
+//     const monthIndex = selectedMonth - 1;
+//     const monthName = monthNames[monthIndex] as keyof typeof monthDays;
+//     const daysInMonth = monthDays[monthName];
+
+//     const from = `${selectedYear}-${String(selectedMonth).padStart(2, '0')}-01`;
+//     const to = `${selectedYear}-${String(selectedMonth).padStart(2, '0')}-${daysInMonth}`;
+
+//     setInputValues(prev => ({
+//         ...prev,
+//         fromdate: from,
+//         todate: to,
+//     }));
+// }, [selectedMonth, selectedYear]);
+
+useEffect(() => {
+    const monthIndex = selectedMonth - 1;
+    const monthName = monthNames[monthIndex] as keyof typeof monthDays;
+   
+    // Check for leap year for February
+    let daysInMonth = monthDays[monthName];
+    if (
+    monthName === 'February' &&
+    ((selectedYear % 4 === 0 && selectedYear % 100 !== 0) ||
+        selectedYear % 400 === 0)
+) {
+    daysInMonth = 28;
+}
+
+
+    const from = `${selectedYear}-${String(selectedMonth).padStart(2, '0')}-01`;
+    const to = `${selectedYear}-${String(selectedMonth).padStart(2, '0')}-${daysInMonth}`;
+
+    setInputValues(prev => ({
+        ...prev,
+        fromdate: from,
+        todate: to,
+    }));
+}, [selectedMonth, selectedYear]);
     const bookingTabs = ["Flight Bookings", "Taxi Bookings", "Train Bookings", "Bus Bookings", "Hotel Bookings"];
     // const storedTab = localStorage.getItem("activeBookingTab") ?? "Flight Bookings";
     // const initialTab = bookingTabs.includes(storedTab) ? storedTab : "Flight Bookings";
@@ -442,17 +499,21 @@ const Invoice: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--title--text', themeColor.Body['textColor']);
         document.documentElement.style.setProperty('--variable--body--hover--text', themeColor.Body['textColor2']);
     }
-    useEffect(() => {
-        if (months.length > 0) {
-            const selectedMonth = months[defaultMonthIndex];
-            callFlightApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
-        }
-    }, [months]);
+
+useEffect(() => {
+    if (months.length === 0 || flightMonthIndex < 0) return;
+
+    const selectedMonthObj = months[flightMonthIndex];
+    callFlightApiWithMonthYear(
+        selectedMonthObj.index,
+        selectedMonthObj.year
+    );
+}, [months, flightMonthIndex]);
 
     const callFlightApiWithMonthYear = async (month: number, year: number) => {
         const formattedMonth = String(month + 1).padStart(2, '0');
         const formattedYear = year.toString();
-        // console.log(formattedMonth);
+        console.log(formattedYear);
 
         if (access_token && billing_date_basis) {
             const formData = new URLSearchParams();
@@ -902,11 +963,21 @@ const Invoice: React.FC = () => {
         }
     };
     useEffect(() => {
-        if (months.length > 0) {
-            const selectedMonth = months[defaultMonthIndex];
-            callTaxiApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
-        }
-    }, [months]);
+    if (months.length === 0 || taxiMonthIndex < 0) return;
+
+    const selectedMonthObj = months[taxiMonthIndex];
+    callTaxiApiWithMonthYear(
+        selectedMonthObj.index,
+        selectedMonthObj.year
+    );
+}, [months, taxiMonthIndex]);
+
+    // useEffect(() => {
+    //     if (months.length > 0) {
+    //         const selectedMonth = months[defaultMonthIndex];
+    //         callTaxiApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
+    //     }
+    // }, [months]);
 
     const callTaxiApiWithMonthYear = async (month: number, year: number) => {
         try {
@@ -985,12 +1056,21 @@ const Invoice: React.FC = () => {
             setLoading(false);
         }
     };
-    useEffect(() => {
-        if (months.length > 0) {
-            const selectedMonth = months[defaultMonthIndex];
-            callTrainApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
-        }
-    }, [months]);
+        useEffect(() => {
+    if (months.length === 0 || trainMonthIndex < 0) return;
+
+    const selectedMonthObj = months[trainMonthIndex];
+    callTrainApiWithMonthYear(
+        selectedMonthObj.index,
+        selectedMonthObj.year
+    );
+}, [months, trainMonthIndex]);
+    // useEffect(() => {
+    //     if (months.length > 0) {
+    //         const selectedMonth = months[defaultMonthIndex];
+    //         callTrainApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
+    //     }
+    // }, [months]);
 
     const callTrainApiWithMonthYear = async (month: number, year: number) => {
         try {
@@ -1065,12 +1145,21 @@ const Invoice: React.FC = () => {
             setLoading(false);
         }
     };
-    useEffect(() => {
-        if (months.length > 0) {
-            const selectedMonth = months[defaultMonthIndex];
-            callBusApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
-        }
-    }, [months]);
+            useEffect(() => {
+    if (months.length === 0 || busMonthIndex < 0) return;
+
+    const selectedMonthObj = months[busMonthIndex];
+    callBusApiWithMonthYear(
+        selectedMonthObj.index,
+        selectedMonthObj.year
+    );
+}, [months, busMonthIndex]);
+    // useEffect(() => {
+    //     if (months.length > 0) {
+    //         const selectedMonth = months[defaultMonthIndex];
+    //         callBusApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
+    //     }
+    // }, [months]);
 
     const callBusApiWithMonthYear = async (month: number, year: number) => {
         try {
@@ -1145,12 +1234,21 @@ const Invoice: React.FC = () => {
             setLoading(false);
         }
     };
-    useEffect(() => {
-        if (months.length > 0) {
-            const selectedMonth = months[defaultMonthIndex];
-            callHotelApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
-        }
-    }, [months]);
+            useEffect(() => {
+    if (months.length === 0 || hotelMonthIndex < 0) return;
+
+    const selectedMonthObj = months[hotelMonthIndex];
+    callHotelApiWithMonthYear(
+        selectedMonthObj.index,
+        selectedMonthObj.year
+    );
+}, [months, hotelMonthIndex]);
+    // useEffect(() => {
+    //     if (months.length > 0) {
+    //         const selectedMonth = months[defaultMonthIndex];
+    //         callHotelApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
+    //     }
+    // }, [months]);
 
     const callHotelApiWithMonthYear = async (month: number, year: number) => {
         try {
@@ -2686,6 +2784,18 @@ const Invoice: React.FC = () => {
                         </div> */}
 
                         <div className="ltr:ml-auto rtl:mr-auto flex gap-1">
+                            {/* <select
+                                id="taxi_month"
+                                className="form-select text-white-dark"
+                                // onChange={(e) => handleMonthChange('taxi_month', e.target.value)}
+                            >
+                                <option value="">Select year</option>
+                                {months.map((month, index) => (
+                                    <option key={index} value={index}>
+                                        {month}
+                                    </option>
+                                ))}
+                            </select> */}
                             <button
                                 type="submit"
                                 className="btn btn-success button_color test2 ltr:ml-2 rtl:mr-2"
@@ -2696,7 +2806,7 @@ const Invoice: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* <Tab.List className="mt-2 flex flex-wrap gap-1 justify-center border-b border-white-light dark:border-[#191e3a]"> 
+                    {/* <Tab.List className="mt-2 flex flex-wrap gap-1 justify-center border-b border-white-light dark:border-[#191e3a]">
                          <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
@@ -2792,7 +2902,7 @@ const Invoice: React.FC = () => {
                         </Tab.Group> */}
 
 
-                    {/* 
+                    {/*
                     </Tab.List> */}
 
                     <Tab.List className="mt-2 flex flex-wrap gap-1 justify-center border-b border-white-light dark:border-[#191e3a]">

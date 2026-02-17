@@ -1,4 +1,4 @@
-import React, { ChangeEvent, Fragment, useEffect, useState } from 'react';
+import React, { ChangeEvent, Fragment, useEffect, useState, useRef } from 'react';
 import IconCode from '../../../components/Icon/IconCode';
 import { Dialog, Tab, Transition } from '@headlessui/react';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
@@ -95,6 +95,7 @@ interface CityOption {
 const AddHotelBookings: React.FC = () => {
     useAuth();
     const navigate = useNavigate();
+    const dropdownRef = useRef<HTMLDivElement | null>(null);
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
     const access_token = localStorage.getItem('spoc_access_token');
     const admin_id = localStorage.getItem('spoc_admin_id');
@@ -130,6 +131,8 @@ const AddHotelBookings: React.FC = () => {
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     const [poNumbers, setPoNumbers] = useState<PONumber[]>([]);
     const [loadingPoNumbers, setLoadingPoNumbers] = useState<boolean>(false);
+    const [openDropdown, setOpenDropdown] = useState(false);
+
 
     const mealOptionsStatic: string[] = [
         "Room Only",
@@ -355,6 +358,22 @@ const AddHotelBookings: React.FC = () => {
 
     //    setInputValues(newInputValues);
     //  };
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (
+                dropdownRef.current &&
+                !dropdownRef.current.contains(event.target as Node)
+            ) {
+                setOpenDropdown(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
 
     useEffect(() => {
         // Only proceed if both check-in and check-out are set
@@ -2138,14 +2157,14 @@ const AddHotelBookings: React.FC = () => {
                                                 />
                                             )}
                                         />
-                                      
+
                                         {errors.po_number_id && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.po_number_id.message)}</p>}
 
                                     </div>
                                 </div>
                             )}
 
-
+                            {/* 
 
                             {hasSbtAccess && (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
@@ -2239,7 +2258,108 @@ const AddHotelBookings: React.FC = () => {
                                         )}
                                     </div>
                                 </div>
+                            )} */}
+                            {hasSbtAccess && (
+                                <div className="flex flex-row items-start w-full gap-4 mt-5">
+                                    <label className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        Meal Plan <span className="text-red-500">*</span>
+                                    </label>
+
+                                    <div className="relative w-full" ref={dropdownRef}>
+                                        <Controller
+                                            name="meal_plan"
+                                            control={control}
+                                            rules={{ required: 'Select Meal Plan' }}
+                                            render={({ field }) => (
+                                                <>
+                                                    <div
+                                                        className="flex flex-wrap items-center gap-1 min-h-[25px] w-[80%] border border-gray-300 px-2 py-1 cursor-pointer"
+                                                        onClick={() => setOpenDropdown(true)}
+                                                    >
+                                                        {selectedMeals.length === 0 && (
+                                                            <span className="text-gray-400 text-[10px]">
+                                                                Select Meal Plan
+                                                            </span>
+                                                        )}
+
+                                                        {selectedMeals.map((meal, index) => (
+                                                            <div
+                                                                key={index}
+                                                                className="flex items-center bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full text-[10px]"
+                                                            >
+                                                                <span>{meal}</span>
+                                                                <button
+                                                                    type="button"
+                                                                    className="ml-1 text-red-500 text-xs"
+                                                                    onClick={(e) => {
+                                                                        e.stopPropagation();
+
+                                                                        const updated = selectedMeals.filter(
+                                                                            (_, i) => i !== index
+                                                                        );
+
+                                                                        setSelectedMeals(updated);
+                                                                        field.onChange(updated);
+
+                                                                        // ✅ ADD THIS LINE
+                                                                        setInputValues(prev => ({
+                                                                            ...prev,
+                                                                            meal_plan: updated
+                                                                        }));
+                                                                    }}
+                                                                >
+                                                                    ×
+                                                                </button>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+
+                                                    {openDropdown && (
+                                                        <div className="absolute z-20 mt-1 w-[80%] border border-gray-300 bg-white shadow-md max-h-40 overflow-y-auto">
+                                                            {mealOptionsStatic.map((option) => (
+                                                                <div
+                                                                    key={option}
+                                                                    className={`px-3 py-1 cursor-pointer hover:bg-gray-100 text-[10px] ${selectedMeals.includes(option)
+                                                                        ? 'bg-gray-200 cursor-not-allowed'
+                                                                        : ''
+                                                                        }`}
+                                                                    onClick={() => {
+                                                                        if (!selectedMeals.includes(option)) {
+                                                                            const updated = [
+                                                                                ...selectedMeals,
+                                                                                option,
+                                                                            ];
+                                                                            setSelectedMeals(updated);
+                                                                            field.onChange(updated);
+
+                                                                            // ✅ ADD THIS LINE
+                                                                            setInputValues(prev => ({
+                                                                                ...prev,
+                                                                                meal_plan: updated
+                                                                            }));
+
+                                                                            setOpenDropdown(false);
+                                                                        }
+                                                                    }}
+                                                                >
+                                                                    {option}
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    )}
+                                                </>
+                                            )}
+                                        />
+
+                                        {errors.meal_plan && (
+                                            <p className="text-red-500 text-[10px] mt-1">
+                                                {String(errors.meal_plan.message)}
+                                            </p>
+                                        )}
+                                    </div>
+                                </div>
                             )}
+
 
                             {hasSbtAccess && (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">

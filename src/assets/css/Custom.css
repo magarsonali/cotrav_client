@@ -341,6 +341,13 @@ tr {
     font-size: 12px !important;
     font-family: var(--variable--fontFamily) !important;
 }
+.custom-select-with-chips {
+    min-height: 40px;
+    height: auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    overflow-y: auto;
+}
 
 .cards-top-border {
     padding: auto !important;

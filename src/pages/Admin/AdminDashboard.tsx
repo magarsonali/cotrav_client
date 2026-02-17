@@ -143,6 +143,24 @@ const dashborad: React.FC = () => {
         date4: '',
         operation_name: '',
     });
+
+    const currentMonth = new Date().getMonth(); 
+   
+
+    if (currentMonth >= 3) { 
+        const displayYear = `${inputValues.year}-${parseInt(inputValues.year) + 1}`;
+    } else {
+ 
+        const displayYear = `${parseInt(inputValues.year) - 1}-${inputValues.year}`;
+    }
+    const getFinancialYearDisplay = (year: any) => {
+        const currentMonth = new Date().getMonth();
+        if (currentMonth >= 3) { 
+            return `${year}-${parseInt(year) + 1}`;
+        } else { 
+            return `${parseInt(year) - 1}-${year}`;
+        }
+    };
     const handleInputChange = (fieldName: keyof InputState, value: string) => {
         setInputValues((prevValues) => ({
             ...prevValues,
@@ -460,8 +478,9 @@ const dashborad: React.FC = () => {
     const barChartColors = [shade1, shade2, shade3, shade4, shade5];
 
     useEffect(() => {
+         setLoading(true);
         fetchData2();
-    }, [inputValues.year]); // Fetch data when the year change
+    }, [inputValues.year]); 
 
 
     //    const fetchData2 = async () => {
@@ -1466,7 +1485,7 @@ const dashborad: React.FC = () => {
                 </div>
 
                 <div>
-                    <h5 className="text-lg text-center mb-2"> {inputValues.year && `Booking Analytics (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h5>
+                    <h5 className="text-lg text-center mb-2"> {inputValues.year && `Booking Analytics (FY ${getFinancialYearDisplay(inputValues.year)})`}</h5>
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 w-full">
                         <div className="ltr:ml-auto rtl:mr-auto w-20">
                             <select
@@ -1500,7 +1519,7 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">
-                                    {inputValues.year && `Monthwise Data Of Invoice Volume (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
+                                    {inputValues.year && `Monthwise Data Of Invoice Volume(FY ${getFinancialYearDisplay(inputValues.year)})`}
                                 </h6>
                                 {chartData && (
                                     <ReactApexChart
@@ -1548,7 +1567,10 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">
-                                    {inputValues.year && `Number of Room Nights Per Month (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
+                                    {/* {inputValues.year && `Number of Room Nights Per Month (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`} */}
+                                    {inputValues.year && `Number of Room Nights Per Month (FY ${getFinancialYearDisplay(inputValues.year)}
+                                                                        )`}
+
                                 </h6>
 
                                 {chartData && (
@@ -1793,7 +1815,9 @@ const dashborad: React.FC = () => {
                             <div className="mb-5 flex items-center justify-center width-adjustment">
                                 <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                     <h6 className="font-bold mt-2 text-xs text-center">
-                                        {inputValues.year && `Number of days between booking and actual check-in/Departure Date (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
+                                        {/* {inputValues.year && `Number of days between booking and actual check-in/Departure Date (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`} */}
+                                        {inputValues.year && `Number of days between booking and actual check-in/Departure Date (FY ${getFinancialYearDisplay(inputValues.year)})`}
+
                                     </h6>
 
                                     {chartData3 && (

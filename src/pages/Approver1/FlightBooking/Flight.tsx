@@ -50,6 +50,10 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
+interface SelectedFlight {
+    uniqueId: string;
+    fareId: string;
+}
 
 interface FlightOption {
     carrier: any;
@@ -1213,37 +1217,35 @@ const Flight: React.FC = () => {
         );
     };
     const renderActionButton = (rowData: any) => {
+        // Check if any value in isApprovedstats is "1"
+        const hasApproved = isApprovedstats.some((status) => status === '1');
+
+        // if (hasApproved) {
+        //     // Hide the button if any flight is approved
+        //     return null;
+        // }
+
         if (rowData.is_flight_options_available === '1') {
             return (
                 <button
                     className="btn btn-success"
                     onClick={() => {
-                        handleDetailsButtonClick(rowData);
+                        setModal6(true);
+                        handleDetailsButtonClick(rowData); // Call the function with rowData
                     }}
                 >
                     Approve
                 </button>
             );
-        }
-        //  else if (rowData.is_approved === '1') {
-        //     return (
-        //         <button
-        //             className="btn btn-primary details-button"
-        //             onClick={() => {
-        //                 handleDetailsButtonClick(rowData);
-        //             }}
-        //         >
-        //             Reselect Flight Details
-        //         </button>
-        //     );
-        // }
-        else {
+        } else {
             return null;
         }
     };
     // Store selected fare per flight
     // const [selectedFare, setSelectedFare] = useState<Record<string, number>>({});
-
+    const [isApprovedstats, setIsApproved] = useState<string[]>([]);
+    // Add this to your component state
+    const [selectedBookingId, setSelectedBookingId] = useState(null);
     const [modal6, setModal6] = useState(false);
     const [flightOptions, setFlightOptions] = useState<FlightOption[]>([]);
 
@@ -1254,6 +1256,7 @@ const Flight: React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('booking_id', booking_id);
+                setSelectedBookingId(booking_id);
 
                 const response = await fetch(`${API_BASE_URL}/flights/getCotravFlightOptions_new`, {
                     method: 'POST',
@@ -1268,6 +1271,8 @@ const Flight: React.FC = () => {
                 const responseData = await response.json();
                 const unapprovedData = responseData.data.unapprove_flight_option || [];
                 const approvedData = responseData.data.approve_flight_option || [];
+
+                // console.log("approvad data",approvedData );
 
                 // Add a marker field so UI knows which are approved
                 const taggedUnapproved = unapprovedData.map((f: any) => ({
@@ -1306,119 +1311,84 @@ const Flight: React.FC = () => {
             console.error('Error fetching data:', error);
         }
     };
-
-    const [selectedFlights, setSelectedFlights] = useState<string[]>([]);
-    const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>, flight: any, index: number) => {
+    const [selectedFlights, setSelectedFlights] = useState<SelectedFlight[]>([]);
+    const handleCheckboxChange = (
+        e: React.ChangeEvent<HTMLInputElement>,
+        flight: any,
+        index: number
+    ) => {
         const { checked } = e.target;
-        // Create a unique identifier by combining flight ID with index
         const uniqueId = `${flight.id}-${index}`;
+        const fareId = flight.flight_option_fare_id;
 
         setSelectedFlights((prev) => {
-            if (checked && prev.length >= 2) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Limit Reached',
-                    text: 'You can only select up to 2 flights.',
-                    customClass: 'sweet-alerts',
-                });
-                return prev;
-            }
+            // if (checked && prev.length >= 2) {
+            //     Swal.fire({
+            //         icon: "warning",
+            //         title: "Limit Reached",
+            //         text: "You can only select up to 2 flights.",
+            //         customClass: "sweet-alerts",
+            //     });
+            //     return prev;
+            // }
 
             return checked
-                ? [...prev, uniqueId] // Add unique ID
-                : prev.filter((id) => id !== uniqueId);
+                ? [...prev, { uniqueId, fareId }]
+                : prev.filter((item) => item.uniqueId !== uniqueId);
         });
     };
     const handleApproveFlightSBT = async () => {
         try {
             if (access_token && selectedFlights.length > 0) {
-                // Prepare the flight options data in the required format
-                const flightOptionsData = selectedFlights.map((uniqueId) => {
-                    const fareId = selectedFare[uniqueId]; // Get selected fare ID
+                const flightOptionsData = selectedFlights
+                    .filter(item => item?.fareId)
+                    .map(item => ({ flight_fare_id: item.fareId }));
 
-                    return {
-                        flight_fare_id: fareId, // Use the fare ID directly
-                    };
-                });
+                const booking_id = flightOptions[0]?.booking_id || "";
+                if (!booking_id || flightOptionsData.length === 0) {
+                    Swal.fire({ title: "Invalid Data", text: "Booking ID or flight options are missing.", icon: "warning" });
+                    return;
+                }
 
-                // Get booking_id from the first selected flight
-                const firstUniqueId = selectedFlights[0];
-                const firstFlightIndex = parseInt(firstUniqueId.split('-')[1], 10);
-                const booking_id = flightOptions[firstFlightIndex]?.booking_id || '';
-
-                // Prepare the request body
                 const requestBody = {
-                    booking_id: booking_id,
+                    booking_id,
                     flight_options: flightOptionsData,
                 };
 
-                console.log('Request payload:', requestBody); // For debugging
-
                 const confirmation = await Swal.fire({
-                    title: 'Approve Options',
+                    title: "Approve Options",
                     html: `<span style="color: green;">Are you sure you want to approve these flight options?</span>`,
                     showCancelButton: true,
-                    confirmButtonColor: '#008000',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
-                    customClass: 'sweet-alerts',
+                    confirmButtonColor: "#008000",
+                    cancelButtonText: "Cancel",
+                    confirmButtonText: "Yes!",
                 });
 
                 if (confirmation.isConfirmed) {
-                    // Show loading state
-                    Swal.fire({
-                        title: 'Processing...',
-                        text: 'Please wait while we approve your flight options',
-                        allowOutsideClick: false,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        },
-                    });
+                    Swal.fire({ title: "Processing...", text: "Please wait...", didOpen: () => Swal.showLoading() });
 
                     const response = await fetch(`${API_BASE_URL}/flights/approveFlightOptions_new`, {
-                        method: 'POST',
+                        method: "POST",
                         headers: {
-                            Origin: '*',
-                            'Access-Control-Request-Method': 'POST',
+                            "Origin": "*",
                         },
                         body: JSON.stringify(requestBody),
                     });
 
                     const data = await response.json();
-
-                    if (response.ok && data.success === '1') {
-                        Swal.fire({
-                            title: 'Options Approved',
-                            html: `<span style="color: green;">The options have been successfully approved</span>`,
-                            icon: 'success',
-                            customClass: 'sweet-alerts',
-                        });
+                    if (response.ok && data.success === "1") {
+                        Swal.fire({ title: "Approved!", icon: "success" });
                         setModal6(false);
-                        // Optionally refresh your data here
                     } else {
-                        Swal.fire({
-                            title: 'Something Went Wrong',
-                            text: data.message || 'Please Try Later',
-                            icon: 'error',
-                            customClass: 'sweet-alerts',
-                        });
+                        Swal.fire({ title: "Error", text: data.message || "Please try later", icon: "error" });
                     }
                 }
             } else {
-                Swal.fire({
-                    title: 'No Selection',
-                    text: 'Please select at least one flight option to approve',
-                    icon: 'warning',
-                    customClass: 'sweet-alerts',
-                });
+                Swal.fire({ title: "No Selection", text: "Select at least one option", icon: "warning" });
             }
         } catch (error) {
-            Swal.fire({
-                title: 'Error',
-                text: 'An error occurred while processing your request. Please try again later.',
-                icon: 'error',
-            });
-            console.error('Error approving flight options:', error);
+            Swal.fire({ title: "Error", text: "Something went wrong", icon: "error" });
+            console.error("Error approving flight options:", error);
         }
     };
     useEffect(() => {
@@ -1535,7 +1505,6 @@ const Flight: React.FC = () => {
                     <p className="text-md theme-text font-semibold">{loading2 ? 'Approving your booking, please wait...' : 'Rejecting your booking, please wait...'}</p>
                 </div>
             )}
-
             <div className="mb-5">
                 <Transition appear show={modal6} as={Fragment}>
                     <Dialog as="div" open={modal6} onClose={() => setModal6(false)}>
@@ -1563,7 +1532,9 @@ const Flight: React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-5xl overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Flight Options</div>
+                                            <div className="text-sm font-bold">
+                                                Flight Options - Booking ID: {selectedBookingId}
+                                            </div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal6(false)}>
                                                 <IconX />
                                             </button>
@@ -1572,187 +1543,151 @@ const Flight: React.FC = () => {
                                         <div className="p-3 pt-2 space-y-5">
                                             <div className="overflow-x-auto">
                                                 <table className="table-auto w-full border-collapse border border-gray-300">
-                                                    {/* Table Header */}
                                                     <thead>
                                                         <tr className="theme_color-200" style={{ fontSize: '12px' }}>
                                                             <th className="border border-gray-300 theme_color text-white px-1 py-1">Select</th>
+
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2">Flight Name</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2">Flight Type</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2">Departure</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2">Arrival</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2">Via</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2">Duration</th>
-                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2">Total Price</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2">Price</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2">Fare Type</th>
+
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2">Status</th>
                                                         </tr>
                                                     </thead>
-                                                    {/* Table Body */}
                                                     <tbody>
-                                                        {(() => {
-                                                            // Group flights by flight number and departure time
-                                                            const flightGroups = new Map();
+                                                        {flightOptions.map((flight: any, index: number) => {
+                                                            const isApproved =
+                                                                flight.isApproved === true || flight.is_approved === "1";
+                                                            const uniqueFlightId = `${flight.id}-${index}`;
 
-                                                            flightOptions.forEach((flight, index) => {
-                                                                const key = `${flight.flight_no}-${flight.departure_time}-${flight.isApproved ? 'approved' : 'unapproved'}`;
-                                                                if (!flightGroups.has(key)) {
-                                                                    flightGroups.set(key, []);
-                                                                }
-                                                                flightGroups.get(key).push({ ...flight, originalIndex: index });
-                                                            });
+                                                            return (
+                                                                <React.Fragment key={uniqueFlightId}>
+                                                                    <tr className="hover:bg-gray-50">
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2 text-center">
+                                                                            {!isApproved ? (
+                                                                                <input
+                                                                                    type="checkbox"
+                                                                                    value={uniqueFlightId}
+                                                                                    onChange={(e) => handleCheckboxChange(e, flight, index)}
+                                                                                    // disabled={
+                                                                                    //     selectedFlights.length >= 2 &&
+                                                                                    //     !selectedFlights.some(
+                                                                                    //         (item) => item.uniqueId === uniqueFlightId
+                                                                                    //     )
+                                                                                    // }
+                                                                                    className="form-checkbox h-4 w-4 text-blue-600"
+                                                                                />
+                                                                            ) : (
+                                                                                <span className="text-green-600">✓</span>
+                                                                            )}
+                                                                        </td>
 
-                                                            // Render each flight group
-                                                            return Array.from(flightGroups.entries()).map(([key, flightsInGroup], groupIndex) => {
-                                                                const firstFlight = flightsInGroup[0];
-                                                                const uniqueFlightId = `${firstFlight.id}-${groupIndex}`;
-
-                                                                // Check if this flight is approved - use the isApproved field we added
-                                                                const isApproved =
-                                                                    firstFlight.isApproved || firstFlight.is_approved_old === '1' || firstFlight.flight_option_fare_id || firstFlight.fare_type;
-
-                                                                // Combine all fares from all flights in this group and remove duplicates
-                                                                const allFares = flightsInGroup.flatMap((flight: any) => {
-                                                                    if (flight.fares && flight.fares.length > 0) {
-                                                                        return flight.fares;
-                                                                    }
-                                                                    // For approved flights without fares array, create a fare object from the flight data
-                                                                    if (isApproved && !flight.fares) {
-                                                                        return [
-                                                                            {
-                                                                                flight_option_fare_id: flight.flight_option_fare_id,
-                                                                                fare_type: flight.fare_type,
-                                                                                price: flight.price,
-                                                                                source: flight.source,
-                                                                                // is_approved: "1"
-                                                                            },
-                                                                        ];
-                                                                    }
-                                                                    return [];
-                                                                });
-
-                                                                // Remove duplicate fares based on flight_option_fare_id
-                                                                const uniqueFares = allFares.reduce((acc: any[], fare: any) => {
-                                                                    if (!acc.some((f) => f.flight_option_fare_id === fare.flight_option_fare_id)) {
-                                                                        acc.push(fare);
-                                                                    }
-                                                                    return acc;
-                                                                }, []);
-
-                                                                return (
-                                                                    <React.Fragment key={uniqueFlightId}>
-                                                                        <tr className="hover:bg-gray-50">
-                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-center">
-                                                                                {!isApproved ? (
-                                                                                    <input
-                                                                                        type="checkbox"
-                                                                                        value={uniqueFlightId}
-                                                                                        onChange={(e) => handleCheckboxChange(e, firstFlight, groupIndex)}
-                                                                                        disabled={selectedFlights.length >= 2 && !selectedFlights.includes(uniqueFlightId)}
-                                                                                        className="form-checkbox h-4 w-4 text-blue-600"
-                                                                                    />
-                                                                                ) : (
-                                                                                    <span className="text-green-600">✓</span>
-                                                                                )}
-                                                                            </td>
-                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                                <div className="flex items-center">
-                                                                                    <div className="flex flex-col items-start mr-2">
-                                                                                        {Array.from(new Set(firstFlight.carrier.split(',').map((carrier: string) => carrier.trim()))).map(
-                                                                                            (carrier, index) => (
-                                                                                                <img
-                                                                                                    key={index}
-                                                                                                    src={`https://devapi.taxivaxi.com/airline_logo_images/${carrier}.png`}
-                                                                                                    alt={firstFlight.airline_name}
-                                                                                                    className="w-8 h-6 mb-1"
-                                                                                                />
-                                                                                            )
-                                                                                        )}
-                                                                                    </div>
-                                                                                    <div className="ml-2">
-                                                                                        {firstFlight.flight_no} <br />
-                                                                                        {firstFlight.airline_name}
-                                                                                        {/* {isApproved && <span className="text-green-600 text-xs block">✓ Approved</span>} */}
-                                                                                    </div>
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                            <div className="flex items-center">
+                                                                                <div className="flex flex-col items-start mr-2">
+                                                                                    {Array.from(
+                                                                                        new Set(
+                                                                                            (flight.carrier || "")
+                                                                                                .split(",")
+                                                                                                .map((carrier: string) => carrier.trim())
+                                                                                        )
+                                                                                    ).map((carrier, i) => (
+                                                                                        <img
+                                                                                            key={i}
+                                                                                            src={`https://devapi.taxivaxi.com/airline_logo_images/${carrier}.png`}
+                                                                                            alt={flight.airline_name}
+                                                                                            className="w-8 h-6 mb-1"
+                                                                                        />
+                                                                                    ))}
                                                                                 </div>
-                                                                            </td>
-                                                                            <td className="border border-gray-300 text-xs px-2 py-2 text-center font-semibold">
-                                                                                {firstFlight.onward_flight_req_id ? (
-                                                                                    <span className="text-blue-600">Return</span>
-                                                                                ) : (
-                                                                                    <span className="text-green-600">Onward</span>
-                                                                                )}
-                                                                            </td>
-                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                                {formatDate(firstFlight.departure_time)}
-                                                                                <br />
-                                                                                <p className="text-gray-600">{firstFlight.from_city}</p>
-                                                                            </td>
-                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                                {formatDate(firstFlight.arrival_time)}
-                                                                                <br />
-                                                                                <p className="text-gray-600">{firstFlight.to_city}</p>
-                                                                            </td>
-                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{firstFlight.via}</td>
-                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{firstFlight.duration}</td>
-                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                                {uniqueFares.length > 0 ? (
-                                                                                    uniqueFares.map((fare: any) => (
-                                                                                        <div key={fare.flight_option_fare_id} className="mb-1 flex items-center gap-2">
-                                                                                            {!isApproved ? (
-                                                                                                <input
-                                                                                                    type="radio"
-                                                                                                    name={`fare-${uniqueFlightId}`}
-                                                                                                    value={fare.flight_option_fare_id}
-                                                                                                    checked={selectedFare[uniqueFlightId] === fare.flight_option_fare_id}
-                                                                                                    onChange={() => handleFareCheckboxChange(uniqueFlightId, fare.flight_option_fare_id)}
-                                                                                                    className="form-radio h-4 w-4 text-blue-600"
-                                                                                                    disabled={!selectedFlights.includes(uniqueFlightId)}
-                                                                                                />
-                                                                                            ) : (
-                                                                                                <span className="text-green-600"></span>
-                                                                                            )}
-                                                                                            <div>
-                                                                                                <p className="font-semibold">
-                                                                                                    {fare.price} <br />
-                                                                                                </p>
-                                                                                                <p className="text-gray-600">
-                                                                                                    {fare.fare_type} <br />
-                                                                                                    {firstFlight.is_refundable === '0' ? 'Not Refundable' : 'Refundable'}
-                                                                                                    <br />
-                                                                                                    {fare.source && `Source: ${fare.source}`}
-                                                                                                    {fare.is_approved === '1' && <span className="text-green-600 block">✓ Approved</span>}
-                                                                                                </p>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    ))
-                                                                                ) : isApproved ? (
-                                                                                    <div>
-                                                                                        {firstFlight.price} <br />
-                                                                                        <p className="text-gray-600">
-                                                                                            {firstFlight.fare_type} <br />
-                                                                                            {firstFlight.is_refundable === '0' ? 'Not Refundable' : 'Refundable'}
-                                                                                            {firstFlight.source && ` • Source: ${firstFlight.source}`}
-                                                                                        </p>
-                                                                                    </div>
-                                                                                ) : (
-                                                                                    <p className="text-gray-500">No fares available</p>
-                                                                                )}
-                                                                            </td>
-                                                                            <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                                {isApproved ? (
-                                                                                    <span className="text-green-600 font-bold">Approved</span>
-                                                                                ) : (
-                                                                                    <span className="text-orange-600">Pending</span>
-                                                                                )}
-                                                                            </td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td colSpan={8} className="p-1 bg-gray-100"></td>
-                                                                        </tr>
-                                                                    </React.Fragment>
-                                                                );
-                                                            });
-                                                        })()}
+                                                                                <div className="ml-2">
+                                                                                    {flight.flight_no} <br />
+                                                                                    {flight.airline_name}
+                                                                                </div>
+                                                                            </div>
+                                                                        </td>
+
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2 text-center font-semibold">
+                                                                            {flight.onward_flight_req_id ? (
+                                                                                <span className="text-blue-600">Return</span>
+                                                                            ) : (
+                                                                                <span className="text-green-600">Onward</span>
+                                                                            )}
+                                                                        </td>
+
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                            {formatDate(flight.departure_time)}
+                                                                            <br />
+                                                                            <p className="text-gray-600">{flight.from_city}</p>
+                                                                        </td>
+
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                            {formatDate(flight.arrival_time)}
+                                                                            <br />
+                                                                            <p className="text-gray-600">{flight.to_city}</p>
+                                                                        </td>
+
+                                                                        {/* <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                            {flight.via}
+                                                                        </td> */}
+
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                            {flight.stops_details ? (
+                                                                                (() => {
+                                                                                    try {
+                                                                                        const stopsData = JSON.parse(flight.stops_details);
+                                                                                        if (Array.isArray(stopsData) && stopsData.length > 0) {
+                                                                                            return stopsData.map((stop, index) => (
+                                                                                                <div key={index}>
+                                                                                                    {stop.stop_airport},
+                                                                                                    <p className="text-gray-600">layover : {stop.duration}</p>
+                                                                                                </div>
+                                                                                            ));
+                                                                                        } else {
+                                                                                            return 'Non Stop';
+                                                                                        }
+                                                                                    } catch (error) {
+                                                                                        return 'Non Stop';
+                                                                                    }
+                                                                                })()
+                                                                            ) : 'Non Stop'}
+                                                                        </td>
+
+
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                            {flight.duration}
+                                                                        </td>
+
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                            {flight.price}
+                                                                        </td>
+
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                            {flight.fare_type}
+                                                                        </td>
+
+                                                                        <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                            {isApproved ? (
+                                                                                <span className="text-green-600 font-bold">Approved</span>
+                                                                            ) : (
+                                                                                <span className="text-orange-600">Pending</span>
+                                                                            )}
+                                                                        </td>
+                                                                    </tr>
+
+                                                                    <tr>
+                                                                        <td colSpan={8} className="p-1 bg-gray-100"></td>
+                                                                    </tr>
+                                                                </React.Fragment>
+                                                            );
+                                                        })}
                                                     </tbody>
+
                                                 </table>
                                             </div>
 
@@ -1955,7 +1890,7 @@ const Flight: React.FC = () => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                    className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                             ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                             : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -1969,7 +1904,7 @@ const Flight: React.FC = () => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                             ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                             : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -1988,7 +1923,7 @@ const Flight: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                                         : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -2002,7 +1937,7 @@ const Flight: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                                         : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -2016,7 +1951,7 @@ const Flight: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                                         : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -2031,7 +1966,7 @@ const Flight: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                                         : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -2224,7 +2159,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'booking_datetime',
-                                                            title: 'Booking Date|Time	',
+                                                            title: 'Booking Date|Time ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -2242,7 +2177,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date 	',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -2638,7 +2573,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'booking_datetime',
-                                                            title: 'Booking Date|Time	',
+                                                            title: 'Booking Date|Time ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -2656,7 +2591,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date 	',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -2895,7 +2830,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'booking_datetime',
-                                                            title: 'Booking Date|Time	',
+                                                            title: 'Booking Date|Time ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -2913,7 +2848,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date 	',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -3226,7 +3161,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'booking_datetime',
-                                                            title: 'Booking Date|Time	',
+                                                            title: 'Booking Date|Time ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -3244,7 +3179,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date 	',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -3414,7 +3349,7 @@ const Flight: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                                         : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -3429,7 +3364,7 @@ const Flight: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                                         : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -3444,7 +3379,7 @@ const Flight: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                                         : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -3459,7 +3394,7 @@ const Flight: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                                         : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -3474,7 +3409,7 @@ const Flight: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                                         : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -3489,7 +3424,7 @@ const Flight: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out
                                                         ${selected
                                                         ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
                                                         : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
@@ -3683,7 +3618,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'booking_datetime',
-                                                            title: 'Booking Date|Time	',
+                                                            title: 'Booking Date|Time ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -3701,7 +3636,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date 	',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -3976,7 +3911,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'booking_datetime',
-                                                            title: 'Booking Date|Time	',
+                                                            title: 'Booking Date|Time ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -3994,7 +3929,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date 	',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -4317,7 +4252,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'booking_datetime',
-                                                            title: 'Booking Date|Time	',
+                                                            title: 'Booking Date|Time ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -4335,7 +4270,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date 	',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -4646,7 +4581,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'booking_datetime',
-                                                            title: 'Booking Date|Time	',
+                                                            title: 'Booking Date|Time ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -4664,7 +4599,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date 	',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -4996,7 +4931,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'booking_datetime',
-                                                            title: 'Booking Date|Time	',
+                                                            title: 'Booking Date|Time ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -5014,7 +4949,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date 	',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -5292,7 +5227,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'booking_datetime',
-                                                            title: 'Booking Date|Time	',
+                                                            title: 'Booking Date|Time ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -5310,7 +5245,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date 	',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
